@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "266997214865",
+    "project_id": "codeal-352d0",
+    "storage_bucket": "codeal-352d0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:266997214865:android:0eda7223867f566686d930",
+        "android_client_info": {
+          "package_name": "com.codeal.codeal"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxL-0YxtBicbnAiWZwGLZmyVClmy7orfI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:266997214865:android:d64f20c0d1831e3186d930",
+        "android_client_info": {
+          "package_name": "com.codeal.codeal_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAxL-0YxtBicbnAiWZwGLZmyVClmy7orfI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
