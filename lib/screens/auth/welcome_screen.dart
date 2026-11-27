@@ -8,6 +8,18 @@ class WelcomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        automaticallyImplyLeading: false,
+        titleSpacing: 24,
+        title: Image.asset(
+            'assets/images/logo.png',
+            height: 28,
+            errorBuilder: (_, __, ___) => const Text('CoDeal'),
+        ),
+        ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -40,28 +52,28 @@ class WelcomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 32),
-              SizedBox(
-                height: 220,
+              AspectRatio(
+                aspectRatio: 1.35,
                 child: Row(
-                  children: [
+                    children: [
                     const Expanded(
-                      flex: 5,
-                      child: _CollageImage('assets/images/headphones.png'),
+                        flex: 5,
+                        child: _CollageImage('assets/images/headphones.png'),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                      flex: 3,
-                      child: Column(
+                        flex: 3,
+                        child: Column(
                         children: const [
-                          Expanded(child: _CollageImage('assets/images/bag.png')),
-                          SizedBox(height: 10),
-                          Expanded(child: _CollageImage('assets/images/bottle.png')),
+                            Expanded(child: _CollageImage('assets/images/bag.png')),
+                            SizedBox(height: 10),
+                            Expanded(child: _CollageImage('assets/images/bottle.png')),
                         ],
-                      ),
+                        ),
                     ),
-                  ],
+                    ],
                 ),
-              ),
+                ),
               const SizedBox(height: 24),
               const Text(
                 'Good things. Better together.',
