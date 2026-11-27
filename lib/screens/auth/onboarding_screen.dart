@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
+import 'onboarding_screen2.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -90,7 +91,7 @@ class OnboardingScreen extends StatelessWidget {
                     AspectRatio(
                         aspectRatio: 2.0,
                         child: Image.asset(
-                            'assets/images/headphones_wide.png',
+                            'assets/images/headphones.png',
                             fit: BoxFit.cover,
                             width: double.infinity,
                         ),
@@ -162,20 +163,23 @@ class OnboardingScreen extends StatelessWidget {
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed: () {
-                    // TODO: go to onboarding page 2
-                  },
-                  style: ElevatedButton.styleFrom(
+                    onPressed: () {
+                    Navigator.pushNamed(context, '/onboarding2');
+                    },
+                    style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
-                  ),
-                  child: const Text('Next',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
+                        borderRadius: BorderRadius.circular(10),
+                    ),
+                    ),
+                    child: const Text(
+                    'Next',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                    ),
                 ),
-              ),
+                ),
             ],
           ),
         ),

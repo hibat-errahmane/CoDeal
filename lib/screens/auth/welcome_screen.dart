@@ -1,6 +1,6 @@
+
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
-import 'onboarding_screen.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
@@ -16,11 +16,11 @@ class WelcomeScreen extends StatelessWidget {
         automaticallyImplyLeading: false,
         titleSpacing: 24,
         title: Image.asset(
-            'assets/images/logo.png',
-            height: 28,
-            errorBuilder: (_, __, ___) => const Text('CoDeal'),
+          'assets/images/logo.png',
+          height: 28,
+          errorBuilder: (_, __, ___) => const Text('CoDeal'),
         ),
-        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
@@ -56,25 +56,29 @@ class WelcomeScreen extends StatelessWidget {
               AspectRatio(
                 aspectRatio: 1.35,
                 child: Row(
-                    children: [
+                  children: [
                     const Expanded(
-                        flex: 5,
-                        child: _CollageImage('assets/images/headphones.png'),
+                      flex: 5,
+                      child: _CollageImage('assets/images/headphones.png'),
                     ),
                     const SizedBox(width: 10),
                     Expanded(
-                        flex: 3,
-                        child: Column(
+                      flex: 3,
+                      child: Column(
                         children: const [
-                            Expanded(child: _CollageImage('assets/images/bag.png')),
-                            SizedBox(height: 10),
-                            Expanded(child: _CollageImage('assets/images/bottle.png')),
+                          Expanded(
+                            child: _CollageImage('assets/images/bag.png'),
+                          ),
+                          SizedBox(height: 10),
+                          Expanded(
+                            child: _CollageImage('assets/images/bottle.png'),
+                          ),
                         ],
-                        ),
+                      ),
                     ),
-                    ],
+                  ],
                 ),
-                ),
+              ),
               const SizedBox(height: 24),
               const Text(
                 'Good things. Better together.',
@@ -88,7 +92,11 @@ class WelcomeScreen extends StatelessWidget {
               const SizedBox(height: 8),
               const Text(
                 'Discover local deals, join your people and unlock better prices as a group.',
-                style: TextStyle(fontSize: 14, color: AppColors.textGrey, height: 1.4),
+                style: TextStyle(
+                  fontSize: 14,
+                  color: AppColors.textGrey,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 24),
               SizedBox(
@@ -96,9 +104,8 @@ class WelcomeScreen extends StatelessWidget {
                 height: 50,
                 child: ElevatedButton(
                   onPressed: () {
-                    Navigator.push(context,
-                        MaterialPageRoute(builder: (_) => const OnboardingScreen()));
-                    },
+                    Navigator.pushNamed(context, '/onboarding');
+                  },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
@@ -107,8 +114,10 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text('Get started',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
+                  child: const Text(
+                    'Get started',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
@@ -127,21 +136,29 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text('Sign in',
-                      style: TextStyle(fontWeight: FontWeight.w700)),
+                  child: const Text(
+                    'Sign in',
+                    style: TextStyle(fontWeight: FontWeight.w700),
+                  ),
                 ),
               ),
               const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: const [
-                  Icon(Icons.verified_user_outlined,
-                      size: 16, color: AppColors.primary),
+                  Icon(
+                    Icons.verified_user_outlined,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                   SizedBox(width: 6),
                   Flexible(
                     child: Text(
                       'Verified sellers. Real savings. Buyers pay sellers outside CoDeal.',
-                      style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textGrey,
+                      ),
                     ),
                   ),
                 ],
@@ -156,6 +173,7 @@ class WelcomeScreen extends StatelessWidget {
 
 class _CollageImage extends StatelessWidget {
   final String path;
+
   const _CollageImage(this.path);
 
   @override
@@ -167,7 +185,9 @@ class _CollageImage extends StatelessWidget {
         fit: BoxFit.cover,
         width: double.infinity,
         height: double.infinity,
-        errorBuilder: (_, __, ___) => Container(color: AppColors.border),
+        errorBuilder: (_, __, ___) => Container(
+          color: AppColors.border,
+        ),
       ),
     );
   }
