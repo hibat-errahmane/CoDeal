@@ -1,23 +1,23 @@
-
 import 'package:flutter/material.dart';
+
 import '../../theme/app_colors.dart';
 import 'reset_password_screen.dart';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../bloc/auth/auth_cubit.dart';
+import '../../bloc/auth/auth_state.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   final String role;
 
-  const ForgotPasswordScreen({
-    super.key,
-    this.role = 'Customer',
-  });
+  const ForgotPasswordScreen({super.key, this.role = 'Customer'});
 
   @override
-  State<ForgotPasswordScreen> createState() =>
-      _ForgotPasswordScreenState();
+  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
 }
 
-class _ForgotPasswordScreenState
-    extends State<ForgotPasswordScreen> {
+class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _emailController = TextEditingController();
 
   late String selectedRole;
@@ -41,13 +41,12 @@ class _ForgotPasswordScreenState
 
   // Email validation
   bool _isValidEmail(String email) {
-    return RegExp(
-      r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
-    ).hasMatch(email.trim());
+    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.trim());
   }
 
   // Send reset link
   void _sendResetLink() {
+    if (context.read<AuthCubit>().state is AuthLoading) return;
     FocusScope.of(context).unfocus();
 
     final email = _emailController.text.trim();
@@ -58,16 +57,21 @@ class _ForgotPasswordScreenState
 
     if (_hasError) return;
 
-    // Firebase email sending will be connected later.
+    context.read<AuthCubit>().resetPassword(email);
+  }
 
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ResetPasswordScreen(
-          email: email,
-          role: selectedRole,
+  void _handleAuthState(BuildContext context, AuthState state) {
+    if (state is AuthError) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(state.message)));
+    } else if (state is AuthPasswordResetSent) {
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              ResetPasswordScreen(email: state.email, role: selectedRole),
         ),
-      ),
-    );
+      );
+    }
   }
 
   // Change account role
@@ -97,15 +101,9 @@ class _ForgotPasswordScreenState
                 ),
                 title: const Text('Customer'),
                 trailing: selectedRole == 'Customer'
-                    ? const Icon(
-                        Icons.check_circle,
-                        color: AppColors.primary,
-                      )
+                    ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
-                onTap: () => Navigator.pop(
-                  sheetContext,
-                  'Customer',
-                ),
+                onTap: () => Navigator.pop(sheetContext, 'Customer'),
               ),
               ListTile(
                 leading: const Icon(
@@ -114,15 +112,9 @@ class _ForgotPasswordScreenState
                 ),
                 title: const Text('Seller'),
                 trailing: selectedRole == 'Seller'
-                    ? const Icon(
-                        Icons.check_circle,
-                        color: AppColors.primary,
-                      )
+                    ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
-                onTap: () => Navigator.pop(
-                  sheetContext,
-                  'Seller',
-                ),
+                onTap: () => Navigator.pop(sheetContext, 'Seller'),
               ),
             ],
           ),
@@ -139,6 +131,21 @@ class _ForgotPasswordScreenState
 
   @override
   Widget build(BuildContext context) {
+    return BlocConsumer<AuthCubit, AuthState>(
+      listenWhen: (previous, current) =>
+          ModalRoute.of(context)?.isCurrent ?? false,
+      listener: _handleAuthState,
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
+        return PopScope(
+          canPop: !isLoading,
+          child: _buildPage(context, isLoading),
+        );
+      },
+    );
+  }
+
+  Widget _buildPage(BuildContext context, bool isLoading) {
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -148,7 +155,7 @@ class _ForgotPasswordScreenState
         scrolledUnderElevation: 0,
         toolbarHeight: 70,
         leading: IconButton(
-          onPressed: () => Navigator.maybePop(context),
+          onPressed: isLoading ? null : () => Navigator.maybePop(context),
           icon: const Icon(
             Icons.arrow_back,
             size: 26,
@@ -167,15 +174,12 @@ class _ForgotPasswordScreenState
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            20, 20, 20, 30,
-          ),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // Account role banner
-              _buildRoleBanner(),
+              _buildRoleBanner(isLoading),
 
               const SizedBox(height: 24),
 
@@ -235,16 +239,14 @@ class _ForgotPasswordScreenState
               // Email input
               TextField(
                 controller: _emailController,
+                enabled: !isLoading,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.done,
                 autocorrect: false,
-                autofillHints: const [
-                  AutofillHints.email,
-                ],
+                autofillHints: const [AutofillHints.email],
                 onChanged: (value) {
                   setState(() {
-                    _hasError = value.isNotEmpty &&
-                        !_isValidEmail(value);
+                    _hasError = value.isNotEmpty && !_isValidEmail(value);
                   });
                 },
                 onSubmitted: (_) {
@@ -252,10 +254,7 @@ class _ForgotPasswordScreenState
                     _sendResetLink();
                   }
                 },
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.textDark,
-                ),
+                style: const TextStyle(fontSize: 14, color: AppColors.textDark),
                 decoration: InputDecoration(
                   hintText: 'you@example.com',
                   hintStyle: const TextStyle(
@@ -264,27 +263,20 @@ class _ForgotPasswordScreenState
                   ),
                   filled: true,
                   fillColor: Colors.white,
-                  contentPadding:
-                      const EdgeInsets.symmetric(
+                  contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 16,
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: _hasError
-                          ? errorColor
-                          : AppColors.border,
+                      color: _hasError ? errorColor : AppColors.border,
                     ),
                   ),
                   focusedBorder: OutlineInputBorder(
-                    borderRadius:
-                        BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(12),
                     borderSide: BorderSide(
-                      color: _hasError
-                          ? errorColor
-                          : AppColors.primary,
+                      color: _hasError ? errorColor : AppColors.primary,
                       width: 1.5,
                     ),
                   ),
@@ -297,10 +289,7 @@ class _ForgotPasswordScreenState
                 const Text(
                   'Error: Enter a valid email, '
                   'such as name@example.com.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: errorColor,
-                  ),
+                  style: TextStyle(fontSize: 12, color: errorColor),
                 ),
               ],
 
@@ -311,28 +300,33 @@ class _ForgotPasswordScreenState
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                  onPressed:
-                      _hasError ? null : _sendResetLink,
+                  onPressed: (_hasError || isLoading) ? null : _sendResetLink,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
-                    disabledBackgroundColor:
-                        disabledColor,
-                    disabledForegroundColor:
-                        AppColors.textGrey,
+                    disabledBackgroundColor: disabledColor,
+                    disabledForegroundColor: AppColors.textGrey,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'Send reset link',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
+                  child: isLoading
+                      ? const SizedBox(
+                          width: 22,
+                          height: 22,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: AppColors.primary,
+                          ),
+                        )
+                      : const Text(
+                          'Send reset link',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
                 ),
               ),
 
@@ -346,8 +340,9 @@ class _ForgotPasswordScreenState
               // Back to sign in
               Center(
                 child: TextButton(
-                  onPressed: () =>
-                      Navigator.maybePop(context),
+                  onPressed: isLoading
+                      ? null
+                      : () => Navigator.maybePop(context),
                   child: const Text(
                     'Back to sign in',
                     style: TextStyle(
@@ -366,13 +361,10 @@ class _ForgotPasswordScreenState
   }
 
   // Account banner
-  Widget _buildRoleBanner() {
+  Widget _buildRoleBanner(bool isLoading) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 4,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: lightGreen,
         borderRadius: BorderRadius.circular(12),
@@ -398,7 +390,7 @@ class _ForgotPasswordScreenState
             ),
           ),
           TextButton(
-            onPressed: _changeRole,
+            onPressed: isLoading ? null : _changeRole,
             child: const Text(
               'Change',
               style: TextStyle(
@@ -433,8 +425,7 @@ class _ForgotPasswordScreenState
           const SizedBox(width: 10),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   _hasError
@@ -450,11 +441,11 @@ class _ForgotPasswordScreenState
                 Text(
                   _hasError
                       ? 'If an account exists for this '
-                          'email, you’ll receive a reset link.'
+                            'email, you’ll receive a reset link.'
                       : 'If an account exists for this '
-                          'email, you’ll receive a reset link. '
-                          'This helps keep your account '
-                          'details private.',
+                            'email, you’ll receive a reset link. '
+                            'This helps keep your account '
+                            'details private.',
                   style: const TextStyle(
                     fontSize: 12,
                     height: 1.5,

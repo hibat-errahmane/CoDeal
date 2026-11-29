@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../theme/app_colors.dart';
 
 class OnboardingScreen2 extends StatefulWidget {
@@ -233,10 +234,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                   const SizedBox(width: 10),
                   const Text(
                     '2 of 3',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: AppColors.textGrey,
-                    ),
+                    style: TextStyle(fontSize: 11, color: AppColors.textGrey),
                   ),
                 ],
               ),
@@ -323,10 +321,7 @@ class _TierRow extends StatelessWidget {
       onTap: onTap,
       child: Container(
         margin: const EdgeInsets.only(bottom: 7),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 9,
-          vertical: 9,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 9),
         decoration: BoxDecoration(
           color: selected ? const Color(0xFFE6F1EB) : Colors.white,
           borderRadius: BorderRadius.circular(10),
@@ -345,9 +340,7 @@ class _TierRow extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
-                      color: selected
-                          ? AppColors.primary
-                          : AppColors.textDark,
+                      color: selected ? AppColors.primary : AppColors.textDark,
                     ),
                   ),
                   const SizedBox(height: 3),
@@ -355,9 +348,7 @@ class _TierRow extends StatelessWidget {
                     tier.details,
                     style: TextStyle(
                       fontSize: 9.5,
-                      color: selected
-                          ? AppColors.primary
-                          : AppColors.textGrey,
+                      color: selected ? AppColors.primary : AppColors.textGrey,
                     ),
                   ),
                 ],
@@ -372,10 +363,8 @@ class _TierRow extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   elevation: 0,
                   padding: EdgeInsets.zero,
-                  backgroundColor:
-                      selected ? AppColors.primary : Colors.white,
-                  foregroundColor:
-                      selected ? Colors.white : AppColors.textDark,
+                  backgroundColor: selected ? AppColors.primary : Colors.white,
+                  foregroundColor: selected ? Colors.white : AppColors.textDark,
                   side: selected
                       ? null
                       : const BorderSide(color: AppColors.border),

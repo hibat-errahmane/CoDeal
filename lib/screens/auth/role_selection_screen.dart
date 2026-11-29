@@ -1,5 +1,7 @@
+import 'create_account_screen.dart';
 
 import 'package:flutter/material.dart';
+
 import '../../theme/app_colors.dart';
 import 'sign_in_screen.dart';
 
@@ -7,37 +9,27 @@ class RoleSelectionScreen extends StatefulWidget {
   const RoleSelectionScreen({super.key});
 
   @override
-  State<RoleSelectionScreen> createState() =>
-      _RoleSelectionScreenState();
+  State<RoleSelectionScreen> createState() => _RoleSelectionScreenState();
 }
 
-class _RoleSelectionScreenState
-    extends State<RoleSelectionScreen> {
-
+class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
   String selectedRole = 'Customer';
 
   static const Color lightGreen = Color(0xFFE6F1EB);
 
   void _continue() {
-    // Connect to the registration screen later.
-    debugPrint('Selected role: $selectedRole');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Continue as $selectedRole'),
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => CreateAccountScreen(role: selectedRole),
       ),
     );
   }
 
- void _signIn() {
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => SignInScreen(
-        role: selectedRole,
-      ),
-    ),
-  );
-}
+  void _signIn() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => SignInScreen(role: selectedRole)),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -70,13 +62,10 @@ class _RoleSelectionScreenState
 
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            20, 20, 20, 30,
-          ),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // Main title
               const Text(
                 'How will you use CoDeal?',
@@ -134,8 +123,7 @@ class _RoleSelectionScreenState
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                   child: Text(
@@ -187,9 +175,7 @@ class _RoleSelectionScreenState
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
           side: BorderSide(
-            color: isSelected
-                ? AppColors.primary
-                : AppColors.border,
+            color: isSelected ? AppColors.primary : AppColors.border,
             width: isSelected ? 2 : 1,
           ),
         ),
@@ -202,32 +188,23 @@ class _RoleSelectionScreenState
           },
           child: Container(
             width: double.infinity,
-            constraints: const BoxConstraints(
-              minHeight: 142,
-            ),
+            constraints: const BoxConstraints(minHeight: 142),
             padding: const EdgeInsets.all(16),
             child: Row(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 // Role icon
                 Container(
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primary
-                        : lightGreen,
-                    borderRadius:
-                        BorderRadius.circular(12),
+                    color: isSelected ? AppColors.primary : lightGreen,
+                    borderRadius: BorderRadius.circular(12),
                   ),
                   child: Icon(
                     icon,
                     size: 28,
-                    color: isSelected
-                        ? Colors.white
-                        : AppColors.primary,
+                    color: isSelected ? Colors.white : AppColors.primary,
                   ),
                 ),
 
@@ -236,10 +213,8 @@ class _RoleSelectionScreenState
                 // Role information
                 Expanded(
                   child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-
                       Text(
                         role,
                         style: const TextStyle(
@@ -284,9 +259,7 @@ class _RoleSelectionScreenState
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(
-                      color: isSelected
-                          ? AppColors.primary
-                          : AppColors.border,
+                      color: isSelected ? AppColors.primary : AppColors.border,
                       width: isSelected ? 2 : 1,
                     ),
                   ),
@@ -295,8 +268,7 @@ class _RoleSelectionScreenState
                           child: Container(
                             width: 12,
                             height: 12,
-                            decoration:
-                                const BoxDecoration(
+                            decoration: const BoxDecoration(
                               color: AppColors.primary,
                               shape: BoxShape.circle,
                             ),

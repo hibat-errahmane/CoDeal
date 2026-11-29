@@ -1,19 +1,24 @@
-
 import 'package:flutter/material.dart';
+
+import 'auth_gate.dart';
+import 'complete_profile_screen.dart';
+import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
 import 'forgot_password_screen.dart';
+import 'create_account_screen.dart';
+
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../bloc/auth/auth_cubit.dart';
+import '../../bloc/auth/auth_state.dart';
 
 class SignInScreen extends StatefulWidget {
   final String role;
 
-  const SignInScreen({
-    super.key,
-    this.role = 'Customer',
-  });
+  const SignInScreen({super.key, this.role = 'Customer'});
 
   @override
-  State<SignInScreen> createState() =>
-      _SignInScreenState();
+  State<SignInScreen> createState() => _SignInScreenState();
 }
 
 class _SignInScreenState extends State<SignInScreen> {
@@ -32,8 +37,7 @@ class _SignInScreenState extends State<SignInScreen> {
   static const Color errorColor = Color(0xFFC94E3E);
   static const Color errorBackground = Color(0xFFF9ECE8);
 
-  bool get _hasErrors =>
-      _emailError != null || _passwordError != null;
+  bool get _hasErrors => _emailError != null || _passwordError != null;
 
   @override
   void initState() {
@@ -50,27 +54,24 @@ class _SignInScreenState extends State<SignInScreen> {
 
   // Email validation
   bool _isValidEmail(String email) {
-    return RegExp(
-      r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
-    ).hasMatch(email.trim());
+    return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.trim());
   }
 
   // Validate input fields
   void _validateFields() {
     setState(() {
-      _emailError =
-          _isValidEmail(_emailController.text)
-              ? null
-              : 'Enter a valid email, such as name@example.com.';
+      _emailError = _isValidEmail(_emailController.text)
+          ? null
+          : 'Enter a valid email, such as name@example.com.';
 
-      _passwordError =
-          _passwordController.text.isEmpty
-              ? 'Password is required.'
-              : null;
+      _passwordError = _passwordController.text.isEmpty
+          ? 'Password is required.'
+          : null;
     });
   }
 
   // Sign in
+
   void _signIn() {
     FocusScope.of(context).unfocus();
 
@@ -79,26 +80,24 @@ class _SignInScreenState extends State<SignInScreen> {
 
     if (_hasErrors) return;
 
-    // Firebase Authentication will be connected later.
-    _showMessage('Validation successful. Firebase setup pending.');
+    context.read<AuthCubit>().signIn(
+      email: _emailController.text.trim(),
+      password: _passwordController.text,
+    );
   }
 
   void _showMessage(String message) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text(message)),
-    );
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
   }
 
   // Change account role
   Future<void> _changeRole() async {
-    final String? result =
-        await showModalBottomSheet<String>(
+    final String? result = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(22),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
       ),
       builder: (sheetContext) {
         return SafeArea(
@@ -106,8 +105,7 @@ class _SignInScreenState extends State<SignInScreen> {
             padding: const EdgeInsets.all(20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
                   'Choose your account type',
@@ -125,16 +123,10 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   title: const Text('Customer'),
                   trailing: selectedRole == 'Customer'
-                      ? const Icon(
-                          Icons.check_circle,
-                          color: AppColors.primary,
-                        )
+                      ? const Icon(Icons.check_circle, color: AppColors.primary)
                       : null,
                   onTap: () {
-                    Navigator.pop(
-                      sheetContext,
-                      'Customer',
-                    );
+                    Navigator.pop(sheetContext, 'Customer');
                   },
                 ),
                 ListTile(
@@ -144,16 +136,10 @@ class _SignInScreenState extends State<SignInScreen> {
                   ),
                   title: const Text('Seller'),
                   trailing: selectedRole == 'Seller'
-                      ? const Icon(
-                          Icons.check_circle,
-                          color: AppColors.primary,
-                        )
+                      ? const Icon(Icons.check_circle, color: AppColors.primary)
                       : null,
                   onTap: () {
-                    Navigator.pop(
-                      sheetContext,
-                      'Seller',
-                    );
+                    Navigator.pop(sheetContext, 'Seller');
                   },
                 ),
               ],
@@ -170,285 +156,316 @@ class _SignInScreenState extends State<SignInScreen> {
     });
   }
 
+  Future<void> _handleAuthState(BuildContext context, AuthState state) async {
+    if (state is AuthError) {
+      _showMessage(state.message);
+    } else if (state is AuthSuccess) {
+      _passwordController.clear();
+
+      _goToHome();
+    } else if (state is AuthProfileRequired) {
+      final user = await Navigator.of(context).push<UserModel>(
+        MaterialPageRoute<UserModel>(
+          builder: (_) =>
+              CompleteProfileScreen(profile: state.profile, role: selectedRole),
+        ),
+      );
+
+      if (!mounted || user == null) return;
+
+      _goToHome();
+    }
+  }
+
+  void _goToHome() {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute<void>(builder: (_) => const AuthGate()),
+      (route) => false,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
+    return BlocConsumer<AuthCubit, AuthState>(
+      listenWhen: (previous, current) {
+        return ModalRoute.of(context)?.isCurrent ?? false;
+      },
+      listener: _handleAuthState,
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
 
-      // App bar
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        toolbarHeight: 70,
-        leading: IconButton(
-          onPressed: () =>
-              Navigator.maybePop(context),
-          icon: const Icon(
-            Icons.arrow_back,
-            size: 26,
-            color: AppColors.textDark,
-          ),
-        ),
-        title: const Text(
-          'Sign in',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textDark,
-          ),
-        ),
-      ),
+        return PopScope(
+          canPop: !isLoading,
+          child: Scaffold(
+            backgroundColor: AppColors.background,
 
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            20, 20, 20, 30,
-          ),
-          child: Column(
-            crossAxisAlignment:
-                CrossAxisAlignment.start,
-            children: [
-
-              // Welcome title
-              const Text(
-                'Welcome back.',
+            // App bar
+            appBar: AppBar(
+              backgroundColor: Colors.white,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              toolbarHeight: 70,
+              leading: IconButton(
+                onPressed: isLoading ? null : () => Navigator.maybePop(context),
+                icon: const Icon(
+                  Icons.arrow_back,
+                  size: 26,
+                  color: AppColors.textDark,
+                ),
+              ),
+              title: const Text(
+                'Sign in',
                 style: TextStyle(
-                  fontSize: 27,
+                  fontSize: 20,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textDark,
                 ),
               ),
+            ),
 
-              const SizedBox(height: 8),
-
-              const Text(
-                'Sign in to keep the good deals going.',
-                style: TextStyle(
-                  fontSize: 14,
-                  color: AppColors.textGrey,
-                  height: 1.4,
-                ),
-              ),
-
-              const SizedBox(height: 22),
-
-              // Account role
-              _buildRoleBanner(),
-
-              // Validation error banner
-              if (_hasErrors) ...[
-                const SizedBox(height: 22),
-                _buildErrorBanner(),
-              ],
-
-              const SizedBox(height: 22),
-
-              // Email label
-              _buildLabel('Email'),
-
-              const SizedBox(height: 7),
-
-              // Email input
-              TextField(
-                controller: _emailController,
-                keyboardType:
-                    TextInputType.emailAddress,
-                textInputAction: TextInputAction.next,
-                autocorrect: false,
-                autofillHints: const [
-                  AutofillHints.email,
-                ],
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.textDark,
-                ),
-                onChanged: (_) {
-                  if (_submitted) {
-                    _validateFields();
-                  }
-                },
-                decoration: _inputDecoration(
-                  hint: 'you@example.com',
-                  hasError: _emailError != null,
-                ),
-              ),
-
-              if (_emailError != null)
-                _buildFieldError(_emailError!),
-
-              const SizedBox(height: 20),
-
-              // Password label
-              _buildLabel('Password'),
-
-              const SizedBox(height: 7),
-
-              // Password input
-              TextField(
-                controller: _passwordController,
-                obscureText: _obscurePassword,
-                textInputAction: TextInputAction.done,
-                autocorrect: false,
-                enableSuggestions: false,
-                autofillHints: const [
-                  AutofillHints.password,
-                ],
-                style: const TextStyle(
-                  fontSize: 14,
-                  color: AppColors.textDark,
-                ),
-                onSubmitted: (_) => _signIn(),
-                onChanged: (_) {
-                  if (_submitted) {
-                    _validateFields();
-                  }
-                },
-                decoration: _inputDecoration(
-                  hint: 'Enter your password',
-                  hasError: _passwordError != null,
-                  suffixIcon: IconButton(
-                    tooltip: _obscurePassword
-                        ? 'Show password'
-                        : 'Hide password',
-                    onPressed: () {
-                      setState(() {
-                        _obscurePassword =
-                            !_obscurePassword;
-                      });
-                    },
-                    icon: Icon(
-                      _obscurePassword
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
-                      color: AppColors.textGrey,
-                      size: 24,
-                    ),
-                  ),
-                ),
-              ),
-
-              if (_passwordError != null)
-                _buildFieldError(_passwordError!),
-
-              const SizedBox(height: 18),
-
-              // Forgot password
-              Center(
-                child: TextButton(onPressed: () {
-  			Navigator.of(context).push(
-   				 MaterialPageRoute<void>(
-     					 builder: (_) => ForgotPasswordScreen(
-       						 role: selectedRole,
-    						  ),
-   					 ),
-  				);
-		},
-                  child: const Text(
-                    'Forgot password?',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 15),
-
-              // Sign in button
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: _signIn,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    'Sign in',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-
-              // Normal sign-in state
-              if (!_hasErrors) ...[
-                const SizedBox(height: 18),
-
-                // OR divider
-                const Row(
+            body: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Expanded(
-                      child: Divider(
-                        color: AppColors.border,
+                    // Welcome title
+                    const Text(
+                      'Welcome back.',
+                      style: TextStyle(
+                        fontSize: 27,
+                        fontWeight: FontWeight.w800,
+                        color: AppColors.textDark,
                       ),
                     ),
-                    Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 12,
+
+                    const SizedBox(height: 8),
+
+                    const Text(
+                      'Sign in to keep the good deals going.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textGrey,
+                        height: 1.4,
                       ),
-                      child: Text(
-                        'or',
-                        style: TextStyle(
-                          color: AppColors.textGrey,
-                          fontWeight: FontWeight.w600,
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    // Account role
+                    _buildRoleBanner(),
+
+                    // Validation error banner
+                    if (_hasErrors) ...[
+                      const SizedBox(height: 22),
+                      _buildErrorBanner(),
+                    ],
+
+                    const SizedBox(height: 22),
+
+                    // Email label
+                    _buildLabel('Email'),
+
+                    const SizedBox(height: 7),
+
+                    // Email input
+                    TextField(
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      autocorrect: false,
+                      autofillHints: const [AutofillHints.email],
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textDark,
+                      ),
+                      onChanged: (_) {
+                        if (_submitted) {
+                          _validateFields();
+                        }
+                      },
+                      decoration: _inputDecoration(
+                        hint: 'you@example.com',
+                        hasError: _emailError != null,
+                      ),
+                    ),
+
+                    if (_emailError != null) _buildFieldError(_emailError!),
+
+                    const SizedBox(height: 20),
+
+                    // Password label
+                    _buildLabel('Password'),
+
+                    const SizedBox(height: 7),
+
+                    // Password input
+                    TextField(
+                      controller: _passwordController,
+                      obscureText: _obscurePassword,
+                      textInputAction: TextInputAction.done,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      autofillHints: const [AutofillHints.password],
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: AppColors.textDark,
+                      ),
+                      onSubmitted: (_) => _signIn(),
+                      onChanged: (_) {
+                        if (_submitted) {
+                          _validateFields();
+                        }
+                      },
+                      decoration: _inputDecoration(
+                        hint: 'Enter your password',
+                        hasError: _passwordError != null,
+                        suffixIcon: IconButton(
+                          tooltip: _obscurePassword
+                              ? 'Show password'
+                              : 'Hide password',
+                          onPressed: () {
+                            setState(() {
+                              _obscurePassword = !_obscurePassword;
+                            });
+                          },
+                          icon: Icon(
+                            _obscurePassword
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                            color: AppColors.textGrey,
+                            size: 24,
+                          ),
                         ),
                       ),
                     ),
-                    Expanded(
-                      child: Divider(
-                        color: AppColors.border,
+
+                    if (_passwordError != null)
+                      _buildFieldError(_passwordError!),
+
+                    const SizedBox(height: 18),
+
+                    // Forgot password
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) =>
+                                  ForgotPasswordScreen(role: selectedRole),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          'Forgot password?',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
                       ),
                     ),
+
+                    const SizedBox(height: 15),
+
+                    // Sign in button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton(
+                        onPressed: isLoading ? null : _signIn,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: isLoading
+                            ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.primary,
+                                ),
+                              )
+                            : const Text(
+                                'Sign in',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                      ),
+                    ),
+
+                    // Normal sign-in state
+                    if (!_hasErrors) ...[
+                      const SizedBox(height: 18),
+
+                      // OR divider
+                      const Row(
+                        children: [
+                          Expanded(child: Divider(color: AppColors.border)),
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 12),
+                            child: Text(
+                              'or',
+                              style: TextStyle(
+                                color: AppColors.textGrey,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          Expanded(child: Divider(color: AppColors.border)),
+                        ],
+                      ),
+
+                      const SizedBox(height: 18),
+
+                      // Google sign in
+                      _buildGoogleButton(isLoading),
+                    ],
+
+                    const SizedBox(height: 22),
+
+                    // Registration link
+                    Center(
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  CreateAccountScreen(role: selectedRole),
+                            ),
+                          );
+                        },
+
+                        child: const Text(
+                          'New to CoDeal? Sign up',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    if (!_hasErrors) ...[
+                      const SizedBox(height: 24),
+                      _buildCommunityBanner(),
+                    ],
                   ],
                 ),
-
-                const SizedBox(height: 18),
-
-                // Google sign in
-                _buildGoogleButton(),
-              ],
-
-              const SizedBox(height: 22),
-
-              // Registration link
-              Center(
-                child: TextButton(
-                  onPressed: () {
-                    _showMessage(
-                      'Create account screen coming next.',
-                    );
-                  },
-                  child: const Text(
-                    'New to CoDeal? Sign up',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ),
               ),
-
-              if (!_hasErrors) ...[
-                const SizedBox(height: 24),
-                _buildCommunityBanner(),
-              ],
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -456,10 +473,7 @@ class _SignInScreenState extends State<SignInScreen> {
   Widget _buildRoleBanner() {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 4,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
         color: lightGreen,
         borderRadius: BorderRadius.circular(12),
@@ -488,11 +502,8 @@ class _SignInScreenState extends State<SignInScreen> {
             onPressed: _changeRole,
             style: TextButton.styleFrom(
               minimumSize: const Size(0, 30),
-              padding: const EdgeInsets.symmetric(
-                horizontal: 4,
-              ),
-              tapTargetSize:
-                  MaterialTapTargetSize.shrinkWrap,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: const Text(
               'Change',
@@ -518,19 +529,13 @@ class _SignInScreenState extends State<SignInScreen> {
         borderRadius: BorderRadius.circular(14),
       ),
       child: const Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.error_outline,
-            size: 23,
-            color: errorColor,
-          ),
+          Icon(Icons.error_outline, size: 23, color: errorColor),
           SizedBox(width: 10),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Check your details',
@@ -578,31 +583,19 @@ class _SignInScreenState extends State<SignInScreen> {
   }) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        fontSize: 14,
-        color: AppColors.textGrey,
-      ),
+      hintStyle: const TextStyle(fontSize: 14, color: AppColors.textGrey),
       filled: true,
       fillColor: Colors.white,
       suffixIcon: suffixIcon,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 16,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: BorderSide(
-          color: hasError
-              ? errorColor
-              : AppColors.border,
-        ),
+        borderSide: BorderSide(color: hasError ? errorColor : AppColors.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
         borderSide: BorderSide(
-          color: hasError
-              ? errorColor
-              : AppColors.primary,
+          color: hasError ? errorColor : AppColors.primary,
           width: 1.5,
         ),
       ),
@@ -615,23 +608,21 @@ class _SignInScreenState extends State<SignInScreen> {
       padding: const EdgeInsets.only(top: 8),
       child: Text(
         'Error: $message',
-        style: const TextStyle(
-          fontSize: 12,
-          color: errorColor,
-          height: 1.4,
-        ),
+        style: const TextStyle(fontSize: 12, color: errorColor, height: 1.4),
       ),
     );
   }
 
-  Widget _buildGoogleButton() {
+  Widget _buildGoogleButton(bool isLoading) {
     return SizedBox(
       width: double.infinity,
       height: 50,
       child: OutlinedButton(
-        onPressed: () {
-          _showMessage('Google authentication setup pending.');
-        },
+        onPressed: isLoading
+            ? null
+            : () {
+                context.read<AuthCubit>().signInWithGoogle();
+              },
         style: OutlinedButton.styleFrom(
           backgroundColor: Colors.white,
           foregroundColor: AppColors.textDark,
@@ -653,10 +644,7 @@ class _SignInScreenState extends State<SignInScreen> {
               child: Text(
                 'Continue with Google',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
             ),
             const SizedBox(width: 20),
@@ -676,8 +664,7 @@ class _SignInScreenState extends State<SignInScreen> {
         borderRadius: BorderRadius.circular(14),
       ),
       child: const Row(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
             Icons.verified_user_outlined,
@@ -687,8 +674,7 @@ class _SignInScreenState extends State<SignInScreen> {
           SizedBox(width: 10),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Your account, your community.',
