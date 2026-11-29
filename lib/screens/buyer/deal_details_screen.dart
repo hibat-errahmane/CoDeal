@@ -1,0 +1,535 @@
+import 'package:flutter/material.dart';
+
+import '../../models/promotion_model.dart';
+import '../../models/price_tier_model.dart';
+import '../../repositories/promotion/promotion_repository.dart';
+import '../../theme/app_colors.dart';
+
+import '../../widgets/promotion_image.dart';
+import '../../widgets/price_tier_card.dart';
+
+class DealDetailsScreen extends StatefulWidget {
+  final PromotionModel promotion;
+  final PriceTierModel? initialTier;
+
+  final void Function(PromotionModel promotion, PriceTierModel tier)?
+  onTierSelected;
+
+  const DealDetailsScreen({
+    super.key,
+    required this.promotion,
+    this.initialTier,
+    this.onTierSelected,
+  });
+
+  @override
+  State<DealDetailsScreen> createState() => _DealDetailsScreenState();
+}
+
+class _DealDetailsScreenState extends State<DealDetailsScreen> {
+  static const Color lightGreen = Color(0xFFE6F1EB);
+
+  late final Stream<PromotionModel> _promotionStream;
+
+  late int _selectedQuantity;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _selectedQuantity = widget.initialTier?.minQuantity ?? 1;
+
+    _promotionStream = PromotionRepository.getInstance().watchPromotionById(
+      widget.promotion.id,
+    );
+  }
+
+  String _formatDeadline(DateTime? deadline) {
+    if (deadline == null) {
+      return 'Not specified';
+    }
+
+    final date = deadline.toLocal();
+
+    final day = date.day.toString().padLeft(2, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    final hour = date.hour.toString().padLeft(2, '0');
+    final minute = date.minute.toString().padLeft(2, '0');
+
+    return '$day/$month/${date.year} at $hour:$minute';
+  }
+
+  String _remainingTime(DateTime? deadline) {
+    if (deadline == null) {
+      return 'No deadline specified';
+    }
+
+    final remaining = deadline.difference(DateTime.now());
+
+    if (remaining.isNegative || remaining == Duration.zero) {
+      return 'Promotion expired';
+    }
+
+    if (remaining.inDays > 0) {
+      return '${remaining.inDays} days left';
+    }
+
+    if (remaining.inHours > 0) {
+      return '${remaining.inHours} hours left';
+    }
+
+    if (remaining.inMinutes > 0) {
+      return '${remaining.inMinutes} minutes left';
+    }
+
+    return 'Less than one minute left';
+  }
+
+  void _selectTier(PromotionModel promotion, PriceTierModel tier) {
+    setState(() {
+      _selectedQuantity = tier.minQuantity;
+    });
+
+    widget.onTierSelected?.call(promotion, tier);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+
+      appBar: AppBar(
+        backgroundColor: AppColors.background,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+
+          icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
+        ),
+
+        title: const Text(
+          'Deal details',
+
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textDark,
+          ),
+        ),
+      ),
+
+      body: SafeArea(
+        child: StreamBuilder<PromotionModel>(
+          stream: _promotionStream,
+          initialData: widget.promotion,
+
+          builder: (context, snapshot) {
+            if (snapshot.hasError) {
+              return const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(24),
+                  child: Text(
+                    'Unable to load this promotion.',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              );
+            }
+
+            final promotion = snapshot.data;
+
+            if (promotion == null) {
+              return const Center(
+                child: CircularProgressIndicator(color: AppColors.primary),
+              );
+            }
+
+            return SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 650),
+
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+
+                    children: [
+                      PromotionImage(
+                        promotion: promotion,
+                        aspectRatio: 1.25,
+                        borderRadius: 14,
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      _buildProductInformation(promotion),
+
+                      const SizedBox(height: 20),
+
+                      _buildProductSpecifications(promotion),
+
+                      const SizedBox(height: 18),
+
+                      _buildDeadline(promotion),
+
+                      const SizedBox(height: 24),
+
+                      _buildPriceOptions(promotion),
+
+                      const SizedBox(height: 24),
+                    ],
+                  ),
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  // PRODUCT INFORMATION
+
+  Widget _buildProductInformation(PromotionModel promotion) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children: [
+        Text(
+          promotion.category.toUpperCase(),
+
+          style: const TextStyle(
+            color: AppColors.primary,
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1,
+          ),
+        ),
+
+        const SizedBox(height: 8),
+
+        Text(
+          promotion.title,
+
+          style: const TextStyle(
+            fontSize: 27,
+            height: 1.15,
+            fontWeight: FontWeight.w800,
+            color: AppColors.textDark,
+          ),
+        ),
+
+        const SizedBox(height: 10),
+
+        Row(
+          children: [
+            const Icon(
+              Icons.storefront_outlined,
+              size: 17,
+              color: AppColors.primary,
+            ),
+
+            const SizedBox(width: 6),
+
+            Expanded(
+              child: Text(
+                promotion.seller,
+
+                style: const TextStyle(fontSize: 13, color: AppColors.textGrey),
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 14),
+
+        if (promotion.maximumSavings > 0)
+          Text(
+            'Save up to '
+            '${promotion.maximumSavingsPercentage.toStringAsFixed(0)}%'
+            ' when you buy together.',
+
+            style: const TextStyle(
+              color: AppColors.primary,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+
+        const SizedBox(height: 18),
+
+        const Text(
+          'About this product',
+
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textDark,
+          ),
+        ),
+
+        const SizedBox(height: 8),
+
+        Text(
+          promotion.description.isEmpty
+              ? 'No description available.'
+              : promotion.description,
+
+          style: const TextStyle(
+            fontSize: 14,
+            height: 1.6,
+            color: AppColors.textGrey,
+          ),
+        ),
+      ],
+    );
+  }
+
+  // PRODUCT SPECIFICATIONS
+
+  Widget _buildProductSpecifications(PromotionModel promotion) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: _informationBox(
+                'Condition',
+                promotion.condition,
+                Icons.sell_outlined,
+              ),
+            ),
+
+            const SizedBox(width: 10),
+
+            Expanded(
+              child: _informationBox(
+                'Location',
+                promotion.city,
+                Icons.location_on_outlined,
+              ),
+            ),
+          ],
+        ),
+
+        const SizedBox(height: 10),
+
+        Row(
+          children: [
+            Expanded(
+              child: _informationBox(
+                'Stock',
+                '${promotion.availableStock} units',
+                Icons.inventory_2_outlined,
+              ),
+            ),
+
+            const SizedBox(width: 10),
+
+            Expanded(
+              child: _informationBox(
+                'Delivery',
+                promotion.delivery,
+                Icons.local_shipping_outlined,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+
+  Widget _informationBox(String label, String value, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: AppColors.border),
+      ),
+
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 16, color: AppColors.primary),
+
+              const SizedBox(width: 5),
+
+              Expanded(
+                child: Text(
+                  label,
+
+                  style: const TextStyle(
+                    fontSize: 11,
+                    color: AppColors.textGrey,
+                  ),
+                ),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 7),
+
+          Text(
+            value.isEmpty ? 'Not specified' : value,
+
+            style: const TextStyle(
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+              color: AppColors.textDark,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // PROMOTION DEADLINE
+
+  Widget _buildDeadline(PromotionModel promotion) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+
+      decoration: BoxDecoration(
+        color: lightGreen,
+        borderRadius: BorderRadius.circular(12),
+      ),
+
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+
+        children: [
+          Icon(
+            Icons.access_time,
+            color: promotion.isExpired ? Colors.red : AppColors.primary,
+            size: 24,
+          ),
+
+          const SizedBox(width: 10),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+
+              children: [
+                const Text(
+                  'Promotion deadline',
+
+                  style: TextStyle(fontSize: 12, color: AppColors.textGrey),
+                ),
+
+                const SizedBox(height: 5),
+
+                Text(
+                  _formatDeadline(promotion.deadline),
+
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.textDark,
+                  ),
+                ),
+
+                const SizedBox(height: 5),
+
+                Text(
+                  _remainingTime(promotion.deadline),
+
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+
+                    color: promotion.isExpired ? Colors.red : AppColors.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // PRICE TIERS
+
+  Widget _buildPriceOptions(PromotionModel promotion) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+
+      children: [
+        const Text(
+          'Choose a group-buying option',
+
+          style: TextStyle(
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
+            color: AppColors.textDark,
+          ),
+        ),
+
+        const SizedBox(height: 7),
+
+        const Text(
+          'The more units a group commits to, '
+          'the lower the price may be.',
+
+          style: TextStyle(
+            fontSize: 13,
+            height: 1.4,
+            color: AppColors.textGrey,
+          ),
+        ),
+
+        const SizedBox(height: 16),
+
+        ...promotion.allPriceOptions.map((tier) {
+          return Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+
+            child: PriceTierCard(
+              tier: tier,
+              basePrice: promotion.basePrice,
+
+              isSelected: _selectedQuantity == tier.minQuantity,
+
+              isEnabled:
+                  promotion.isAvailable && promotion.canSupportTier(tier),
+
+              buttonLabel: 'Choose this deal',
+
+              onPressed: () {
+                if (promotion.isAvailable) {
+                  _selectTier(promotion, tier);
+                }
+              },
+            ),
+          );
+        }),
+
+        if (!promotion.isAvailable)
+          const Text(
+            'This promotion is currently unavailable.',
+
+            style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600),
+          ),
+
+        const SizedBox(height: 6),
+
+        const Text(
+          'Group prices depend on the required '
+          'quantity being reached.',
+
+          style: TextStyle(fontSize: 12, color: AppColors.textGrey),
+        ),
+      ],
+    );
+  }
+}

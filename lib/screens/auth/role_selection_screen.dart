@@ -1,4 +1,4 @@
-
+import 'create_account_screen.dart';
 import 'package:flutter/material.dart';
 import '../../theme/app_colors.dart';
 import 'sign_in_screen.dart';
@@ -19,14 +19,13 @@ class _RoleSelectionScreenState
   static const Color lightGreen = Color(0xFFE6F1EB);
 
   void _continue() {
-    // Connect to the registration screen later.
-    debugPrint('Selected role: $selectedRole');
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Continue as $selectedRole'),
+  Navigator.of(context).push(
+    MaterialPageRoute(
+      builder: (_) => CreateAccountScreen(
+        role: selectedRole,
       ),
-    );
+    ),
+  );
   }
 
  void _signIn() {

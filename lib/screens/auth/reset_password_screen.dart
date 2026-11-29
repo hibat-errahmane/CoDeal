@@ -1,6 +1,9 @@
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../theme/app_colors.dart';
+import '../../bloc/auth/auth_cubit.dart';
+import '../../bloc/auth/auth_state.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
@@ -13,12 +16,10 @@ class ResetPasswordScreen extends StatefulWidget {
   });
 
   @override
-  State<ResetPasswordScreen> createState() =>
-      _ResetPasswordScreenState();
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
 }
 
-class _ResetPasswordScreenState
-    extends State<ResetPasswordScreen> {
+class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   late String selectedRole;
 
   static const lightGreen = Color(0xFFE6F1EB);
@@ -29,16 +30,30 @@ class _ResetPasswordScreenState
     selectedRole = widget.role;
   }
 
-  // Resend reset link
+  // Resend reset link using Firebase
   void _resendResetLink() {
-    // Firebase functionality will be connected later.
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          'Demo mode: Firebase email sending is not connected.',
+    context.read<AuthCubit>().resetPassword(widget.email.trim());
+  }
+
+  // Handle authentication states
+  void _handleAuthState(BuildContext context, AuthState state) {
+    if (state is AuthPasswordResetSent) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'If an account exists for this email, '
+            'you will receive a new reset link.',
+          ),
+          backgroundColor: AppColors.primary,
         ),
-      ),
-    );
+      );
+    }
+
+    if (state is AuthError) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(state.message), backgroundColor: Colors.red),
+      );
+    }
   }
 
   // Return to the sign-in screen
@@ -55,6 +70,7 @@ class _ResetPasswordScreenState
     Navigator.maybePop(context);
   }
 
+  // Change account role
   Future<void> _changeRole() async {
     final result = await showModalBottomSheet<String>(
       context: context,
@@ -65,6 +81,7 @@ class _ResetPasswordScreenState
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 16),
+
               const Text(
                 'Choose your account type',
                 style: TextStyle(
@@ -73,7 +90,9 @@ class _ResetPasswordScreenState
                   color: AppColors.textDark,
                 ),
               ),
+
               const SizedBox(height: 12),
+
               ListTile(
                 leading: const Icon(
                   Icons.person_outline,
@@ -81,16 +100,11 @@ class _ResetPasswordScreenState
                 ),
                 title: const Text('Customer'),
                 trailing: selectedRole == 'Customer'
-                    ? const Icon(
-                        Icons.check_circle,
-                        color: AppColors.primary,
-                      )
+                    ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
-                onTap: () => Navigator.pop(
-                  sheetContext,
-                  'Customer',
-                ),
+                onTap: () => Navigator.pop(sheetContext, 'Customer'),
               ),
+
               ListTile(
                 leading: const Icon(
                   Icons.storefront_outlined,
@@ -98,15 +112,9 @@ class _ResetPasswordScreenState
                 ),
                 title: const Text('Seller'),
                 trailing: selectedRole == 'Seller'
-                    ? const Icon(
-                        Icons.check_circle,
-                        color: AppColors.primary,
-                      )
+                    ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
-                onTap: () => Navigator.pop(
-                  sheetContext,
-                  'Seller',
-                ),
+                onTap: () => Navigator.pop(sheetContext, 'Seller'),
               ),
             ],
           ),
@@ -123,265 +131,311 @@ class _ResetPasswordScreenState
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
+    return BlocConsumer<AuthCubit, AuthState>(
+      listenWhen: (previous, current) {
+        return ModalRoute.of(context)?.isCurrent ?? false;
+      },
 
-      appBar: AppBar(
-        backgroundColor: Colors.white,
-        elevation: 0,
-        scrolledUnderElevation: 0,
-        toolbarHeight: 70,
-        leading: IconButton(
-          onPressed: () => Navigator.maybePop(context),
-          icon: const Icon(
-            Icons.arrow_back,
-            size: 26,
-            color: AppColors.textDark,
-          ),
-        ),
-        title: const Text(
-          'Reset password',
-          style: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: AppColors.textDark,
-          ),
-        ),
-      ),
+      listener: _handleAuthState,
 
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(
-            20, 20, 20, 30,
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+      builder: (context, state) {
+        final isLoading = state is AuthLoading;
 
-              // Account role
-              _buildRoleBanner(),
+        return PopScope(
+          canPop: !isLoading,
 
-              const SizedBox(height: 44),
+          child: Scaffold(
+            backgroundColor: AppColors.background,
 
-              // Email confirmation illustration
-              Center(
-                child: Container(
-                  width: 86,
-                  height: 86,
-                  decoration: const BoxDecoration(
-                    color: lightGreen,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      Icon(
-                        Icons.mail_outline,
-                        size: 42,
-                        color: AppColors.primary,
-                      ),
-                      Positioned(
-                        right: 14,
-                        bottom: 14,
-                        child: CircleAvatar(
-                          radius: 12,
-                          backgroundColor: lightGreen,
-                          child: Icon(
-                            Icons.check,
-                            size: 22,
-                            color: AppColors.primary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+            appBar: AppBar(
+              backgroundColor: Colors.white,
+              elevation: 0,
+              scrolledUnderElevation: 0,
+              toolbarHeight: 70,
 
-              const SizedBox(height: 24),
+              leading: IconButton(
+                onPressed: isLoading ? null : () => Navigator.maybePop(context),
 
-              // Main title
-              const Text(
-                'Check your email',
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.w800,
+                icon: const Icon(
+                  Icons.arrow_back,
+                  size: 26,
                   color: AppColors.textDark,
                 ),
               ),
 
-              const SizedBox(height: 8),
-
-              const Text(
-                'If an account exists for this email, '
-                'you’ll receive a reset link.',
+              title: const Text(
+                'Reset password',
                 style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  color: AppColors.textGrey,
+                  fontSize: 20,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textDark,
                 ),
               ),
+            ),
 
-              const SizedBox(height: 12),
+            body: SafeArea(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
 
-              // Temporary demo notice
-              const Text(
-                'Demo mode: no email has been sent yet.',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textGrey,
-                ),
-              ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
 
-              const SizedBox(height: 32),
-
-              // Help card
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius:
-                      BorderRadius.circular(16),
-                  border: Border.all(
-                    color: AppColors.border,
-                  ),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x08000000),
-                      blurRadius: 12,
-                      offset: Offset(0, 4),
-                    ),
-                  ],
-                ),
-                child: const Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Haven’t received it?',
+                    // Account role
+                    _buildRoleBanner(isLoading),
+
+                    const SizedBox(height: 44),
+
+                    // Email confirmation illustration
+                    Center(
+                      child: Container(
+                        width: 86,
+                        height: 86,
+
+                        decoration: const BoxDecoration(
+                          color: lightGreen,
+                          shape: BoxShape.circle,
+                        ),
+
+                        child: const Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Icon(
+                              Icons.mail_outline,
+                              size: 42,
+                              color: AppColors.primary,
+                            ),
+
+                            Positioned(
+                              right: 14,
+                              bottom: 14,
+
+                              child: CircleAvatar(
+                                radius: 12,
+                                backgroundColor: lightGreen,
+
+                                child: Icon(
+                                  Icons.check,
+                                  size: 22,
+                                  color: AppColors.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // Main title
+                    const Text(
+                      'Check your email',
                       style: TextStyle(
-                        fontSize: 14,
+                        fontSize: 26,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textDark,
                       ),
                     ),
-                    SizedBox(height: 10),
-                    Text(
-                      'Check your spam folder or try '
-                      'resending. You can also go back '
-                      'and check the email you entered.',
+
+                    const SizedBox(height: 8),
+
+                    const Text(
+                      'If an account exists for this email, '
+                      'you’ll receive a reset link.',
                       style: TextStyle(
-                        fontSize: 13,
+                        fontSize: 14,
                         height: 1.5,
                         color: AppColors.textGrey,
+                      ),
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    // Display the entered email
+                    Text(
+                      widget.email,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.primary,
+                      ),
+                    ),
+
+                    const SizedBox(height: 32),
+
+                    // Help card
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(16),
+
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+
+                        borderRadius: BorderRadius.circular(16),
+
+                        border: Border.all(color: AppColors.border),
+
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x08000000),
+                            blurRadius: 12,
+                            offset: Offset(0, 4),
+                          ),
+                        ],
+                      ),
+
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+
+                        children: [
+                          Text(
+                            'Haven’t received it?',
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textDark,
+                            ),
+                          ),
+
+                          SizedBox(height: 10),
+
+                          Text(
+                            'Check your spam folder or try '
+                            'resending. You can also go back '
+                            'and check the email you entered.',
+                            style: TextStyle(
+                              fontSize: 13,
+                              height: 1.5,
+                              color: AppColors.textGrey,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    // Resend reset link
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+
+                      child: OutlinedButton(
+                        onPressed: isLoading ? null : _resendResetLink,
+
+                        style: OutlinedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          foregroundColor: AppColors.primary,
+
+                          side: const BorderSide(color: AppColors.border),
+
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+
+                        child: isLoading
+                            ? const SizedBox(
+                                width: 22,
+                                height: 22,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                  color: AppColors.primary,
+                                ),
+                              )
+                            : const Text(
+                                'Resend reset link',
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 22),
+
+                    // Back to sign in button
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+
+                      child: ElevatedButton(
+                        onPressed: isLoading ? null : _backToSignIn,
+
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          elevation: 0,
+
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+
+                        child: const Text(
+                          'Back to sign in',
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    const SizedBox(height: 24),
+
+                    // Use a different email
+                    Center(
+                      child: TextButton(
+                        onPressed: isLoading ? null : _useDifferentEmail,
+
+                        child: const Text(
+                          'Use a different email',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.primary,
+                          ),
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-
-              const SizedBox(height: 22),
-
-              // Resend reset link
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: OutlinedButton(
-                  onPressed: _resendResetLink,
-                  style: OutlinedButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: AppColors.primary,
-                    side: const BorderSide(
-                      color: AppColors.border,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    'Resend reset link',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 22),
-
-              // Back to sign in button
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: ElevatedButton(
-                  onPressed: _backToSignIn,
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius:
-                          BorderRadius.circular(10),
-                    ),
-                  ),
-                  child: const Text(
-                    'Back to sign in',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 24),
-
-              // Use a different email
-              Center(
-                child: TextButton(
-                  onPressed: _useDifferentEmail,
-                  child: const Text(
-                    'Use a different email',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                      color: AppColors.primary,
-                    ),
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
   // Account role banner
-  Widget _buildRoleBanner() {
+  Widget _buildRoleBanner(bool isLoading) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 4,
-      ),
+
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+
       decoration: BoxDecoration(
         color: lightGreen,
         borderRadius: BorderRadius.circular(12),
       ),
+
       child: Row(
         children: [
           Icon(
             selectedRole == 'Customer'
                 ? Icons.person_outline
                 : Icons.storefront_outlined,
+
             size: 24,
             color: AppColors.primary,
           ),
+
           const SizedBox(width: 8),
+
           Expanded(
             child: Text(
               '$selectedRole account',
@@ -392,8 +446,10 @@ class _ResetPasswordScreenState
               ),
             ),
           ),
+
           TextButton(
-            onPressed: _changeRole,
+            onPressed: isLoading ? null : _changeRole,
+
             child: const Text(
               'Change',
               style: TextStyle(
