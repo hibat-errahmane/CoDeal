@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../models/user_model.dart';
-import '../../models/promotion_model.dart';
-import '../../theme/app_colors.dart';
 import '../../bloc/auth/auth_cubit.dart';
 import '../../bloc/promotion/promotion_cubit.dart';
 import '../../bloc/promotion/promotion_state.dart';
+
+import '../../models/user_model.dart';
+import '../../models/promotion_model.dart';
+
+import '../../theme/app_colors.dart';
+
+import 'create_promotion_screen.dart';
 
 class SellerDashboardScreen extends StatelessWidget {
   final UserModel user;
@@ -299,10 +303,14 @@ class SellerDashboardScreen extends StatelessWidget {
   Widget _buildCreateButton(BuildContext context) {
     return SizedBox(
       height: 46,
+      width: double.infinity,
       child: ElevatedButton.icon(
         onPressed: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Create Promotion is coming next.')),
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => CreatePromotionScreen(user: user),
+            ),
           );
         },
         style: ElevatedButton.styleFrom(

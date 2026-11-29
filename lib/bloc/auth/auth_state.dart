@@ -1,4 +1,5 @@
 import 'package:equatable/equatable.dart';
+
 import '../../models/google_profile_model.dart';
 import '../../models/user_model.dart';
 

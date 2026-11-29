@@ -205,33 +205,29 @@ class AuthCubit extends Cubit<AuthState> {
   // 5. CHECK CURRENT USER
   // ==========================================
 
+  Future<void> checkCurrentUser() async {
+    if (state is AuthLoading) return;
 
-Future<void> checkCurrentUser() async {
-  if (state is AuthLoading) return;
+    emit(const AuthLoading());
 
-  emit(const AuthLoading());
+    try {
+      final user = await repo.getCurrentUser();
 
-  try {
-    final user = await repo.getCurrentUser();
+      if (isClosed) return;
 
-    if (isClosed) return;
-
-    if (user != null) {
-      emit(AuthSuccess(user));
-    } else {
-      emit(const AuthSignedOut());
+      if (user != null) {
+        emit(AuthSuccess(user));
+      } else {
+        emit(const AuthSignedOut());
+      }
+    } on GoogleProfileRequiredException catch (e) {
+      if (!isClosed) {
+        emit(AuthProfileRequired(e.profile));
+      }
+    } catch (e) {
+      _emitError(e);
     }
-
-  } on GoogleProfileRequiredException catch (e) {
-    if (!isClosed) {
-      emit(AuthProfileRequired(e.profile));
-    }
-
-  } catch (e) {
-    _emitError(e);
   }
-}
-
 
   // ==========================================
   // 6. EMAIL VERIFICATION

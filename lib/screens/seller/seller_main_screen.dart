@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
+import 'create_promotion_screen.dart';
 import 'seller_dashboard_screen.dart';
+import 'seller_promotions_screen.dart';
 
 class SellerMainScreen extends StatefulWidget {
   final UserModel user;
@@ -16,23 +18,40 @@ class SellerMainScreen extends StatefulWidget {
 class _SellerMainScreenState extends State<SellerMainScreen> {
   int _selectedIndex = 0;
 
+  void _showComingSoon(String title) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('$title is coming soon.'),
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   Widget _buildCurrentScreen() {
     switch (_selectedIndex) {
       case 0:
         return SellerDashboardScreen(user: widget.user);
 
       case 1:
-        return _buildPlaceholder(
-          Icons.local_offer_outlined,
-          'My Promotions',
-          'Manage your published promotions.',
+        return SellerPromotionsScreen(
+          onCreatePromotion: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => CreatePromotionScreen(user: widget.user),
+              ),
+            );
+          },
+          onEditPromotion: (promotion) {
+            _showComingSoon('Edit promotion');
+          },
         );
 
       case 2:
         return _buildPlaceholder(
           Icons.groups_outlined,
           'My Groups',
-          'Monitor your group orders.',
+          'Monitor your group orders and participants.',
         );
 
       case 3:
@@ -115,18 +134,22 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.local_offer_outlined),
+              activeIcon: Icon(Icons.local_offer),
               label: 'Promotions',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.people_outline),
+              activeIcon: Icon(Icons.people),
               label: 'Groups',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.chat_bubble_outline),
+              activeIcon: Icon(Icons.chat_bubble),
               label: 'Messages',
             ),
             BottomNavigationBarItem(
               icon: Icon(Icons.store_outlined),
+              activeIcon: Icon(Icons.store),
               label: 'Business',
             ),
           ],

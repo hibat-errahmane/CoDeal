@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import '../data/algeria_locations.dart';
@@ -10,10 +9,7 @@ class LocationSelector extends StatefulWidget {
 
   final bool enabled;
 
-  final void Function(
-    String? wilaya,
-    String? commune,
-  ) onChanged;
+  final void Function(String? wilaya, String? commune) onChanged;
 
   const LocationSelector({
     super.key,
@@ -24,14 +20,11 @@ class LocationSelector extends StatefulWidget {
   });
 
   @override
-  State<LocationSelector> createState() =>
-      _LocationSelectorState();
+  State<LocationSelector> createState() => _LocationSelectorState();
 }
 
-class _LocationSelectorState
-    extends State<LocationSelector> {
-  final AlgeriaLocations _locations =
-      AlgeriaLocations.getInstance();
+class _LocationSelectorState extends State<LocationSelector> {
+  final AlgeriaLocations _locations = AlgeriaLocations.getInstance();
 
   bool _isLoading = true;
   String? _errorMessage;
@@ -46,9 +39,7 @@ class _LocationSelectorState
   }
 
   @override
-  void didUpdateWidget(
-    covariant LocationSelector oldWidget,
-  ) {
+  void didUpdateWidget(covariant LocationSelector oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (!_isLoading && _locations.isLoaded) {
@@ -78,8 +69,7 @@ class _LocationSelectorState
       if (!mounted) return;
 
       setState(() {
-        _errorMessage =
-            'Unable to load locations. Please try again.';
+        _errorMessage = 'Unable to load locations. Please try again.';
         _isLoading = false;
       });
     }
@@ -88,12 +78,9 @@ class _LocationSelectorState
   void _restoreSelection() {
     final wilayas = _locations.getWilayas();
 
-    _selectedWilaya = wilayas.contains(widget.wilaya)
-        ? widget.wilaya
-        : null;
+    _selectedWilaya = wilayas.contains(widget.wilaya) ? widget.wilaya : null;
 
-    final communes =
-        _locations.getCommunes(_selectedWilaya);
+    final communes = _locations.getCommunes(_selectedWilaya);
 
     _selectedCommune = communes.contains(widget.commune)
         ? widget.commune
@@ -106,10 +93,7 @@ class _LocationSelectorState
       _selectedCommune = null;
     });
 
-    widget.onChanged(
-      _selectedWilaya,
-      null,
-    );
+    widget.onChanged(_selectedWilaya, null);
   }
 
   void _changeCommune(String? value) {
@@ -117,43 +101,27 @@ class _LocationSelectorState
       _selectedCommune = value;
     });
 
-    widget.onChanged(
-      _selectedWilaya,
-      _selectedCommune,
-    );
+    widget.onChanged(_selectedWilaya, _selectedCommune);
   }
 
   InputDecoration _decoration(String hint) {
     return InputDecoration(
       hintText: hint,
-      hintStyle: const TextStyle(
-        color: AppColors.textGrey,
-        fontSize: 14,
-      ),
+      hintStyle: const TextStyle(color: AppColors.textGrey, fontSize: 14),
       filled: true,
       fillColor: Colors.white,
-      contentPadding: const EdgeInsets.symmetric(
-        horizontal: 14,
-        vertical: 14,
-      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
       enabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.border,
-        ),
+        borderSide: const BorderSide(color: AppColors.border),
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.primary,
-          width: 1.5,
-        ),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
       ),
       disabledBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppColors.border,
-        ),
+        borderSide: const BorderSide(color: AppColors.border),
       ),
     );
   }
@@ -175,9 +143,7 @@ class _LocationSelectorState
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(16),
-          child: CircularProgressIndicator(
-            color: AppColors.primary,
-          ),
+          child: CircularProgressIndicator(color: AppColors.primary),
         ),
       );
     }
@@ -185,24 +151,15 @@ class _LocationSelectorState
     if (_errorMessage != null) {
       return Column(
         children: [
-          Text(
-            _errorMessage!,
-            style: const TextStyle(
-              color: Colors.red,
-            ),
-          ),
-          TextButton(
-            onPressed: _loadLocations,
-            child: const Text('Try again'),
-          ),
+          Text(_errorMessage!, style: const TextStyle(color: Colors.red)),
+          TextButton(onPressed: _loadLocations, child: const Text('Try again')),
         ],
       );
     }
 
     final wilayas = _locations.getWilayas();
 
-    final communes =
-        _locations.getCommunes(_selectedWilaya);
+    final communes = _locations.getCommunes(_selectedWilaya);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -226,15 +183,10 @@ class _LocationSelectorState
               items: wilayas.map((wilaya) {
                 return DropdownMenuItem<String>(
                   value: wilaya,
-                  child: Text(
-                    wilaya,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  child: Text(wilaya, overflow: TextOverflow.ellipsis),
                 );
               }).toList(),
-              onChanged: widget.enabled
-                  ? _changeWilaya
-                  : null,
+              onChanged: widget.enabled ? _changeWilaya : null,
             ),
           ),
         ),
@@ -264,14 +216,10 @@ class _LocationSelectorState
               items: communes.map((commune) {
                 return DropdownMenuItem<String>(
                   value: commune,
-                  child: Text(
-                    commune,
-                    overflow: TextOverflow.ellipsis,
-                  ),
+                  child: Text(commune, overflow: TextOverflow.ellipsis),
                 );
               }).toList(),
-              onChanged: widget.enabled &&
-                      _selectedWilaya != null
+              onChanged: widget.enabled && _selectedWilaya != null
                   ? _changeCommune
                   : null,
             ),

@@ -4,7 +4,6 @@ import '../../models/promotion_model.dart';
 import 'promotion_repo_abstract.dart';
 
 class PromotionRepository extends AbstractPromotionRepo {
-  // Singleton pattern.
   PromotionRepository._internal();
 
   static final PromotionRepository _instance = PromotionRepository._internal();
@@ -101,13 +100,10 @@ class PromotionRepository extends AbstractPromotionRepo {
         .where((promotion) => promotion.isFeatured)
         .toList();
 
-    // Prioritize explicitly featured promotions.
     if (featured.isNotEmpty) {
       return featured;
     }
 
-    // Fallback for existing Firestore documents
-    // that do not contain the isFeatured field.
     final sorted = [...promotions];
 
     sorted.sort(
@@ -138,6 +134,241 @@ class PromotionRepository extends AbstractPromotionRepo {
   }
 
   // ==========================================
+  // SELLER: GET PROMOTIONS
+  // ==========================================
+
+  @override
+  Future<List<PromotionModel>> getSellerPromotions(String sellerId) async {
+    _validateSellerId(sellerId);
+
+    final snapshot = await _promotions
+        .where('sellerId', isEqualTo: sellerId)
+        .get();
+
+    return _mapDocuments(snapshot.docs);
+  }
+
+  // ==========================================
+  // SELLER: REAL-TIME PROMOTIONS
+  // ==========================================
+
+  @override
+  Stream<List<PromotionModel>> watchSellerPromotions(String sellerId) {
+    if (sellerId.trim().isEmpty) {
+      return Stream.error(Exception('Invalid seller ID.'));
+    }
+
+    return _promotions
+        .where('sellerId', isEqualTo: sellerId)
+        .snapshots()
+        .map((snapshot) => _mapDocuments(snapshot.docs));
+  }
+
+  // ==========================================
+  // SELLER: CREATE PROMOTION
+  // ==========================================
+
+  @override
+  Future<String> createPromotion(PromotionModel promotion) async {
+    _validatePromotion(promotion);
+
+    if (promotion.sellerId.trim().isEmpty) {
+      throw Exception('Promotion must have a seller ID.');
+    }
+
+    final document = _promotions.doc();
+
+    final data = promotion.toMap();
+
+    data['sellerId'] = promotion.sellerId;
+    data['createdAt'] = FieldValue.serverTimestamp();
+    data['updatedAt'] = FieldValue.serverTimestamp();
+
+    await document.set(data);
+
+    return document.id;
+  }
+
+  // ==========================================
+  // SELLER: UPDATE PROMOTION
+  // ==========================================
+
+  @override
+  Future<void> updatePromotion(PromotionModel promotion) async {
+    if (promotion.id.trim().isEmpty) {
+      throw Exception('Invalid promotion ID.');
+    }
+
+    _validateSellerId(promotion.sellerId);
+    _validatePromotion(promotion);
+
+    final reference = _promotions.doc(promotion.id);
+
+    await _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(reference);
+
+      if (!snapshot.exists || snapshot.data() == null) {
+        throw Exception('Promotion not found.');
+      }
+
+      final existing = snapshot.data()!;
+
+      if (existing['sellerId'] != promotion.sellerId) {
+        throw Exception('You cannot modify another seller promotion.');
+      }
+
+      // Protect group reservation information.
+      if (promotion.reservedUnits != _readInt(existing['reservedUnits']) ||
+          promotion.lastGroupId !=
+              (existing['lastGroupId']?.toString() ?? '')) {
+        throw Exception(
+          'Reserved stock and group information cannot be modified here.',
+        );
+      }
+
+      final data = promotion.toMap();
+
+      // Keep original ownership and creation date.
+      data['sellerId'] = promotion.sellerId;
+      data['createdAt'] = existing['createdAt'];
+      data['updatedAt'] = FieldValue.serverTimestamp();
+
+      transaction.update(reference, data);
+    });
+  }
+
+  // ==========================================
+  // SELLER: PAUSE / REACTIVATE
+  // ==========================================
+
+  @override
+  Future<void> setPromotionActive(
+    String promotionId,
+    String sellerId,
+    bool isActive,
+  ) async {
+    _validateSellerId(sellerId);
+
+    if (promotionId.trim().isEmpty) {
+      throw Exception('Invalid promotion ID.');
+    }
+
+    final reference = _promotions.doc(promotionId);
+
+    await _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(reference);
+
+      if (!snapshot.exists || snapshot.data() == null) {
+        throw Exception('Promotion not found.');
+      }
+
+      if (snapshot.data()!['sellerId'] != sellerId) {
+        throw Exception('You cannot modify another seller promotion.');
+      }
+
+      transaction.update(reference, {
+        'isActive': isActive,
+        'updatedAt': FieldValue.serverTimestamp(),
+      });
+    });
+  }
+
+  // ==========================================
+  // SELLER: DELETE PROMOTION
+  // ==========================================
+
+  @override
+  Future<void> deletePromotion(String promotionId, String sellerId) async {
+    _validateSellerId(sellerId);
+
+    if (promotionId.trim().isEmpty) {
+      throw Exception('Invalid promotion ID.');
+    }
+
+    final reference = _promotions.doc(promotionId);
+
+    await _firestore.runTransaction((transaction) async {
+      final snapshot = await transaction.get(reference);
+
+      if (!snapshot.exists || snapshot.data() == null) {
+        throw Exception('Promotion not found.');
+      }
+
+      final data = snapshot.data()!;
+
+      if (data['sellerId'] != sellerId) {
+        throw Exception('You cannot delete another seller promotion.');
+      }
+
+      final reservedUnits = _readInt(data['reservedUnits']);
+
+      if (reservedUnits > 0) {
+        throw Exception(
+          'This promotion has reserved units. '
+          'It cannot be deleted while groups are using its stock.',
+        );
+      }
+
+      transaction.delete(reference);
+    });
+  }
+
+  // ==========================================
+  // PRIVATE VALIDATION
+  // ==========================================
+
+  void _validateSellerId(String sellerId) {
+    if (sellerId.trim().isEmpty) {
+      throw Exception('Invalid seller ID.');
+    }
+  }
+
+  void _validatePromotion(PromotionModel promotion) {
+    if (promotion.title.trim().isEmpty) {
+      throw Exception('Product title is required.');
+    }
+
+    if (promotion.basePrice <= 0 || !promotion.basePrice.isFinite) {
+      throw Exception('Invalid product price.');
+    }
+
+    if (promotion.stock <= 0) {
+      throw Exception('Stock must be greater than zero.');
+    }
+
+    if (promotion.reservedUnits < 0 ||
+        promotion.reservedUnits > promotion.stock) {
+      throw Exception('Invalid reserved stock.');
+    }
+
+    final quantities = <int>{};
+
+    for (final tier in promotion.groupTiers) {
+      if (tier.minQuantity <= 1 || tier.minQuantity > promotion.stock) {
+        throw Exception('Invalid group quantity.');
+      }
+
+      if (!quantities.add(tier.minQuantity)) {
+        throw Exception('Duplicate group quantity.');
+      }
+
+      if (tier.pricePerUnit <= 0 ||
+          !tier.pricePerUnit.isFinite ||
+          tier.pricePerUnit >= promotion.basePrice) {
+        throw Exception('Invalid group price.');
+      }
+    }
+  }
+
+  int _readInt(dynamic value) {
+    if (value is num && value.isFinite) {
+      return value.toInt();
+    }
+
+    return int.tryParse(value?.toString() ?? '') ?? 0;
+  }
+
+  // ==========================================
   // PRIVATE FIRESTORE MAPPING
   // ==========================================
 
@@ -149,14 +380,11 @@ class PromotionRepository extends AbstractPromotionRepo {
         return PromotionModel.fromFirestore(document);
       } catch (error) {
         throw FormatException(
-          'Unable to read promotion '
-          '${document.id}: $error',
+          'Unable to read promotion ${document.id}: $error',
         );
       }
     }).toList();
 
-    // Display newest promotions first when
-    // creation dates are available.
     promotions.sort((a, b) {
       final first = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,10 +9,7 @@ import '../../bloc/auth/auth_state.dart';
 class AuthenticatedScreen extends StatelessWidget {
   final UserModel user;
 
-  const AuthenticatedScreen({
-    super.key,
-    required this.user,
-  });
+  const AuthenticatedScreen({super.key, required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +18,8 @@ class AuthenticatedScreen extends StatelessWidget {
     return BlocConsumer<AuthCubit, AuthState>(
       listener: (context, state) {
         if (state is AuthError) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(state.message)),
-          );
+          ScaffoldMessenger.of(context)
+              .showSnackBar(SnackBar(content: Text(state.message)));
         }
       },
 
@@ -54,10 +49,7 @@ class AuthenticatedScreen extends StatelessWidget {
                     : () {
                         context.read<AuthCubit>().signOut();
                       },
-                icon: const Icon(
-                  Icons.logout,
-                  color: AppColors.primary,
-                ),
+                icon: const Icon(Icons.logout, color: AppColors.primary),
               ),
             ],
           ),
@@ -117,9 +109,7 @@ class AuthenticatedScreen extends StatelessWidget {
                     ),
 
                     child: Text(
-                      isSeller
-                          ? 'Seller account'
-                          : 'Customer account',
+                      isSeller ? 'Seller account' : 'Customer account',
                       style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
@@ -132,9 +122,7 @@ class AuthenticatedScreen extends StatelessWidget {
                   const Text(
                     'You are successfully authenticated.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: AppColors.textGrey,
-                    ),
+                    style: TextStyle(color: AppColors.textGrey),
                   ),
 
                   if (isLoading) ...[

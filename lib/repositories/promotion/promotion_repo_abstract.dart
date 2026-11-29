@@ -1,24 +1,47 @@
 import '../../models/promotion_model.dart';
 
 abstract class AbstractPromotionRepo {
-  // Retrieve all promotions.
+  // ==========================================
+  // GENERAL / BUYER OPERATIONS
+  // ==========================================
+
   Future<List<PromotionModel>> getPromotions();
 
-  // Retrieve one promotion using its document ID.
   Future<PromotionModel> getPromotionById(String id);
 
-  // Listen to real-time promotion updates.
   Stream<List<PromotionModel>> watchPromotions();
 
-  // Listen to updates of a specific promotion.
   Stream<PromotionModel> watchPromotionById(String id);
 
-  // Retrieve available promotions.
   Future<List<PromotionModel>> getAvailablePromotions();
 
-  // Retrieve featured promotions.
   Future<List<PromotionModel>> getFeaturedPromotions();
 
-  // Retrieve promotions by category.
   Future<List<PromotionModel>> getPromotionsByCategory(String category);
+
+  // ==========================================
+  // SELLER OPERATIONS
+  // ==========================================
+
+  // Retrieve promotions belonging to one seller.
+  Future<List<PromotionModel>> getSellerPromotions(String sellerId);
+
+  // Listen to one seller's promotions in real time.
+  Stream<List<PromotionModel>> watchSellerPromotions(String sellerId);
+
+  // Create a promotion.
+  Future<String> createPromotion(PromotionModel promotion);
+
+  // Update an existing promotion.
+  Future<void> updatePromotion(PromotionModel promotion);
+
+  // Pause or reactivate a promotion.
+  Future<void> setPromotionActive(
+    String promotionId,
+    String sellerId,
+    bool isActive,
+  );
+
+  // Delete a promotion.
+  Future<void> deletePromotion(String promotionId, String sellerId);
 }

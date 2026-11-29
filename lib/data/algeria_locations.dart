@@ -1,13 +1,12 @@
-
 import 'dart:convert';
+
 import 'package:flutter/services.dart';
 
 class AlgeriaLocations {
   // Singleton pattern.
   AlgeriaLocations._internal();
 
-  static final AlgeriaLocations _instance =
-      AlgeriaLocations._internal();
+  static final AlgeriaLocations _instance = AlgeriaLocations._internal();
 
   static AlgeriaLocations getInstance() {
     return _instance;
@@ -27,8 +26,7 @@ class AlgeriaLocations {
       'assets/data/algeria_locations.json',
     );
 
-    final List<dynamic> data =
-        jsonDecode(jsonString) as List<dynamic>;
+    final List<dynamic> data = jsonDecode(jsonString) as List<dynamic>;
 
     final locations = <String, List<String>>{};
 
@@ -39,10 +37,7 @@ class AlgeriaLocations {
 
       final communes =
           (wilaya['communes'] as List<dynamic>)
-              .map(
-                (commune) =>
-                    (commune['name'] as String).trim(),
-              )
+              .map((commune) => (commune['name'] as String).trim())
               .where((name) => name.isNotEmpty)
               .toSet()
               .toList()
@@ -52,9 +47,7 @@ class AlgeriaLocations {
     }
 
     if (locations.isEmpty) {
-      throw const FormatException(
-        'The location dataset is empty.',
-      );
+      throw const FormatException('The location dataset is empty.');
     }
 
     _locations
@@ -71,9 +64,7 @@ class AlgeriaLocations {
 
   // Retrieve communes belonging to a wilaya.
   List<String> getCommunes(String? wilaya) {
-    return List<String>.unmodifiable(
-      _locations[wilaya] ?? [],
-    );
+    return List<String>.unmodifiable(_locations[wilaya] ?? []);
   }
 
   // Check whether a wilaya exists.
@@ -82,18 +73,12 @@ class AlgeriaLocations {
   }
 
   // Check whether a commune belongs to a wilaya.
-  bool isValidCommune({
-    required String wilaya,
-    required String commune,
-  }) {
-    return _locations[wilaya]?.contains(commune) ??
-        false;
+  bool isValidCommune({required String wilaya, required String commune}) {
+    return _locations[wilaya]?.contains(commune) ?? false;
   }
 
   int get wilayaCount => _locations.length;
 
-  int get communeCount => _locations.values.fold(
-    0,
-    (total, communes) => total + communes.length,
-  );
+  int get communeCount =>
+      _locations.values.fold(0, (total, communes) => total + communes.length);
 }

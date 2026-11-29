@@ -7,6 +7,9 @@ class PromotionModel {
   final String id;
   final String title;
 
+  // Seller ownership.
+  final String sellerId;
+
   // Product information.
   final String description;
   final String category;
@@ -35,13 +38,18 @@ class PromotionModel {
   // Promotion deadline.
   final DateTime? deadline;
 
-  // Optional promotion metadata.
+  // Promotion status.
+  final bool isActive;
   final bool isFeatured;
+
+  // Metadata.
   final DateTime? createdAt;
+  final DateTime? updatedAt;
 
   const PromotionModel({
     required this.id,
     required this.title,
+    this.sellerId = '',
     required this.description,
     required this.category,
     required this.condition,
@@ -56,8 +64,10 @@ class PromotionModel {
     this.reservedUnits = 0,
     this.lastGroupId = '',
     this.deadline,
+    this.isActive = true,
     this.isFeatured = false,
     this.createdAt,
+    this.updatedAt,
   });
 
   // ==========================================
@@ -66,7 +76,6 @@ class PromotionModel {
 
   int get availableStock {
     final available = stock - reservedUnits;
-
     return available > 0 ? available : 0;
   }
 
@@ -84,13 +93,12 @@ class PromotionModel {
     return !endDate.isAfter(DateTime.now());
   }
 
-  bool get isAvailable => !isExpired && !isOutOfStock;
+  bool get isAvailable => isActive && !isExpired && !isOutOfStock;
 
   // ==========================================
   // PRICE INFORMATION
   // ==========================================
 
-  // Return only group-buying tiers.
   List<PriceTierModel> get groupTiers {
     final result = tiers.where((tier) => tier.minQuantity > 1).toList();
 
@@ -99,17 +107,14 @@ class PromotionModel {
     return result;
   }
 
-  // Return the individual purchase option.
   PriceTierModel get buyAloneTier {
     return PriceTierModel(minQuantity: 1, pricePerUnit: basePrice);
   }
 
-  // Return all available pricing options.
   List<PriceTierModel> get allPriceOptions {
     return [buyAloneTier, ...groupTiers];
   }
 
-  // Find the lowest advertised price.
   double get lowestPrice {
     double lowest = basePrice;
 
@@ -122,10 +127,8 @@ class PromotionModel {
     return lowest;
   }
 
-  // Find the maximum possible savings per unit.
   double get maximumSavings {
     final savings = basePrice - lowestPrice;
-
     return savings > 0 ? savings : 0.0;
   }
 
@@ -135,8 +138,6 @@ class PromotionModel {
     return (maximumSavings / basePrice) * 100;
   }
 
-  // Find the lowest applicable price based on
-  // the total group quantity.
   double priceForQuantity(int totalQuantity) {
     double price = basePrice;
 
@@ -149,8 +150,6 @@ class PromotionModel {
     return price;
   }
 
-  // Check whether a tier's target quantity
-  // can fit within the promotion's total stock.
   bool canSupportTier(PriceTierModel tier) {
     return stock >= tier.minQuantity;
   }
@@ -190,6 +189,8 @@ class PromotionModel {
     return PromotionModel(
       id: id,
 
+      sellerId: _readString(map['sellerId']),
+
       title: _readString(
         map['title'] ?? map['name'] ?? map['productName'],
         fallback: 'Untitled promotion',
@@ -223,13 +224,16 @@ class PromotionModel {
 
       deadline: _parseDate(map['deadline']),
 
+      isActive: map['isActive'] is bool ? map['isActive'] as bool : true,
+
       isFeatured: map['isFeatured'] == true,
 
       createdAt: _parseDate(map['createdAt']),
+
+      updatedAt: _parseDate(map['updatedAt']),
     );
   }
 
-  // Create a promotion directly from Firestore.
   factory PromotionModel.fromFirestore(
     DocumentSnapshot<Map<String, dynamic>> document,
   ) {
@@ -244,6 +248,7 @@ class PromotionModel {
 
   Map<String, dynamic> toMap() {
     return {
+      'sellerId': sellerId,
       'title': title,
       'description': description,
       'category': category,
@@ -260,11 +265,15 @@ class PromotionModel {
       'stock': stock,
       'reservedUnits': reservedUnits,
       'lastGroupId': lastGroupId,
+
+      'isActive': isActive,
       'isFeatured': isFeatured,
 
       'deadline': deadline == null ? null : Timestamp.fromDate(deadline!),
 
       'createdAt': createdAt == null ? null : Timestamp.fromDate(createdAt!),
+
+      'updatedAt': updatedAt == null ? null : Timestamp.fromDate(updatedAt!),
     };
   }
 
@@ -279,7 +288,6 @@ class PromotionModel {
       return result;
     }
 
-    // Support tiers stored as an array of maps.
     if (value is List) {
       for (final item in value) {
         if (item is! Map) {
@@ -288,10 +296,7 @@ class PromotionModel {
 
         result.add(PriceTierModel.fromMap(Map<String, dynamic>.from(item)));
       }
-    }
-    // Support tiers stored as a map,
-    // with quantity as the key.
-    else if (value is Map) {
+    } else if (value is Map) {
       for (final entry in value.entries) {
         if (entry.value is Map) {
           result.add(

@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../../theme/app_colors.dart';
 import 'role_selection_screen.dart';
 
@@ -9,12 +9,10 @@ class OnboardingScreen3 extends StatelessWidget {
   static const Color lightGreen = Color(0xFFE6F1EB);
 
   void _finish(BuildContext context) {
-  Navigator.of(context).push(
-    MaterialPageRoute<void>(
-      builder: (_) => const RoleSelectionScreen(),
-    ),
-  );
-}
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const RoleSelectionScreen()),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +40,6 @@ class OnboardingScreen3 extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // Back and Finish navigation
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -51,9 +48,7 @@ class OnboardingScreen3 extends StatelessWidget {
                     onPressed: () {
                       Navigator.maybePop(context);
                     },
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                    ),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     icon: const Icon(
                       Icons.arrow_back,
                       color: AppColors.primary,
@@ -70,9 +65,7 @@ class OnboardingScreen3 extends StatelessWidget {
 
                   TextButton(
                     onPressed: () => _finish(context),
-                    style: TextButton.styleFrom(
-                      padding: EdgeInsets.zero,
-                    ),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     child: const Text(
                       'Finish',
                       style: TextStyle(
@@ -93,9 +86,7 @@ class OnboardingScreen3 extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(
-                    color: AppColors.border,
-                  ),
+                  border: Border.all(color: AppColors.border),
                   boxShadow: const [
                     BoxShadow(
                       color: Color(0x08000000),
@@ -108,7 +99,6 @@ class OnboardingScreen3 extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-
                     // Product information
                     Row(
                       children: [
@@ -126,8 +116,7 @@ class OnboardingScreen3 extends StatelessWidget {
 
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Text(
                                 'Weekend tote circle',
@@ -148,8 +137,7 @@ class OnboardingScreen3 extends StatelessWidget {
                                 ),
                                 decoration: BoxDecoration(
                                   color: lightGreen,
-                                  borderRadius:
-                                      BorderRadius.circular(8),
+                                  borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: const Text(
                                   'On the way',
@@ -239,10 +227,7 @@ class OnboardingScreen3 extends StatelessWidget {
 
                   const Text(
                     '3 of 3',
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: AppColors.textGrey,
-                    ),
+                    style: TextStyle(fontSize: 11, color: AppColors.textGrey),
                   ),
                 ],
               ),
@@ -291,10 +276,7 @@ class OnboardingScreen3 extends StatelessWidget {
                   ),
                   child: const Text(
                     'Finish',
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -322,7 +304,6 @@ class _OrderStep extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-
         // Status icon
         Container(
           width: 35,
@@ -331,11 +312,7 @@ class _OrderStep extends StatelessWidget {
             color: const Color(0xFFE6F1EB),
             borderRadius: BorderRadius.circular(10),
           ),
-          child: Icon(
-            icon,
-            color: AppColors.primary,
-            size: 23,
-          ),
+          child: Icon(icon, color: AppColors.primary, size: 23),
         ),
 
         const SizedBox(width: 12),
@@ -358,10 +335,7 @@ class _OrderStep extends StatelessWidget {
 
               Text(
                 subtitle,
-                style: const TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textGrey,
-                ),
+                style: const TextStyle(fontSize: 12, color: AppColors.textGrey),
               ),
             ],
           ),

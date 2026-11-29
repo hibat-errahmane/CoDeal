@@ -267,47 +267,39 @@ class AuthRepository extends AbstractAuthRepo {
   // ==========================================
 
   @override
-  
-@override
-    Future<UserModel?> getCurrentUser() async {
-    final firebaseUser =
-        await _auth.authStateChanges().first;
+  Future<UserModel?> getCurrentUser() async {
+    final firebaseUser = await _auth.authStateChanges().first;
 
     if (firebaseUser == null) {
-        return null;
+      return null;
     }
 
-    final document = await _users
-        .doc(firebaseUser.uid)
-        .get();
+    final document = await _users.doc(firebaseUser.uid).get();
 
     final data = document.data();
 
     if (document.exists && data != null) {
-        return UserModel.fromMap(data);
+      return UserModel.fromMap(data);
     }
 
     // Recover an incomplete Google registration.
     final isGoogleUser = firebaseUser.providerData.any(
-        (provider) => provider.providerId == 'google.com',
+      (provider) => provider.providerId == 'google.com',
     );
 
     if (isGoogleUser) {
-        throw GoogleProfileRequiredException(
+      throw GoogleProfileRequiredException(
         GoogleProfileModel(
-            uid: firebaseUser.uid,
-            fullName: firebaseUser.displayName ?? '',
-            email: firebaseUser.email ?? '',
-            photoUrl: firebaseUser.photoURL,
+          uid: firebaseUser.uid,
+          fullName: firebaseUser.displayName ?? '',
+          email: firebaseUser.email ?? '',
+          photoUrl: firebaseUser.photoURL,
         ),
-        );
+      );
     }
 
-    throw Exception(
-        'User profile not found. Account recovery is required.',
-    );
-    }
-
+    throw Exception('User profile not found. Account recovery is required.');
+  }
 
   // ==========================================
   // 6. EMAIL VERIFICATION

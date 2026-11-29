@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/seller_promotion/seller_promotion_cubit.dart';
 import '../../bloc/auth/auth_cubit.dart';
 import '../../bloc/auth/auth_state.dart';
 import '../../bloc/promotion/promotion_cubit.dart';
@@ -61,9 +62,19 @@ class _AuthGateState extends State<AuthGate> {
 
               // SELLER WORKSPACE
               if (state.user.isSeller) {
-                return BlocProvider<PromotionCubit>(
+                return MultiBlocProvider(
                   key: ValueKey(state.user.uid),
-                  create: (_) => PromotionCubit()..loadPromotions(),
+                  providers: [
+                    BlocProvider<PromotionCubit>(
+                      create: (_) => PromotionCubit()..loadPromotions(),
+                    ),
+
+                    BlocProvider<SellerPromotionCubit>(
+                      create: (_) =>
+                          SellerPromotionCubit(sellerId: state.user.uid)
+                            ..loadPromotions(),
+                    ),
+                  ],
                   child: SellerMainScreen(user: state.user),
                 );
               }

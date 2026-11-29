@@ -1,0 +1,279 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==========================================
+    // AUTHENTICATION & USER HELPERS
+    // ==========================================
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function isSeller() {
+      return signedIn()
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.role == 'seller';
+    }
+
+    function ownsPromotion(data) {
+      return signedIn()
+        && data.sellerId == request.auth.uid;
+    }
+
+    function groupPath(id) {
+      return /databases/$(database)/documents/groups/$(id);
+    }
+
+    function promoPath(id) {
+      return /databases/$(database)/documents/promotions/$(id);
+    }
+
+    // ==========================================
+    // GROUP STOCK HELPERS
+    // ==========================================
+
+    function held(g) {
+      return g.status in ['expired', 'cancelled']
+        ? 0
+        : g.totalUnits;
+    }
+
+    function stockMatches(groupId, promoId, before) {
+      let p0 = get(promoPath(promoId)).data;
+      let p1 = getAfter(promoPath(promoId)).data;
+
+      return p1.lastGroupId == groupId
+        && p1.reservedUnits - p0.reservedUnits
+          == held(request.resource.data) - before;
+    }
+
+    function statusOk(d) {
+      return d.status == (
+        d.memberIds.size() == 0
+          ? 'cancelled'
+          : (
+              d.memberIds.size() == d.participantGoal
+              && d.totalUnits >= d.targetUnits
+            )
+              ? 'targetReached'
+              : 'forming'
+      );
+    }
+
+    // ==========================================
+    // USERS
+    // ==========================================
+
+    match /users/{uid} {
+
+      allow read: if signedIn()
+        && request.auth.uid == uid;
+
+      allow create: if signedIn()
+        && request.auth.uid == uid;
+
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+
+      allow delete: if false;
+    }
+
+    // ==========================================
+    // PROMOTIONS
+    // ==========================================
+
+    match /promotions/{promoId} {
+
+      // Buyers and sellers can view promotions.
+      allow read: if signedIn();
+
+      // SELLER: CREATE
+      allow create: if isSeller()
+        && request.resource.data.sellerId == request.auth.uid
+        && request.resource.data.stock > 0
+        && request.resource.data.basePrice > 0
+        && request.resource.data.reservedUnits == 0
+        && request.resource.data.lastGroupId == ''
+        && request.resource.data.isActive == true;
+
+      // SELLER: UPDATE PRODUCT INFORMATION
+      function sellerUpdate() {
+        return ownsPromotion(resource.data)
+          && isSeller()
+          && request.resource.data.sellerId == resource.data.sellerId
+          && request.resource.data.reservedUnits == resource.data.reservedUnits
+          && request.resource.data.lastGroupId == resource.data.lastGroupId
+          && request.resource.data.stock >= request.resource.data.reservedUnits
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              'title',
+              'description',
+              'category',
+              'condition',
+              'image',
+              'seller',
+              'city',
+              'wilaya',
+              'delivery',
+              'basePrice',
+              'tiers',
+              'stock',
+              'deadline',
+              'isActive',
+              'isFeatured',
+              'updatedAt'
+            ]);
+      }
+
+      // GROUP: UPDATE RESERVED STOCK
+      function groupStockUpdate() {
+        return signedIn()
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly(['reservedUnits', 'lastGroupId'])
+          && request.resource.data.reservedUnits >= 0
+          && request.resource.data.reservedUnits <= resource.data.stock
+          && request.resource.data.reservedUnits
+            - resource.data.reservedUnits
+            == held(
+              getAfter(
+                groupPath(request.resource.data.lastGroupId)
+              ).data
+            )
+            - (
+                exists(
+                  groupPath(request.resource.data.lastGroupId)
+                )
+                  ? held(
+                      get(
+                        groupPath(request.resource.data.lastGroupId)
+                      ).data
+                    )
+                  : 0
+              )
+          && getAfter(
+            groupPath(request.resource.data.lastGroupId)
+          ).data.promotionId == promoId;
+      }
+
+      allow update: if sellerUpdate() || groupStockUpdate();
+
+      // SELLER: DELETE
+      allow delete: if ownsPromotion(resource.data)
+        && isSeller()
+        && resource.data.reservedUnits == 0;
+    }
+
+    // ==========================================
+    // GROUPS
+    // ==========================================
+
+    match /groups/{groupId} {
+
+      allow read: if signedIn();
+
+      allow delete: if false;
+
+      // CREATE GROUP
+      allow create: if signedIn()
+        && request.resource.data.creatorId == request.auth.uid
+        && request.resource.data.memberIds == [request.auth.uid]
+        && request.resource.data.members.keys()
+          .hasOnly([request.auth.uid])
+        && request.resource.data.totalUnits > 0
+        && request.resource.data.totalUnits
+          == request.resource.data.members[request.auth.uid].qty
+        && request.resource.data.participantGoal >= 2
+        && request.resource.data.status == 'forming'
+        && request.resource.data.basePrice
+          == get(
+            promoPath(request.resource.data.promotionId)
+          ).data.basePrice
+        && request.resource.data.tiers
+          == get(
+            promoPath(request.resource.data.promotionId)
+          ).data.tiers
+        && stockMatches(
+          groupId,
+          request.resource.data.promotionId,
+          0
+        );
+
+      // UPDATE GROUP
+      allow update: if signedIn()
+        && resource.data.status == 'forming'
+        && stockMatches(
+          groupId,
+          resource.data.promotionId,
+          held(resource.data)
+        )
+        && (memberChange() || expiry());
+
+      function expiry() {
+        return resource.data.deadline != null
+          && request.time >= resource.data.deadline
+          && request.resource.data.status == 'expired'
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly(['status']);
+      }
+
+      function memberChange() {
+        let me = request.auth.uid;
+        let before = resource.data;
+        let after = request.resource.data;
+
+        let oldQty = me in before.members
+          ? before.members[me].qty
+          : 0;
+
+        let newQty = me in after.members
+          ? after.members[me].qty
+          : 0;
+
+        return (before.deadline == null
+            || request.time < before.deadline)
+          && after.diff(before).affectedKeys().hasOnly([
+            'members',
+            'memberIds',
+            'totalUnits',
+            'status',
+            'creatorId'
+          ])
+          && after.members.diff(before.members)
+            .affectedKeys()
+            .hasOnly([me])
+          && after.memberIds.toSet()
+            == after.members.keys().toSet()
+          && after.memberIds.size() == after.members.size()
+          && after.memberIds.size() <= before.participantGoal
+          && newQty is int
+          && newQty >= 0
+          && after.totalUnits == before.totalUnits + newQty - oldQty
+          && (
+            after.creatorId == before.creatorId
+            || (
+              before.creatorId == me
+              && newQty == 0
+              && after.creatorId in after.memberIds
+            )
+          )
+          && statusOk(after);
+      }
+
+      // PRIVATE DELIVERY INFORMATION
+      match /delivery/{uid} {
+        allow read, write: if signedIn()
+          && request.auth.uid == uid;
+      }
+    }
+  }
+}

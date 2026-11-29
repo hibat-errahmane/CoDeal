@@ -1,5 +1,7 @@
+import 'sign_in_screen.dart';
 
 import 'package:flutter/material.dart';
+
 import '../../theme/app_colors.dart';
 
 class WelcomeScreen extends StatelessWidget {
@@ -126,7 +128,12 @@ class WelcomeScreen extends StatelessWidget {
                 height: 50,
                 child: OutlinedButton(
                   onPressed: () {
-                    // TODO: navigate to LoginScreen
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const SignInScreen(),
+                      ),
+                    );
                   },
                   style: OutlinedButton.styleFrom(
                     backgroundColor: Colors.white,
@@ -155,10 +162,7 @@ class WelcomeScreen extends StatelessWidget {
                   Flexible(
                     child: Text(
                       'Verified sellers. Real savings. Buyers pay sellers outside CoDeal.',
-                      style: TextStyle(
-                        fontSize: 11,
-                        color: AppColors.textGrey,
-                      ),
+                      style: TextStyle(fontSize: 11, color: AppColors.textGrey),
                     ),
                   ),
                 ],
@@ -185,9 +189,7 @@ class _CollageImage extends StatelessWidget {
         fit: BoxFit.cover,
         width: double.infinity,
         height: double.infinity,
-        errorBuilder: (_, __, ___) => Container(
-          color: AppColors.border,
-        ),
+        errorBuilder: (_, __, ___) => Container(color: AppColors.border),
       ),
     );
   }

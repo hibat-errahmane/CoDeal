@@ -1,15 +1,35 @@
 import 'package:flutter/material.dart';
-import '../../theme/app_colors.dart';
 
+import '../../theme/app_colors.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
   static const _tiers = [
-    _Tier('1 unit', 'Total group 1 · Unit \$149.99 · Save \$0', 'Buy now', false),
-    _Tier('5+ units', 'Total group 5 · Unit \$129.99 · Save \$20', 'Join', false),
-    _Tier('8+ units', 'Total group 8 · Unit \$114.99 · Save \$35', 'Join', true),
-    _Tier('10+ units', 'Total group 10 · Unit \$99.99 · Save \$50', 'Join', false),
+    _Tier(
+      '1 unit',
+      'Total group 1 · Unit \$149.99 · Save \$0',
+      'Buy now',
+      false,
+    ),
+    _Tier(
+      '5+ units',
+      'Total group 5 · Unit \$129.99 · Save \$20',
+      'Join',
+      false,
+    ),
+    _Tier(
+      '8+ units',
+      'Total group 8 · Unit \$114.99 · Save \$35',
+      'Join',
+      true,
+    ),
+    _Tier(
+      '10+ units',
+      'Total group 10 · Unit \$99.99 · Save \$50',
+      'Join',
+      false,
+    ),
   ];
 
   @override
@@ -39,21 +59,30 @@ class OnboardingScreen extends StatelessWidget {
                 children: [
                   TextButton.icon(
                     onPressed: () => Navigator.maybePop(context),
-                    icon: const Icon(Icons.arrow_back,
-                        size: 18, color: AppColors.primary),
-                    label: const Text('Back',
-                        style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w600)),
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      size: 18,
+                      color: AppColors.primary,
+                    ),
+                    label: const Text(
+                      'Back',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                   TextButton(
                     onPressed: () {
                       // TODO: go to Login/Register
                     },
-                    child: const Text('Skip',
-                        style: TextStyle(
-                            color: AppColors.primary,
-                            fontWeight: FontWeight.w600)),
+                    child: const Text(
+                      'Skip',
+                      style: TextStyle(
+                        color: AppColors.primary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -71,8 +100,10 @@ class OnboardingScreen extends StatelessWidget {
                   children: [
                     Icon(Icons.search, color: AppColors.textGrey),
                     SizedBox(width: 10),
-                    Text('Find your next great deal',
-                        style: TextStyle(color: AppColors.textGrey)),
+                    Text(
+                      'Find your next great deal',
+                      style: TextStyle(color: AppColors.textGrey),
+                    ),
                   ],
                 ),
               ),
@@ -89,27 +120,34 @@ class OnboardingScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     AspectRatio(
-                        aspectRatio: 2.0,
-                        child: Image.asset(
-                            'assets/images/headphones.png',
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                        ),
-                        ),
+                      aspectRatio: 2.0,
+                      child: Image.asset(
+                        'assets/images/headphones.png',
+                        fit: BoxFit.cover,
+                        width: double.infinity,
+                      ),
+                    ),
                     Padding(
                       padding: const EdgeInsets.all(14),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text('Soundcore Q45 Headphones',
-                              style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w800,
-                                  color: AppColors.textDark)),
+                          const Text(
+                            'Soundcore Q45 Headphones',
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textDark,
+                            ),
+                          ),
                           const SizedBox(height: 4),
-                          const Text('Verdant Market · Alger Centre, Alger',
-                              style: TextStyle(
-                                  fontSize: 11, color: AppColors.textGrey)),
+                          const Text(
+                            'Verdant Market · Alger Centre, Alger',
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: AppColors.textGrey,
+                            ),
+                          ),
                           const SizedBox(height: 12),
                           ..._tiers.map((t) => _TierRow(tier: t)),
                         ],
@@ -137,49 +175,58 @@ class OnboardingScreen extends StatelessWidget {
                       width: 6,
                       height: 6,
                       decoration: const BoxDecoration(
-                          color: AppColors.border, shape: BoxShape.circle),
+                        color: AppColors.border,
+                        shape: BoxShape.circle,
+                      ),
                     ),
                     const SizedBox(width: 6),
                   ],
-                  const Text('1 of 3',
-                      style:
-                          TextStyle(fontSize: 11, color: AppColors.textGrey)),
+                  const Text(
+                    '1 of 3',
+                    style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                  ),
                 ],
               ),
               const SizedBox(height: 20),
-              const Text('Discover deals',
-                  style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textDark)),
+              const Text(
+                'Discover deals',
+                style: TextStyle(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w800,
+                  color: AppColors.textDark,
+                ),
+              ),
               const SizedBox(height: 8),
               const Text(
                 'Find everyday favourites from local sellers. Explore by location, category and the things you love.',
                 style: TextStyle(
-                    fontSize: 14, color: AppColors.textGrey, height: 1.4),
+                  fontSize: 14,
+                  color: AppColors.textGrey,
+                  height: 1.4,
+                ),
               ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
                 height: 50,
                 child: ElevatedButton(
-                    onPressed: () {
+                  onPressed: () {
                     Navigator.pushNamed(context, '/onboarding2');
-                    },
-                    style: ElevatedButton.styleFrom(
+                  },
+                  style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.primary,
                     foregroundColor: Colors.white,
                     elevation: 0,
                     shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10),
                     ),
-                    ),
-                    child: const Text(
+                  ),
+                  child: const Text(
                     'Next',
                     style: TextStyle(fontWeight: FontWeight.w700),
-                    ),
+                  ),
                 ),
-                ),
+              ),
             ],
           ),
         ),
@@ -217,16 +264,22 @@ class _TierRow extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(tier.units,
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: sel ? AppColors.primary : AppColors.textDark)),
+                Text(
+                  tier.units,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: sel ? AppColors.primary : AppColors.textDark,
+                  ),
+                ),
                 const SizedBox(height: 3),
-                Text(tier.details,
-                    style: TextStyle(
-                        fontSize: 10.5,
-                        color: sel ? AppColors.primary : AppColors.textGrey)),
+                Text(
+                  tier.details,
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    color: sel ? AppColors.primary : AppColors.textGrey,
+                  ),
+                ),
               ],
             ),
           ),
@@ -243,11 +296,16 @@ class _TierRow extends StatelessWidget {
                 foregroundColor: sel ? Colors.white : AppColors.textDark,
                 side: sel ? null : const BorderSide(color: AppColors.border),
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(8)),
+                  borderRadius: BorderRadius.circular(8),
+                ),
               ),
-              child: Text(tier.button,
-                  style: const TextStyle(
-                      fontSize: 12, fontWeight: FontWeight.w700)),
+              child: Text(
+                tier.button,
+                style: const TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
         ],

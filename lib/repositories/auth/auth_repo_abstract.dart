@@ -1,7 +1,6 @@
 import '../../models/google_profile_model.dart';
 import '../../models/user_model.dart';
 
-
 class GoogleProfileRequiredException implements Exception {
   final GoogleProfileModel profile;
 
@@ -9,13 +8,12 @@ class GoogleProfileRequiredException implements Exception {
 }
 
 abstract class AbstractAuthRepo {
-
-    Future<UserModel> completeGoogleProfile({
+  Future<UserModel> completeGoogleProfile({
     required String fullName,
     required String phoneNumber,
     required String role,
     required bool termsAccepted,
-    });
+  });
 
   // Create a new account.
   Future<UserModel> register({
@@ -28,10 +26,7 @@ abstract class AbstractAuthRepo {
   });
 
   // Sign in using email and password.
-  Future<UserModel> signIn({
-    required String email,
-    required String password,
-  });
+  Future<UserModel> signIn({required String email, required String password});
 
   // Sign in using Google.
   Future<UserModel> signInWithGoogle();
