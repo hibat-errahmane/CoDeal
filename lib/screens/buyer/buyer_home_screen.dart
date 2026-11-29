@@ -11,6 +11,7 @@ import '../../theme/app_colors.dart';
 
 import '../../widgets/featured_deal_card.dart';
 import '../../widgets/promotion_card.dart';
+import 'deal_details_screen.dart';
 
 class BuyerHomeScreen extends StatefulWidget {
   final UserModel user;
@@ -81,9 +82,11 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   void _openPromotion(PromotionModel promotion) {
-    // Deal Details navigation remains unchanged until the existing
-    // DealDetailsScreen constructor is verified.
-    _showMessage(promotion.title);
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => DealDetailsScreen(promotion: promotion),
+      ),
+    );
   }
 
   // ==========================================

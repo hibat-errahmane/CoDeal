@@ -1,30 +1,56 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
 
-import 'package:codeal/main.dart';
+import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
+
+import 'support/dummy_buying_group_repository.dart';
+import 'support/dummy_seller_promotion_repository.dart';
+
+import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
+import 'package:codeal/features/buying_groups/screens/groups/buying_groups_screen.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  late DummySellerPromotionRepository promotions;
+  late DummyBuyingGroupRepository groups;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  setUp(() {
+    promotions = DummySellerPromotionRepository();
+    groups = DummyBuyingGroupRepository(promotions: promotions);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+  tearDown(() {
+    groups.dispose();
+    promotions.dispose();
+  });
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('renders demo groups and opens group details', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<SellerPromotionRepository>.value(
+            value: promotions,
+          ),
+          ChangeNotifierProvider<BuyingGroupRepository>.value(value: groups),
+        ],
+        child: const MaterialApp(home: BuyingGroupsScreen()),
+      ),
+    );
+
+    expect(find.text('Buying groups'), findsOneWidget);
+    expect(find.text('Algiers Headphone Crew'), findsOneWidget);
+    expect(
+      find.text('Soundcore Q45 Headphones · Verdant Market'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('Algiers Headphone Crew'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Group details'), findsOneWidget);
+    expect(find.text('Demo Buyer (you)'), findsOneWidget);
+    expect(find.text('4 / 10 units committed'), findsOneWidget);
   });
 }

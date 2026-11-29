@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../bloc/auth/auth_cubit.dart';
+import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
+import '../../features/buying_groups/screens/groups/buying_groups_screen.dart';
 import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
+import '../profile/edit_profile_screen.dart';
 import 'buyer_home_screen.dart';
 import 'explore_screen.dart';
 
@@ -31,16 +36,11 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
     final pages = <Widget>[
       BuyerHomeScreen(user: widget.user, onOpenExplore: _openExplore),
       const ExploreScreen(),
-      const _ComingSoonPage(
-        title: 'My Groups',
-        message: 'Your joined group deals will appear here.',
-        icon: Icons.groups_outlined,
+      BuyingGroupsRepositoryNavigator(
+        user: widget.user,
+        child: const BuyingGroupsScreen(),
       ),
-      _ComingSoonPage(
-        title: 'Profile',
-        message: 'Your account: ${widget.user.fullName}',
-        icon: Icons.person_outline,
-      ),
+      _BuyerProfileTab(user: widget.user),
     ];
 
     return Scaffold(
@@ -74,16 +74,10 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
   }
 }
 
-class _ComingSoonPage extends StatelessWidget {
-  final String title;
-  final String message;
-  final IconData icon;
+class _BuyerProfileTab extends StatelessWidget {
+  final UserModel user;
 
-  const _ComingSoonPage({
-    required this.title,
-    required this.message,
-    required this.icon,
-  });
+  const _BuyerProfileTab({required this.user});
 
   @override
   Widget build(BuildContext context) {
@@ -94,37 +88,229 @@ class _ComingSoonPage extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         automaticallyImplyLeading: false,
-        title: Image.asset(
-          'assets/images/logo.png',
-          height: 34,
-          fit: BoxFit.contain,
-        ),
-      ),
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(icon, size: 58, color: AppColors.primary),
-              const SizedBox(height: 16),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w800,
-                  color: AppColors.textDark,
-                ),
-              ),
-              const SizedBox(height: 8),
-              Text(
-                message,
-                textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14, color: AppColors.textGrey),
-              ),
-            ],
+        title: const Text(
+          'My Profile',
+          style: TextStyle(
+            color: AppColors.textDark,
+            fontWeight: FontWeight.w800,
+            fontSize: 20,
           ),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Sign out',
+            icon: const Icon(Icons.logout_rounded, color: AppColors.primary),
+            onPressed: () async {
+              final confirmed = await showDialog<bool>(
+                context: context,
+                builder: (ctx) => AlertDialog(
+                  title: const Text('Sign out'),
+                  content: const Text('Are you sure you want to sign out?'),
+                  actions: [
+                    TextButton(
+                      onPressed: () => Navigator.of(ctx).pop(false),
+                      child: const Text('Cancel'),
+                    ),
+                    ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppColors.primary,
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => Navigator.of(ctx).pop(true),
+                      child: const Text('Sign out'),
+                    ),
+                  ],
+                ),
+              );
+
+              if (confirmed == true && context.mounted) {
+                context.read<AuthCubit>().signOut();
+              }
+            },
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 32,
+                  backgroundColor: const Color(0xFFE6F1EB),
+                  backgroundImage: user.photoUrl != null
+                      ? NetworkImage(user.photoUrl!)
+                      : null,
+                  child: user.photoUrl == null
+                      ? Text(
+                          user.fullName.isNotEmpty
+                              ? user.fullName[0].toUpperCase()
+                              : '?',
+                          style: const TextStyle(
+                            fontSize: 24,
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primary,
+                          ),
+                        )
+                      : null,
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        user.fullName,
+                        style: const TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.textDark,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        user.email,
+                        style: const TextStyle(
+                          fontSize: 13,
+                          color: AppColors.textGrey,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 2,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFE6F1EB),
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          user.isSeller ? 'Seller Account' : 'Buyer Account',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(
+                    Icons.person_outline,
+                    color: AppColors.primary,
+                  ),
+                  title: const Text(
+                    'Edit profile',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.textGrey,
+                  ),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => const EditProfileScreen(),
+                      ),
+                    );
+                  },
+                ),
+                const Divider(height: 1, indent: 16, endIndent: 16),
+                ListTile(
+                  leading: const Icon(
+                    Icons.phone_outlined,
+                    color: AppColors.primary,
+                  ),
+                  title: const Text('Phone Number'),
+                  subtitle: Text(
+                    user.phoneNumber.isEmpty ? 'Not set' : user.phoneNumber,
+                  ),
+                ),
+                if (user.wilaya != null && user.wilaya!.isNotEmpty) ...[
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  ListTile(
+                    leading: const Icon(
+                      Icons.location_on_outlined,
+                      color: AppColors.primary,
+                    ),
+                    title: const Text('Location'),
+                    subtitle: Text('${user.commune ?? ''}, ${user.wilaya}'),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: OutlinedButton.icon(
+              icon: const Icon(Icons.logout, color: Colors.red),
+              label: const Text(
+                'Sign out',
+                style: TextStyle(
+                  color: Colors.red,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                side: const BorderSide(color: Colors.red),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              onPressed: () async {
+                final confirmed = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: const Text('Sign out'),
+                    content: const Text('Are you sure you want to sign out?'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.of(ctx).pop(false),
+                        child: const Text('Cancel'),
+                      ),
+                      ElevatedButton(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.red,
+                          foregroundColor: Colors.white,
+                        ),
+                        onPressed: () => Navigator.of(ctx).pop(true),
+                        child: const Text('Sign out'),
+                      ),
+                    ],
+                  ),
+                );
+
+                if (confirmed == true && context.mounted) {
+                  context.read<AuthCubit>().signOut();
+                }
+              },
+            ),
+          ),
+        ],
       ),
     );
   }

@@ -1,0 +1,575 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../../models/seller_promotion.dart';
+import '../../repositories/buying_group_repository.dart';
+import '../../repositories/seller_promotion_repository.dart';
+import '../../widgets/buying_group_components.dart';
+
+class CreateBuyingGroupScreen extends StatefulWidget {
+  const CreateBuyingGroupScreen({super.key, this.initialPromotionId});
+
+  final String? initialPromotionId;
+
+  @override
+  State<CreateBuyingGroupScreen> createState() =>
+      _CreateBuyingGroupScreenState();
+}
+
+class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _nameController = TextEditingController();
+  String? _promotionId;
+  int? _targetQuantity;
+  int _initialQuantity = 1;
+  int _participantGoal = 8;
+  String _selectedWilaya = 'Alger';
+  String _selectedCity = 'Alger Centre';
+  bool _hasDeadline = false;
+  DateTime _deadline = DateTime.now().add(const Duration(days: 2));
+  bool _saving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _promotionId = widget.initialPromotionId;
+  }
+
+  @override
+  void dispose() {
+    _nameController.dispose();
+    super.dispose();
+  }
+
+  SellerPromotion? _selectedPromotion(List<SellerPromotion> promotions) {
+    if (promotions.isEmpty) return null;
+    final selectedId = _promotionId;
+    if (selectedId == null) return promotions.first;
+    for (final promotion in promotions) {
+      if (promotion.id == selectedId) return promotion;
+    }
+    return null;
+  }
+
+  int? _selectedTarget(SellerPromotion? promotion) {
+    if (promotion == null || promotion.quantityThresholds.isEmpty) return null;
+    final target = _targetQuantity;
+    if (target != null && promotion.quantityThresholds.contains(target)) {
+      return target;
+    }
+    return promotion.quantityThresholds.first;
+  }
+
+  Future<void> _submit(SellerPromotion promotion, int targetQuantity) async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _saving = true);
+
+    final groups = context.read<BuyingGroupRepository>();
+    final enteredName = _nameController.text.trim();
+    final groupName = enteredName.isEmpty
+        ? '${promotion.productName} group'
+        : enteredName;
+
+    try {
+      await groups.createGroup(
+        promotionId: promotion.id,
+        name: groupName,
+        targetQuantity: targetQuantity,
+        initialQuantity: _initialQuantity,
+        deadline: _hasDeadline ? _deadline : null,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Created "$groupName"!'),
+          backgroundColor: BuyingGroupColors.green,
+        ),
+      );
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString()),
+          backgroundColor: BuyingGroupColors.red,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final promotionRepository = context.watch<SellerPromotionRepository>();
+    final promotions = promotionRepository.activePromotions;
+    final selectedPromo = _selectedPromotion(promotions);
+    final selectedTarget = _selectedTarget(selectedPromo);
+
+    if (promotionRepository.isLoading) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    if (promotions.isEmpty) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(child: Text('No active promotions available.')),
+      );
+    }
+
+    if (selectedPromo == null) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'This promotion is no longer available for group creation.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (selectedPromo.quantityThresholds.isEmpty) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'This promotion has no group quantity tiers.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final promo = selectedPromo;
+    final target = selectedTarget ?? promo.quantityThresholds.first;
+    final currentTier = promo.getUnlockedTier(_initialQuantity);
+    final unitPrice = currentTier?.unitPrice ?? promo.lowestPrice;
+    final subtotal = _initialQuantity * unitPrice;
+
+    return Scaffold(
+      backgroundColor: BuyingGroupColors.canvas,
+      appBar: AppBar(
+        backgroundColor: Colors.white,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back, color: BuyingGroupColors.ink),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: const [
+            Text(
+              'Create your group',
+              style: TextStyle(
+                color: BuyingGroupColors.ink,
+                fontSize: 17,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              'A little teamwork. A much better price.',
+              style: TextStyle(color: BuyingGroupColors.muted, fontSize: 11),
+            ),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.close, color: BuyingGroupColors.ink),
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            // Mini Product card
+            SurfaceCard(
+              child: Row(
+                children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.asset(
+                      promo.image,
+                      width: 48,
+                      height: 48,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 48,
+                        height: 48,
+                        color: BuyingGroupColors.greenTint,
+                        child: const Icon(
+                          Icons.shopping_bag,
+                          color: BuyingGroupColors.green,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          promo.productName,
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: BuyingGroupColors.ink,
+                          ),
+                        ),
+                        Text(
+                          '${promo.sellerName} ✓',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: BuyingGroupColors.muted,
+                          ),
+                        ),
+                        Text(
+                          '$unitPrice DZD / unit',
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: BuyingGroupColors.greenDark,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // Group name input
+            SurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Group name (optional)',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextFormField(
+                    controller: _nameController,
+                    decoration: InputDecoration(
+                      hintText: '${promo.productName} group',
+                      isDense: true,
+                      border: const OutlineInputBorder(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // Selected group price tiers
+            SurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Selected group price',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final tier in promo.tiers)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 2),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            '${tier.minQuantity}+ units · ${tier.unitPrice} DZD / unit',
+                            style: const TextStyle(
+                              fontSize: 12,
+                              color: BuyingGroupColors.ink,
+                            ),
+                          ),
+                          if (tier.savings > 0)
+                            Text(
+                              'save ${tier.savings} DZD',
+                              style: const TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: BuyingGroupColors.green,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  const SizedBox(height: 8),
+                  const Text(
+                    'Target units:',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: BuyingGroupColors.muted,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Wrap(
+                    spacing: 8,
+                    children: promo.quantityThresholds.map((qty) {
+                      final isSelected = target == qty;
+                      return ChoiceChip(
+                        label: Text(
+                          '$qty units',
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        selected: isSelected,
+                        selectedColor: BuyingGroupColors.green,
+                        labelStyle: TextStyle(
+                          color: isSelected
+                              ? Colors.white
+                              : BuyingGroupColors.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        onSelected: (_) {
+                          setState(() {
+                            _targetQuantity = qty;
+                            if (_initialQuantity > qty) _initialQuantity = qty;
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            // Participant goal & Location
+            SurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Participant goal · separate from units',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextFormField(
+                    initialValue: '$_participantGoal',
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (val) {
+                      final p = int.tryParse(val);
+                      if (p != null && p > 0) _participantGoal = p;
+                    },
+                  ),
+                  const SizedBox(height: 12),
+
+                  const Text(
+                    'Your wilaya for this group',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextFormField(
+                    initialValue: _selectedWilaya,
+                    decoration: const InputDecoration(
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (val) => _selectedWilaya = val,
+                  ),
+                  const SizedBox(height: 12),
+
+                  const Text(
+                    'Your city for this group',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  TextFormField(
+                    initialValue: _selectedCity,
+                    decoration: const InputDecoration(
+                      isDense: true,
+                      border: OutlineInputBorder(),
+                    ),
+                    onChanged: (val) => _selectedCity = val,
+                  ),
+                  const SizedBox(height: 14),
+
+                  const Text(
+                    'Your personal quantity',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      IconButton(
+                        onPressed: _initialQuantity > 1
+                            ? () => setState(() => _initialQuantity--)
+                            : null,
+                        icon: const Icon(Icons.remove_circle_outline),
+                        color: BuyingGroupColors.green,
+                      ),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 8,
+                        ),
+                        decoration: BoxDecoration(
+                          color: BuyingGroupColors.canvas,
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(color: BuyingGroupColors.border),
+                        ),
+                        child: Text(
+                          '$_initialQuantity units',
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w800,
+                            color: BuyingGroupColors.ink,
+                          ),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: _initialQuantity < target
+                            ? () => setState(() => _initialQuantity++)
+                            : null,
+                        icon: const Icon(Icons.add_circle_outline),
+                        color: BuyingGroupColors.green,
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    '1 member · $_initialQuantity/$target units · ${target - _initialQuantity} more units needed\nYour subtotal: $subtotal DZD (Conditional on $target group units.)',
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: BuyingGroupColors.muted,
+                      height: 1.4,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
+            GroupDeadlineControl(
+              enabled: _hasDeadline,
+              deadline: _deadline,
+              onEnabledChanged: (enabled) =>
+                  setState(() => _hasDeadline = enabled),
+              onDeadlineChanged: (deadline) =>
+                  setState(() => _deadline = deadline),
+            ),
+            const SizedBox(height: 12),
+
+            // Delivery notice badge
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: BuyingGroupColors.greenTint,
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.verified_outlined,
+                    color: BuyingGroupColors.green,
+                    size: 20,
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Delivery available · Free for this product. Your $_initialQuantity units cost $subtotal DZD at $target committed units.',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: BuyingGroupColors.greenDark,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 20),
+
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton.icon(
+                onPressed: _saving ? null : () => _submit(promo, target),
+                icon: const Icon(Icons.group_add_outlined, size: 18),
+                label: _saving
+                    ? const SizedBox(
+                        width: 20,
+                        height: 20,
+                        child: CircularProgressIndicator(
+                          color: Colors.white,
+                          strokeWidth: 2,
+                        ),
+                      )
+                    : const Text(
+                        'Create Group',
+                        style: TextStyle(fontWeight: FontWeight.w700),
+                      ),
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: BuyingGroupColors.green,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Center(
+              child: TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text(
+                  'Cancel',
+                  style: TextStyle(color: BuyingGroupColors.muted),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

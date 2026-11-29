@@ -26,6 +26,37 @@ service cloud.firestore {
         && data.sellerId == request.auth.uid;
     }
 
+    function buyersMayCreateGroup(promotion) {
+      return !('allowBuyerCreatedGroups' in promotion)
+        || promotion.allowBuyerCreatedGroups == true
+        || promotion.sellerId == request.auth.uid;
+    }
+
+    function promotionIsActive(promotion) {
+      return (!('isActive' in promotion) || promotion.isActive == true)
+        && (!('deadline' in promotion)
+          || promotion.deadline == null
+          || request.time < promotion.deadline);
+    }
+
+    function groupDeadlineAllowed(promotion, group) {
+      return !('deadline' in promotion)
+        || promotion.deadline == null
+        || (
+          group.deadline != null
+          && group.deadline <= promotion.deadline
+        );
+    }
+
+    function groupTargetAllowed(promotion, targetUnits) {
+      return targetUnits is int
+        && targetUnits <= promotion.stock - promotion.reservedUnits
+        && (!('minGroupTarget' in promotion)
+          || targetUnits >= promotion.minGroupTarget)
+        && (!('maxGroupTarget' in promotion)
+          || targetUnits <= promotion.maxGroupTarget);
+    }
+
     function groupPath(id) {
       return /databases/$(database)/documents/groups/$(id);
     }
@@ -55,14 +86,7 @@ service cloud.firestore {
 
     function statusOk(d) {
       return d.status == (
-        d.memberIds.size() == 0
-          ? 'cancelled'
-          : (
-              d.memberIds.size() == d.participantGoal
-              && d.totalUnits >= d.targetUnits
-            )
-              ? 'targetReached'
-              : 'forming'
+        d.totalUnits >= d.targetUnits ? 'targetReached' : 'forming'
       );
     }
 
@@ -101,7 +125,7 @@ service cloud.firestore {
         && request.resource.data.basePrice > 0
         && request.resource.data.reservedUnits == 0
         && request.resource.data.lastGroupId == ''
-        && request.resource.data.isActive == true;
+        && request.resource.data.isActive is bool;
 
       // SELLER: UPDATE PRODUCT INFORMATION
       function sellerUpdate() {
@@ -129,6 +153,10 @@ service cloud.firestore {
               'deadline',
               'isActive',
               'isFeatured',
+              'minGroupTarget',
+              'maxGroupTarget',
+              'allowBuyerCreatedGroups',
+              'isVerifiedSeller',
               'updatedAt'
             ]);
       }
@@ -188,11 +216,27 @@ service cloud.firestore {
         && request.resource.data.memberIds == [request.auth.uid]
         && request.resource.data.members.keys()
           .hasOnly([request.auth.uid])
+        && request.resource.data.members[request.auth.uid].userName
+          == get(userPath(request.auth.uid)).data.fullName
         && request.resource.data.totalUnits > 0
         && request.resource.data.totalUnits
           == request.resource.data.members[request.auth.uid].qty
         && request.resource.data.participantGoal >= 2
-        && request.resource.data.status == 'forming'
+        && statusOk(request.resource.data)
+        && promotionIsActive(
+          get(promoPath(request.resource.data.promotionId)).data
+        )
+        && groupTargetAllowed(
+          get(promoPath(request.resource.data.promotionId)).data,
+          request.resource.data.targetUnits
+        )
+        && groupDeadlineAllowed(
+          get(promoPath(request.resource.data.promotionId)).data,
+          request.resource.data
+        )
+        && buyersMayCreateGroup(
+          get(promoPath(request.resource.data.promotionId)).data
+        )
         && request.resource.data.basePrice
           == get(
             promoPath(request.resource.data.promotionId)
@@ -209,16 +253,22 @@ service cloud.firestore {
 
       // UPDATE GROUP
       allow update: if signedIn()
-        && resource.data.status == 'forming'
+        && resource.data.status in ['forming', 'targetReached']
         && stockMatches(
           groupId,
           resource.data.promotionId,
           held(resource.data)
         )
-        && (memberChange() || expiry());
+        && (
+          memberChange()
+          || expiry()
+          || groupCancellation()
+          || sellerPhaseChange()
+        );
 
       function expiry() {
-        return resource.data.deadline != null
+        return 'deadline' in resource.data
+          && resource.data.deadline != null
           && request.time >= resource.data.deadline
           && request.resource.data.status == 'expired'
           && request.resource.data.diff(resource.data)
@@ -239,14 +289,17 @@ service cloud.firestore {
           ? after.members[me].qty
           : 0;
 
-        return (before.deadline == null
+        return (!('deadline' in before)
+            || before.deadline == null
             || request.time < before.deadline)
           && after.diff(before).affectedKeys().hasOnly([
             'members',
             'memberIds',
             'totalUnits',
             'status',
-            'creatorId'
+            'creatorId',
+            'creatorName',
+            'updatedAt'
           ])
           && after.members.diff(before.members)
             .affectedKeys()
@@ -255,18 +308,132 @@ service cloud.firestore {
             == after.members.keys().toSet()
           && after.memberIds.size() == after.members.size()
           && after.memberIds.size() <= before.participantGoal
+          && after.memberIds.size() > 0
           && newQty is int
           && newQty >= 0
+          && (newQty > 0 || !(me in after.members))
+          && (
+            newQty <= oldQty
+            || promotionIsActive(get(promoPath(before.promotionId)).data)
+          )
+          && (
+            newQty > oldQty
+              ? after.members[me].userName
+                == get(userPath(me)).data.fullName
+              : newQty == 0
+                || after.members[me].userName
+                  == before.members[me].userName
+          )
           && after.totalUnits == before.totalUnits + newQty - oldQty
           && (
-            after.creatorId == before.creatorId
+            (
+              after.creatorId == before.creatorId
+              && after.creatorName == before.creatorName
+            )
             || (
               before.creatorId == me
               && newQty == 0
               && after.creatorId in after.memberIds
+              && after.creatorName
+                == after.members[after.creatorId].userName
             )
           )
           && statusOk(after);
+      }
+
+      function groupCancellation() {
+        let promotion = get(promoPath(resource.data.promotionId)).data;
+        let isCreator = request.auth.uid == resource.data.creatorId;
+        let isPromotionSeller = promotion.sellerId == request.auth.uid;
+
+        return resource.data.status in ['forming', 'targetReached']
+          && (!('deadline' in resource.data)
+            || resource.data.deadline == null
+            || request.time < resource.data.deadline)
+          && resource.data.lifecyclePhase
+            in [null, 'forming', 'targetReached', 'awaitingSeller']
+          && (isCreator || isPromotionSeller)
+          && request.resource.data.status == 'cancelled'
+          && (
+            (
+              request.resource.data.cancelledBy == 'creator'
+              && isCreator
+            )
+            || (
+              request.resource.data.cancelledBy == 'seller'
+              && isPromotionSeller
+              && (
+                request.resource.data.lifecyclePhase != 'sellerRejected'
+                || resource.data.status == 'targetReached'
+              )
+            )
+          )
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly([
+              'status',
+              'cancelledBy',
+              'lifecyclePhase',
+              'updatedAt'
+            ]);
+      }
+
+      function sellerPhaseChange() {
+        let promotion = get(promoPath(resource.data.promotionId)).data;
+        let nextPhase = request.resource.data.lifecyclePhase;
+
+        return isSeller()
+          && promotion.sellerId == request.auth.uid
+          && (!('deadline' in resource.data)
+            || resource.data.deadline == null
+            || request.time < resource.data.deadline)
+          && request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasOnly(['lifecyclePhase', 'updatedAt'])
+          && (
+            (
+              resource.data.status == 'targetReached'
+              && nextPhase == 'sellerConfirmed'
+            )
+            || (
+              resource.data.lifecyclePhase == 'sellerConfirmed'
+              && nextPhase == 'orderConfirmed'
+            )
+            || (
+              resource.data.lifecyclePhase == 'orderConfirmed'
+              && nextPhase == 'preparing'
+            )
+            || (
+              resource.data.lifecyclePhase == 'preparing'
+              && nextPhase == 'delivered'
+            )
+            || (
+              resource.data.lifecyclePhase == 'delivered'
+              && nextPhase == 'completed'
+            )
+          );
+      }
+
+      match /messages/{messageId} {
+        function canAccessChat() {
+          let group = get(groupPath(groupId)).data;
+          let promotion = get(promoPath(group.promotionId)).data;
+          return signedIn()
+            && (
+              request.auth.uid in group.memberIds
+              || promotion.sellerId == request.auth.uid
+            );
+        }
+
+        allow read: if canAccessChat();
+
+        allow create: if canAccessChat()
+          && request.resource.data.senderId == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000;
+
+        allow update, delete: if false;
       }
 
       // PRIVATE DELIVERY INFORMATION
