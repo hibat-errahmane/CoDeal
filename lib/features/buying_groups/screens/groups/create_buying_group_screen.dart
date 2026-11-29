@@ -7,7 +7,9 @@ import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 
 class CreateBuyingGroupScreen extends StatefulWidget {
-  const CreateBuyingGroupScreen({super.key});
+  const CreateBuyingGroupScreen({super.key, this.initialPromotionId});
+
+  final String? initialPromotionId;
 
   @override
   State<CreateBuyingGroupScreen> createState() =>
@@ -28,6 +30,12 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
   bool _saving = false;
 
   @override
+  void initState() {
+    super.initState();
+    _promotionId = widget.initialPromotionId;
+  }
+
+  @override
   void dispose() {
     _nameController.dispose();
     super.dispose();
@@ -37,10 +45,10 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     if (promotions.isEmpty) return null;
     final selectedId = _promotionId;
     if (selectedId == null) return promotions.first;
-    return promotions.firstWhere(
-      (promo) => promo.id == selectedId,
-      orElse: () => promotions.first,
-    );
+    for (final promotion in promotions) {
+      if (promotion.id == selectedId) return promotion;
+    }
+    return null;
   }
 
   int? _selectedTarget(SellerPromotion? promotion) {
@@ -93,11 +101,18 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final promotions = context
-        .watch<SellerPromotionRepository>()
-        .activePromotions;
+    final promotionRepository = context.watch<SellerPromotionRepository>();
+    final promotions = promotionRepository.activePromotions;
     final selectedPromo = _selectedPromotion(promotions);
     final selectedTarget = _selectedTarget(selectedPromo);
+
+    if (promotionRepository.isLoading) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
 
     if (promotions.isEmpty) {
       return Scaffold(
@@ -107,12 +122,40 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
       );
     }
 
-    final promo = selectedPromo!;
-    final target =
-        selectedTarget ??
-        (promo.quantityThresholds.isNotEmpty
-            ? promo.quantityThresholds.first
-            : 10);
+    if (selectedPromo == null) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'This promotion is no longer available for group creation.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      );
+    }
+
+    if (selectedPromo.quantityThresholds.isEmpty) {
+      return Scaffold(
+        backgroundColor: BuyingGroupColors.canvas,
+        appBar: AppBar(title: const Text('Create your group')),
+        body: const Center(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+            child: Text(
+              'This promotion has no group quantity tiers.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
+      );
+    }
+
+    final promo = selectedPromo;
+    final target = selectedTarget ?? promo.quantityThresholds.first;
     final currentTier = promo.getUnlockedTier(_initialQuantity);
     final unitPrice = currentTier?.unitPrice ?? promo.lowestPrice;
     final subtotal = _initialQuantity * unitPrice;

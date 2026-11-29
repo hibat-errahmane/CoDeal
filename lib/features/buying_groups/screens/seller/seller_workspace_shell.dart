@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../../../models/user_model.dart';
+import '../../../../screens/seller/seller_dashboard_screen.dart';
+import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 import 'seller_business_profile_screen.dart';
-import 'seller_dashboard_screen.dart';
 import 'seller_groups_screen.dart';
 import 'seller_promotions_screen.dart';
 
@@ -31,7 +34,7 @@ class _SellerWorkspaceShellState extends State<SellerWorkspaceShell> {
   @override
   Widget build(BuildContext context) {
     final body = switch (_currentTab) {
-      0 => SellerDashboardScreen(onSwitchTab: _onSelectTab),
+      0 => _buildDashboardTab(context),
       1 => const SellerPromotionsScreen(),
       2 => const SellerGroupsScreen(),
       3 => const SellerMessagesScreen(),
@@ -45,5 +48,28 @@ class _SellerWorkspaceShellState extends State<SellerWorkspaceShell> {
         onTap: _onSelectTab,
       ),
     );
+  }
+
+  /// Builds the dashboard tab using the main-branch SellerDashboardScreen.
+  /// The user model is derived from the SellerPromotionRepository business profile.
+  Widget _buildDashboardTab(BuildContext context) {
+    final promoRepo = context.watch<SellerPromotionRepository>();
+    final profile = promoRepo.businessProfile;
+    final user = UserModel(
+      uid: profile.sellerId,
+      fullName: profile.ownerName,
+      email: profile.email,
+      phoneNumber: profile.phone,
+      role: 'seller',
+      storeName: profile.storeName,
+      storeDescription: profile.description,
+      storeCategory: profile.category,
+      storeAddress: profile.address,
+      wilaya: profile.wilaya,
+      commune: profile.city,
+      storeWebsite: profile.website,
+      termsAccepted: true,
+    );
+    return SellerDashboardScreen(user: user);
   }
 }

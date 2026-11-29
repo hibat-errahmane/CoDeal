@@ -2,17 +2,31 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:codeal/features/buying_groups/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_seller_promotion_repository.dart';
+
+import 'support/dummy_buying_group_repository.dart';
+import 'support/dummy_seller_promotion_repository.dart';
+
 import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/screens/groups/buying_groups_screen.dart';
+import 'package:codeal/features/buying_groups/screens/groups/create_buying_group_screen.dart';
 import 'package:codeal/features/buying_groups/screens/groups/group_chat_screen.dart';
 import 'package:codeal/features/buying_groups/screens/groups/group_status_screens.dart';
 import 'package:codeal/features/buying_groups/screens/groups/invite_group_screen.dart';
 import 'package:codeal/features/buying_groups/screens/groups/join_group_screen.dart';
 import 'package:codeal/features/buying_groups/screens/groups/publish_buyer_request_screen.dart';
 import 'package:codeal/features/buying_groups/widgets/buying_group_dialogs.dart';
+
+class _LoadingEmptyBuyingGroupRepository extends DummyBuyingGroupRepository {
+  _LoadingEmptyBuyingGroupRepository({required super.promotions});
+
+  @override
+  List<BuyingGroup> get groups => const [];
+
+  @override
+  bool get isLoading => true;
+}
 
 void main() {
   late DummySellerPromotionRepository promotions;
@@ -28,13 +42,15 @@ void main() {
     promotions.dispose();
   });
 
-  Widget buildApp(Widget home) {
+  Widget buildApp(Widget home, {BuyingGroupRepository? groupRepository}) {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<SellerPromotionRepository>.value(
           value: promotions,
         ),
-        ChangeNotifierProvider<BuyingGroupRepository>.value(value: groups),
+        ChangeNotifierProvider<BuyingGroupRepository>.value(
+          value: groupRepository ?? groups,
+        ),
       ],
       child: MaterialApp(home: home),
     );
@@ -50,11 +66,15 @@ void main() {
       expect(find.text('Publish a buyer request'), findsOneWidget);
       expect(
         find.text(
-          '10 groups joined by Demo Buyer · 16 community deals forming',
+          '10 groups joined by Demo Buyer · '
+          '${groups.groups.where((group) => group.statusAt(groups.currentTime) == BuyingGroupStatus.open).length} '
+          'community deals forming',
         ),
         findsOneWidget,
       );
       expect(find.text('Algiers Headphone Crew'), findsOneWidget);
+      expect(find.text('Group price: 15000 DZD/u'), findsAtLeastNWidgets(1));
+      expect(find.text('Original price: 22500 DZD/u'), findsAtLeastNWidgets(1));
       expect(find.text('Oran Reusable Bag Group'), findsNothing);
 
       // Filter chips
@@ -81,15 +101,60 @@ void main() {
     },
   );
 
-  testWidgets('buyer groups screen can embed in the main buyer navigation', (
+  testWidgets('My Groups screen renders without duplicate navigation tabs', (
     tester,
   ) async {
-    await tester.pumpWidget(buildApp(const BuyingGroupsScreen(embedded: true)));
+    await tester.pumpWidget(buildApp(const BuyingGroupsScreen()));
 
     expect(find.text('Algiers Headphone Crew'), findsOneWidget);
     expect(find.text('Home'), findsNothing);
     expect(find.text('Explore'), findsNothing);
     expect(find.text('Profile'), findsNothing);
+  });
+
+  testWidgets('initial filter updates when the screen configuration changes', (
+    tester,
+  ) async {
+    await tester.pumpWidget(buildApp(const BuyingGroupsScreen()));
+    expect(find.text('Algiers Headphone Crew'), findsOneWidget);
+
+    await tester.pumpWidget(
+      buildApp(const BuyingGroupsScreen(initialFilter: 'Completed')),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Setif Trail Bottle Buyers'), findsOneWidget);
+    expect(find.text('Algiers Headphone Crew'), findsNothing);
+  });
+
+  testWidgets('loading state does not report an empty groups list', (
+    tester,
+  ) async {
+    final loadingGroups = _LoadingEmptyBuyingGroupRepository(
+      promotions: promotions,
+    );
+    addTearDown(loadingGroups.dispose);
+
+    await tester.pumpWidget(
+      buildApp(const BuyingGroupsScreen(), groupRepository: loadingGroups),
+    );
+
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.text('No Active groups right now'), findsNothing);
+  });
+
+  testWidgets('create group screen preselects the promotion from Explore', (
+    tester,
+  ) async {
+    final selectedPromotion = promotions.activePromotions.last;
+
+    await tester.pumpWidget(
+      buildApp(
+        CreateBuyingGroupScreen(initialPromotionId: selectedPromotion.id),
+      ),
+    );
+
+    expect(find.text(selectedPromotion.productName), findsOneWidget);
   });
 
   test('lifecycle status selects the screen for the current phase', () {

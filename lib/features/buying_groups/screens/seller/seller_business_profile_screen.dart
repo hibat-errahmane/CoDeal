@@ -5,7 +5,6 @@ import '../../models/seller_promotion.dart';
 import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
-import 'role_switch_action.dart';
 import 'seller_workspace_shell.dart';
 
 class SellerBusinessProfileScreen extends StatelessWidget {
@@ -64,7 +63,6 @@ class SellerBusinessProfileScreen extends StatelessWidget {
           ],
         ),
         actions: [
-          const AppRoleSwitchButton(isSellerWorkspace: true),
           IconButton(
             icon: const Icon(Icons.edit_outlined, color: BuyingGroupColors.ink),
             onPressed: () => Navigator.of(context).push(

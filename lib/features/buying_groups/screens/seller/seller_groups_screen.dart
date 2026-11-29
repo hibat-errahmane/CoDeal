@@ -8,7 +8,6 @@ import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 import '../groups/buying_group_detail_screen.dart';
 import '../groups/group_chat_screen.dart';
-import 'role_switch_action.dart';
 import 'seller_orders_screens.dart';
 
 class SellerGroupsScreen extends StatefulWidget {
@@ -114,7 +113,6 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
                 ],
               ),
               actions: [
-                const AppRoleSwitchButton(isSellerWorkspace: true),
                 IconButton(
                   icon: const Icon(
                     Icons.notifications_none,
@@ -127,6 +125,20 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
         children: [
+          if (groupRepo.isLoading || promoRepo.isLoading)
+            const LinearProgressIndicator(),
+          if (groupRepo.loadError != null || promoRepo.loadError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(
+                'Could not load live group data. '
+                '${groupRepo.loadError ?? promoRepo.loadError}',
+                style: const TextStyle(
+                  color: BuyingGroupColors.red,
+                  fontSize: 12,
+                ),
+              ),
+            ),
           const Text(
             'Community in motion.',
             style: TextStyle(
@@ -537,7 +549,6 @@ class SellerMessagesScreen extends StatelessWidget {
             ),
           ],
         ),
-        actions: const [AppRoleSwitchButton(isSellerWorkspace: true)],
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),

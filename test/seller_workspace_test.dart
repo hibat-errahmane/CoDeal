@@ -5,13 +5,14 @@ import 'package:provider/provider.dart';
 import 'package:codeal/features/buying_groups/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_seller_promotion_repository.dart';
+
+import 'support/dummy_buying_group_repository.dart';
+import 'support/dummy_seller_promotion_repository.dart';
+
 import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/screens/groups/buying_groups_screen.dart';
 import 'package:codeal/features/buying_groups/screens/seller/seller_business_profile_screen.dart';
 import 'package:codeal/features/buying_groups/screens/seller/seller_create_promotion_screen.dart';
-import 'package:codeal/features/buying_groups/screens/seller/seller_dashboard_screen.dart';
 import 'package:codeal/features/buying_groups/screens/seller/seller_groups_screen.dart';
 import 'package:codeal/features/buying_groups/screens/seller/seller_manage_promotion_screen.dart';
 import 'package:codeal/features/buying_groups/screens/seller/seller_orders_screens.dart';
@@ -127,50 +128,31 @@ void main() {
     },
   );
 
+  testWidgets('buying groups screen has no role switch control', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(buildApp(const BuyingGroupsScreen()));
+
+    expect(find.text('Buying groups'), findsOneWidget);
+    expect(find.text('Seller'), findsNothing);
+    expect(find.text('Buyer'), findsNothing);
+  });
+
   testWidgets(
-    'AppBar role switcher toggles between Buyer and Seller workspaces',
+    'seller workspace navigates between promotions, groups and business',
     (tester) async {
       tester.view.physicalSize = const Size(800, 1600);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(buildApp(const BuyingGroupsScreen()));
+      await tester.pumpWidget(
+        buildApp(const SellerWorkspaceShell(initialTab: 1)),
+      );
 
-      expect(find.text('Buying groups'), findsOneWidget);
-      expect(find.text('Seller'), findsOneWidget);
-
-      await tester.tap(find.text('Seller'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(SellerWorkspaceShell), findsOneWidget);
-      expect(find.text('SELLER WORKSPACE'), findsOneWidget);
-      expect(find.text('Verdant Market'), findsOneWidget);
-      expect(find.text('Small groups.\nBig possibilities.'), findsOneWidget);
-      expect(groups.currentActor.id, 'seller_verdant_market');
-
-      expect(find.text('Buyer'), findsOneWidget);
-      await tester.tap(find.text('Buyer'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(BuyingGroupsScreen), findsOneWidget);
-      expect(groups.currentActor.id, 'demo_buyer');
-    },
-  );
-
-  testWidgets(
-    'Seller Dashboard navigates to My Promotions, Groups, Business and Orders',
-    (tester) async {
-      tester.view.physicalSize = const Size(800, 1600);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
-
-      await tester.pumpWidget(buildApp(const SellerWorkspaceShell()));
-
-      expect(find.byType(SellerDashboardScreen), findsOneWidget);
-      expect(find.text('3'), findsAtLeastNWidgets(1));
-
-      await tester.tap(find.text('Promotions'));
-      await tester.pumpAndSettle();
       expect(find.byType(SellerPromotionsScreen), findsOneWidget);
       expect(find.text('Your storefront, live.'), findsOneWidget);
       expect(find.text('Barista Mini Espresso Machine'), findsOneWidget);

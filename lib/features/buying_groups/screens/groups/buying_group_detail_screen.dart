@@ -12,7 +12,6 @@ import 'group_chat_screen.dart';
 import 'group_status_screens.dart';
 import 'invite_group_screen.dart';
 import 'join_group_screen.dart';
-import '../seller/role_switch_action.dart';
 
 class BuyingGroupDetailScreen extends StatefulWidget {
   const BuyingGroupDetailScreen({
@@ -229,7 +228,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           ],
         ),
         actions: [
-          AppRoleSwitchButton(isSellerWorkspace: widget.isSellerView),
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_horiz, color: BuyingGroupColors.ink),
             onSelected: (val) {

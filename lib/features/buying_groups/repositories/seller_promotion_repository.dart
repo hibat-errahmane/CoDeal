@@ -3,6 +3,10 @@ import 'package:flutter/foundation.dart';
 import '../models/seller_promotion.dart';
 
 abstract class SellerPromotionRepository extends ChangeNotifier {
+  bool get isLoading;
+
+  String? get loadError;
+
   List<SellerPromotion> get activePromotions;
 
   List<SellerPromotion> get allPromotions;

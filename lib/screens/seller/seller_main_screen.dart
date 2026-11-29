@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
+import '../../features/buying_groups/screens/seller/seller_business_profile_screen.dart';
+import '../../features/buying_groups/screens/seller/seller_groups_screen.dart';
 import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
 import 'create_promotion_screen.dart';
@@ -17,6 +20,12 @@ class SellerMainScreen extends StatefulWidget {
 
 class _SellerMainScreenState extends State<SellerMainScreen> {
   int _selectedIndex = 0;
+
+  void _onSwitchTab(int index) {
+    if (mounted) {
+      setState(() => _selectedIndex = index.clamp(0, 4));
+    }
+  }
 
   void _showComingSoon(String title) {
     ScaffoldMessenger.of(context).showSnackBar(
@@ -48,58 +57,26 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
         );
 
       case 2:
-        return _buildPlaceholder(
-          Icons.groups_outlined,
-          'My Groups',
-          'Monitor your group orders and participants.',
+        return BuyingGroupsRepositoryNavigator(
+          user: widget.user,
+          child: const SellerGroupsScreen(embedded: true),
         );
 
       case 3:
-        return _buildPlaceholder(
-          Icons.chat_bubble_outline,
-          'Messages',
-          'Communicate with your customers.',
+        return BuyingGroupsRepositoryNavigator(
+          user: widget.user,
+          child: const SellerMessagesScreen(),
         );
 
       case 4:
-        return _buildPlaceholder(
-          Icons.store_outlined,
-          'Business Profile',
-          'Manage your store information.',
+        return BuyingGroupsRepositoryNavigator(
+          user: widget.user,
+          child: SellerBusinessProfileScreen(onSwitchTab: _onSwitchTab),
         );
 
       default:
         return SellerDashboardScreen(user: widget.user);
     }
-  }
-
-  Widget _buildPlaceholder(IconData icon, String title, String description) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(28),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, size: 65, color: AppColors.primary),
-            const SizedBox(height: 20),
-            Text(
-              title,
-              style: const TextStyle(
-                fontSize: 23,
-                fontWeight: FontWeight.bold,
-                color: AppColors.textDark,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              description,
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: AppColors.textGrey),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 
   @override

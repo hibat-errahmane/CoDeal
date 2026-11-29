@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 enum BuyingGroupStatus { open, targetReached, expired, cancelled }
 
 enum GroupCancellationSource { creator, seller }
@@ -118,6 +120,120 @@ class BuyingGroup {
   final GroupLifecyclePhase? lifecyclePhase;
   final List<GroupChatMessage> messages;
 
+  factory BuyingGroup.fromMap(String id, Map<String, dynamic> map) {
+    final creatorId = _stringValue(map['creatorId']);
+    final rawMembers = map['members'];
+    final participants = <GroupParticipant>[];
+
+    if (rawMembers is Map) {
+      for (final entry in rawMembers.entries) {
+        if (entry.value is! Map) continue;
+        final member = Map<String, dynamic>.from(entry.value as Map);
+        final quantity = _intValue(member['qty']);
+        participants.add(
+          GroupParticipant(
+            userId: entry.key.toString(),
+            userName: _stringValue(
+              member['userName'],
+              fallback: 'Group member',
+            ),
+            quantity: quantity,
+            joinedAt: _dateValue(member['joinedAt']) ?? DateTime.now(),
+            status: quantity > 0
+                ? ParticipantStatus.active
+                : ParticipantStatus.left,
+            avatar: _nullableString(member['avatar']),
+            isCreator: entry.key == creatorId,
+          ),
+        );
+      }
+    }
+
+    final cancellationSource = switch (map['cancelledBy']) {
+      'creator' => GroupCancellationSource.creator,
+      'seller' => GroupCancellationSource.seller,
+      _ => null,
+    };
+    final cancelledBy =
+        cancellationSource ??
+        (map['status'] == 'cancelled' ? GroupCancellationSource.creator : null);
+
+    return BuyingGroup(
+      id: id,
+      promotionId: _stringValue(map['promotionId']),
+      name: _stringValue(map['name'], fallback: 'Buying group'),
+      creatorId: creatorId,
+      creatorName: _stringValue(map['creatorName'], fallback: 'Group creator'),
+      targetQuantity: _intValue(map['targetUnits'] ?? map['targetQuantity']),
+      targetParticipants: _intValue(map['participantGoal'], fallback: 6),
+      deadline: _dateValue(map['deadline']),
+      participants: participants,
+      cancelledBy: cancelledBy,
+      location: _stringValue(map['location'], fallback: 'Alger Centre, Alger'),
+      deliveryAvailable: map['deliveryAvailable'] is bool
+          ? map['deliveryAvailable'] as bool
+          : true,
+      isBuyerRequest: map['isBuyerRequest'] == true,
+      unitPrice: _intValue(map['unitPrice'], fallback: 15000),
+      originalPrice: _intValue(
+        map['basePrice'] ?? map['originalPrice'],
+        fallback: 22500,
+      ),
+      lifecyclePhase: _enumValue(
+        GroupLifecyclePhase.values,
+        map['lifecyclePhase'],
+      ),
+      messages: _parseMessages(map['messages']),
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    final members = <String, Map<String, dynamic>>{};
+    for (final participant in participants) {
+      if (participant.status != ParticipantStatus.active ||
+          participant.quantity == 0) {
+        continue;
+      }
+      members[participant.userId] = {
+        'userName': participant.userName,
+        'qty': participant.quantity,
+        'joinedAt': Timestamp.fromDate(participant.joinedAt),
+        if (participant.avatar != null) 'avatar': participant.avatar,
+      };
+    }
+
+    return {
+      'promotionId': promotionId,
+      'name': name,
+      'creatorId': creatorId,
+      'creatorName': creatorName,
+      'targetUnits': targetQuantity,
+      'participantGoal': targetParticipants,
+      'memberIds': members.keys.toList(growable: false),
+      'members': members,
+      'totalUnits': committedQuantity,
+      'status': isCancelled
+          ? 'cancelled'
+          : deadline != null && !DateTime.now().isBefore(deadline!)
+          ? 'expired'
+          : committedQuantity >= targetQuantity
+          ? 'targetReached'
+          : 'forming',
+      'cancelledBy': switch (cancelledBy) {
+        GroupCancellationSource.creator => 'creator',
+        GroupCancellationSource.seller => 'seller',
+        null => null,
+      },
+      'deadline': deadline == null ? null : Timestamp.fromDate(deadline!),
+      'location': location,
+      'deliveryAvailable': deliveryAvailable,
+      'isBuyerRequest': isBuyerRequest,
+      'unitPrice': unitPrice,
+      'basePrice': originalPrice,
+      'lifecyclePhase': lifecyclePhase?.name,
+    };
+  }
+
   bool get isCancelled => cancelledBy != null;
 
   int get committedQuantity => participants
@@ -220,4 +336,52 @@ class BuyingGroup {
     lifecyclePhase: lifecyclePhase ?? this.lifecyclePhase,
     messages: messages ?? this.messages,
   );
+
+  static List<GroupChatMessage> _parseMessages(dynamic value) {
+    if (value is! List) return const [];
+    return value
+        .whereType<Map>()
+        .map((raw) {
+          final map = Map<String, dynamic>.from(raw);
+          return GroupChatMessage(
+            id: _stringValue(map['id']),
+            senderId: _stringValue(map['senderId']),
+            senderName: _stringValue(map['senderName'], fallback: 'Member'),
+            text: _stringValue(map['text']),
+            timestamp: _dateValue(map['timestamp']) ?? DateTime.now(),
+            isSystem: map['isSystem'] == true,
+          );
+        })
+        .toList(growable: false);
+  }
+}
+
+String _stringValue(dynamic value, {String fallback = ''}) {
+  if (value == null) return fallback;
+  final text = value.toString().trim();
+  return text.isEmpty ? fallback : text;
+}
+
+String? _nullableString(dynamic value) {
+  final text = value?.toString().trim();
+  return text == null || text.isEmpty ? null : text;
+}
+
+int _intValue(dynamic value, {int fallback = 0}) {
+  if (value is num && value.isFinite) return value.toInt();
+  return int.tryParse(value?.toString() ?? '') ?? fallback;
+}
+
+DateTime? _dateValue(dynamic value) {
+  if (value is Timestamp) return value.toDate();
+  if (value is DateTime) return value;
+  if (value is String) return DateTime.tryParse(value);
+  return null;
+}
+
+T? _enumValue<T extends Enum>(List<T> values, dynamic value) {
+  for (final candidate in values) {
+    if (candidate.name == value) return candidate;
+  }
+  return null;
 }

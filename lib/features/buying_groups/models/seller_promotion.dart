@@ -1,3 +1,5 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 enum PromotionStatus { active, draft, ended }
 
 enum BusinessVerificationState {
@@ -134,8 +136,7 @@ class SellerPromotion {
     this.deliveryAvailable = true,
     this.isVerifiedSeller = true,
     this.category = 'Electronics',
-    this.description =
-        'Tune into rich, detailed sound with adaptive noise cancellation and all-day comfort.',
+    this.description = 'Tune into rich, detailed sound with adaptive noise cancellation and all-day comfort.',
     this.tiers = const [
       PriceTier(minQuantity: 1, unitPrice: 22500, savings: 0),
       PriceTier(minQuantity: 5, unitPrice: 19500, savings: 3000),
@@ -167,6 +168,113 @@ class SellerPromotion {
   final String category;
   final String description;
   final List<PriceTier> tiers;
+
+  factory SellerPromotion.fromFirestore(String id, Map<String, dynamic> map) {
+    final basePrice = _readPositiveInt(map['basePrice'], 'basePrice');
+    final stock = _readPositiveInt(map['stock'], 'stock');
+    final reserved = _readInt(map['reservedUnits'] ?? 0, 'reservedUnits');
+    final sellerId = map['sellerId']?.toString().trim() ?? '';
+    if (sellerId.isEmpty || reserved < 0 || reserved > stock) {
+      throw FormatException(
+        'Invalid ownership or stock data for promotion $id.',
+      );
+    }
+
+    final rawTiers = map['tiers'];
+    final tiers = <PriceTier>[];
+    final tierEntries = rawTiers is List
+        ? rawTiers
+        : rawTiers is Map
+        ? rawTiers.entries
+              .map(
+                (entry) => {'minQuantity': entry.key, 'unitPrice': entry.value},
+              )
+              .toList()
+        : const [];
+    for (final rawTier in tierEntries) {
+      if (rawTier is! Map) {
+        throw FormatException('Invalid price tier data for promotion $id.');
+      }
+      final tier = Map<String, dynamic>.from(rawTier);
+      final quantity = _readPositiveInt(
+        tier['minQuantity'] ?? tier['minQty'] ?? tier['quantity'],
+        'tier quantity',
+      );
+      final price = _readPositiveInt(
+        tier['unitPrice'] ?? tier['pricePerUnit'] ?? tier['price'],
+        'tier price',
+      );
+      tiers.add(
+        PriceTier(
+          minQuantity: quantity,
+          unitPrice: price,
+          savings: (basePrice - price).clamp(0, basePrice).toInt(),
+        ),
+      );
+    }
+    tiers.sort((a, b) => a.minQuantity.compareTo(b.minQuantity));
+
+    final thresholds = tiers
+        .where((tier) => tier.minQuantity > 1)
+        .map((tier) => tier.minQuantity)
+        .toList(growable: false);
+    final active = map['isActive'] is bool ? map['isActive'] as bool : true;
+    final deadline = _readDate(map['deadline']);
+    final status = !active
+        ? PromotionStatus.draft
+        : deadline != null && !deadline.isAfter(DateTime.now())
+        ? PromotionStatus.ended
+        : PromotionStatus.active;
+    final lowestPrice = tiers.fold<int>(
+      basePrice,
+      (lowest, tier) => tier.unitPrice < lowest ? tier.unitPrice : lowest,
+    );
+
+    return SellerPromotion(
+      id: id,
+      sellerId: sellerId,
+      productName:
+          map['title']?.toString() ??
+          map['name']?.toString() ??
+          map['productName']?.toString() ??
+          'Untitled promotion',
+      sellerName:
+          map['seller']?.toString() ??
+          map['sellerName']?.toString() ??
+          'Seller',
+      availableStock: (stock - reserved).clamp(0, stock).toInt(),
+      totalStock: stock,
+      quantityThresholds: thresholds,
+      isActive: active,
+      status: status,
+      condition: map['condition']?.toString() ?? 'New',
+      minGroupTarget: _readInt(
+        map['minGroupTarget'] ?? (thresholds.isEmpty ? 2 : thresholds.first),
+        'minGroupTarget',
+      ),
+      maxGroupTarget: _readInt(
+        map['maxGroupTarget'] ?? (thresholds.isEmpty ? 12 : thresholds.last),
+        'maxGroupTarget',
+      ),
+      allowBuyerCreatedGroups: map['allowBuyerCreatedGroups'] is bool
+          ? map['allowBuyerCreatedGroups'] as bool
+          : true,
+      deadline: deadline,
+      image:
+          map['image']?.toString() ??
+          map['imageUrl']?.toString() ??
+          'assets/images/headphones.png',
+      basePrice: basePrice,
+      lowestPrice: lowestPrice,
+      location:
+          map['city']?.toString() ?? map['commune']?.toString() ?? 'Alger',
+      deliveryAvailable: _readDelivery(map['delivery']),
+      isVerifiedSeller: map['isVerifiedSeller'] != false,
+      category: map['category']?.toString() ?? 'Other',
+      description: map['description']?.toString() ?? '',
+      tiers: tiers,
+    );
+  }
 
   bool get isLive => isActive && status == PromotionStatus.active;
 
@@ -238,4 +346,39 @@ class SellerPromotion {
     }
     return null;
   }
+}
+
+int _readPositiveInt(dynamic value, String field) {
+  final number = _readInt(value, field);
+  if (number <= 0) {
+    throw FormatException('Promotion $field must be positive.');
+  }
+  return number;
+}
+
+int _readInt(dynamic value, String field) {
+  if (value is num && value.isFinite && value == value.toInt()) {
+    return value.toInt();
+  }
+  if (value is String) {
+    final parsed = int.tryParse(value);
+    if (parsed != null) return parsed;
+  }
+  throw FormatException('Promotion $field must be an integer.');
+}
+
+DateTime? _readDate(dynamic value) {
+  if (value is Timestamp) return value.toDate();
+  if (value is DateTime) return value;
+  if (value is String) return DateTime.tryParse(value);
+  return null;
+}
+
+bool _readDelivery(dynamic value) {
+  if (value is bool) return value;
+  final normalized = value?.toString().trim().toLowerCase();
+  return normalized == 'available' ||
+      normalized == 'yes' ||
+      normalized == 'true' ||
+      normalized == 'delivery available';
 }

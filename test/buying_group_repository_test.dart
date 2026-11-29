@@ -3,8 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:codeal/features/buying_groups/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_seller_promotion_repository.dart';
+
+import 'support/dummy_buying_group_repository.dart';
+import 'support/dummy_seller_promotion_repository.dart';
 
 void main() {
   late DateTime now;
@@ -24,6 +25,67 @@ void main() {
   tearDown(() {
     repository.dispose();
     promotions.dispose();
+  });
+
+  test('Firestore group maps preserve member and lifecycle data', () {
+    final joinedAt = now.subtract(const Duration(minutes: 5));
+    final group = BuyingGroup.fromMap('group-live-1', {
+      'promotionId': 'promotion-live-1',
+      'name': 'Live group',
+      'creatorId': 'buyer-1',
+      'creatorName': 'Buyer One',
+      'targetUnits': 8,
+      'participantGoal': 4,
+      'members': {
+        'buyer-1': {'userName': 'Buyer One', 'qty': 2, 'joinedAt': joinedAt},
+        'buyer-2': {'userName': 'Buyer Two', 'qty': 1, 'joinedAt': joinedAt},
+      },
+      'totalUnits': 3,
+      'status': 'forming',
+      'unitPrice': 15000,
+      'basePrice': 22500,
+      'lifecyclePhase': 'sellerConfirmed',
+    });
+
+    expect(group.id, 'group-live-1');
+    expect(group.activeParticipantCount, 2);
+    expect(group.committedQuantity, 3);
+    expect(group.creatorName, 'Buyer One');
+    expect(group.currentPhase(now), GroupLifecyclePhase.sellerConfirmed);
+
+    final serialized = group.toMap();
+    expect(serialized['promotionId'], 'promotion-live-1');
+    expect(serialized['memberIds'], ['buyer-1', 'buyer-2']);
+    expect(serialized['totalUnits'], 3);
+  });
+
+  test('Firestore promotion maps expose stock and group price tiers', () {
+    final promotion = SellerPromotion.fromFirestore('promo-live-1', {
+      'sellerId': 'seller-1',
+      'title': 'Live headphones',
+      'seller': 'Seller One',
+      'basePrice': 20000,
+      'tiers': [
+        {'minQuantity': 1, 'pricePerUnit': 20000},
+        {'minQuantity': 5, 'pricePerUnit': 15000},
+      ],
+      'stock': 12,
+      'reservedUnits': 3,
+      'isActive': true,
+      'delivery': 'Available',
+      'minGroupTarget': 4,
+      'maxGroupTarget': 10,
+      'allowBuyerCreatedGroups': false,
+    });
+
+    expect(promotion.id, 'promo-live-1');
+    expect(promotion.availableStock, 9);
+    expect(promotion.quantityThresholds, [5]);
+    expect(promotion.lowestPrice, 15000);
+    expect(promotion.deliveryAvailable, isTrue);
+    expect(promotion.minGroupTarget, 4);
+    expect(promotion.maxGroupTarget, 10);
+    expect(promotion.allowBuyerCreatedGroups, isFalse);
   });
 
   test('demo repositories provide varied groups and promotion options', () {

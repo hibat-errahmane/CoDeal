@@ -18,7 +18,9 @@ abstract class BuyingGroupRepository extends ChangeNotifier {
 
   List<BuyingGroup> get groups;
 
-  void switchActor(GroupActor actor);
+  bool get isLoading;
+
+  String? get loadError;
 
   BuyingGroup? findById(String groupId);
 

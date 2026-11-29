@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_buying_group_repository.dart';
-import 'package:codeal/features/buying_groups/repositories/dummy_seller_promotion_repository.dart';
+
+import 'support/dummy_buying_group_repository.dart';
+import 'support/dummy_seller_promotion_repository.dart';
+
 import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/screens/groups/buying_groups_screen.dart';
 

@@ -1,6 +1,6 @@
-import '../models/seller_promotion.dart';
-import 'buying_group_repository.dart';
-import 'seller_promotion_repository.dart';
+import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
+import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
+import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
 
 class DummySellerPromotionRepository extends SellerPromotionRepository {
   DummySellerPromotionRepository()
@@ -21,8 +21,7 @@ class DummySellerPromotionRepository extends SellerPromotionRepository {
           location: 'Alger Centre, Alger',
           deliveryAvailable: true,
           category: 'Electronics',
-          description:
-              'Tune into rich, detailed sound with adaptive noise cancellation, all-day comfort and up to 50 hours of wireless listening.',
+          description: 'Tune into rich, detailed sound with adaptive noise cancellation, all-day comfort and up to 50 hours of wireless listening.',
           tiers: [
             PriceTier(minQuantity: 1, unitPrice: 22500, savings: 0),
             PriceTier(minQuantity: 5, unitPrice: 19500, savings: 3000),
@@ -46,8 +45,7 @@ class DummySellerPromotionRepository extends SellerPromotionRepository {
           location: 'Alger Centre, Alger',
           deliveryAvailable: true,
           category: 'Home',
-          description:
-              'Compact 15-bar espresso machine with microfoam milk frother for café-grade morning brews at home.',
+          description: 'Compact 15-bar espresso machine with microfoam milk frother for café-grade morning brews at home.',
           tiers: [
             PriceTier(minQuantity: 1, unitPrice: 29850, savings: 0),
             PriceTier(minQuantity: 10, unitPrice: 22350, savings: 7500),
@@ -69,8 +67,7 @@ class DummySellerPromotionRepository extends SellerPromotionRepository {
           location: 'Alger Centre, Alger',
           deliveryAvailable: true,
           category: 'Home',
-          description:
-              'Warm glare-free LED desk lamp with touch dimming and adjustable aluminum arm for study or studio setups.',
+          description: 'Warm glare-free LED desk lamp with touch dimming and adjustable aluminum arm for study or studio setups.',
           tiers: [
             PriceTier(minQuantity: 1, unitPrice: 8850, savings: 0),
             PriceTier(minQuantity: 8, unitPrice: 5850, savings: 3000),
@@ -184,8 +181,7 @@ class DummySellerPromotionRepository extends SellerPromotionRepository {
     ownerName: 'Youssef Amrani',
     storeName: 'Verdant Market',
     category: 'Electronics & home essentials',
-    description:
-        'Everyday upgrades, thoughtfully chosen. Verdant Market brings reliable electronics and home essentials to your community at prices that get better together.',
+    description: 'Everyday upgrades, thoughtfully chosen. Verdant Market brings reliable electronics and home essentials to your community at prices that get better together.',
     email: 'hello@verdant.example',
     phone: '+213 555 014 848',
     address: 'Alger Centre, Alger',
@@ -197,6 +193,12 @@ class DummySellerPromotionRepository extends SellerPromotionRepository {
 
   @override
   SellerBusinessProfile get businessProfile => _businessProfile;
+
+  @override
+  bool get isLoading => false;
+
+  @override
+  String? get loadError => null;
 
   @override
   List<SellerPromotion> get activePromotions =>

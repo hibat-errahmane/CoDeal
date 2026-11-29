@@ -2,12 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/buying_group.dart';
-import '../../models/seller_promotion.dart';
 import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 import '../groups/group_chat_screen.dart';
-import 'role_switch_action.dart';
 import 'seller_manage_promotion_screen.dart';
 import 'seller_workspace_shell.dart';
 
@@ -98,7 +96,6 @@ class _SellerOrderManagementScreenState
             ),
           ],
         ),
-        actions: const [AppRoleSwitchButton(isSellerWorkspace: true)],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
@@ -479,7 +476,6 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
             ),
           ],
         ),
-        actions: const [AppRoleSwitchButton(isSellerWorkspace: true)],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
@@ -764,7 +760,6 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
             ),
           ],
         ),
-        actions: const [AppRoleSwitchButton(isSellerWorkspace: true)],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),

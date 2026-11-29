@@ -11,34 +11,52 @@ import '../../widgets/buying_group_components.dart';
 import 'buying_group_detail_screen.dart';
 import 'create_buying_group_screen.dart';
 import 'publish_buyer_request_screen.dart';
-import '../seller/role_switch_action.dart';
 
 class BuyingGroupsScreen extends StatefulWidget {
   const BuyingGroupsScreen({
     super.key,
     this.initialFilter = 'Active',
-    this.embedded = false,
+    this.showBackButton = false,
   });
 
   final String initialFilter;
-  final bool embedded;
+  final bool showBackButton;
 
   @override
   State<BuyingGroupsScreen> createState() => _BuyingGroupsScreenState();
 }
 
 class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
+  static const _filters = [
+    'Active',
+    'Completed',
+    'Nearly',
+    'Expired',
+    'Cancelled',
+  ];
+
   Timer? _statusRefreshTimer;
   late String _activeFilter;
 
   @override
   void initState() {
     super.initState();
-    _activeFilter = widget.initialFilter;
+    _activeFilter = _normalizeFilter(widget.initialFilter);
     _statusRefreshTimer = Timer.periodic(const Duration(seconds: 30), (_) {
       if (mounted) setState(() {});
     });
   }
+
+  @override
+  void didUpdateWidget(covariant BuyingGroupsScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.initialFilter != widget.initialFilter) {
+      _activeFilter = _normalizeFilter(widget.initialFilter);
+    }
+  }
+
+  String _normalizeFilter(String filter) =>
+      _filters.contains(filter) ? filter : _filters.first;
 
   @override
   void dispose() {
@@ -56,6 +74,11 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
     final myGroups = allGroups
         .where((group) => group.participantFor(currentUserId) != null)
         .toList(growable: false);
+    final communityDealsForming = allGroups
+        .where((group) => group.statusAt(now) == BuyingGroupStatus.open)
+        .length;
+    final isLoading = repository.isLoading || promotions.isLoading;
+    final loadError = repository.loadError ?? promotions.loadError;
 
     final filteredGroups = myGroups.where((group) {
       final status = group.statusAt(now);
@@ -76,12 +99,24 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
     }).toList();
 
     final myGroupsCount = myGroups.length;
+    final showEmptyState =
+        !isLoading && loadError == null && filteredGroups.isEmpty;
 
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
+        leading: widget.showBackButton
+            ? IconButton(
+                icon: const Icon(
+                  Icons.arrow_back,
+                  color: BuyingGroupColors.ink,
+                ),
+                onPressed: () =>
+                    Navigator.of(context, rootNavigator: true).maybePop(),
+              )
+            : null,
         title: const Text(
           'Buying groups',
           style: TextStyle(
@@ -91,8 +126,6 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           ),
         ),
         actions: [
-          if (!widget.embedded)
-            const AppRoleSwitchButton(isSellerWorkspace: false),
           IconButton(
             icon: const Icon(
               Icons.notifications_none,
@@ -106,24 +139,6 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: widget.embedded
-          ? null
-          : CoDealBottomNav(
-              currentIndex: 2,
-              onTap: (index) {
-                if (index == 2) return;
-                final tabName = switch (index) {
-                  0 => 'Home',
-                  1 => 'Explore',
-                  _ => 'Profile',
-                };
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text('$tabName page is not connected yet.'),
-                  ),
-                );
-              },
-            ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.of(context).push<void>(
           MaterialPageRoute<void>(
@@ -141,6 +156,18 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
+          if (isLoading) const LinearProgressIndicator(),
+          if (loadError != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(
+                'Could not load live group data. $loadError',
+                style: const TextStyle(
+                  color: BuyingGroupColors.red,
+                  fontSize: 12,
+                ),
+              ),
+            ),
           // Header section
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,7 +183,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                '$myGroupsCount groups joined by ${repository.currentActor.name} · ${allGroups.length} community deals forming',
+                '$myGroupsCount groups joined by ${repository.currentActor.name} · $communityDealsForming community deals forming',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -197,45 +224,36 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children:
-                  ['Active', 'Completed', 'Nearly', 'Expired', 'Cancelled'].map(
-                    (filter) {
-                      final isSelected = _activeFilter == filter;
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(
-                            filter,
-                            style: const TextStyle(fontSize: 12),
-                          ),
-                          selected: isSelected,
-                          selectedColor: BuyingGroupColors.greenDark,
-                          backgroundColor: Colors.white,
-                          labelStyle: TextStyle(
-                            color: isSelected
-                                ? Colors.white
-                                : BuyingGroupColors.ink,
-                            fontWeight: isSelected
-                                ? FontWeight.w700
-                                : FontWeight.w500,
-                          ),
-                          side: BorderSide(
-                            color: isSelected
-                                ? BuyingGroupColors.greenDark
-                                : BuyingGroupColors.border,
-                          ),
-                          onSelected: (_) =>
-                              setState(() => _activeFilter = filter),
-                        ),
-                      );
-                    },
-                  ).toList(),
+              children: _filters.map((filter) {
+                final isSelected = _activeFilter == filter;
+                return Padding(
+                  padding: const EdgeInsets.only(right: 8),
+                  child: ChoiceChip(
+                    label: Text(filter, style: const TextStyle(fontSize: 12)),
+                    selected: isSelected,
+                    selectedColor: BuyingGroupColors.greenDark,
+                    backgroundColor: Colors.white,
+                    labelStyle: TextStyle(
+                      color: isSelected ? Colors.white : BuyingGroupColors.ink,
+                      fontWeight: isSelected
+                          ? FontWeight.w700
+                          : FontWeight.w500,
+                    ),
+                    side: BorderSide(
+                      color: isSelected
+                          ? BuyingGroupColors.greenDark
+                          : BuyingGroupColors.border,
+                    ),
+                    onSelected: (_) => setState(() => _activeFilter = filter),
+                  ),
+                );
+              }).toList(),
             ),
           ),
           const SizedBox(height: 16),
 
           // Groups list or empty state
-          if (filteredGroups.isEmpty)
+          if (showEmptyState)
             SurfaceCard(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 28),
@@ -267,7 +285,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                 ),
               ),
             )
-          else
+          else if (filteredGroups.isNotEmpty)
             for (final group in filteredGroups) ...[
               _buildFigmaGroupCard(
                 context,
@@ -357,6 +375,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
     final isMember = group.participantFor(currentUserId) != null;
     final isCreator = group.creatorId == currentUserId;
     final unitPrice = group.unitPrice;
+    final originalPrice = group.originalPrice;
 
     return SurfaceCard(
       onTap: onTap,
@@ -404,7 +423,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                   width: 44,
                   height: 44,
                   fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(
+                  errorBuilder: (_, _, _) => Container(
                     width: 44,
                     height: 44,
                     color: BuyingGroupColors.greenTint,
@@ -480,14 +499,28 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
 
           // Pricing info
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                'Current: $unitPrice · Target: $unitPrice DZD/u',
-                style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w600,
-                  color: BuyingGroupColors.ink,
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Group price: $unitPrice DZD/u',
+                      style: const TextStyle(
+                        fontSize: 11,
+                        fontWeight: FontWeight.w600,
+                        color: BuyingGroupColors.ink,
+                      ),
+                    ),
+                    Text(
+                      'Original price: $originalPrice DZD/u',
+                      style: const TextStyle(
+                        fontSize: 10,
+                        color: BuyingGroupColors.muted,
+                      ),
+                    ),
+                  ],
                 ),
               ),
               Text(

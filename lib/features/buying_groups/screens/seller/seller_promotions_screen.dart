@@ -5,7 +5,6 @@ import '../../models/seller_promotion.dart';
 import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
-import 'role_switch_action.dart';
 import 'seller_create_promotion_screen.dart';
 import 'seller_manage_promotion_screen.dart';
 
@@ -142,7 +141,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
           ],
         ),
         actions: [
-          const AppRoleSwitchButton(isSellerWorkspace: true),
           IconButton(
             icon: const Icon(
               Icons.notifications_none,

@@ -1,7 +1,7 @@
-import '../models/buying_group.dart';
-import '../models/seller_promotion.dart';
-import 'buying_group_repository.dart';
-import 'seller_promotion_repository.dart';
+import 'package:codeal/features/buying_groups/models/buying_group.dart';
+import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
+import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
+import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
 
 class DummyBuyingGroupRepository extends BuyingGroupRepository {
   DummyBuyingGroupRepository({
@@ -505,7 +505,7 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
 
   final SellerPromotionRepository _promotions;
   final DateTime Function() _clock;
-  GroupActor _actor;
+  final GroupActor _actor;
   late final List<BuyingGroup> _groups;
   int _nextGroupId = 0;
 
@@ -513,13 +513,13 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
   GroupActor get currentActor => _actor;
 
   @override
-  void switchActor(GroupActor actor) {
-    _actor = actor;
-    notifyListeners();
-  }
+  DateTime get currentTime => _clock();
 
   @override
-  DateTime get currentTime => _clock();
+  bool get isLoading => false;
+
+  @override
+  String? get loadError => null;
 
   @override
   List<BuyingGroup> get groups => List.unmodifiable(_groups);

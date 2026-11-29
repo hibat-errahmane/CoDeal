@@ -1,0 +1,839 @@
+import 'dart:async';
+
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
+
+import '../models/buying_group.dart';
+import '../models/seller_promotion.dart';
+import 'buying_group_repository.dart';
+import 'seller_promotion_repository.dart';
+
+class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
+  FirestoreBuyingGroupRepository({
+    required GroupActor actor,
+    required SellerPromotionRepository promotions,
+    FirebaseFirestore? firestore,
+  }) : _actor = actor,
+       _promotions = promotions,
+       _db = firestore ?? FirebaseFirestore.instance {
+    _promotions.addListener(_handlePromotionsChanged);
+    _groupsSubscription = _groupsRef.snapshots().listen(
+      _handleGroupSnapshot,
+      onError: (Object error, StackTrace stackTrace) {
+        _loadError = error.toString();
+        _isLoading = false;
+        notifyListeners();
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: error,
+            stack: stackTrace,
+            library: 'buying groups',
+            context: ErrorDescription('while listening to Firestore groups'),
+          ),
+        );
+      },
+    );
+  }
+
+  final FirebaseFirestore _db;
+  final GroupActor _actor;
+  final SellerPromotionRepository _promotions;
+  final List<BuyingGroup> _groups = [];
+  final Map<String, StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>
+  _messageSubscriptions = {};
+  late final StreamSubscription<QuerySnapshot<Map<String, dynamic>>>
+  _groupsSubscription;
+  String? _loadError;
+  bool _isDisposed = false;
+  bool _isLoading = true;
+
+  CollectionReference<Map<String, dynamic>> get _groupsRef =>
+      _db.collection('groups');
+
+  @override
+  GroupActor get currentActor => _actor;
+
+  @override
+  DateTime get currentTime => DateTime.now();
+
+  @override
+  List<BuyingGroup> get groups => List.unmodifiable(_groups);
+
+  @override
+  String? get loadError => _loadError;
+
+  @override
+  bool get isLoading => _isLoading;
+
+  @override
+  BuyingGroup? findById(String groupId) {
+    for (final group in _groups) {
+      if (group.id == groupId) return group;
+    }
+    return null;
+  }
+
+  @override
+  int maxJoinQuantity(String groupId) {
+    final group = findById(groupId);
+    if (group == null ||
+        group.statusAt(currentTime) != BuyingGroupStatus.open) {
+      return 0;
+    }
+    final promotion = _promotions.findById(group.promotionId);
+    if (promotion == null) return 0;
+    final remainingTarget = group.targetQuantity - group.committedQuantity;
+    return remainingTarget < promotion.availableStock
+        ? remainingTarget
+        : promotion.availableStock;
+  }
+
+  @override
+  Future<BuyingGroup> createGroup({
+    required String promotionId,
+    required String name,
+    required int targetQuantity,
+    required int initialQuantity,
+    required DateTime? deadline,
+    int targetParticipants = 6,
+    String? location,
+    bool? deliveryAvailable,
+  }) async {
+    final cleanName = name.trim();
+    if (cleanName.isEmpty) {
+      throw const GroupActionException('Enter a name for this group.');
+    }
+    if (initialQuantity < 1 || initialQuantity > targetQuantity) {
+      throw const GroupActionException(
+        'Your starting quantity must be between 1 and the group target.',
+      );
+    }
+    if (targetParticipants < 2) {
+      throw const GroupActionException(
+        'A group must have a target of at least two participants.',
+      );
+    }
+    if (deadline != null && !deadline.isAfter(currentTime)) {
+      throw const GroupActionException('Choose a future deadline.');
+    }
+
+    final groupRef = _groupsRef.doc();
+    final promotionRef = _db.collection('promotions').doc(promotionId);
+
+    return _runAction(
+      () => _db.runTransaction((transaction) async {
+        final promotionSnapshot = await transaction.get(promotionRef);
+        if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+          throw const GroupActionException('This promotion is unavailable.');
+        }
+
+        final promotionData = promotionSnapshot.data()!;
+        final promotion = SellerPromotion.fromFirestore(
+          promotionId,
+          promotionData,
+        );
+        if (!promotion.isLive) {
+          throw const GroupActionException('This promotion is not active.');
+        }
+        if (!promotion.allowBuyerCreatedGroups &&
+            promotion.sellerId != _actor.id) {
+          throw const GroupActionException(
+            'The seller does not allow buyer-created groups for this promotion.',
+          );
+        }
+        if (!promotion.quantityThresholds.contains(targetQuantity)) {
+          throw const GroupActionException(
+            'Choose a quantity threshold offered by this promotion.',
+          );
+        }
+        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        final availableStock = _readInt(promotionData['stock']) - reservedUnits;
+        if (targetQuantity > availableStock ||
+            initialQuantity > availableStock) {
+          throw const GroupActionException(
+            'The promotion does not have enough uncommitted stock.',
+          );
+        }
+        final promotionDeadline = promotion.deadline;
+        final groupDeadline =
+            promotionDeadline != null &&
+                (deadline == null || promotionDeadline.isBefore(deadline))
+            ? promotionDeadline
+            : deadline;
+        final targetTier = promotion.getUnlockedTier(targetQuantity);
+        final tiers = promotionData['tiers'];
+        final groupData = <String, dynamic>{
+          'promotionId': promotionId,
+          'name': cleanName,
+          'creatorId': _actor.id,
+          'creatorName': _actor.name,
+          'targetUnits': targetQuantity,
+          'participantGoal': targetParticipants,
+          'members': {
+            _actor.id: {
+              'userName': _actor.name,
+              'qty': initialQuantity,
+              'joinedAt': Timestamp.fromDate(currentTime),
+            },
+          },
+          'memberIds': [_actor.id],
+          'totalUnits': initialQuantity,
+          'status': initialQuantity >= targetQuantity
+              ? 'targetReached'
+              : 'forming',
+          'deadline': groupDeadline == null
+              ? null
+              : Timestamp.fromDate(groupDeadline),
+          'location': location ?? promotion.location,
+          'deliveryAvailable': deliveryAvailable ?? promotion.deliveryAvailable,
+          'isBuyerRequest': false,
+          'unitPrice': targetTier?.unitPrice ?? promotion.lowestPrice,
+          'basePrice': promotion.basePrice,
+          'tiers': tiers,
+          'lifecyclePhase': null,
+          'cancelledBy': null,
+          'createdAt': FieldValue.serverTimestamp(),
+          'updatedAt': FieldValue.serverTimestamp(),
+        };
+
+        transaction.set(groupRef, groupData);
+        transaction.update(promotionRef, {
+          'reservedUnits': reservedUnits + initialQuantity,
+          'lastGroupId': groupRef.id,
+        });
+
+        return BuyingGroup.fromMap(groupRef.id, {
+          ...groupData,
+          'createdAt': Timestamp.fromDate(currentTime),
+          'updatedAt': Timestamp.fromDate(currentTime),
+        });
+      }),
+    );
+  }
+
+  @override
+  Future<BuyingGroup> joinGroup({
+    required String groupId,
+    required int quantity,
+  }) async {
+    if (quantity < 1) {
+      throw const GroupActionException('Choose at least one unit to join.');
+    }
+    final groupRef = _groupsRef.doc(groupId);
+
+    return _runAction(
+      () => _db.runTransaction((transaction) async {
+        final groupSnapshot = await transaction.get(groupRef);
+        if (!groupSnapshot.exists || groupSnapshot.data() == null) {
+          throw const GroupActionException('Buying group not found.');
+        }
+        final groupData = groupSnapshot.data()!;
+        final group = BuyingGroup.fromMap(groupId, groupData);
+        if (group.statusAt(currentTime) != BuyingGroupStatus.open) {
+          throw const GroupActionException(
+            'This group is closed, expired, or has already reached its target.',
+          );
+        }
+
+        final promotionRef = _db
+            .collection('promotions')
+            .doc(group.promotionId);
+        final promotionSnapshot = await transaction.get(promotionRef);
+        if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+          throw const GroupActionException('This promotion is unavailable.');
+        }
+        final promotionData = promotionSnapshot.data()!;
+        if (!SellerPromotion.fromFirestore(
+          group.promotionId,
+          promotionData,
+        ).isLive) {
+          throw const GroupActionException(
+            'This promotion is no longer active.',
+          );
+        }
+        final members = _readMembers(groupData['members']);
+        final existing = members[_actor.id];
+        final existingQuantity = _readInt(existing?['qty']);
+        final isNewMember = existingQuantity == 0;
+        if (isNewMember && members.length >= group.targetParticipants) {
+          throw const GroupActionException('This group is full.');
+        }
+        if (group.committedQuantity + quantity > group.targetQuantity) {
+          throw const GroupActionException(
+            'That quantity is more than the remaining group target.',
+          );
+        }
+        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        final availableStock = _readInt(promotionData['stock']) - reservedUnits;
+        if (quantity > availableStock) {
+          throw const GroupActionException(
+            'That quantity exceeds the promotion stock still available.',
+          );
+        }
+
+        members[_actor.id] = {
+          'userName': _actor.name,
+          'qty': existingQuantity + quantity,
+          'joinedAt': existingQuantity > 0 && existing != null
+              ? existing['joinedAt']
+              : Timestamp.fromDate(currentTime),
+        };
+        final memberIds = members.keys.toList(growable: false);
+        final totalUnits = group.committedQuantity + quantity;
+        final status = totalUnits >= group.targetQuantity
+            ? 'targetReached'
+            : 'forming';
+
+        transaction.update(groupRef, {
+          'members': members,
+          'memberIds': memberIds,
+          'totalUnits': totalUnits,
+          'status': status,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        transaction.update(promotionRef, {
+          'reservedUnits': reservedUnits + quantity,
+          'lastGroupId': groupId,
+        });
+
+        return BuyingGroup.fromMap(groupId, {
+          ...groupData,
+          'members': members,
+          'memberIds': memberIds,
+          'totalUnits': totalUnits,
+          'status': status,
+        });
+      }),
+    );
+  }
+
+  @override
+  Future<BuyingGroup> leaveGroup({
+    required String groupId,
+    required int quantity,
+  }) async {
+    if (quantity < 1) {
+      throw const GroupActionException('Choose at least one unit to leave.');
+    }
+    final groupRef = _groupsRef.doc(groupId);
+
+    return _runAction(
+      () => _db.runTransaction((transaction) async {
+        final groupSnapshot = await transaction.get(groupRef);
+        if (!groupSnapshot.exists || groupSnapshot.data() == null) {
+          throw const GroupActionException('Buying group not found.');
+        }
+        final groupData = groupSnapshot.data()!;
+        final group = BuyingGroup.fromMap(groupId, groupData);
+        final members = _readMembers(groupData['members']);
+        final member = members[_actor.id];
+        final memberQuantity = _readInt(member?['qty']);
+        if (memberQuantity == 0) {
+          throw const GroupActionException(
+            'You do not have an active membership in this group.',
+          );
+        }
+        if (quantity > memberQuantity) {
+          throw GroupActionException(
+            'You can leave up to $memberQuantity committed units.',
+          );
+        }
+
+        final promotionRef = _db
+            .collection('promotions')
+            .doc(group.promotionId);
+        final promotionSnapshot = await transaction.get(promotionRef);
+        if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+          throw const GroupActionException('This promotion is unavailable.');
+        }
+        final promotionData = promotionSnapshot.data()!;
+        final remaining = memberQuantity - quantity;
+        if (remaining == 0 && members.length == 1) {
+          throw const GroupActionException(
+            'You are the last member. Cancel the group instead of leaving it.',
+          );
+        }
+        if (remaining == 0) {
+          members.remove(_actor.id);
+        } else {
+          members[_actor.id] = {...member!, 'qty': remaining};
+        }
+
+        var creatorId = group.creatorId;
+        var creatorName = group.creatorName;
+        if (creatorId == _actor.id && remaining == 0 && members.isNotEmpty) {
+          creatorId = members.keys.first;
+          creatorName =
+              members[creatorId]?['userName']?.toString() ?? 'Group member';
+        }
+
+        final totalUnits = group.committedQuantity - quantity;
+        final status = totalUnits >= group.targetQuantity
+            ? 'targetReached'
+            : 'forming';
+        final reservedUnits = _readInt(promotionData['reservedUnits']);
+
+        transaction.update(groupRef, {
+          'members': members,
+          'memberIds': members.keys.toList(growable: false),
+          'totalUnits': totalUnits,
+          'creatorId': creatorId,
+          'creatorName': creatorName,
+          'status': status,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        transaction.update(promotionRef, {
+          'reservedUnits': reservedUnits - quantity,
+          'lastGroupId': groupId,
+        });
+
+        return BuyingGroup.fromMap(groupId, {
+          ...groupData,
+          'members': members,
+          'memberIds': members.keys.toList(growable: false),
+          'totalUnits': totalUnits,
+          'creatorId': creatorId,
+          'creatorName': creatorName,
+          'status': status,
+        });
+      }),
+    );
+  }
+
+  @override
+  Future<BuyingGroup> cancelGroup({required String groupId}) {
+    return _cancelGroup(groupId: groupId);
+  }
+
+  @override
+  Future<BuyingGroup> approveGroup({required String groupId}) async {
+    final groupRef = _groupsRef.doc(groupId);
+    return _runAction(
+      () => _db.runTransaction((transaction) async {
+        final groupSnapshot = await transaction.get(groupRef);
+        if (!groupSnapshot.exists || groupSnapshot.data() == null) {
+          throw const GroupActionException('Buying group not found.');
+        }
+        final groupData = groupSnapshot.data()!;
+        final group = BuyingGroup.fromMap(groupId, groupData);
+        final promotionRef = _db
+            .collection('promotions')
+            .doc(group.promotionId);
+        final promotionSnapshot = await transaction.get(promotionRef);
+        if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+          throw const GroupActionException('This promotion is unavailable.');
+        }
+        final promotionData = promotionSnapshot.data()!;
+        _requireSeller(promotionData);
+        if (group.statusAt(currentTime) != BuyingGroupStatus.targetReached) {
+          throw const GroupActionException(
+            'Only a group that reached its target can be approved.',
+          );
+        }
+        final updated = {
+          ...groupData,
+          'lifecyclePhase': GroupLifecyclePhase.sellerConfirmed.name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        };
+        transaction.update(groupRef, {
+          'lifecyclePhase': GroupLifecyclePhase.sellerConfirmed.name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        transaction.update(promotionRef, {'lastGroupId': groupId});
+        return BuyingGroup.fromMap(groupId, {
+          ...updated,
+          'updatedAt': Timestamp.fromDate(currentTime),
+        });
+      }),
+    );
+  }
+
+  @override
+  Future<BuyingGroup> rejectGroup({
+    required String groupId,
+    String reason = 'supplier shortage',
+  }) {
+    return _cancelGroup(
+      groupId: groupId,
+      source: GroupCancellationSource.seller,
+      phase: GroupLifecyclePhase.sellerRejected,
+    );
+  }
+
+  @override
+  Future<BuyingGroup> advanceOrderPhase({
+    required String groupId,
+    required GroupLifecyclePhase nextPhase,
+  }) async {
+    if (!_isAllowedOrderPhase(nextPhase)) {
+      throw const GroupActionException('This is not a valid order phase.');
+    }
+    final groupRef = _groupsRef.doc(groupId);
+    return _runAction(
+      () => _db.runTransaction((transaction) async {
+        final groupSnapshot = await transaction.get(groupRef);
+        if (!groupSnapshot.exists || groupSnapshot.data() == null) {
+          throw const GroupActionException('Buying group not found.');
+        }
+        final groupData = groupSnapshot.data()!;
+        final group = BuyingGroup.fromMap(groupId, groupData);
+        final promotionRef = _db
+            .collection('promotions')
+            .doc(group.promotionId);
+        final promotionSnapshot = await transaction.get(promotionRef);
+        if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+          throw const GroupActionException('This promotion is unavailable.');
+        }
+        _requireSeller(promotionSnapshot.data()!);
+        if (!_isValidTransition(group.currentPhase(currentTime), nextPhase)) {
+          throw const GroupActionException(
+            'This group cannot move to the requested order phase.',
+          );
+        }
+        transaction.update(groupRef, {
+          'lifecyclePhase': nextPhase.name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        transaction.update(promotionRef, {'lastGroupId': groupId});
+        return group.copyWith(lifecyclePhase: nextPhase);
+      }),
+    );
+  }
+
+  @override
+  Future<void> sendChatMessage({
+    required String groupId,
+    required String text,
+  }) async {
+    final cleanText = text.trim();
+    if (cleanText.isEmpty) return;
+    await _runAction(() async {
+      final groupRef = _groupsRef.doc(groupId);
+      final groupSnapshot = await groupRef.get();
+      if (!groupSnapshot.exists || groupSnapshot.data() == null) {
+        throw const GroupActionException('Buying group not found.');
+      }
+      final group = BuyingGroup.fromMap(groupId, groupSnapshot.data()!);
+      final promotionSnapshot = await _db
+          .collection('promotions')
+          .doc(group.promotionId)
+          .get();
+      final isSeller = promotionSnapshot.data()?['sellerId'] == _actor.id;
+      if (group.participantFor(_actor.id) == null && !isSeller) {
+        throw const GroupActionException(
+          'Join this group to send messages in its chat.',
+        );
+      }
+
+      await groupRef.collection('messages').add({
+        'senderId': _actor.id,
+        'senderName': _actor.name,
+        'text': cleanText,
+        'timestamp': FieldValue.serverTimestamp(),
+        'isSystem': false,
+      });
+    });
+  }
+
+  Future<BuyingGroup> _cancelGroup({
+    required String groupId,
+    GroupCancellationSource? source,
+    GroupLifecyclePhase phase = GroupLifecyclePhase.cancelled,
+  }) async {
+    final groupRef = _groupsRef.doc(groupId);
+    return _runAction(
+      () => _db.runTransaction((transaction) async {
+        final groupSnapshot = await transaction.get(groupRef);
+        if (!groupSnapshot.exists || groupSnapshot.data() == null) {
+          throw const GroupActionException('Buying group not found.');
+        }
+        final groupData = groupSnapshot.data()!;
+        final group = BuyingGroup.fromMap(groupId, groupData);
+        final promotionRef = _db
+            .collection('promotions')
+            .doc(group.promotionId);
+        final promotionSnapshot = await transaction.get(promotionRef);
+        if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+          throw const GroupActionException('This promotion is unavailable.');
+        }
+        final promotionData = promotionSnapshot.data()!;
+        final isCreator = group.creatorId == _actor.id;
+        final isSeller = promotionData['sellerId'] == _actor.id;
+        final cancellationSource =
+            source ??
+            (isCreator
+                ? GroupCancellationSource.creator
+                : isSeller
+                ? GroupCancellationSource.seller
+                : null);
+        if (cancellationSource == null ||
+            (cancellationSource == GroupCancellationSource.creator &&
+                !isCreator) ||
+            (cancellationSource == GroupCancellationSource.seller &&
+                !isSeller)) {
+          throw const GroupActionException(
+            'Only the group creator or promotion seller can cancel this group.',
+          );
+        }
+        if (!group.canBeCancelledAt(currentTime)) {
+          throw const GroupActionException(
+            'This group can no longer be cancelled.',
+          );
+        }
+        if (phase == GroupLifecyclePhase.sellerRejected &&
+            group.statusAt(currentTime) != BuyingGroupStatus.targetReached) {
+          throw const GroupActionException(
+            'Only a group that reached its target can be rejected.',
+          );
+        }
+
+        final sourceValue = cancellationSource.name;
+        transaction.update(groupRef, {
+          'status': 'cancelled',
+          'cancelledBy': sourceValue,
+          'lifecyclePhase': phase.name,
+          'updatedAt': FieldValue.serverTimestamp(),
+        });
+        transaction.update(promotionRef, {
+          'reservedUnits':
+              _readInt(promotionData['reservedUnits']) -
+              group.committedQuantity,
+          'lastGroupId': groupId,
+        });
+        return group.copyWith(
+          cancelledBy: cancellationSource,
+          lifecyclePhase: phase,
+        );
+      }),
+    );
+  }
+
+  void _handleGroupSnapshot(QuerySnapshot<Map<String, dynamic>> snapshot) {
+    if (_isDisposed) return;
+    try {
+      final updatedGroups = snapshot.docs
+          .map((document) => BuyingGroup.fromMap(document.id, document.data()))
+          .toList(growable: false);
+      _groups
+        ..clear()
+        ..addAll(updatedGroups);
+      _loadError = null;
+      _isLoading = false;
+      _syncMessageSubscriptions(snapshot.docs.map((doc) => doc.id).toSet());
+      notifyListeners();
+      _expireOverdueGroups(updatedGroups);
+    } catch (error, stackTrace) {
+      _loadError = error.toString();
+      _isLoading = false;
+      notifyListeners();
+      FlutterError.reportError(
+        FlutterErrorDetails(
+          exception: error,
+          stack: stackTrace,
+          library: 'buying groups',
+          context: ErrorDescription('while decoding Firestore groups'),
+        ),
+      );
+    }
+  }
+
+  void _handlePromotionsChanged() {
+    if (_isDisposed) return;
+    _syncMessageSubscriptions(_groups.map((group) => group.id).toSet());
+    notifyListeners();
+  }
+
+  void _syncMessageSubscriptions(Set<String> groupIds) {
+    for (final groupId in _messageSubscriptions.keys.toList()) {
+      if (!groupIds.contains(groupId) || !_canReadMessages(groupId)) {
+        unawaited(_messageSubscriptions.remove(groupId)?.cancel());
+      }
+    }
+    for (final groupId in groupIds) {
+      if (!_canReadMessages(groupId)) continue;
+      if (_messageSubscriptions.containsKey(groupId)) continue;
+      _messageSubscriptions[groupId] = _groupsRef
+          .doc(groupId)
+          .collection('messages')
+          .orderBy('timestamp')
+          .snapshots()
+          .listen(
+            (snapshot) => _updateMessages(
+              groupId,
+              snapshot.docs.map(_messageFromDocument).toList(growable: false),
+            ),
+            onError: (Object error, StackTrace stackTrace) {
+              _loadError = error.toString();
+              notifyListeners();
+              FlutterError.reportError(
+                FlutterErrorDetails(
+                  exception: error,
+                  stack: stackTrace,
+                  library: 'buying groups',
+                  context: ErrorDescription(
+                    'while listening to group chat messages',
+                  ),
+                ),
+              );
+            },
+          );
+    }
+  }
+
+  bool _canReadMessages(String groupId) {
+    final group = findById(groupId);
+    if (group == null) return false;
+    if (group.participantFor(_actor.id) != null) return true;
+    for (final promotion in _promotions.allPromotions) {
+      if (promotion.id == group.promotionId) {
+        return promotion.sellerId == _actor.id;
+      }
+    }
+    return false;
+  }
+
+  void _updateMessages(String groupId, List<GroupChatMessage> messages) {
+    final index = _groups.indexWhere((group) => group.id == groupId);
+    if (index == -1 || _isDisposed) return;
+    _groups[index] = _groups[index].copyWith(messages: messages);
+    notifyListeners();
+  }
+
+  void _expireOverdueGroups(Iterable<BuyingGroup> groups) {
+    for (final group in groups) {
+      if (group.deadline != null &&
+          !currentTime.isBefore(group.deadline!) &&
+          !group.isCancelled) {
+        unawaited(
+          _expireGroup(group.id).then<void>(
+            (_) {},
+            onError: (Object error, StackTrace stackTrace) {
+              _loadError = error.toString();
+              notifyListeners();
+              FlutterError.reportError(
+                FlutterErrorDetails(
+                  exception: error,
+                  stack: stackTrace,
+                  library: 'buying groups',
+                  context: ErrorDescription(
+                    'while releasing stock for an expired group',
+                  ),
+                ),
+              );
+            },
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _expireGroup(String groupId) async {
+    final groupRef = _groupsRef.doc(groupId);
+    await _db.runTransaction((transaction) async {
+      final groupSnapshot = await transaction.get(groupRef);
+      if (!groupSnapshot.exists || groupSnapshot.data() == null) return;
+      final groupData = groupSnapshot.data()!;
+      final group = BuyingGroup.fromMap(groupId, groupData);
+      if (group.deadline == null ||
+          currentTime.isBefore(group.deadline!) ||
+          groupData['status'] == 'expired' ||
+          groupData['status'] == 'cancelled') {
+        return;
+      }
+      final promotionRef = _db.collection('promotions').doc(group.promotionId);
+      final promotionSnapshot = await transaction.get(promotionRef);
+      if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
+        throw const GroupActionException('This promotion is unavailable.');
+      }
+      final promotionData = promotionSnapshot.data()!;
+      transaction.update(groupRef, {'status': 'expired'});
+      transaction.update(promotionRef, {
+        'reservedUnits':
+            _readInt(promotionData['reservedUnits']) - group.committedQuantity,
+        'lastGroupId': groupId,
+      });
+    });
+  }
+
+  GroupChatMessage _messageFromDocument(
+    QueryDocumentSnapshot<Map<String, dynamic>> document,
+  ) {
+    final data = document.data();
+    final timestamp = data['timestamp'];
+    return GroupChatMessage(
+      id: document.id,
+      senderId: data['senderId']?.toString() ?? '',
+      senderName: data['senderName']?.toString() ?? 'Member',
+      text: data['text']?.toString() ?? '',
+      timestamp: timestamp is Timestamp ? timestamp.toDate() : currentTime,
+      isSystem: data['isSystem'] == true,
+    );
+  }
+
+  void _requireSeller(Map<String, dynamic> promotionData) {
+    if (promotionData['sellerId'] != _actor.id) {
+      throw const GroupActionException(
+        'Only the promotion seller can manage this group order.',
+      );
+    }
+  }
+
+  static bool _isAllowedOrderPhase(GroupLifecyclePhase phase) =>
+      phase == GroupLifecyclePhase.orderConfirmed ||
+      phase == GroupLifecyclePhase.preparing ||
+      phase == GroupLifecyclePhase.delivered ||
+      phase == GroupLifecyclePhase.completed;
+
+  static bool _isValidTransition(
+    GroupLifecyclePhase current,
+    GroupLifecyclePhase next,
+  ) {
+    return switch ((current, next)) {
+      (
+        GroupLifecyclePhase.sellerConfirmed,
+        GroupLifecyclePhase.orderConfirmed,
+      ) ||
+      (GroupLifecyclePhase.orderConfirmed, GroupLifecyclePhase.preparing) ||
+      (GroupLifecyclePhase.preparing, GroupLifecyclePhase.delivered) ||
+      (GroupLifecyclePhase.delivered, GroupLifecyclePhase.completed) => true,
+      _ => false,
+    };
+  }
+
+  static Map<String, Map<String, dynamic>> _readMembers(dynamic value) {
+    if (value is! Map) return {};
+    return {
+      for (final entry in value.entries)
+        entry.key.toString(): Map<String, dynamic>.from(entry.value as Map),
+    };
+  }
+
+  static int _readInt(dynamic value) {
+    if (value is num && value.isFinite) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
+  }
+
+  Future<T> _runAction<T>(Future<T> Function() action) async {
+    try {
+      return await action();
+    } on GroupActionException {
+      rethrow;
+    } on FirebaseException catch (error) {
+      throw GroupActionException(
+        'Could not complete the group action (${error.code}).',
+      );
+    }
+  }
+
+  @override
+  void dispose() {
+    _isDisposed = true;
+    _promotions.removeListener(_handlePromotionsChanged);
+    unawaited(_groupsSubscription.cancel());
+    for (final subscription in _messageSubscriptions.values) {
+      unawaited(subscription.cancel());
+    }
+    _messageSubscriptions.clear();
+    super.dispose();
+  }
+}

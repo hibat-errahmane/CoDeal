@@ -396,68 +396,6 @@ class CoDealBottomNav extends StatelessWidget {
   }
 }
 
-class RoleSwitchChip extends StatelessWidget {
-  const RoleSwitchChip({
-    super.key,
-    required this.isSellerWorkspace,
-    required this.onSwitch,
-  });
-
-  final bool isSellerWorkspace;
-  final VoidCallback onSwitch;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 4),
-      child: Material(
-        color: BuyingGroupColors.greenTint,
-        borderRadius: BorderRadius.circular(20),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(20),
-          onTap: onSwitch,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: BuyingGroupColors.green.withValues(alpha: 0.25),
-              ),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  isSellerWorkspace
-                      ? Icons.person_outline
-                      : Icons.storefront_outlined,
-                  size: 14,
-                  color: BuyingGroupColors.greenDark,
-                ),
-                const SizedBox(width: 4),
-                Text(
-                  isSellerWorkspace ? 'Buyer' : 'Seller',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: BuyingGroupColors.greenDark,
-                  ),
-                ),
-                const SizedBox(width: 2),
-                const Icon(
-                  Icons.swap_horiz,
-                  size: 13,
-                  color: BuyingGroupColors.green,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class SellerBottomNav extends StatelessWidget {
   const SellerBottomNav({
     super.key,

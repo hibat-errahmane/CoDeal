@@ -180,6 +180,10 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
                       _buildPriceOptions(promotion),
 
                       const SizedBox(height: 24),
+
+                      _buildGroupActions(promotion),
+
+                      const SizedBox(height: 24),
                     ],
                   ),
                 ),
@@ -528,6 +532,52 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
           'quantity being reached.',
 
           style: TextStyle(fontSize: 12, color: AppColors.textGrey),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildGroupActions(PromotionModel promotion) {
+    final canCreateGroup =
+        promotion.isAvailable && promotion.groupTiers.isNotEmpty;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        ElevatedButton.icon(
+          onPressed: canCreateGroup
+              ? () => Navigator.of(context)
+                    .pushNamed('/buying-groups/create', arguments: promotion.id)
+              : null,
+          icon: const Icon(Icons.group_add_outlined),
+          label: const Text('Create a group with this promotion'),
+          style: ElevatedButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: AppColors.border,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+          ),
+        ),
+        if (!canCreateGroup) ...[
+          const SizedBox(height: 8),
+          Text(
+            promotion.isAvailable
+                ? 'This promotion has no group quantity tiers.'
+                : 'This promotion is currently unavailable for group creation.',
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 12, color: AppColors.textGrey),
+          ),
+        ],
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => Navigator.of(context).pushNamed('/buying-groups'),
+          icon: const Icon(Icons.groups_outlined),
+          label: const Text('View group activity'),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.primary,
+            padding: const EdgeInsets.symmetric(vertical: 14),
+            side: const BorderSide(color: AppColors.primary),
+          ),
         ),
       ],
     );
