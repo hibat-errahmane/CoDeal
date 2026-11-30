@@ -507,6 +507,7 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
   final DateTime Function() _clock;
   final GroupActor _actor;
   late final List<BuyingGroup> _groups;
+  final Map<String, Map<String, Map<String, String>>> _deliveryLocations = {};
   int _nextGroupId = 0;
 
   @override
@@ -532,11 +533,19 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
     return null;
   }
 
+  Map<String, String>? deliveryLocationFor(String groupId, String userId) {
+    final location = _deliveryLocations[groupId]?[userId];
+    return location == null ? null : Map.unmodifiable(location);
+  }
+
   @override
   int maxJoinQuantity(String groupId) {
     final group = findById(groupId);
     if (group == null ||
-        group.statusAt(currentTime) != BuyingGroupStatus.open) {
+        group.statusAt(currentTime) != BuyingGroupStatus.open ||
+        group.currentPhase(currentTime) != GroupLifecyclePhase.forming ||
+        (group.participantFor(currentActor.id) == null &&
+            group.isCapacityFull)) {
       return 0;
     }
     final promotion = _promotions.findById(group.promotionId);
@@ -580,6 +589,11 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
     if (initialQuantity < 1 || initialQuantity > targetQuantity) {
       throw const GroupActionException(
         'Your starting quantity must be between 1 and the group target.',
+      );
+    }
+    if (targetParticipants < 2) {
+      throw const GroupActionException(
+        'A group must have a target of at least two participants.',
       );
     }
     if (deadline != null && !deadline.isAfter(currentTime)) {
@@ -696,16 +710,32 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
   Future<BuyingGroup> joinGroup({
     required String groupId,
     required int quantity,
+    String? deliveryWilaya,
+    String? deliveryCity,
   }) async {
     if (quantity < 1) {
       throw const GroupActionException('Choose at least one unit to join.');
     }
+    final wilaya = deliveryWilaya?.trim();
+    final city = deliveryCity?.trim();
+    if ((wilaya == null) != (city == null) ||
+        (wilaya != null && wilaya.isEmpty) ||
+        (city != null && city.isEmpty)) {
+      throw const GroupActionException(
+        'Choose both a wilaya and city for your delivery location.',
+      );
+    }
     final index = _indexOf(groupId);
     final group = _groups[index];
-    if (group.statusAt(currentTime) != BuyingGroupStatus.open) {
+    if (group.statusAt(currentTime) != BuyingGroupStatus.open ||
+        group.currentPhase(currentTime) != GroupLifecyclePhase.forming) {
       throw const GroupActionException(
         'This group is closed, expired, or has already reached its target.',
       );
+    }
+    final existingParticipant = group.participantFor(currentActor.id);
+    if (existingParticipant == null && group.isCapacityFull) {
+      throw const GroupActionException('This group is full.');
     }
     final promotion = _requirePromotion(group.promotionId);
     if (group.committedQuantity + quantity > group.targetQuantity) {
@@ -755,6 +785,12 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
 
     final updated = group.copyWith(participants: participants);
     _groups[index] = updated;
+    if (wilaya != null && city != null) {
+      _deliveryLocations.putIfAbsent(groupId, () => {})[currentActor.id] = {
+        'wilaya': wilaya,
+        'city': city,
+      };
+    }
     notifyListeners();
     return updated;
   }
@@ -769,6 +805,17 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
     }
     final index = _indexOf(groupId);
     final group = _groups[index];
+    if (group.statusAt(currentTime) == BuyingGroupStatus.expired ||
+        group.statusAt(currentTime) == BuyingGroupStatus.cancelled ||
+        !const {
+          GroupLifecyclePhase.forming,
+          GroupLifecyclePhase.targetReached,
+          GroupLifecyclePhase.awaitingSeller,
+        }.contains(group.currentPhase(currentTime))) {
+      throw const GroupActionException(
+        'You can no longer leave this group after it has closed or the order process has started.',
+      );
+    }
     final participants = List<GroupParticipant>.from(group.participants);
     final participantIndex = participants.indexWhere(
       (participant) =>
@@ -793,6 +840,9 @@ class DummyBuyingGroupRepository extends BuyingGroupRepository {
           ? ParticipantStatus.left
           : ParticipantStatus.active,
     );
+    if (remaining == 0) {
+      _deliveryLocations[groupId]?.remove(currentActor.id);
+    }
 
     final updated = group.copyWith(participants: participants);
     _groups[index] = updated;

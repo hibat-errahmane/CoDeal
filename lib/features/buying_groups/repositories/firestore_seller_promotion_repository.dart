@@ -15,32 +15,36 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
        _db = firestore ?? FirebaseFirestore.instance {
     _subscription = _promotionsRef.snapshots().listen(
       (snapshot) {
-        try {
-          final updatedPromotions = snapshot.docs
-              .map(
-                (document) =>
-                    SellerPromotion.fromFirestore(document.id, document.data()),
-              )
-              .toList(growable: false);
-          _promotions
-            ..clear()
-            ..addAll(updatedPromotions);
-          _loadError = null;
-          _isLoading = false;
-          notifyListeners();
-        } catch (error, stackTrace) {
-          _loadError = error.toString();
-          _isLoading = false;
-          notifyListeners();
-          FlutterError.reportError(
-            FlutterErrorDetails(
-              exception: error,
-              stack: stackTrace,
-              library: 'seller promotions',
-              context: ErrorDescription('while decoding Firestore promotions'),
-            ),
-          );
+        final updatedPromotions = <SellerPromotion>[];
+        final invalidDocuments = <String>[];
+        for (final document in snapshot.docs) {
+          try {
+            updatedPromotions.add(
+              SellerPromotion.fromFirestore(document.id, document.data()),
+            );
+          } catch (error, stackTrace) {
+            invalidDocuments.add('${document.id}: $error');
+            FlutterError.reportError(
+              FlutterErrorDetails(
+                exception: error,
+                stack: stackTrace,
+                library: 'seller promotions',
+                context: ErrorDescription(
+                  'while decoding Firestore promotion ${document.id}',
+                ),
+              ),
+            );
+          }
         }
+
+        _promotions
+          ..clear()
+          ..addAll(updatedPromotions);
+        _loadError = updatedPromotions.isEmpty && invalidDocuments.isNotEmpty
+            ? 'Some promotions could not be read: ${invalidDocuments.join('; ')}'
+            : null;
+        _isLoading = false;
+        notifyListeners();
       },
       onError: (Object error, StackTrace stackTrace) {
         _loadError = error.toString();
@@ -191,12 +195,35 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
     if (!snapshot.exists || snapshot.data() == null) {
       throw const GroupActionException('Promotion not found.');
     }
-    final existing = snapshot.data()!;
-    final data = _toFirestoreMap(promotion);
     await reference.update({
-      ...data,
-      'reservedUnits': existing['reservedUnits'] ?? 0,
-      'lastGroupId': existing['lastGroupId'] ?? '',
+      'title': promotion.productName,
+      'description': promotion.description,
+      'category': promotion.category,
+      'condition': promotion.condition,
+      'image': promotion.image,
+      'seller': promotion.sellerName,
+      'city': promotion.location,
+      'wilaya': _businessProfile.wilaya,
+      'delivery': promotion.deliveryAvailable ? 'Available' : 'Pickup only',
+      'basePrice': promotion.basePrice,
+      'tiers': promotion.tiers
+          .map(
+            (tier) => {
+              'minQuantity': tier.minQuantity,
+              'pricePerUnit': tier.unitPrice,
+            },
+          )
+          .toList(growable: false),
+      'stock': promotion.totalStock,
+      'deadline': promotion.deadline == null
+          ? null
+          : Timestamp.fromDate(promotion.deadline!),
+      'isActive': promotion.isActive,
+      'isFeatured': false,
+      'minGroupTarget': promotion.minGroupTarget,
+      'maxGroupTarget': promotion.maxGroupTarget,
+      'allowBuyerCreatedGroups': promotion.allowBuyerCreatedGroups,
+      'isVerifiedSeller': promotion.isVerifiedSeller,
       'updatedAt': FieldValue.serverTimestamp(),
     });
     return promotion;
@@ -235,6 +262,7 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
   Future<void> updateBusinessProfile(SellerBusinessProfile profile) async {
     _requireOwner(profile.sellerId);
     await _usersRef.doc(profile.sellerId).update({
+      'fullName': profile.ownerName,
       'storeName': profile.storeName,
       'storeDescription': profile.description,
       'storeCategory': profile.category,

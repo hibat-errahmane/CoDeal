@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../models/buying_group.dart';
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
+import '../../../../widgets/promotion_asset_picker.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 import 'seller_manage_promotion_screen.dart';
 import 'seller_workspace_shell.dart';
 
@@ -41,27 +42,14 @@ class _SellerCreatePromotionScreenState
   int _initialGroupUnits = 2;
   late List<PriceTier> _tiers;
 
-  static const _images = [
-    ('assets/images/headphones.png', 'q45-headphones.jpg'),
-    ('assets/images/coffee.png', 'espresso-coffee.png'),
-    ('assets/images/tote.png', 'canvas-tote.png'),
-    ('assets/images/serum.png', 'glow-serum.png'),
-    ('assets/images/bag.png', 'desk-item.png'),
-    ('assets/images/bottle.png', 'trail-bottle.png'),
-  ];
-
   @override
   void initState() {
     super.initState();
     final editing = widget.editingPromotion;
-    _nameController = TextEditingController(
-      text: editing?.productName ?? 'Soundcore Q45 Headphones',
-    );
-    _descController = TextEditingController(
-      text: editing?.description ?? 'Tune into rich, detailed sound with adaptive noise cancellation, all-day comfort and up to 50 hours of wireless listening. Get more from every moment, together.',
-    );
+    _nameController = TextEditingController(text: editing?.productName ?? '');
+    _descController = TextEditingController(text: editing?.description ?? '');
     _stockController = TextEditingController(
-      text: '${editing?.totalStock ?? 34}',
+      text: editing == null ? '' : '${editing.totalStock}',
     );
     _minTargetController = TextEditingController(
       text: '${editing?.minGroupTarget ?? 5}',
@@ -69,14 +57,12 @@ class _SellerCreatePromotionScreenState
     _maxTargetController = TextEditingController(
       text: '${editing?.maxGroupTarget ?? 12}',
     );
-    _locationController = TextEditingController(
-      text: editing?.location ?? 'Alger Centre, Alger',
-    );
+    _locationController = TextEditingController(text: editing?.location ?? '');
     _initialGroupNameController = TextEditingController();
 
     _condition = editing?.condition ?? 'New';
     _category = editing?.category ?? 'Electronics';
-    _image = editing?.image ?? 'assets/images/headphones.png';
+    _image = editing?.image ?? '';
     _allowBuyerGroups = editing?.allowBuyerCreatedGroups ?? true;
     _hasDeadline = editing?.deadline != null;
     _deadline =
@@ -84,12 +70,7 @@ class _SellerCreatePromotionScreenState
     _deliveryAvailable = editing?.deliveryAvailable ?? true;
     _tiers = List<PriceTier>.from(
       editing?.tiers ??
-          const [
-            PriceTier(minQuantity: 1, unitPrice: 22500, savings: 0),
-            PriceTier(minQuantity: 5, unitPrice: 19500, savings: 3000),
-            PriceTier(minQuantity: 8, unitPrice: 17250, savings: 5250),
-            PriceTier(minQuantity: 10, unitPrice: 15000, savings: 7500),
-          ],
+          const [PriceTier(minQuantity: 1, unitPrice: 0, savings: 0)],
     );
   }
 
@@ -186,11 +167,59 @@ class _SellerCreatePromotionScreenState
     }
   }
 
+  void _addTier() {
+    final stock = int.tryParse(_stockController.text.trim()) ?? 0;
+    final minTarget = int.tryParse(_minTargetController.text.trim()) ?? 2;
+    final nextQuantity = _tiers.length < 2
+        ? minTarget.clamp(2, stock > 1 ? stock : 2).toInt()
+        : _tiers.last.minQuantity + 1;
+    setState(() {
+      _tiers.add(
+        PriceTier(minQuantity: nextQuantity, unitPrice: 0, savings: 0),
+      );
+    });
+  }
+
+  void _removeTier(int index) {
+    if (index == 0) return;
+    setState(() => _tiers.removeAt(index));
+  }
+
+  bool _hasValidPricing({required bool requireGroupTier}) {
+    if (_tiers.isEmpty || _tiers.first.minQuantity != 1) return false;
+    final stock = int.tryParse(_stockController.text.trim()) ?? 0;
+    final sorted = List<PriceTier>.from(_tiers)
+      ..sort((a, b) => a.minQuantity.compareTo(b.minQuantity));
+    if (sorted.any(
+      (tier) =>
+          tier.minQuantity < 1 ||
+          tier.minQuantity > stock ||
+          tier.unitPrice < 1,
+    )) {
+      return false;
+    }
+    if (sorted.map((tier) => tier.minQuantity).toSet().length !=
+        sorted.length) {
+      return false;
+    }
+    if (requireGroupTier && !sorted.any((tier) => tier.minQuantity > 1)) {
+      return false;
+    }
+    for (var i = 1; i < sorted.length; i++) {
+      if (sorted[i].unitPrice >= sorted[i - 1].unitPrice) return false;
+    }
+    return true;
+  }
+
   Future<void> _saveDraft() async {
     if (!_formKey.currentState!.validate()) return;
+    if (!_hasValidPricing(requireGroupTier: false)) {
+      _showFormMessage('Set a positive price for each price tier.');
+      return;
+    }
     final repo = context.read<SellerPromotionRepository>();
     final profile = repo.businessProfile;
-    final totalStock = int.tryParse(_stockController.text.trim()) ?? 10;
+    final totalStock = int.parse(_stockController.text.trim());
     final minTarget = int.tryParse(_minTargetController.text.trim()) ?? 5;
     final maxTarget = int.tryParse(_maxTargetController.text.trim()) ?? 12;
 
@@ -232,9 +261,21 @@ class _SellerCreatePromotionScreenState
     }
   }
 
+  void _showFormMessage(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message), backgroundColor: BuyingGroupColors.red),
+    );
+  }
+
   void _openReview() {
     if (!_formKey.currentState!.validate()) return;
-    final totalStock = int.tryParse(_stockController.text.trim()) ?? 34;
+    if (!_hasValidPricing(requireGroupTier: true)) {
+      _showFormMessage(
+        'Set a base price and at least one lower group price tier.',
+      );
+      return;
+    }
+    final totalStock = int.parse(_stockController.text.trim());
     final minTarget = int.tryParse(_minTargetController.text.trim()) ?? 5;
     final maxTarget = int.tryParse(_maxTargetController.text.trim()) ?? 12;
 
@@ -448,8 +489,9 @@ class _SellerCreatePromotionScreenState
                     keyboardType: TextInputType.number,
                     validator: (v) {
                       final parsed = int.tryParse(v?.trim() ?? '');
-                      if (parsed == null || parsed < 1)
+                      if (parsed == null || parsed < 1) {
                         return 'Enter at least 1 unit';
+                      }
                       return null;
                     },
                     decoration: const InputDecoration(
@@ -469,7 +511,7 @@ class _SellerCreatePromotionScreenState
                   const SizedBox(height: 14),
 
                   const Text(
-                    'Product photos',
+                    'Product photo (optional)',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -477,62 +519,9 @@ class _SellerCreatePromotionScreenState
                     ),
                   ),
                   const SizedBox(height: 8),
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      _image,
-                      height: 150,
-                      width: double.infinity,
-                      fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => Container(
-                        height: 150,
-                        color: BuyingGroupColors.greenTint,
-                        child: const Icon(
-                          Icons.image_outlined,
-                          size: 40,
-                          color: BuyingGroupColors.green,
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        for (final img in _images)
-                          Padding(
-                            padding: const EdgeInsets.only(right: 8),
-                            child: InkWell(
-                              onTap: () => setState(() => _image = img.$1),
-                              borderRadius: BorderRadius.circular(8),
-                              child: Container(
-                                padding: const EdgeInsets.all(2),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: _image == img.$1
-                                        ? BuyingGroupColors.green
-                                        : BuyingGroupColors.border,
-                                    width: _image == img.$1 ? 2 : 1,
-                                  ),
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(6),
-                                  child: Image.asset(
-                                    img.$1,
-                                    width: 44,
-                                    height: 44,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (_, _, _) =>
-                                        const SizedBox(width: 44, height: 44),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
+                  PromotionAssetPicker(
+                    selectedAsset: _image,
+                    onSelected: (asset) => setState(() => _image = asset),
                   ),
                   const SizedBox(height: 12),
 
@@ -628,6 +617,15 @@ class _SellerCreatePromotionScreenState
                             ],
                           ),
                         ),
+                        if (i > 0)
+                          IconButton(
+                            onPressed: () => _removeTier(i),
+                            tooltip: 'Remove tier',
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: BuyingGroupColors.red,
+                            ),
+                          ),
                         Container(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 10,
@@ -677,6 +675,11 @@ class _SellerCreatePromotionScreenState
               ),
               const SizedBox(height: 8),
             ],
+            OutlinedButton.icon(
+              onPressed: _addTier,
+              icon: const Icon(Icons.add),
+              label: const Text('Add price tier'),
+            ),
             const SizedBox(height: 12),
 
             const Text(
@@ -1031,7 +1034,7 @@ class _SellerReviewPromotionScreenState
   Future<void> _publish() async {
     setState(() => _publishing = true);
     final promoRepo = context.read<SellerPromotionRepository>();
-    final groupRepo = context.read<BuyingGroupRepository>();
+    final groupRepo = context.read<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
 
     try {
@@ -1196,8 +1199,8 @@ class _SellerReviewPromotionScreenState
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    widget.image,
+                  child: Image(
+                    image: promotionImageProvider(widget.image),
                     width: 56,
                     height: 56,
                     fit: BoxFit.cover,
@@ -1461,8 +1464,8 @@ class SellerPromotionPublishedScreen extends StatelessWidget {
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
-                  child: Image.asset(
-                    promotion.image,
+                  child: Image(
+                    image: promotionImageProvider(promotion.image),
                     width: 56,
                     height: 56,
                     fit: BoxFit.cover,
@@ -1579,12 +1582,8 @@ class SellerPromotionPublishedScreen extends StatelessWidget {
             width: double.infinity,
             height: 48,
             child: OutlinedButton(
-              onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SellerWorkspaceShell(initialTab: 1),
-                ),
-                (route) => false,
-              ),
+              onPressed: () =>
+                  Navigator.of(context).popUntil((route) => route.isFirst),
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: BuyingGroupColors.border),
                 shape: RoundedRectangleBorder(
@@ -1592,33 +1591,7 @@ class SellerPromotionPublishedScreen extends StatelessWidget {
                 ),
               ),
               child: const Text(
-                'View My Promotions',
-                style: TextStyle(
-                  color: BuyingGroupColors.ink,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: OutlinedButton(
-              onPressed: () => Navigator.of(context).pushAndRemoveUntil(
-                MaterialPageRoute<void>(
-                  builder: (_) => const SellerWorkspaceShell(initialTab: 0),
-                ),
-                (route) => false,
-              ),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: BuyingGroupColors.border),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: const Text(
-                'Back to Dashboard',
+                'Done & Return to Workspace',
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
 
 import 'support/dummy_buying_group_repository.dart';
@@ -35,7 +37,14 @@ void main() {
           ),
           ChangeNotifierProvider<BuyingGroupRepository>.value(value: groups),
         ],
-        child: const MaterialApp(home: BuyingGroupsScreen()),
+        child: Builder(
+          builder: (context) => BlocProvider<BuyingGroupCubit>(
+            create: (_) => BuyingGroupCubit(
+              repository: context.read<BuyingGroupRepository>(),
+            ),
+            child: const MaterialApp(home: BuyingGroupsScreen()),
+          ),
+        ),
       ),
     );
 

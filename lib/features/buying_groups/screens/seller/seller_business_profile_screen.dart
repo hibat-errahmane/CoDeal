@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/auth/auth_cubit.dart';
 import '../../models/seller_promotion.dart';
 import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
@@ -11,6 +12,38 @@ class SellerBusinessProfileScreen extends StatelessWidget {
   const SellerBusinessProfileScreen({super.key, this.onSwitchTab});
 
   final ValueChanged<int>? onSwitchTab;
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: const Text('Log Out'),
+        content: const Text(
+          'Are you sure you want to log out of your seller account?',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogCtx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: BuyingGroupColors.red,
+              foregroundColor: Colors.white,
+            ),
+            onPressed: () => Navigator.of(dialogCtx).pop(true),
+            child: const Text('Log Out'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true && context.mounted) {
+      Navigator.of(context, rootNavigator: true)
+          .popUntil((route) => route.isFirst);
+      context.read<AuthCubit>().signOut();
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -290,13 +323,7 @@ class SellerBusinessProfileScreen extends StatelessWidget {
           const SizedBox(height: 12),
 
           SurfaceCard(
-            onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'Use the Buyer/Seller button in the AppBar to switch roles.',
-                ),
-              ),
-            ),
+            onTap: () => _confirmSignOut(context),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             child: Row(
               children: [

@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 import 'seller_create_promotion_screen.dart';
 import 'seller_manage_promotion_screen.dart';
 
@@ -81,12 +82,18 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   @override
   Widget build(BuildContext context) {
     final promoRepo = context.watch<SellerPromotionRepository>();
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
     final allSellerPromos = promoRepo.promotionsForSeller(profile.sellerId);
 
     final activeCount = allSellerPromos
-        .where((p) => p.status == PromotionStatus.active && p.isActive)
+        .where(
+          (p) =>
+              p.status == PromotionStatus.active &&
+              p.isActive &&
+              p.availableStock > 0 &&
+              !p.hasStockDataWarning,
+        )
         .length;
     final draftsCount = allSellerPromos
         .where((p) => p.status == PromotionStatus.draft)
@@ -102,7 +109,10 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     final filtered = allSellerPromos.where((p) {
       switch (_filter) {
         case 'Active':
-          return p.status == PromotionStatus.active && p.isActive;
+          return p.status == PromotionStatus.active &&
+              p.isActive &&
+              p.availableStock > 0 &&
+              !p.hasStockDataWarning;
         case 'Drafts':
           return p.status == PromotionStatus.draft;
         case 'Ended':
@@ -153,6 +163,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 28),
         children: [
+          if (promoRepo.isLoading) const LinearProgressIndicator(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -253,7 +264,12 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
           ),
           const SizedBox(height: 14),
 
-          if (filtered.isEmpty)
+          if (filtered.isEmpty && promoRepo.isLoading)
+            const Padding(
+              padding: EdgeInsets.all(28),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (filtered.isEmpty)
             SurfaceCard(
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 28),
@@ -291,7 +307,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   Widget _buildPromotionCard(
     BuildContext context,
     SellerPromotion promo,
-    BuyingGroupRepository groupRepo,
+    BuyingGroupCubit groupRepo,
   ) {
     final assocGroups = groupRepo.groups
         .where((g) => g.promotionId == promo.id)
@@ -305,8 +321,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  promo.image,
+                child: Image(
+                  image: promotionImageProvider(promo.image),
                   height: 140,
                   width: double.infinity,
                   fit: BoxFit.cover,

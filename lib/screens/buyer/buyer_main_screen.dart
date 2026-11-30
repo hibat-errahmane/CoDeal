@@ -35,7 +35,7 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
   Widget build(BuildContext context) {
     final pages = <Widget>[
       BuyerHomeScreen(user: widget.user, onOpenExplore: _openExplore),
-      const ExploreScreen(),
+      ExploreScreen(user: widget.user),
       BuyingGroupsRepositoryNavigator(
         user: widget.user,
         child: const BuyingGroupsScreen(),

@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
+import '../../bloc/buying_group/buying_group_cubit.dart';
+import '../../features/buying_groups/screens/groups/buying_group_detail_screen.dart';
+import '../../features/buying_groups/screens/groups/buying_groups_screen.dart';
+import '../../features/buying_groups/screens/groups/create_buying_group_screen.dart';
+import '../../features/buying_groups/widgets/buying_group_components.dart';
 import '../../models/promotion_model.dart';
 import '../../models/price_tier_model.dart';
 import '../../repositories/promotion/promotion_repository.dart';
@@ -104,7 +110,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
         elevation: 0,
 
         leading: IconButton(
-          onPressed: () => Navigator.pop(context),
+          onPressed: () => Navigator.of(context, rootNavigator: true).pop(),
 
           icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
         ),
@@ -182,6 +188,10 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
                       const SizedBox(height: 24),
 
                       _buildGroupActions(promotion),
+
+                      const SizedBox(height: 24),
+
+                      _buildAssociatedGroups(promotion),
 
                       const SizedBox(height: 24),
                     ],
@@ -546,8 +556,13 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
       children: [
         ElevatedButton.icon(
           onPressed: canCreateGroup
-              ? () => Navigator.of(context)
-                    .pushNamed('/buying-groups/create', arguments: promotion.id)
+              ? () => Navigator.of(context).push<void>(
+                  MaterialPageRoute<void>(
+                    builder: (_) => CreateBuyingGroupScreen(
+                      initialPromotionId: promotion.id,
+                    ),
+                  ),
+                )
               : null,
           icon: const Icon(Icons.group_add_outlined),
           label: const Text('Create a group with this promotion'),
@@ -570,7 +585,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
         ],
         const SizedBox(height: 8),
         OutlinedButton.icon(
-          onPressed: () => Navigator.of(context).pushNamed('/buying-groups'),
+          onPressed: () => _openPromotionGroups(promotion),
           icon: const Icon(Icons.groups_outlined),
           label: const Text('View group activity'),
           style: OutlinedButton.styleFrom(
@@ -580,6 +595,129 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
           ),
         ),
       ],
+    );
+  }
+
+  Widget _buildAssociatedGroups(PromotionModel promotion) {
+    final groupRepository = context.watch<BuyingGroupCubit>();
+    final associatedGroups = groupRepository.groups
+        .where((group) => group.promotionId == promotion.id)
+        .toList(growable: false);
+    final preview = associatedGroups.take(3);
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            const Expanded(
+              child: Text(
+                'Buying groups for this promotion',
+                style: TextStyle(
+                  color: AppColors.textDark,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+            ),
+            if (associatedGroups.length > 3)
+              TextButton(
+                onPressed: () => _openPromotionGroups(promotion),
+                child: Text('See all (${associatedGroups.length})'),
+              ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        if (groupRepository.isLoading && associatedGroups.isEmpty)
+          const Center(
+            child: Padding(
+              padding: EdgeInsets.all(20),
+              child: CircularProgressIndicator(color: AppColors.primary),
+            ),
+          )
+        else if (associatedGroups.isEmpty)
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: AppColors.border),
+            ),
+            child: const Text(
+              'No groups have started for this promotion yet.',
+              style: TextStyle(color: AppColors.textGrey, fontSize: 13),
+            ),
+          )
+        else
+          for (final group in preview) ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          BuyingGroupDetailScreen(groupId: group.id),
+                    ),
+                  ),
+                  child: Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.border),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                group.name,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                  color: AppColors.textDark,
+                                  fontWeight: FontWeight.w700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            GroupStatusBadge(
+                              status: group.statusAt(
+                                groupRepository.currentTime,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 10),
+                        DualProgressBar(
+                          participantsCurrent: group.activeParticipantCount,
+                          participantsTarget: group.targetParticipants,
+                          unitsCurrent: group.committedQuantity,
+                          unitsTarget: group.targetQuantity,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+      ],
+    );
+  }
+
+  void _openPromotionGroups(PromotionModel promotion) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => BuyingGroupsScreen(promotionId: promotion.id),
+      ),
     );
   }
 }

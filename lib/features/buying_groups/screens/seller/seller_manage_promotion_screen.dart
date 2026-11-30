@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 import '../groups/buying_group_detail_screen.dart';
+import 'seller_groups_screen.dart';
 import 'seller_create_promotion_screen.dart';
 import 'seller_orders_screens.dart';
-import 'seller_workspace_shell.dart';
 
 class SellerManagePromotionScreen extends StatefulWidget {
   const SellerManagePromotionScreen({super.key, required this.promotionId});
@@ -293,7 +294,7 @@ class _SellerManagePromotionScreenState
     if (confirmed != true || !mounted) return;
 
     try {
-      await context.read<BuyingGroupRepository>().createGroup(
+      await context.read<BuyingGroupCubit>().createGroup(
         promotionId: promo.id,
         name: name.isEmpty ? '${promo.productName} Group' : name,
         targetQuantity: target,
@@ -323,7 +324,7 @@ class _SellerManagePromotionScreenState
   @override
   Widget build(BuildContext context) {
     final promoRepo = context.watch<SellerPromotionRepository>();
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final promo = _findPromotion(promoRepo);
 
     if (promo == null) {
@@ -428,8 +429,8 @@ class _SellerManagePromotionScreenState
 
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: Image.asset(
-              promo.image,
+            child: Image(
+              image: promotionImageProvider(promo.image),
               height: 180,
               width: double.infinity,
               fit: BoxFit.cover,
@@ -1059,14 +1060,18 @@ class _SellerManagePromotionScreenState
                 ),
               ),
               TextButton(
-                onPressed: () => Navigator.of(context).pushAndRemoveUntil(
+                onPressed: () => Navigator.of(context).push<void>(
                   MaterialPageRoute<void>(
-                    builder: (_) => const SellerWorkspaceShell(initialTab: 2),
+                    builder: (_) => SellerGroupsScreen(
+                      sellerId: promo.sellerId,
+                      initialPromotionId: promo.id,
+                    ),
                   ),
-                  (route) => false,
                 ),
-                child: const Text(
-                  'View all groups',
+                child: Text(
+                  associatedGroups.length > 3
+                      ? 'See all (${associatedGroups.length})'
+                      : 'View all',
                   style: TextStyle(
                     color: BuyingGroupColors.green,
                     fontWeight: FontWeight.w700,
@@ -1083,7 +1088,7 @@ class _SellerManagePromotionScreenState
               ),
             )
           else
-            for (final group in associatedGroups) ...[
+            for (final group in associatedGroups.take(3)) ...[
               SurfaceCard(
                 onTap: () {
                   final phase = group.currentPhase(groupRepo.currentTime);

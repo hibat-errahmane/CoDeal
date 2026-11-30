@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
-import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 
 class GroupChatScreen extends StatefulWidget {
-  const GroupChatScreen({super.key, required this.groupId, this.promotion});
+  const GroupChatScreen({super.key, required this.group, this.promotion});
 
-  final String groupId;
+  final BuyingGroup group;
   final SellerPromotion? promotion;
 
   @override
@@ -19,6 +17,38 @@ class GroupChatScreen extends StatefulWidget {
 
 class _GroupChatScreenState extends State<GroupChatScreen> {
   final TextEditingController _controller = TextEditingController();
+  late final List<GroupChatMessage> _localMessages;
+
+  @override
+  void initState() {
+    super.initState();
+    _localMessages = [
+      GroupChatMessage(
+        id: 'msg_welcome',
+        senderId: 'system',
+        senderName: 'System',
+        text: 'Welcome to the group chat! Coordinate orders, delivery, and questions here.',
+        timestamp: DateTime.now().subtract(const Duration(hours: 1)),
+        isSystem: true,
+      ),
+      GroupChatMessage(
+        id: 'msg_member_1',
+        senderId: 'member_1',
+        senderName: 'Amine',
+        text: 'Hello everyone! Glad we are close to unlocking the next discount tier.',
+        timestamp: DateTime.now().subtract(const Duration(minutes: 30)),
+        isSystem: false,
+      ),
+      GroupChatMessage(
+        id: 'msg_member_2',
+        senderId: 'member_2',
+        senderName: 'Sarah',
+        text: 'Hi Amine! Same here, I just placed an order to help reach the goal.',
+        timestamp: DateTime.now().subtract(const Duration(minutes: 10)),
+        isSystem: false,
+      ),
+    ];
+  }
 
   @override
   void dispose() {
@@ -26,59 +56,28 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
     super.dispose();
   }
 
-  Future<void> _sendMessage() async {
+  void _sendMessage() {
     final text = _controller.text.trim();
     if (text.isEmpty) return;
-    try {
-      await context.read<BuyingGroupRepository>().sendChatMessage(
-        groupId: widget.groupId,
-        text: text,
-      );
-      if (mounted) _controller.clear();
-    } on GroupActionException catch (error) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(error.message),
-          backgroundColor: BuyingGroupColors.red,
-        ),
-      );
-    }
+    final newMsg = GroupChatMessage(
+      id: 'local_${DateTime.now().microsecondsSinceEpoch}',
+      senderId: 'local_user',
+      senderName: 'You',
+      text: text,
+      timestamp: DateTime.now(),
+      isSystem: false,
+    );
+    setState(() {
+      _localMessages.add(newMsg);
+      _controller.clear();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final repo = context.watch<BuyingGroupRepository>();
-    final group = repo.findById(widget.groupId);
-    if (group == null) {
-      return const Scaffold(body: Center(child: Text('Group not found')));
-    }
-
-    final currentUserId = repo.currentActor.id;
-    final promo =
-        widget.promotion ??
-        context.read<SellerPromotionRepository>().findById(group.promotionId);
-    final isSeller = promo?.sellerId == currentUserId;
-    if (group.participantFor(currentUserId) == null && !isSeller) {
-      return Scaffold(
-        backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(
-          title: Text(group.name),
-          backgroundColor: Colors.white,
-          foregroundColor: BuyingGroupColors.ink,
-        ),
-        body: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(24),
-            child: Text(
-              'Join this group to access its chat.',
-              textAlign: TextAlign.center,
-              style: TextStyle(color: BuyingGroupColors.muted),
-            ),
-          ),
-        ),
-      );
-    }
+    final group = widget.group;
+    const currentUserId = 'local_user';
+    final messages = _localMessages;
 
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -132,8 +131,10 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      widget.promotion?.image ?? 'assets/images/headphones.png',
+                    child: Image(
+                      image: promotionImageProvider(
+                        widget.promotion?.image ?? '',
+                      ),
                       width: 44,
                       height: 44,
                       fit: BoxFit.cover,
@@ -162,7 +163,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                           ),
                         ),
                         Text(
-                          '${widget.promotion?.sellerName ?? 'Verdant Market'} ✓',
+                          '${widget.promotion?.sellerName ?? group.creatorName} ✓',
                           style: const TextStyle(
                             fontSize: 11,
                             color: BuyingGroupColors.muted,
@@ -191,73 +192,27 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                   vertical: 8,
                 ),
                 children: [
-                  Center(
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(vertical: 8),
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 4,
-                      ),
-                      child: const Text(
-                        'OCTOBER 21, 2026',
-                        style: TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w600,
-                          color: BuyingGroupColors.muted,
+                  if (messages.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 24),
+                      child: Center(
+                        child: Text(
+                          'No messages yet. Start the conversation.',
+                          style: TextStyle(color: BuyingGroupColors.muted),
                         ),
                       ),
-                    ),
-                  ),
-                  // Welcome bubble
-                  Container(
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    padding: const EdgeInsets.all(16),
-                    decoration: BoxDecoration(
-                      color: BuyingGroupColors.greenTint,
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          Icons.group_outlined,
-                          color: BuyingGroupColors.green,
-                          size: 28,
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          'Welcome to ${group.name}',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w800,
-                            color: BuyingGroupColors.greenDark,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'You created this group. You are committed with ${group.participantFor(currentUserId)?.quantity ?? 2} of ${group.targetQuantity} units. Invite others to commit the remaining units and unlock ${group.unitPrice} DZD per unit for everyone.',
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 12,
-                            color: BuyingGroupColors.ink,
-                            height: 1.4,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  // Messages list
-                  for (final msg in group.messages)
-                    _buildMessageBubble(
-                      msg,
-                      isMine: msg.senderId == currentUserId,
-                    ),
+                    )
+                  else
+                    for (final msg in messages)
+                      _buildMessageBubble(
+                        msg,
+                        isMine: msg.senderId == currentUserId,
+                      ),
 
                   const SizedBox(height: 12),
                   const Center(
                     child: Text(
-                      'Only participants in this group can see this chat.',
+                      'Group members can participate in this chat.',
                       style: TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,

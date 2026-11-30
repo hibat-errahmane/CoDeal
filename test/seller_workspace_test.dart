@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
 import 'package:codeal/features/buying_groups/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
@@ -41,7 +43,14 @@ void main() {
         ),
         ChangeNotifierProvider<BuyingGroupRepository>.value(value: groups),
       ],
-      child: MaterialApp(home: home),
+      child: Builder(
+        builder: (context) => BlocProvider<BuyingGroupCubit>(
+          create: (_) => BuyingGroupCubit(
+            repository: context.read<BuyingGroupRepository>(),
+          ),
+          child: MaterialApp(home: home),
+        ),
+      ),
     );
   }
 
@@ -170,6 +179,28 @@ void main() {
       expect(find.text('Business verification · Verified'), findsOneWidget);
     },
   );
+
+  testWidgets('seller can save profile details outside the default locations', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildApp(const SellerWorkspaceShell(initialTab: 4)),
+    );
+    await tester.tap(find.byIcon(Icons.edit_outlined));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Edit profile & store'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).at(8), 'Tizi Ouzou');
+    await tester.ensureVisible(find.text('Save changes'));
+    await tester.tap(find.text('Save changes'));
+    await tester.pumpAndSettle();
+
+    expect(promotions.businessProfile.wilaya, 'Tizi Ouzou');
+  });
 
   testWidgets(
     'seller group details hide buyer joining and membership actions',

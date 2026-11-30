@@ -16,7 +16,6 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   }) : _actor = actor,
        _promotions = promotions,
        _db = firestore ?? FirebaseFirestore.instance {
-    _promotions.addListener(_handlePromotionsChanged);
     _groupsSubscription = _groupsRef.snapshots().listen(
       _handleGroupSnapshot,
       onError: (Object error, StackTrace stackTrace) {
@@ -39,8 +38,6 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   final GroupActor _actor;
   final SellerPromotionRepository _promotions;
   final List<BuyingGroup> _groups = [];
-  final Map<String, StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>
-  _messageSubscriptions = {};
   late final StreamSubscription<QuerySnapshot<Map<String, dynamic>>>
   _groupsSubscription;
   String? _loadError;
@@ -63,6 +60,9 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   String? get loadError => _loadError;
 
   @override
+  String? chatLoadError(String groupId) => null;
+
+  @override
   bool get isLoading => _isLoading;
 
   @override
@@ -77,7 +77,11 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   int maxJoinQuantity(String groupId) {
     final group = findById(groupId);
     if (group == null ||
-        group.statusAt(currentTime) != BuyingGroupStatus.open) {
+        group.statusAt(currentTime) != BuyingGroupStatus.open ||
+        group.currentPhase(currentTime) != GroupLifecyclePhase.forming) {
+      return 0;
+    }
+    if (group.participantFor(_actor.id) == null && group.isCapacityFull) {
       return 0;
     }
     final promotion = _promotions.findById(group.promotionId);
@@ -103,6 +107,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     if (cleanName.isEmpty) {
       throw const GroupActionException('Enter a name for this group.');
     }
+    final cleanLocation = location?.trim();
     if (initialQuantity < 1 || initialQuantity > targetQuantity) {
       throw const GroupActionException(
         'Your starting quantity must be between 1 and the group target.',
@@ -147,7 +152,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           );
         }
         final reservedUnits = _readInt(promotionData['reservedUnits']);
-        final availableStock = _readInt(promotionData['stock']) - reservedUnits;
+        final availableStock = _availablePromotionStock(promotionData);
         if (targetQuantity > availableStock ||
             initialQuantity > availableStock) {
           throw const GroupActionException(
@@ -161,37 +166,34 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
             ? promotionDeadline
             : deadline;
         final targetTier = promotion.getUnlockedTier(targetQuantity);
-        final tiers = promotionData['tiers'];
+        final group = BuyingGroup(
+          id: groupRef.id,
+          promotionId: promotionId,
+          name: cleanName,
+          creatorId: _actor.id,
+          creatorName: _actor.name,
+          targetQuantity: targetQuantity,
+          targetParticipants: targetParticipants,
+          deadline: groupDeadline,
+          location: cleanLocation != null && cleanLocation.isNotEmpty
+              ? cleanLocation
+              : promotion.location,
+          deliveryAvailable: deliveryAvailable ?? promotion.deliveryAvailable,
+          unitPrice: targetTier?.unitPrice ?? promotion.lowestPrice,
+          originalPrice: promotion.basePrice,
+          participants: [
+            GroupParticipant(
+              userId: _actor.id,
+              userName: _actor.name,
+              quantity: initialQuantity,
+              joinedAt: currentTime,
+              isCreator: true,
+            ),
+          ],
+        );
         final groupData = <String, dynamic>{
-          'promotionId': promotionId,
-          'name': cleanName,
-          'creatorId': _actor.id,
-          'creatorName': _actor.name,
-          'targetUnits': targetQuantity,
-          'participantGoal': targetParticipants,
-          'members': {
-            _actor.id: {
-              'userName': _actor.name,
-              'qty': initialQuantity,
-              'joinedAt': Timestamp.fromDate(currentTime),
-            },
-          },
-          'memberIds': [_actor.id],
-          'totalUnits': initialQuantity,
-          'status': initialQuantity >= targetQuantity
-              ? 'targetReached'
-              : 'forming',
-          'deadline': groupDeadline == null
-              ? null
-              : Timestamp.fromDate(groupDeadline),
-          'location': location ?? promotion.location,
-          'deliveryAvailable': deliveryAvailable ?? promotion.deliveryAvailable,
-          'isBuyerRequest': false,
-          'unitPrice': targetTier?.unitPrice ?? promotion.lowestPrice,
-          'basePrice': promotion.basePrice,
-          'tiers': tiers,
-          'lifecyclePhase': null,
-          'cancelledBy': null,
+          ...group.toMap(),
+          'tiers': promotionData['tiers'],
           'createdAt': FieldValue.serverTimestamp(),
           'updatedAt': FieldValue.serverTimestamp(),
         };
@@ -202,11 +204,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           'lastGroupId': groupRef.id,
         });
 
-        return BuyingGroup.fromMap(groupRef.id, {
-          ...groupData,
-          'createdAt': Timestamp.fromDate(currentTime),
-          'updatedAt': Timestamp.fromDate(currentTime),
-        });
+        return group;
       }),
     );
   }
@@ -215,11 +213,23 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   Future<BuyingGroup> joinGroup({
     required String groupId,
     required int quantity,
+    String? deliveryWilaya,
+    String? deliveryCity,
   }) async {
     if (quantity < 1) {
       throw const GroupActionException('Choose at least one unit to join.');
     }
+    final cleanWilaya = deliveryWilaya?.trim();
+    final cleanCity = deliveryCity?.trim();
+    if ((cleanWilaya == null) != (cleanCity == null) ||
+        (cleanWilaya != null && cleanWilaya.isEmpty) ||
+        (cleanCity != null && cleanCity.isEmpty)) {
+      throw const GroupActionException(
+        'Choose both a wilaya and city for your delivery location.',
+      );
+    }
     final groupRef = _groupsRef.doc(groupId);
+    final deliveryRef = groupRef.collection('delivery').doc(_actor.id);
 
     return _runAction(
       () => _db.runTransaction((transaction) async {
@@ -229,9 +239,10 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         }
         final groupData = groupSnapshot.data()!;
         final group = BuyingGroup.fromMap(groupId, groupData);
-        if (group.statusAt(currentTime) != BuyingGroupStatus.open) {
+        if (group.statusAt(currentTime) != BuyingGroupStatus.open ||
+            group.currentPhase(currentTime) != GroupLifecyclePhase.forming) {
           throw const GroupActionException(
-            'This group is closed, expired, or has already reached its target.',
+            'This group is no longer accepting new commitments.',
           );
         }
 
@@ -243,19 +254,32 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           throw const GroupActionException('This promotion is unavailable.');
         }
         final promotionData = promotionSnapshot.data()!;
-        if (!SellerPromotion.fromFirestore(
+        final promotion = SellerPromotion.fromFirestore(
           group.promotionId,
           promotionData,
-        ).isLive) {
+        );
+        if (!promotion.isLive) {
           throw const GroupActionException(
             'This promotion is no longer active.',
           );
         }
+        final userSnapshot = await transaction.get(
+          _db.collection('users').doc(_actor.id),
+        );
+        final profileName = userSnapshot.data()?['fullName'];
+        if (!userSnapshot.exists ||
+            profileName is! String ||
+            profileName.trim().isEmpty) {
+          throw const GroupActionException(
+            'Complete your profile name before joining a group.',
+          );
+        }
         final members = _readMembers(groupData['members']);
         final existing = members[_actor.id];
-        final existingQuantity = _readInt(existing?['qty']);
+        final existingQuantity = _readInt(existing?['qty'], fallback: 0);
         final isNewMember = existingQuantity == 0;
-        if (isNewMember && members.length >= group.targetParticipants) {
+        if (isNewMember &&
+            group.activeParticipantCount >= group.targetParticipants) {
           throw const GroupActionException('This group is full.');
         }
         if (group.committedQuantity + quantity > group.targetQuantity) {
@@ -263,8 +287,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
             'That quantity is more than the remaining group target.',
           );
         }
-        final reservedUnits = _readInt(promotionData['reservedUnits']);
-        final availableStock = _readInt(promotionData['stock']) - reservedUnits;
+        final availableStock = _availablePromotionStock(promotionData);
         if (quantity > availableStock) {
           throw const GroupActionException(
             'That quantity exceeds the promotion stock still available.',
@@ -272,7 +295,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         }
 
         members[_actor.id] = {
-          'userName': _actor.name,
+          'userName': profileName,
           'qty': existingQuantity + quantity,
           'joinedAt': existingQuantity > 0 && existing != null
               ? existing['joinedAt']
@@ -287,14 +310,23 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         transaction.update(groupRef, {
           'members': members,
           'memberIds': memberIds,
+          'targetUnits': group.targetQuantity,
+          'participantGoal': group.targetParticipants,
           'totalUnits': totalUnits,
           'status': status,
           'updatedAt': FieldValue.serverTimestamp(),
         });
         transaction.update(promotionRef, {
-          'reservedUnits': reservedUnits + quantity,
+          'reservedUnits': _readInt(promotionData['reservedUnits']) + quantity,
           'lastGroupId': groupId,
         });
+        if (cleanWilaya != null && cleanCity != null) {
+          transaction.set(deliveryRef, {
+            'wilaya': cleanWilaya,
+            'city': cleanCity,
+            'updatedAt': FieldValue.serverTimestamp(),
+          }, SetOptions(merge: true));
+        }
 
         return BuyingGroup.fromMap(groupId, {
           ...groupData,
@@ -325,9 +357,21 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         }
         final groupData = groupSnapshot.data()!;
         final group = BuyingGroup.fromMap(groupId, groupData);
+        final phase = group.currentPhase(currentTime);
+        if (group.statusAt(currentTime) == BuyingGroupStatus.expired ||
+            group.statusAt(currentTime) == BuyingGroupStatus.cancelled ||
+            !const {
+              GroupLifecyclePhase.forming,
+              GroupLifecyclePhase.targetReached,
+              GroupLifecyclePhase.awaitingSeller,
+            }.contains(phase)) {
+          throw const GroupActionException(
+            'You can no longer leave this group after it has closed or the order process has started.',
+          );
+        }
         final members = _readMembers(groupData['members']);
         final member = members[_actor.id];
-        final memberQuantity = _readInt(member?['qty']);
+        final memberQuantity = _readInt(member?['qty'], fallback: 0);
         if (memberQuantity == 0) {
           throw const GroupActionException(
             'You do not have an active membership in this group.',
@@ -348,9 +392,22 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         }
         final promotionData = promotionSnapshot.data()!;
         final remaining = memberQuantity - quantity;
-        if (remaining == 0 && members.length == 1) {
+        final otherActiveMembers = members.entries
+            .where(
+              (entry) =>
+                  entry.key != _actor.id &&
+                  _readInt(entry.value['qty'], fallback: 0) > 0,
+            )
+            .toList(growable: false);
+        if (remaining == 0 && otherActiveMembers.isEmpty) {
           throw const GroupActionException(
             'You are the last member. Cancel the group instead of leaving it.',
+          );
+        }
+        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        if (reservedUnits < quantity) {
+          throw const GroupActionException(
+            'Promotion stock reservations are inconsistent. The group was not changed.',
           );
         }
         if (remaining == 0) {
@@ -362,7 +419,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         var creatorId = group.creatorId;
         var creatorName = group.creatorName;
         if (creatorId == _actor.id && remaining == 0 && members.isNotEmpty) {
-          creatorId = members.keys.first;
+          creatorId = otherActiveMembers.first.key;
           creatorName =
               members[creatorId]?['userName']?.toString() ?? 'Group member';
         }
@@ -371,30 +428,41 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         final status = totalUnits >= group.targetQuantity
             ? 'targetReached'
             : 'forming';
-        final reservedUnits = _readInt(promotionData['reservedUnits']);
-
-        transaction.update(groupRef, {
+        final updates = <String, dynamic>{
           'members': members,
           'memberIds': members.keys.toList(growable: false),
+          'targetUnits': group.targetQuantity,
+          'participantGoal': group.targetParticipants,
           'totalUnits': totalUnits,
           'creatorId': creatorId,
           'creatorName': creatorName,
           'status': status,
           'updatedAt': FieldValue.serverTimestamp(),
-        });
+        };
+        if (status == 'forming' && phase != GroupLifecyclePhase.forming) {
+          updates['lifecyclePhase'] = GroupLifecyclePhase.forming.name;
+        }
+        transaction.update(groupRef, updates);
         transaction.update(promotionRef, {
           'reservedUnits': reservedUnits - quantity,
           'lastGroupId': groupId,
         });
+        if (remaining == 0) {
+          transaction.delete(groupRef.collection('delivery').doc(_actor.id));
+        }
 
         return BuyingGroup.fromMap(groupId, {
           ...groupData,
           'members': members,
           'memberIds': members.keys.toList(growable: false),
+          'targetUnits': group.targetQuantity,
+          'participantGoal': group.targetParticipants,
           'totalUnits': totalUnits,
           'creatorId': creatorId,
           'creatorName': creatorName,
           'status': status,
+          if (updates.containsKey('lifecyclePhase'))
+            'lifecyclePhase': updates['lifecyclePhase'],
         });
       }),
     );
@@ -507,32 +575,22 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   }) async {
     final cleanText = text.trim();
     if (cleanText.isEmpty) return;
-    await _runAction(() async {
-      final groupRef = _groupsRef.doc(groupId);
-      final groupSnapshot = await groupRef.get();
-      if (!groupSnapshot.exists || groupSnapshot.data() == null) {
-        throw const GroupActionException('Buying group not found.');
-      }
-      final group = BuyingGroup.fromMap(groupId, groupSnapshot.data()!);
-      final promotionSnapshot = await _db
-          .collection('promotions')
-          .doc(group.promotionId)
-          .get();
-      final isSeller = promotionSnapshot.data()?['sellerId'] == _actor.id;
-      if (group.participantFor(_actor.id) == null && !isSeller) {
-        throw const GroupActionException(
-          'Join this group to send messages in its chat.',
-        );
-      }
-
-      await groupRef.collection('messages').add({
-        'senderId': _actor.id,
-        'senderName': _actor.name,
-        'text': cleanText,
-        'timestamp': FieldValue.serverTimestamp(),
-        'isSystem': false,
-      });
-    });
+    final index = _groups.indexWhere((g) => g.id == groupId);
+    if (index != -1) {
+      final updatedMessages =
+          List<GroupChatMessage>.from(_groups[index].messages)..add(
+            GroupChatMessage(
+              id: 'local_${DateTime.now().millisecondsSinceEpoch}',
+              senderId: _actor.id,
+              senderName: _actor.name,
+              text: cleanText,
+              timestamp: DateTime.now(),
+              isSystem: false,
+            ),
+          );
+      _groups[index] = _groups[index].copyWith(messages: updatedMessages);
+      notifyListeners();
+    }
   }
 
   Future<BuyingGroup> _cancelGroup({
@@ -557,6 +615,12 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           throw const GroupActionException('This promotion is unavailable.');
         }
         final promotionData = promotionSnapshot.data()!;
+        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        if (reservedUnits < group.committedQuantity) {
+          throw const GroupActionException(
+            'Promotion stock reservations are inconsistent. The group was not cancelled.',
+          );
+        }
         final isCreator = group.creatorId == _actor.id;
         final isSeller = promotionData['sellerId'] == _actor.id;
         final cancellationSource =
@@ -595,9 +659,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           'updatedAt': FieldValue.serverTimestamp(),
         });
         transaction.update(promotionRef, {
-          'reservedUnits':
-              _readInt(promotionData['reservedUnits']) -
-              group.committedQuantity,
+          'reservedUnits': reservedUnits - group.committedQuantity,
           'lastGroupId': groupId,
         });
         return group.copyWith(
@@ -611,15 +673,40 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   void _handleGroupSnapshot(QuerySnapshot<Map<String, dynamic>> snapshot) {
     if (_isDisposed) return;
     try {
-      final updatedGroups = snapshot.docs
-          .map((document) => BuyingGroup.fromMap(document.id, document.data()))
-          .toList(growable: false);
+      final cachedMessages = {
+        for (final group in _groups) group.id: group.messages,
+      };
+      final updatedGroups = <BuyingGroup>[];
+      final invalidDocs = <String>[];
+      for (final document in snapshot.docs) {
+        try {
+          final group = BuyingGroup.fromMap(document.id, document.data());
+          updatedGroups.add(
+            group.copyWith(
+              messages: cachedMessages[document.id] ?? group.messages,
+            ),
+          );
+        } catch (error, stackTrace) {
+          invalidDocs.add('${document.id}: $error');
+          FlutterError.reportError(
+            FlutterErrorDetails(
+              exception: error,
+              stack: stackTrace,
+              library: 'buying groups',
+              context: ErrorDescription(
+                'while decoding Firestore group ${document.id}',
+              ),
+            ),
+          );
+        }
+      }
       _groups
         ..clear()
         ..addAll(updatedGroups);
-      _loadError = null;
+      _loadError = updatedGroups.isEmpty && invalidDocs.isNotEmpty
+          ? 'Some groups could not be read: ${invalidDocs.join('; ')}'
+          : null;
       _isLoading = false;
-      _syncMessageSubscriptions(snapshot.docs.map((doc) => doc.id).toSet());
       notifyListeners();
       _expireOverdueGroups(updatedGroups);
     } catch (error, stackTrace) {
@@ -637,68 +724,6 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     }
   }
 
-  void _handlePromotionsChanged() {
-    if (_isDisposed) return;
-    _syncMessageSubscriptions(_groups.map((group) => group.id).toSet());
-    notifyListeners();
-  }
-
-  void _syncMessageSubscriptions(Set<String> groupIds) {
-    for (final groupId in _messageSubscriptions.keys.toList()) {
-      if (!groupIds.contains(groupId) || !_canReadMessages(groupId)) {
-        unawaited(_messageSubscriptions.remove(groupId)?.cancel());
-      }
-    }
-    for (final groupId in groupIds) {
-      if (!_canReadMessages(groupId)) continue;
-      if (_messageSubscriptions.containsKey(groupId)) continue;
-      _messageSubscriptions[groupId] = _groupsRef
-          .doc(groupId)
-          .collection('messages')
-          .orderBy('timestamp')
-          .snapshots()
-          .listen(
-            (snapshot) => _updateMessages(
-              groupId,
-              snapshot.docs.map(_messageFromDocument).toList(growable: false),
-            ),
-            onError: (Object error, StackTrace stackTrace) {
-              _loadError = error.toString();
-              notifyListeners();
-              FlutterError.reportError(
-                FlutterErrorDetails(
-                  exception: error,
-                  stack: stackTrace,
-                  library: 'buying groups',
-                  context: ErrorDescription(
-                    'while listening to group chat messages',
-                  ),
-                ),
-              );
-            },
-          );
-    }
-  }
-
-  bool _canReadMessages(String groupId) {
-    final group = findById(groupId);
-    if (group == null) return false;
-    if (group.participantFor(_actor.id) != null) return true;
-    for (final promotion in _promotions.allPromotions) {
-      if (promotion.id == group.promotionId) {
-        return promotion.sellerId == _actor.id;
-      }
-    }
-    return false;
-  }
-
-  void _updateMessages(String groupId, List<GroupChatMessage> messages) {
-    final index = _groups.indexWhere((group) => group.id == groupId);
-    if (index == -1 || _isDisposed) return;
-    _groups[index] = _groups[index].copyWith(messages: messages);
-    notifyListeners();
-  }
-
   void _expireOverdueGroups(Iterable<BuyingGroup> groups) {
     for (final group in groups) {
       if (group.deadline != null &&
@@ -708,8 +733,6 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           _expireGroup(group.id).then<void>(
             (_) {},
             onError: (Object error, StackTrace stackTrace) {
-              _loadError = error.toString();
-              notifyListeners();
               FlutterError.reportError(
                 FlutterErrorDetails(
                   exception: error,
@@ -746,28 +769,18 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         throw const GroupActionException('This promotion is unavailable.');
       }
       final promotionData = promotionSnapshot.data()!;
+      final reservedUnits = _readInt(promotionData['reservedUnits']);
+      if (reservedUnits < group.committedQuantity) {
+        throw const GroupActionException(
+          'Promotion stock reservations are inconsistent. The group was not expired.',
+        );
+      }
       transaction.update(groupRef, {'status': 'expired'});
       transaction.update(promotionRef, {
-        'reservedUnits':
-            _readInt(promotionData['reservedUnits']) - group.committedQuantity,
+        'reservedUnits': reservedUnits - group.committedQuantity,
         'lastGroupId': groupId,
       });
     });
-  }
-
-  GroupChatMessage _messageFromDocument(
-    QueryDocumentSnapshot<Map<String, dynamic>> document,
-  ) {
-    final data = document.data();
-    final timestamp = data['timestamp'];
-    return GroupChatMessage(
-      id: document.id,
-      senderId: data['senderId']?.toString() ?? '',
-      senderName: data['senderName']?.toString() ?? 'Member',
-      text: data['text']?.toString() ?? '',
-      timestamp: timestamp is Timestamp ? timestamp.toDate() : currentTime,
-      isSystem: data['isSystem'] == true,
-    );
   }
 
   void _requireSeller(Map<String, dynamic> promotionData) {
@@ -801,16 +814,43 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   }
 
   static Map<String, Map<String, dynamic>> _readMembers(dynamic value) {
-    if (value is! Map) return {};
-    return {
-      for (final entry in value.entries)
-        entry.key.toString(): Map<String, dynamic>.from(entry.value as Map),
-    };
+    if (value is! Map) {
+      throw const GroupActionException('Group member data is invalid.');
+    }
+    final members = <String, Map<String, dynamic>>{};
+    for (final entry in value.entries) {
+      if (entry.value is! Map) {
+        throw const GroupActionException('Group member data is invalid.');
+      }
+      final member = Map<String, dynamic>.from(entry.value as Map);
+      if (_readInt(member['qty'], fallback: 0) < 0) {
+        throw const GroupActionException('Group member quantity is invalid.');
+      }
+      members[entry.key.toString()] = member;
+    }
+    return members;
   }
 
-  static int _readInt(dynamic value) {
-    if (value is num && value.isFinite) return value.toInt();
-    return int.tryParse(value?.toString() ?? '') ?? 0;
+  static int _readInt(dynamic value, {int? fallback}) {
+    if (value == null && fallback != null) return fallback;
+    if (value is int) return value;
+    if (value is num && value.isFinite && value == value.toInt()) {
+      return value.toInt();
+    }
+    throw const GroupActionException(
+      'Live group or promotion data is invalid. Refresh and try again.',
+    );
+  }
+
+  static int _availablePromotionStock(Map<String, dynamic> promotionData) {
+    final stock = _readInt(promotionData['stock']);
+    final reserved = _readInt(promotionData['reservedUnits']);
+    if (stock < 1 || reserved < 0 || reserved > stock) {
+      throw const GroupActionException(
+        'Promotion stock data is inconsistent. The group was not changed.',
+      );
+    }
+    return stock - reserved;
   }
 
   Future<T> _runAction<T>(Future<T> Function() action) async {
@@ -819,21 +859,21 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     } on GroupActionException {
       rethrow;
     } on FirebaseException catch (error) {
-      throw GroupActionException(
-        'Could not complete the group action (${error.code}).',
-      );
+      final message = switch (error.code) {
+        'permission-denied' =>
+          'Firestore denied this action. Check the deployed security rules.',
+        'unavailable' =>
+          'Firestore is unavailable. Check your connection and try again.',
+        _ => 'Could not complete the group action (${error.code}).',
+      };
+      throw GroupActionException(message);
     }
   }
 
   @override
   void dispose() {
     _isDisposed = true;
-    _promotions.removeListener(_handlePromotionsChanged);
     unawaited(_groupsSubscription.cancel());
-    for (final subscription in _messageSubscriptions.values) {
-      unawaited(subscription.cancel());
-    }
-    _messageSubscriptions.clear();
     super.dispose();
   }
 }

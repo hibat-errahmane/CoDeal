@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 import '../../widgets/buying_group_dialogs.dart';
 import 'group_chat_screen.dart';
 import 'group_status_screens.dart';
@@ -55,7 +56,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
       group: group,
       userQuantity: userMembership.quantity,
       onConfirmLeave: () async {
-        final repo = context.read<BuyingGroupRepository>();
+        final repo = context.read<BuyingGroupCubit>();
         try {
           await repo.leaveGroup(
             groupId: group.id,
@@ -107,7 +108,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
     );
     if (confirmed != true || !mounted) return;
 
-    final repo = context.read<BuyingGroupRepository>();
+    final repo = context.read<BuyingGroupCubit>();
     try {
       final cancelledGroup = await repo.cancelGroup(groupId: group.id);
       if (!mounted) return;
@@ -136,19 +137,24 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
     BuyingGroup group,
     GroupParticipant userMembership,
   ) async {
+    final repo = context.read<BuyingGroupCubit>();
+    final maxAdditionalQuantity = repo.maxJoinQuantity(group.id);
+    if (maxAdditionalQuantity < 1) return;
+    final additionalQuantity = maxAdditionalQuantity >= 2
+        ? 2
+        : maxAdditionalQuantity;
     final confirmed = await IncreaseQuantityDialog.show(
       context,
       group: group,
       userCurrentQuantity: userMembership.quantity,
-      additionalQuantity: 2,
+      additionalQuantity: additionalQuantity,
       onConfirmIncrease: () async {
-        final repo = context.read<BuyingGroupRepository>();
         try {
-          await repo.joinGroup(groupId: group.id, quantity: 2);
+          await repo.joinGroup(groupId: group.id, quantity: additionalQuantity);
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
-              content: Text('Increased commitment by 2 units!'),
+              content: Text('Your commitment has been increased.'),
               backgroundColor: BuyingGroupColors.green,
             ),
           );
@@ -170,7 +176,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final groups = context.watch<BuyingGroupRepository>();
+    final groups = context.watch<BuyingGroupCubit>();
     final promoRepo = context.watch<SellerPromotionRepository>();
     final group = groups.findById(widget.groupId);
 
@@ -185,10 +191,31 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
     final promotion = promoRepo.findById(group.promotionId);
     final status = group.statusAt(groups.currentTime);
     final ownMembership = group.participantFor(groups.currentActor.id);
+    final phase = group.currentPhase(groups.currentTime);
     final isMember =
         !widget.isSellerView &&
         ownMembership != null &&
         ownMembership.status == ParticipantStatus.active;
+    final canLeave =
+        isMember &&
+        const {
+          GroupLifecyclePhase.forming,
+          GroupLifecyclePhase.targetReached,
+          GroupLifecyclePhase.awaitingSeller,
+        }.contains(phase);
+    final maxAdditionalQuantity = groups.maxJoinQuantity(group.id);
+    final increaseBy = maxAdditionalQuantity >= 2 ? 2 : maxAdditionalQuantity;
+    final canIncrease =
+        isMember &&
+        status == BuyingGroupStatus.open &&
+        phase == GroupLifecyclePhase.forming &&
+        maxAdditionalQuantity > 0;
+    final canJoin =
+        !widget.isSellerView &&
+        !isMember &&
+        status == BuyingGroupStatus.open &&
+        phase == GroupLifecyclePhase.forming &&
+        maxAdditionalQuantity > 0;
     final canCancelGroup =
         (group.creatorId == groups.currentActor.id ||
             promotion?.sellerId == groups.currentActor.id) &&
@@ -241,7 +268,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (_) => GroupChatScreen(
-                      groupId: group.id,
+                      group: group,
                       promotion: promotion,
                     ),
                   ),
@@ -400,8 +427,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        promotion?.image ?? 'assets/images/headphones.png',
+                      child: Image(
+                        image: promotionImageProvider(promotion?.image ?? ''),
                         width: 56,
                         height: 56,
                         fit: BoxFit.cover,
@@ -477,7 +504,9 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  'Free delivery or pickup at ${group.location}.',
+                  group.deliveryAvailable
+                      ? 'Delivery available · pickup at ${group.location}.'
+                      : 'Pickup only · collect at ${group.location}.',
                   style: const TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -607,70 +636,58 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           const SizedBox(height: 14),
 
           // Actions for Member or Non-Member
-          if (isMember) ...[
+          if (canIncrease || canLeave) ...[
             SurfaceCard(
               child: Column(
                 children: [
-                  SizedBox(
-                    width: double.infinity,
-                    height: 44,
-                    child: ElevatedButton(
-                      onPressed: () =>
-                          _showIncreaseDialog(group, ownMembership),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: BuyingGroupColors.green,
-                        foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
+                  if (canIncrease)
+                    SizedBox(
+                      width: double.infinity,
+                      height: 44,
+                      child: ElevatedButton(
+                        onPressed: () =>
+                            _showIncreaseDialog(group, ownMembership),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: BuyingGroupColors.green,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        'Increase my quantity · review ${ownMembership.quantity + 2} units',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 44,
-                    child: OutlinedButton(
-                      onPressed: () => _showLeaveDialog(group, ownMembership),
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: BuyingGroupColors.border),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                      ),
-                      child: const Text(
-                        'Leave group...',
-                        style: TextStyle(
-                          color: BuyingGroupColors.ink,
-                          fontWeight: FontWeight.w600,
+                        child: Text(
+                          'Increase my quantity · add $increaseBy units',
+                          style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  SizedBox(
-                    width: double.infinity,
-                    height: 44,
-                    child: TextButton(
-                      onPressed: () => ConnectionLostDialog.show(
-                        context,
-                        onRetry: () => setState(() {}),
-                      ),
-                      child: const Text(
-                        'Connection help / retry',
-                        style: TextStyle(color: BuyingGroupColors.muted),
+                  if (canIncrease && canLeave) const SizedBox(height: 8),
+                  if (canLeave)
+                    SizedBox(
+                      width: double.infinity,
+                      height: 44,
+                      child: OutlinedButton(
+                        onPressed: () => _showLeaveDialog(group, ownMembership),
+                        style: OutlinedButton.styleFrom(
+                          side: const BorderSide(
+                            color: BuyingGroupColors.border,
+                          ),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: const Text(
+                          'Leave group...',
+                          style: TextStyle(
+                            color: BuyingGroupColors.ink,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
                 ],
               ),
             ),
-          ] else if (!widget.isSellerView &&
-              status == BuyingGroupStatus.open) ...[
+          ] else if (canJoin) ...[
             SizedBox(
               width: double.infinity,
               height: 48,
@@ -728,7 +745,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                     ),
                   ),
                 ),
-                if (isMember) ...[
+                if (canLeave) ...[
                   const SizedBox(width: 10),
                   Expanded(
                     child: SizedBox(
@@ -737,7 +754,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute<void>(
                             builder: (_) => GroupChatScreen(
-                              groupId: group.id,
+                              group: group,
                               promotion: promotion,
                             ),
                           ),

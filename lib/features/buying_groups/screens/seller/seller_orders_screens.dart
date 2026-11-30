@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 import '../groups/group_chat_screen.dart';
@@ -22,7 +22,7 @@ class _SellerOrderManagementScreenState
   @override
   Widget build(BuildContext context) {
     final promoRepo = context.watch<SellerPromotionRepository>();
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
     final promoIds = promoRepo
         .promotionsForSeller(profile.sellerId)
@@ -380,9 +380,7 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
   Future<void> _acceptGroup(BuyingGroup group) async {
     setState(() => _working = true);
     try {
-      await context.read<BuyingGroupRepository>().approveGroup(
-        groupId: group.id,
-      );
+      await context.read<BuyingGroupCubit>().approveGroup(groupId: group.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -413,9 +411,7 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
   Future<void> _rejectGroup(BuyingGroup group) async {
     setState(() => _working = true);
     try {
-      await context.read<BuyingGroupRepository>().rejectGroup(
-        groupId: group.id,
-      );
+      await context.read<BuyingGroupCubit>().rejectGroup(groupId: group.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -431,7 +427,7 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final promoRepo = context.watch<SellerPromotionRepository>();
     final group = groupRepo.findById(widget.groupId);
 
@@ -685,7 +681,7 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
   bool _readyNotified = false;
 
   Future<void> _completeHandover(BuyingGroup group) async {
-    await context.read<BuyingGroupRepository>().advanceOrderPhase(
+    await context.read<BuyingGroupCubit>().advanceOrderPhase(
       groupId: group.id,
       nextPhase: GroupLifecyclePhase.completed,
     );
@@ -699,7 +695,7 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
   }
 
   Future<void> _cancelOrder(BuyingGroup group) async {
-    await context.read<BuyingGroupRepository>().rejectGroup(groupId: group.id);
+    await context.read<BuyingGroupCubit>().rejectGroup(groupId: group.id);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
@@ -712,7 +708,7 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final promoRepo = context.watch<SellerPromotionRepository>();
     final group = groupRepo.findById(widget.groupId);
 
@@ -886,7 +882,7 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
               onPressed: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) =>
-                      GroupChatScreen(groupId: group.id, promotion: promo),
+                      GroupChatScreen(group: group, promotion: promo),
                 ),
               ),
               style: OutlinedButton.styleFrom(

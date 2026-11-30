@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 
 class InviteGroupScreen extends StatelessWidget {
   const InviteGroupScreen({super.key, required this.group, this.promotion});
@@ -95,8 +96,8 @@ class InviteGroupScreen extends StatelessWidget {
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: Image.asset(
-                        promotion?.image ?? 'assets/images/headphones.png',
+                      child: Image(
+                        image: promotionImageProvider(promotion?.image ?? ''),
                         width: 44,
                         height: 44,
                         fit: BoxFit.cover,

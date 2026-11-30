@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 
@@ -18,20 +18,16 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
   int _step =
       1; // 1 = product details, 2 = group setup, 3 = review, 4 = published
 
-  final _productNameController = TextEditingController(
-    text: 'Soundcore Q45 Headphones',
-  );
-  final _descriptionController = TextEditingController(
-    text: 'Looking for Soundcore Q45 headphones: new, over-ear, black, adaptive noise cancellation and wireless listening. Let\'s coordinate a shared purchase.',
-  );
+  final _productNameController = TextEditingController();
+  final _descriptionController = TextEditingController();
   String _condition = 'New';
   String _category = 'Electronics';
 
   int _participantGoal = 8;
   int _myQuantity = 2;
   int _targetQuantity = 10;
-  String _wilaya = 'Alger';
-  String _city = 'Alger Centre';
+  String _wilaya = '';
+  String _city = '';
   bool _deliveryAvailable = false;
   bool _deadlineEnabled = true;
   DateTime _deadline = DateTime.now().add(const Duration(days: 5));
@@ -47,16 +43,22 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
   }
 
   Future<void> _publishRequest() async {
-    setState(() => _submitting = true);
-    final repo = context.read<BuyingGroupRepository>();
+    final repo = context.read<BuyingGroupCubit>();
     final promoRepo = context.read<SellerPromotionRepository>();
-    final firstPromo = promoRepo.activePromotions.isNotEmpty
-        ? promoRepo.activePromotions.first
-        : null;
+    final activePromotions = promoRepo.activePromotions;
+    if (activePromotions.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('There are no active seller promotions to join yet.'),
+        ),
+      );
+      return;
+    }
+    setState(() => _submitting = true);
 
     try {
       final group = await repo.createGroup(
-        promotionId: firstPromo?.id ?? 'promo_soundcore_q45',
+        promotionId: activePromotions.first.id,
         name: '${_productNameController.text} request',
         targetQuantity: _targetQuantity,
         initialQuantity: _myQuantity,

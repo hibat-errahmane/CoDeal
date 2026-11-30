@@ -6,6 +6,8 @@ import '../../bloc/promotion/promotion_state.dart';
 
 import '../../models/promotion_model.dart';
 import '../../models/price_tier_model.dart';
+import '../../models/user_model.dart';
+import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
 
 import '../../theme/app_colors.dart';
 import '../../widgets/promotion_card.dart';
@@ -13,7 +15,9 @@ import '../../widgets/promotion_card.dart';
 import 'deal_details_screen.dart';
 
 class ExploreScreen extends StatefulWidget {
-  const ExploreScreen({super.key});
+  const ExploreScreen({super.key, required this.user});
+
+  final UserModel user;
 
   @override
   State<ExploreScreen> createState() => _ExploreScreenState();
@@ -37,8 +41,13 @@ class _ExploreScreenState extends State<ExploreScreen> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) =>
-            DealDetailsScreen(promotion: promotion, initialTier: selectedTier),
+        builder: (_) => BuyingGroupsRepositoryNavigator(
+          user: widget.user,
+          child: DealDetailsScreen(
+            promotion: promotion,
+            initialTier: selectedTier,
+          ),
+        ),
       ),
     );
   }

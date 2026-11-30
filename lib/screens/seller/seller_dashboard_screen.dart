@@ -10,12 +10,15 @@ import '../../models/promotion_model.dart';
 
 import '../../theme/app_colors.dart';
 
-import 'create_promotion_screen.dart';
-
 class SellerDashboardScreen extends StatelessWidget {
   final UserModel user;
+  final VoidCallback? onCreatePromotion;
 
-  const SellerDashboardScreen({super.key, required this.user});
+  const SellerDashboardScreen({
+    super.key,
+    required this.user,
+    this.onCreatePromotion,
+  });
 
   static const Color darkGreen = Color(0xFF103F32);
   static const Color lightGreen = Color(0xFFE6F1EB);
@@ -305,14 +308,12 @@ class SellerDashboardScreen extends StatelessWidget {
       height: 46,
       width: double.infinity,
       child: ElevatedButton.icon(
-        onPressed: () {
-          Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => CreatePromotionScreen(user: user),
-            ),
-          );
-        },
+        onPressed:
+            onCreatePromotion ??
+            () {
+              Navigator.of(context)
+                  .pushNamed('/seller-workspace', arguments: 1);
+            },
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
@@ -403,7 +404,8 @@ class SellerDashboardScreen extends StatelessWidget {
     return promotions.where((promotion) {
       final seller = promotion.seller.trim().toLowerCase();
 
-      return seller == store ||
+      return promotion.sellerId == user.uid ||
+          seller == store ||
           seller == sellerName ||
           seller == user.uid.toLowerCase();
     }).toList();

@@ -129,20 +129,16 @@ class SellerPromotion {
     this.maxGroupTarget = 12,
     this.allowBuyerCreatedGroups = true,
     this.deadline,
-    this.image = 'assets/images/headphones.png',
-    this.basePrice = 22500,
-    this.lowestPrice = 15000,
-    this.location = 'Alger Centre, Alger',
+    this.image = '',
+    this.basePrice = 0,
+    this.lowestPrice = 0,
+    this.location = '',
     this.deliveryAvailable = true,
-    this.isVerifiedSeller = true,
-    this.category = 'Electronics',
-    this.description = 'Tune into rich, detailed sound with adaptive noise cancellation and all-day comfort.',
-    this.tiers = const [
-      PriceTier(minQuantity: 1, unitPrice: 22500, savings: 0),
-      PriceTier(minQuantity: 5, unitPrice: 19500, savings: 3000),
-      PriceTier(minQuantity: 8, unitPrice: 17250, savings: 5250),
-      PriceTier(minQuantity: 10, unitPrice: 15000, savings: 7500),
-    ],
+    this.isVerifiedSeller = false,
+    this.hasStockDataWarning = false,
+    this.category = 'Other',
+    this.description = '',
+    this.tiers = const [],
   }) : totalStock = totalStock ?? availableStock;
 
   final String id;
@@ -165,20 +161,55 @@ class SellerPromotion {
   final String location;
   final bool deliveryAvailable;
   final bool isVerifiedSeller;
+  final bool hasStockDataWarning;
   final String category;
   final String description;
   final List<PriceTier> tiers;
 
   factory SellerPromotion.fromFirestore(String id, Map<String, dynamic> map) {
-    final basePrice = _readPositiveInt(map['basePrice'], 'basePrice');
-    final stock = _readPositiveInt(map['stock'], 'stock');
-    final reserved = _readInt(map['reservedUnits'] ?? 0, 'reservedUnits');
-    final sellerId = map['sellerId']?.toString().trim() ?? '';
-    if (sellerId.isEmpty || reserved < 0 || reserved > stock) {
-      throw FormatException(
-        'Invalid ownership or stock data for promotion $id.',
-      );
-    }
+    final basePrice = _readPositiveInt(
+      map['basePrice'] ??
+          map['price'] ??
+          map['originalPrice'] ??
+          map['unitPrice'] ??
+          0,
+      'basePrice',
+      fallback: 1,
+    );
+    final reserved = _readInt(
+      map['reservedUnits'] ??
+          map['reserved_units'] ??
+          map['committedUnits'] ??
+          0,
+      'reservedUnits',
+      defaultValue: 0,
+    ).clamp(0, 1000000);
+    final storedStock =
+        map['stock'] ??
+        map['totalStock'] ??
+        map['total_stock'] ??
+        map['quantityInStock'] ??
+        map['quantity_in_stock'];
+    final stock = storedStock == null && map['availableStock'] != null
+        ? _readPositiveInt(map['availableStock'], 'availableStock', fallback: 1) + reserved
+        : storedStock == null && map['available_stock'] != null
+        ? _readPositiveInt(map['available_stock'], 'available_stock', fallback: 1) + reserved
+        : _readPositiveInt(storedStock, 'stock', fallback: 1);
+    final sellerId = _firstNonEmpty([
+      map['sellerId'],
+      map['sellerUid'],
+      map['sellerUID'],
+      map['sellerID'],
+      map['seller_id'],
+      map['ownerId'],
+      map['ownerUid'],
+      map['owner_id'],
+      map['userId'],
+      map['user_id'],
+      map['createdBy'],
+      map['created_by'],
+    ]);
+    final effectiveSellerId = sellerId.isNotEmpty ? sellerId : 'unknown_seller';
 
     final rawTiers = map['tiers'];
     final tiers = <PriceTier>[];
@@ -232,7 +263,7 @@ class SellerPromotion {
 
     return SellerPromotion(
       id: id,
-      sellerId: sellerId,
+      sellerId: effectiveSellerId,
       productName:
           map['title']?.toString() ??
           map['name']?.toString() ??
@@ -260,16 +291,13 @@ class SellerPromotion {
           ? map['allowBuyerCreatedGroups'] as bool
           : true,
       deadline: deadline,
-      image:
-          map['image']?.toString() ??
-          map['imageUrl']?.toString() ??
-          'assets/images/headphones.png',
+      image: map['image']?.toString() ?? map['imageUrl']?.toString() ?? '',
       basePrice: basePrice,
       lowestPrice: lowestPrice,
-      location:
-          map['city']?.toString() ?? map['commune']?.toString() ?? 'Alger',
+      location: map['city']?.toString() ?? map['commune']?.toString() ?? '',
       deliveryAvailable: _readDelivery(map['delivery']),
-      isVerifiedSeller: map['isVerifiedSeller'] != false,
+      isVerifiedSeller: map['isVerifiedSeller'] == true,
+      hasStockDataWarning: reserved > stock,
       category: map['category']?.toString() ?? 'Other',
       description: map['description']?.toString() ?? '',
       tiers: tiers,
@@ -298,6 +326,7 @@ class SellerPromotion {
     String? location,
     bool? deliveryAvailable,
     bool? isVerifiedSeller,
+    bool? hasStockDataWarning,
     String? category,
     String? description,
     List<PriceTier>? tiers,
@@ -323,6 +352,7 @@ class SellerPromotion {
     location: location ?? this.location,
     deliveryAvailable: deliveryAvailable ?? this.deliveryAvailable,
     isVerifiedSeller: isVerifiedSeller ?? this.isVerifiedSeller,
+    hasStockDataWarning: hasStockDataWarning ?? this.hasStockDataWarning,
     category: category ?? this.category,
     description: description ?? this.description,
     tiers: tiers ?? this.tiers,
@@ -348,23 +378,28 @@ class SellerPromotion {
   }
 }
 
-int _readPositiveInt(dynamic value, String field) {
-  final number = _readInt(value, field);
-  if (number <= 0) {
-    throw FormatException('Promotion $field must be positive.');
+String _firstNonEmpty(Iterable<dynamic> values) {
+  for (final value in values) {
+    final text = value?.toString().trim() ?? '';
+    if (text.isNotEmpty) return text;
   }
-  return number;
+  return '';
 }
 
-int _readInt(dynamic value, String field) {
-  if (value is num && value.isFinite && value == value.toInt()) {
-    return value.toInt();
+int _readPositiveInt(dynamic value, String field, {int fallback = 1}) {
+  final number = _readInt(value, field, defaultValue: fallback);
+  return number > 0 ? number : fallback;
+}
+
+int _readInt(dynamic value, String field, {int defaultValue = 0}) {
+  if (value is num && value.isFinite) {
+    return value.round();
   }
   if (value is String) {
-    final parsed = int.tryParse(value);
-    if (parsed != null) return parsed;
+    final parsed = num.tryParse(value);
+    if (parsed != null && parsed.isFinite) return parsed.round();
   }
-  throw FormatException('Promotion $field must be an integer.');
+  return defaultValue;
 }
 
 DateTime? _readDate(dynamic value) {

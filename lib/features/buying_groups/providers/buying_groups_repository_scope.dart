@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
 
+import '../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../../models/user_model.dart';
 import '../models/buying_group.dart';
 import '../models/seller_promotion.dart';
@@ -52,7 +54,14 @@ class BuyingGroupsRepositoryScope extends StatelessWidget {
           ),
         ),
       ],
-      child: child,
+      child: Builder(
+        builder: (context) => BlocProvider<BuyingGroupCubit>(
+          create: (_) => BuyingGroupCubit(
+            repository: context.read<BuyingGroupRepository>(),
+          ),
+          child: child,
+        ),
+      ),
     );
   }
 }

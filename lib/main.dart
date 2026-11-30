@@ -1,17 +1,15 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'bloc/auth/auth_cubit.dart';
+import 'bloc/auth/auth_state.dart';
 import 'features/buying_groups/providers/buying_groups_repository_scope.dart';
 import 'features/buying_groups/screens/groups/buying_groups_screen.dart';
 import 'features/buying_groups/screens/groups/create_buying_group_screen.dart';
 import 'features/buying_groups/screens/seller/seller_workspace_shell.dart';
 import 'firebase_options.dart';
-import 'models/user_model.dart';
 import 'screens/auth/auth_gate.dart';
 import 'screens/auth/onboarding_screen.dart';
 import 'screens/auth/onboarding_screen2.dart';
@@ -48,9 +46,15 @@ class MyApp extends StatelessWidget {
           '/onboarding': (context) => const OnboardingScreen(),
           '/onboarding2': (context) => const OnboardingScreen2(),
           '/onboarding3': (context) => const OnboardingScreen3(),
-          '/buying-groups': (context) => const LiveBuyingGroupsRoute(
-            child: BuyingGroupsScreen(showBackButton: true),
-          ),
+          '/buying-groups': (context) {
+            final promotionId = ModalRoute.of(context)?.settings.arguments;
+            return LiveBuyingGroupsRoute(
+              child: BuyingGroupsScreen(
+                showBackButton: true,
+                promotionId: promotionId is String ? promotionId : null,
+              ),
+            );
+          },
           '/buying-groups/create': (context) {
             final promotionId = ModalRoute.of(context)?.settings.arguments;
             return LiveBuyingGroupsRoute(
@@ -60,19 +64,23 @@ class MyApp extends StatelessWidget {
               ),
             );
           },
-          '/seller-workspace': (context) => const LiveBuyingGroupsRoute(
-            sellerOnly: true,
-            child: SellerWorkspaceShell(),
-          ),
+          '/seller-workspace': (context) {
+            final initialTab = ModalRoute.of(context)?.settings.arguments;
+            return LiveBuyingGroupsRoute(
+              sellerOnly: true,
+              child: SellerWorkspaceShell(
+                initialTab: initialTab is int ? initialTab : 0,
+              ),
+            );
+          },
         },
       ),
     );
   }
 }
 
-/// Wraps any buying-group or seller screen with live Firebase repositories.
-/// Loads the current user's profile and provides [BuyingGroupsRepositoryScope].
-class LiveBuyingGroupsRoute extends StatefulWidget {
+/// Provides live buying-group repositories using the authenticated profile.
+class LiveBuyingGroupsRoute extends StatelessWidget {
   const LiveBuyingGroupsRoute({
     super.key,
     required this.child,
@@ -85,66 +93,34 @@ class LiveBuyingGroupsRoute extends StatefulWidget {
   final bool useNestedNavigator;
 
   @override
-  State<LiveBuyingGroupsRoute> createState() => _LiveBuyingGroupsRouteState();
-}
-
-class _LiveBuyingGroupsRouteState extends State<LiveBuyingGroupsRoute> {
-  late Future<UserModel> _profile;
-
-  @override
-  void initState() {
-    super.initState();
-    _profile = _loadProfile();
-  }
-
-  Future<UserModel> _loadProfile() async {
-    final user = FirebaseAuth.instance.currentUser;
-    if (user == null) {
-      throw StateError('Sign in before opening buying groups.');
-    }
-
-    final document = await FirebaseFirestore.instance
-        .collection('users')
-        .doc(user.uid)
-        .get();
-    final data = document.data();
-    if (!document.exists || data == null) {
-      throw StateError('Your account profile could not be loaded.');
-    }
-    final userData = Map<String, dynamic>.from(data)..['uid'] = user.uid;
-    return UserModel.fromMap(userData);
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return FutureBuilder<UserModel>(
-      future: _profile,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
+    return BlocBuilder<AuthCubit, AuthState>(
+      builder: (context, state) {
+        if (state is AuthLoading || state is AuthInitial) {
           return const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
         }
-        if (snapshot.hasError) {
-          return _buildError(snapshot.error.toString());
+        if (state is! AuthSuccess) {
+          return _buildError(context, 'Sign in before opening buying groups.');
         }
 
-        final user = snapshot.requireData;
-        if (widget.sellerOnly && !user.isSeller) {
-          return _buildError('A seller account is required for this screen.');
-        }
-        if (widget.useNestedNavigator) {
-          return BuyingGroupsRepositoryNavigator(
-            user: user,
-            child: widget.child,
+        final user = state.user;
+        if (sellerOnly && !user.isSeller) {
+          return _buildError(
+            context,
+            'A seller account is required for this screen.',
           );
         }
-        return BuyingGroupsRepositoryScope(user: user, child: widget.child);
+        if (useNestedNavigator) {
+          return BuyingGroupsRepositoryNavigator(user: user, child: child);
+        }
+        return BuyingGroupsRepositoryScope(user: user, child: child);
       },
     );
   }
 
-  Widget _buildError(String message) {
+  Widget _buildError(BuildContext context, String message) {
     return Scaffold(
       body: Center(
         child: Padding(

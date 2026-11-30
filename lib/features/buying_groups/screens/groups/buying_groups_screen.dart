@@ -3,11 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 import 'buying_group_detail_screen.dart';
 import 'create_buying_group_screen.dart';
 import 'publish_buyer_request_screen.dart';
@@ -17,10 +18,12 @@ class BuyingGroupsScreen extends StatefulWidget {
     super.key,
     this.initialFilter = 'Active',
     this.showBackButton = false,
+    this.promotionId,
   });
 
   final String initialFilter;
   final bool showBackButton;
+  final String? promotionId;
 
   @override
   State<BuyingGroupsScreen> createState() => _BuyingGroupsScreenState();
@@ -37,6 +40,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
 
   Timer? _statusRefreshTimer;
   late String _activeFilter;
+  int _scopeTab = 0; // 0: My Groups, 1: Community Deals
 
   @override
   void initState() {
@@ -66,7 +70,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final repository = context.watch<BuyingGroupRepository>();
+    final repository = context.watch<BuyingGroupCubit>();
     final promotions = context.watch<SellerPromotionRepository>();
     final allGroups = repository.groups;
     final now = repository.currentTime;
@@ -74,13 +78,24 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
     final myGroups = allGroups
         .where((group) => group.participantFor(currentUserId) != null)
         .toList(growable: false);
-    final communityDealsForming = allGroups
+    final promotionGroups = allGroups
+        .where((group) => group.promotionId == widget.promotionId)
+        .toList(growable: false);
+    final groupsForView = widget.promotionId == null
+        ? (_scopeTab == 0 ? myGroups : allGroups)
+        : promotionGroups;
+    final communityDeals = widget.promotionId == null
+        ? allGroups
+        : promotionGroups;
+    final communityDealsForming = communityDeals
         .where((group) => group.statusAt(now) == BuyingGroupStatus.open)
         .length;
     final isLoading = repository.isLoading || promotions.isLoading;
-    final loadError = repository.loadError ?? promotions.loadError;
+    final groupLoadError = repository.loadError;
+    final promotionLoadError = promotions.loadError;
+    final hasLoadError = groupLoadError != null || promotionLoadError != null;
 
-    final filteredGroups = myGroups.where((group) {
+    final filteredGroups = groupsForView.where((group) {
       final status = group.statusAt(now);
       switch (_activeFilter) {
         case 'Completed':
@@ -98,9 +113,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
       }
     }).toList();
 
-    final myGroupsCount = myGroups.length;
     final showEmptyState =
-        !isLoading && loadError == null && filteredGroups.isEmpty;
+        !isLoading && !hasLoadError && filteredGroups.isEmpty;
 
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -142,7 +156,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.of(context).push<void>(
           MaterialPageRoute<void>(
-            builder: (_) => const CreateBuyingGroupScreen(),
+            builder: (_) =>
+                CreateBuyingGroupScreen(initialPromotionId: widget.promotionId),
           ),
         ),
         backgroundColor: BuyingGroupColors.green,
@@ -157,17 +172,6 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
         children: [
           if (isLoading) const LinearProgressIndicator(),
-          if (loadError != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                'Could not load live group data. $loadError',
-                style: const TextStyle(
-                  color: BuyingGroupColors.red,
-                  fontSize: 12,
-                ),
-              ),
-            ),
           // Header section
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,7 +187,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                '$myGroupsCount groups joined by ${repository.currentActor.name} · $communityDealsForming community deals forming',
+                widget.promotionId == null
+                    ? '${myGroups.length} groups joined by ${repository.currentActor.name} · $communityDealsForming community deals forming'
+                    : '${promotionGroups.length} groups for this promotion · $communityDealsForming forming',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -192,6 +198,92 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
             ],
           ),
           const SizedBox(height: 16),
+
+          if (widget.promotionId == null) ...[
+            Container(
+              height: 42,
+              decoration: BoxDecoration(
+                color: const Color(0xFFE8EDE9),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              padding: const EdgeInsets.all(3),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => setState(() => _scopeTab = 0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: _scopeTab == 0
+                              ? Colors.white
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: _scopeTab == 0
+                              ? const [
+                                  BoxShadow(
+                                    color: Color(0x14000000),
+                                    blurRadius: 4,
+                                    offset: Offset(0, 1),
+                                  ),
+                                ]
+                              : null,
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'My Groups (${myGroups.length})',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: _scopeTab == 0
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: _scopeTab == 0
+                                ? BuyingGroupColors.greenDark
+                                : BuyingGroupColors.muted,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  Expanded(
+                    child: GestureDetector(
+                      onTap: () => setState(() => _scopeTab = 1),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: _scopeTab == 1
+                              ? Colors.white
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(8),
+                          boxShadow: _scopeTab == 1
+                              ? const [
+                                  BoxShadow(
+                                    color: Color(0x14000000),
+                                    blurRadius: 4,
+                                    offset: Offset(0, 1),
+                                  ),
+                                ]
+                              : null,
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          'Community Deals ($communityDealsForming forming)',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: _scopeTab == 1
+                                ? FontWeight.w700
+                                : FontWeight.w500,
+                            color: _scopeTab == 1
+                                ? BuyingGroupColors.greenDark
+                                : BuyingGroupColors.muted,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+          ],
 
           // Publish buyer request button
           SizedBox(
@@ -256,7 +348,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           if (showEmptyState)
             SurfaceCard(
               child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 28),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
                 child: Column(
                   children: [
                     const Icon(
@@ -266,21 +359,44 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'No $_activeFilter groups right now',
+                      widget.promotionId == null
+                          ? (_scopeTab == 0
+                              ? 'You have not joined any $_activeFilter groups yet'
+                              : 'No $_activeFilter community deals forming right now')
+                          : 'No $_activeFilter groups for this promotion',
+                      textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
                         color: BuyingGroupColors.ink,
                       ),
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Browse seller promotions to find a group to join.',
-                      style: TextStyle(
+                    const SizedBox(height: 6),
+                    Text(
+                      widget.promotionId == null && _scopeTab == 0
+                          ? 'Explore community deals to join forming groups and unlock lower prices.'
+                          : 'Browse seller promotions to find a deal or create a new group.',
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
                         color: BuyingGroupColors.muted,
                         fontSize: 12,
                       ),
                     ),
+                    if (widget.promotionId == null && _scopeTab == 0) ...[
+                      const SizedBox(height: 16),
+                      ElevatedButton.icon(
+                        onPressed: () => setState(() => _scopeTab = 1),
+                        icon: const Icon(Icons.explore_outlined, size: 18),
+                        label: const Text('Explore Community Deals'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: BuyingGroupColors.green,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
@@ -418,8 +534,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  promotion?.image ?? 'assets/images/headphones.png',
+                child: Image(
+                  image: promotionImageProvider(promotion?.image ?? ''),
                   width: 44,
                   height: 44,
                   fit: BoxFit.cover,

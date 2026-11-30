@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
 import 'package:codeal/features/buying_groups/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
@@ -57,6 +58,22 @@ void main() {
     expect(serialized['promotionId'], 'promotion-live-1');
     expect(serialized['memberIds'], ['buyer-1', 'buyer-2']);
     expect(serialized['totalUnits'], 3);
+  });
+
+  test('buying group Cubit tracks repository changes', () async {
+    final cubit = BuyingGroupCubit(repository: repository);
+    addTearDown(cubit.close);
+
+    final created = await cubit.createGroup(
+      promotionId: 'promo_soundcore_q45',
+      name: 'Cubit group',
+      targetQuantity: 10,
+      initialQuantity: 1,
+      deadline: now.add(const Duration(days: 1)),
+    );
+
+    expect(cubit.findById(created.id), same(created));
+    expect(cubit.state.groups, contains(same(created)));
   });
 
   test('Firestore promotion maps expose stock and group price tiers', () {
@@ -298,25 +315,25 @@ void main() {
     },
   );
 
-  test(
-    'expired groups reject joins while still allowing quantity release',
-    () async {
-      final group = await _createGroup(repository, now);
-      now = now.add(const Duration(days: 2));
+  test('expired groups reject new joins and membership changes', () async {
+    final group = await _createGroup(repository, now);
+    now = now.add(const Duration(days: 2));
 
-      expect(
-        repository.findById(group.id)?.statusAt(now),
-        BuyingGroupStatus.expired,
-      );
-      await expectLater(
-        repository.joinGroup(groupId: group.id, quantity: 1),
-        throwsA(isA<GroupActionException>()),
-      );
+    expect(
+      repository.findById(group.id)?.statusAt(now),
+      BuyingGroupStatus.expired,
+    );
+    await expectLater(
+      repository.joinGroup(groupId: group.id, quantity: 1),
+      throwsA(isA<GroupActionException>()),
+    );
 
-      final left = await repository.leaveGroup(groupId: group.id, quantity: 1);
-      expect(left.committedQuantity, 0);
-    },
-  );
+    await expectLater(
+      repository.leaveGroup(groupId: group.id, quantity: 1),
+      throwsA(isA<GroupActionException>()),
+    );
+    expect(repository.findById(group.id)?.committedQuantity, 1);
+  });
 
   test('rejects a deadline that has already passed', () async {
     await expectLater(

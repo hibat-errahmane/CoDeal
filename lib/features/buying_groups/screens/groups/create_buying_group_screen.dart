@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 
 class CreateBuyingGroupScreen extends StatefulWidget {
   const CreateBuyingGroupScreen({super.key, this.initialPromotionId});
@@ -64,11 +65,15 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
 
-    final groups = context.read<BuyingGroupRepository>();
+    final groups = context.read<BuyingGroupCubit>();
     final enteredName = _nameController.text.trim();
     final groupName = enteredName.isEmpty
         ? '${promotion.productName} group'
         : enteredName;
+    final location = [
+      _selectedCity.trim(),
+      _selectedWilaya.trim(),
+    ].where((part) => part.isNotEmpty).join(', ');
 
     try {
       await groups.createGroup(
@@ -77,6 +82,9 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
         targetQuantity: targetQuantity,
         initialQuantity: _initialQuantity,
         deadline: _hasDeadline ? _deadline : null,
+        targetParticipants: _participantGoal,
+        location: location.isEmpty ? null : location,
+        deliveryAvailable: promotion.deliveryAvailable,
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -118,7 +126,15 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
         appBar: AppBar(title: const Text('Create your group')),
-        body: const Center(child: Text('No active promotions available.')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Text(
+              'No active promotions available right now.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ),
       );
     }
 
@@ -204,8 +220,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
-                    child: Image.asset(
-                      promo.image,
+                    child: Image(
+                      image: promotionImageProvider(promo.image),
                       width: 48,
                       height: 48,
                       fit: BoxFit.cover,
@@ -271,6 +287,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 6),
                   TextFormField(
+                    key: const Key('group-name-field'),
                     controller: _nameController,
                     decoration: InputDecoration(
                       hintText: '${promo.productName} group',
@@ -369,7 +386,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Text(
-                    'Participant goal · separate from units',
+                    'Participant capacity · separate from units',
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -378,16 +395,21 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 6),
                   TextFormField(
+                    key: const Key('participant-goal-field'),
                     initialValue: '$_participantGoal',
                     keyboardType: TextInputType.number,
                     decoration: const InputDecoration(
                       isDense: true,
                       border: OutlineInputBorder(),
                     ),
-                    onChanged: (val) {
-                      final p = int.tryParse(val);
-                      if (p != null && p > 0) _participantGoal = p;
+                    validator: (value) {
+                      final goal = int.tryParse(value ?? '');
+                      return goal != null && goal >= 2
+                          ? null
+                          : 'Enter a goal of at least 2 participants.';
                     },
+                    onChanged: (value) =>
+                        _participantGoal = int.tryParse(value) ?? 0,
                   ),
                   const SizedBox(height: 12),
 
@@ -401,6 +423,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 6),
                   TextFormField(
+                    key: const Key('wilaya-field'),
                     initialValue: _selectedWilaya,
                     decoration: const InputDecoration(
                       isDense: true,
@@ -420,6 +443,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 6),
                   TextFormField(
+                    key: const Key('city-field'),
                     initialValue: _selectedCity,
                     decoration: const InputDecoration(
                       isDense: true,
@@ -503,23 +527,29 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: BuyingGroupColors.greenTint,
+                color: promo.deliveryAvailable
+                    ? BuyingGroupColors.greenTint
+                    : BuyingGroupColors.canvas,
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     Icons.verified_outlined,
-                    color: BuyingGroupColors.green,
+                    color: promo.deliveryAvailable
+                        ? BuyingGroupColors.green
+                        : BuyingGroupColors.muted,
                     size: 20,
                   ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      'Delivery available · Free for this product. Your $_initialQuantity units cost $subtotal DZD at $target committed units.',
-                      style: const TextStyle(
+                      '${promo.deliveryAvailable ? 'Delivery available' : 'Pickup only'} · Your $_initialQuantity units cost $subtotal DZD at $target committed units.',
+                      style: TextStyle(
                         fontSize: 11,
-                        color: BuyingGroupColors.greenDark,
+                        color: promo.deliveryAvailable
+                            ? BuyingGroupColors.greenDark
+                            : BuyingGroupColors.muted,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

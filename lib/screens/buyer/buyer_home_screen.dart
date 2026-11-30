@@ -6,6 +6,7 @@ import '../../models/promotion_model.dart';
 
 import '../../bloc/promotion/promotion_cubit.dart';
 import '../../bloc/promotion/promotion_state.dart';
+import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
 
 import '../../theme/app_colors.dart';
 
@@ -84,7 +85,10 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   void _openPromotion(PromotionModel promotion) {
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => DealDetailsScreen(promotion: promotion),
+        builder: (_) => BuyingGroupsRepositoryNavigator(
+          user: widget.user,
+          child: DealDetailsScreen(promotion: promotion),
+        ),
       ),
     );
   }
@@ -448,62 +452,219 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // FILTER BAR
   // ==========================================
 
+  void _showLocationFilter(PromotionLoaded state) {
+    final cubit = context.read<PromotionCubit>();
+    final locations = <String>{};
+    for (final promo in state.allPromotions) {
+      if (promo.wilaya != null && promo.wilaya!.isNotEmpty) {
+        locations.add(promo.wilaya!);
+      }
+      if (promo.city.isNotEmpty) {
+        locations.add(promo.city);
+      }
+    }
+    final sortedLocations = locations.toList()..sort();
+
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (bottomSheetContext) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                child: Text(
+                  'Select Location',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+              ),
+              ListTile(
+                title: const Text('All locations'),
+                trailing:
+                    (state.selectedCity == null && state.selectedWilaya == null)
+                        ? const Icon(Icons.check, color: AppColors.primary)
+                        : null,
+                onTap: () {
+                  cubit.selectLocation(wilaya: null, city: null);
+                  Navigator.pop(bottomSheetContext);
+                },
+              ),
+              ...sortedLocations.map(
+                (loc) => ListTile(
+                  title: Text(loc),
+                  trailing:
+                      (state.selectedCity == loc || state.selectedWilaya == loc)
+                          ? const Icon(Icons.check, color: AppColors.primary)
+                          : null,
+                  onTap: () {
+                    cubit.selectLocation(wilaya: loc, city: loc);
+                    Navigator.pop(bottomSheetContext);
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showPriceFilter(PromotionLoaded state) {
+    final cubit = context.read<PromotionCubit>();
+    final options = [
+      {'label': 'Any price', 'min': null, 'max': null},
+      {'label': 'Under 5,000 DZD', 'min': null, 'max': 5000.0},
+      {'label': '5,000 - 15,000 DZD', 'min': 5000.0, 'max': 15000.0},
+      {'label': '15,000 - 30,000 DZD', 'min': 15000.0, 'max': 30000.0},
+      {'label': 'Over 30,000 DZD', 'min': 30000.0, 'max': null},
+    ];
+
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (bottomSheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                child: Text(
+                  'Select Price Range',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+              ),
+              ...options.map(
+                (opt) {
+                  final min = opt['min'] as double?;
+                  final max = opt['max'] as double?;
+                  final isSelected =
+                      state.minPrice == min && state.maxPrice == max;
+                  return ListTile(
+                    title: Text(opt['label'] as String),
+                    trailing: isSelected
+                        ? const Icon(Icons.check, color: AppColors.primary)
+                        : null,
+                    onTap: () {
+                      if (min == null && max == null) {
+                        cubit.clearPriceRange();
+                      } else {
+                        cubit.setPriceRange(minPrice: min, maxPrice: max);
+                      }
+                      Navigator.pop(bottomSheetContext);
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showConditionFilter(PromotionLoaded state) {
+    final cubit = context.read<PromotionCubit>();
+    final conditions = ['All conditions', 'New', 'Used', 'Refurbished'];
+
+    showModalBottomSheet<void>(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (bottomSheetContext) => SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                child: Text(
+                  'Select Condition',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                ),
+              ),
+              ...conditions.map(
+                (cond) {
+                  final isAll = cond == 'All conditions';
+                  final isSelected = isAll
+                      ? state.selectedCondition == null
+                      : state.selectedCondition?.toLowerCase() ==
+                          cond.toLowerCase();
+                  return ListTile(
+                    title: Text(cond),
+                    trailing: isSelected
+                        ? const Icon(Icons.check, color: AppColors.primary)
+                        : null,
+                    onTap: () {
+                      cubit.selectCondition(isAll ? null : cond);
+                      Navigator.pop(bottomSheetContext);
+                    },
+                  );
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget _buildFilterBar(PromotionLoaded state) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-
       child: Row(
         children: [
           _buildFilterButton(
-            label: 'Location',
+            label: state.selectedCity ?? state.selectedWilaya ?? 'Location',
             icon: Icons.location_on_outlined,
-
-            selected:
-                state.selectedCity != null || state.selectedWilaya != null,
-
-            onTap: () {
-              _showMessage('Location filter will be added in F3.');
-            },
+            selected: state.selectedCity != null || state.selectedWilaya != null,
+            onTap: () => _showLocationFilter(state),
           ),
-
           const SizedBox(width: 7),
-
           _buildFilterButton(
-            label: 'Category',
+            label: state.selectedCategory ?? 'Category',
             icon: Icons.grid_view_outlined,
-
             selected: state.selectedCategory != null,
-
-            onTap: () {
-              _showMessage('Use the category shortcuts above.');
-            },
+            onTap: widget.onOpenExplore,
           ),
-
           const SizedBox(width: 7),
-
           _buildFilterButton(
-            label: 'Price',
+            label: state.minPrice != null || state.maxPrice != null
+                ? 'Price: ${state.minPrice?.toInt() ?? 0} - ${state.maxPrice?.toInt() ?? '...'}'
+                : 'Price',
             icon: Icons.sell_outlined,
-
             selected: state.minPrice != null || state.maxPrice != null,
-
-            onTap: () {
-              _showMessage('Price filter will be added in F3.');
-            },
+            onTap: () => _showPriceFilter(state),
           ),
-
           const SizedBox(width: 7),
-
           _buildFilterButton(
-            label: 'Condition',
+            label: state.selectedCondition ?? 'Condition',
             icon: Icons.check_circle_outline,
-
             selected: state.selectedCondition != null,
-
-            onTap: () {
-              _showMessage('Condition filter will be added in F3.');
-            },
+            onTap: () => _showConditionFilter(state),
           ),
+          if (state.hasActiveFilters) ...[
+            const SizedBox(width: 7),
+            _buildFilterButton(
+              label: 'Reset',
+              icon: Icons.close,
+              selected: false,
+              onTap: () => context.read<PromotionCubit>().clearFilters(),
+            ),
+          ],
         ],
       ),
     );

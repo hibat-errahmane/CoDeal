@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
+import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
 import 'package:codeal/features/buying_groups/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
 
@@ -52,7 +54,14 @@ void main() {
           value: groupRepository ?? groups,
         ),
       ],
-      child: MaterialApp(home: home),
+      child: Builder(
+        builder: (context) => BlocProvider<BuyingGroupCubit>(
+          create: (_) => BuyingGroupCubit(
+            repository: context.read<BuyingGroupRepository>(),
+          ),
+          child: MaterialApp(home: home),
+        ),
+      ),
     );
   }
 
@@ -112,6 +121,28 @@ void main() {
     expect(find.text('Profile'), findsNothing);
   });
 
+  testWidgets(
+    'promotion group activity includes non-member groups and preserves its promotion when creating',
+    (tester) async {
+      await tester.pumpWidget(
+        buildApp(const BuyingGroupsScreen(promotionId: 'promo_soundcore_q45')),
+      );
+
+      expect(find.text('Bejaia Headphone Group'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text("Maya's audio circle"),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.text("Maya's audio circle"), findsOneWidget);
+
+      await tester.tap(find.text('Create group'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Soundcore Q45 Headphones'), findsOneWidget);
+    },
+  );
+
   testWidgets('initial filter updates when the screen configuration changes', (
     tester,
   ) async {
@@ -156,6 +187,56 @@ void main() {
 
     expect(find.text(selectedPromotion.productName), findsOneWidget);
   });
+
+  testWidgets(
+    'create group saves participant goal and location from the form',
+    (tester) async {
+      final selectedPromotion = promotions.activePromotions.last;
+      await tester.pumpWidget(
+        buildApp(
+          CreateBuyingGroupScreen(initialPromotionId: selectedPromotion.id),
+        ),
+      );
+
+      final participantGoal = find.byKey(const Key('participant-goal-field'));
+      await tester.scrollUntilVisible(
+        participantGoal,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.enterText(participantGoal, '4');
+      final wilaya = find.byKey(const Key('wilaya-field'));
+      await tester.scrollUntilVisible(
+        wilaya,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.enterText(wilaya, 'Oran');
+      final city = find.byKey(const Key('city-field'));
+      await tester.scrollUntilVisible(
+        city,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.enterText(city, 'Bir El Djir');
+      tester.testTextInput.hide();
+      await tester.pumpAndSettle();
+      final createButton = find.widgetWithText(ElevatedButton, 'Create Group');
+      await tester.ensureVisible(createButton);
+      await tester.tap(createButton);
+      await tester.pumpAndSettle();
+
+      final createdGroup = groups.groups.firstWhere(
+        (group) => group.creatorId == groups.currentActor.id,
+      );
+      expect(createdGroup.targetParticipants, 4);
+      expect(createdGroup.location, 'Bir El Djir, Oran');
+      expect(
+        createdGroup.deliveryAvailable,
+        selectedPromotion.deliveryAvailable,
+      );
+    },
+  );
 
   test('lifecycle status selects the screen for the current phase', () {
     Widget screenFor(String groupId) => groupLifecycleScreenFor(
@@ -287,34 +368,36 @@ void main() {
     },
   );
 
-  testWidgets(
-    'Group chat screen sends message and renders conversation thread',
-    (tester) async {
-      tester.view.physicalSize = const Size(800, 1600);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.resetPhysicalSize);
+  testWidgets('Group chat screen sends messages locally in its UI', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(800, 1600);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
 
-      final group = groups.groups.first;
-      await tester.pumpWidget(buildApp(GroupChatScreen(groupId: group.id)));
+    final group = groups.groups.first;
+    final savedMessageCount = group.messages.length;
+    await tester.pumpWidget(buildApp(GroupChatScreen(group: group)));
 
-      expect(find.byType(GroupChatScreen), findsOneWidget);
-      expect(find.text('OCTOBER 21, 2026'), findsOneWidget);
-      expect(find.text('Welcome to ${group.name}'), findsOneWidget);
+    expect(find.byType(GroupChatScreen), findsOneWidget);
+    expect(find.textContaining('Welcome to the group chat!'), findsOneWidget);
 
-      await tester.enterText(find.byType(TextField), 'Testing message send!');
-      await tester.tap(find.byIcon(Icons.send));
-      await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Testing message send!');
+    await tester.tap(find.byIcon(Icons.send));
+    await tester.pumpAndSettle();
 
-      expect(find.text('Testing message send!'), findsOneWidget);
-    },
-  );
+    expect(find.text('Testing message send!'), findsOneWidget);
+    expect(groups.findById(group.id)!.messages.length, savedMessageCount);
+  });
 
-  testWidgets('non-members cannot open a group chat', (tester) async {
+  testWidgets('chat UI is available without a membership check', (
+    tester,
+  ) async {
     final group = groups.groups.firstWhere((g) => g.id == 'group_oran_totes');
-    await tester.pumpWidget(buildApp(GroupChatScreen(groupId: group.id)));
+    await tester.pumpWidget(buildApp(GroupChatScreen(group: group)));
 
-    expect(find.text('Join this group to access its chat.'), findsOneWidget);
-    expect(find.byType(TextField), findsNothing);
+    expect(find.text(group.name), findsWidgets);
+    expect(find.byType(TextField), findsOneWidget);
   });
 
   testWidgets('Invite group screen shows preview and copy button', (
@@ -348,13 +431,27 @@ void main() {
 
       expect(find.text('Join this group'), findsOneWidget);
       expect(find.text('Choose location for this group'), findsOneWidget);
-      expect(find.text('Select location to continue'), findsOneWidget);
+      expect(find.text('Review commitment'), findsOneWidget);
 
-      await tester.tap(find.text('Select location to continue'));
+      await tester.tap(find.text('Review commitment'));
       await tester.pumpAndSettle();
 
       expect(find.text('Review your commitment'), findsOneWidget);
       expect(find.text('Confirm and join group'), findsOneWidget);
+      await tester.tap(find.text('Confirm and join group'));
+      await tester.pumpAndSettle();
+
+      expect(
+        groups
+            .findById(group.id)!
+            .participantFor(groups.currentActor.id)!
+            .quantity,
+        2,
+      );
+      expect(groups.deliveryLocationFor(group.id, groups.currentActor.id), {
+        'wilaya': 'Alger',
+        'city': 'Alger Centre',
+      });
     },
   );
 

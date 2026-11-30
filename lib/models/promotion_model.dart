@@ -42,6 +42,12 @@ class PromotionModel {
   final bool isActive;
   final bool isFeatured;
 
+  // Group constraints & seller verification.
+  final int minGroupTarget;
+  final int maxGroupTarget;
+  final bool allowBuyerCreatedGroups;
+  final bool isVerifiedSeller;
+
   // Metadata.
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -66,6 +72,10 @@ class PromotionModel {
     this.deadline,
     this.isActive = true,
     this.isFeatured = false,
+    this.minGroupTarget = 5,
+    this.maxGroupTarget = 12,
+    this.allowBuyerCreatedGroups = true,
+    this.isVerifiedSeller = false,
     this.createdAt,
     this.updatedAt,
   });
@@ -189,7 +199,18 @@ class PromotionModel {
     return PromotionModel(
       id: id,
 
-      sellerId: _readString(map['sellerId']),
+      sellerId: _readString(
+        map['sellerId'] ??
+            map['sellerUid'] ??
+            map['sellerUID'] ??
+            map['sellerID'] ??
+            map['seller_id'] ??
+            map['ownerId'] ??
+            map['ownerUid'] ??
+            map['owner_id'] ??
+            map['userId'] ??
+            map['user_id'],
+      ),
 
       title: _readString(
         map['title'] ?? map['name'] ?? map['productName'],
@@ -216,9 +237,11 @@ class PromotionModel {
 
       tiers: List<PriceTierModel>.unmodifiable(priceTiers),
 
-      stock: _readInt(map['stock']),
+      stock: _readStock(map),
 
-      reservedUnits: _readInt(map['reservedUnits']),
+      reservedUnits: _readInt(
+        map['reservedUnits'] ?? map['reserved_units'] ?? map['committedUnits'],
+      ),
 
       lastGroupId: _readString(map['lastGroupId']),
 
@@ -227,6 +250,22 @@ class PromotionModel {
       isActive: map['isActive'] is bool ? map['isActive'] as bool : true,
 
       isFeatured: map['isFeatured'] == true,
+
+      minGroupTarget: _readInt(
+        map['minGroupTarget'] ??
+            (priceTiers.isEmpty ? 5 : priceTiers.first.minQuantity),
+      ),
+
+      maxGroupTarget: _readInt(
+        map['maxGroupTarget'] ??
+            (priceTiers.isEmpty ? 12 : priceTiers.last.minQuantity),
+      ),
+
+      allowBuyerCreatedGroups: map['allowBuyerCreatedGroups'] is bool
+          ? map['allowBuyerCreatedGroups'] as bool
+          : true,
+
+      isVerifiedSeller: map['isVerifiedSeller'] == true,
 
       createdAt: _parseDate(map['createdAt']),
 
@@ -268,6 +307,10 @@ class PromotionModel {
 
       'isActive': isActive,
       'isFeatured': isFeatured,
+      'minGroupTarget': minGroupTarget,
+      'maxGroupTarget': maxGroupTarget,
+      'allowBuyerCreatedGroups': allowBuyerCreatedGroups,
+      'isVerifiedSeller': isVerifiedSeller,
 
       'deadline': deadline == null ? null : Timestamp.fromDate(deadline!),
 
@@ -337,6 +380,25 @@ class PromotionModel {
     }
 
     return int.tryParse(value?.toString() ?? '') ?? 0;
+  }
+
+  static int _readStock(Map<String, dynamic> map) {
+    final stock = _readInt(
+      map['stock'] ??
+          map['totalStock'] ??
+          map['total_stock'] ??
+          map['quantityInStock'] ??
+          map['quantity_in_stock'],
+    );
+    if (stock > 0) return stock;
+
+    // Older promotion documents stored the remaining amount instead of the
+    // total. Reconstruct total stock when the reservation count is present.
+    final available = _readInt(map['availableStock'] ?? map['available_stock']);
+    final reserved = _readInt(
+      map['reservedUnits'] ?? map['reserved_units'] ?? map['committedUnits'],
+    );
+    return available + reserved;
   }
 
   static double _readDouble(dynamic value) {

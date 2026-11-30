@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 
 class JoinGroupScreen extends StatefulWidget {
   const JoinGroupScreen({super.key, required this.group, this.promotion});
@@ -51,18 +52,31 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
   @override
   void initState() {
     super.initState();
-    final repo = context.read<BuyingGroupRepository>();
+    final repo = context.read<BuyingGroupCubit>();
     final maxJoin = repo.maxJoinQuantity(widget.group.id);
-    if (maxJoin > 0) {
-      _quantity = 1.clamp(1, maxJoin);
-    }
+    _quantity = maxJoin > 0 ? 1 : 0;
   }
 
   Future<void> _confirmJoin() async {
+    final repo = context.read<BuyingGroupCubit>();
+    final maxQuantity = repo.maxJoinQuantity(widget.group.id);
+    if (_quantity < 1 || _quantity > maxQuantity) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('This group no longer has units available to join.'),
+          backgroundColor: BuyingGroupColors.red,
+        ),
+      );
+      return;
+    }
     setState(() => _submitting = true);
-    final repo = context.read<BuyingGroupRepository>();
     try {
-      await repo.joinGroup(groupId: widget.group.id, quantity: _quantity);
+      await repo.joinGroup(
+        groupId: widget.group.id,
+        quantity: _quantity,
+        deliveryWilaya: _selectedWilaya,
+        deliveryCity: _selectedCity,
+      );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -131,13 +145,15 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
   }
 
   Widget _buildStep1() {
-    final repo = context.watch<BuyingGroupRepository>();
+    final repo = context.watch<BuyingGroupCubit>();
     final maxUnits = repo.maxJoinQuantity(widget.group.id);
     final currentGroup = repo.findById(widget.group.id) ?? widget.group;
     final unitPrice = currentGroup.unitPrice;
     final subtotal = _quantity * unitPrice;
     final afterUnits = currentGroup.committedQuantity + _quantity;
-    final afterParts = currentGroup.activeParticipantCount + 1;
+    final afterParts =
+        currentGroup.activeParticipantCount +
+        (currentGroup.participantFor(repo.currentActor.id) == null ? 1 : 0);
 
     final cities = _citiesByWilaya[_selectedWilaya] ?? ['Centre'];
 
@@ -160,8 +176,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  widget.promotion?.image ?? 'assets/images/headphones.png',
+                child: Image(
+                  image: promotionImageProvider(widget.promotion?.image ?? ''),
                   width: 44,
                   height: 44,
                   fit: BoxFit.cover,
@@ -223,7 +239,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         const SizedBox(height: 4),
         Text(
           currentGroup.deliveryAvailable
-              ? 'Delivery available · Free delivery or pickup'
+              ? 'Delivery available · Pickup also available'
               : 'Delivery not available · Pickup only',
           style: const TextStyle(
             fontSize: 12,
@@ -389,7 +405,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                '$_quantity × $unitPrice DZD = $subtotal DZD at target. After joining: $afterParts/${currentGroup.targetParticipants} participants and $afterUnits/${currentGroup.targetQuantity} units. Both targets required.',
+                '$_quantity × $unitPrice DZD = $subtotal DZD. After joining: $afterParts/${currentGroup.targetParticipants} participants and $afterUnits/${currentGroup.targetQuantity} units. Participant capacity is a limit; the unit target controls when the group is full.',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -415,7 +431,9 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
           width: double.infinity,
           height: 48,
           child: ElevatedButton(
-            onPressed: () => setState(() => _step = 2),
+            onPressed: _submitting || maxUnits < 1 || _quantity > maxUnits
+                ? null
+                : () => setState(() => _step = 2),
             style: ElevatedButton.styleFrom(
               backgroundColor: BuyingGroupColors.green,
               foregroundColor: Colors.white,
@@ -423,8 +441,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'Select location to continue',
+            child: Text(
+              maxUnits < 1 ? 'No units available to join' : 'Review commitment',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
@@ -444,12 +462,14 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
   }
 
   Widget _buildStep2() {
-    final repo = context.watch<BuyingGroupRepository>();
+    final repo = context.watch<BuyingGroupCubit>();
     final currentGroup = repo.findById(widget.group.id) ?? widget.group;
     final unitPrice = currentGroup.unitPrice;
     final subtotal = _quantity * unitPrice;
     final afterUnits = currentGroup.committedQuantity + _quantity;
-    final afterParts = currentGroup.activeParticipantCount + 1;
+    final afterParts =
+        currentGroup.activeParticipantCount +
+        (currentGroup.participantFor(repo.currentActor.id) == null ? 1 : 0);
 
     return ListView(
       padding: const EdgeInsets.all(16),
@@ -469,8 +489,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  widget.promotion?.image ?? 'assets/images/headphones.png',
+                child: Image(
+                  image: promotionImageProvider(widget.promotion?.image ?? ''),
                   width: 44,
                   height: 44,
                   fit: BoxFit.cover,
@@ -577,7 +597,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
             children: [
               Text(
                 currentGroup.deliveryAvailable
-                    ? 'Delivery available · Free delivery or pickup'
+                    ? 'Delivery available · Pickup also available'
                     : 'Delivery not available · Pickup only',
                 style: const TextStyle(
                   fontSize: 14,
@@ -588,7 +608,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               const SizedBox(height: 6),
               Text(
                 currentGroup.deliveryAvailable
-                    ? 'Free delivery to $_selectedCity, or pickup from ${widget.promotion?.sellerName ?? 'Verdant Market'}.'
+                    ? 'Delivery to $_selectedCity, or pickup from ${widget.promotion?.sellerName ?? 'the seller'}.'
                     : 'No delivery is available. Coordinate pickup in ${currentGroup.location}.',
                 style: const TextStyle(
                   fontSize: 12,

@@ -1,4 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/foundation.dart';
 
 import '../../models/promotion_model.dart';
 import 'promotion_repo_abstract.dart';
@@ -141,11 +142,11 @@ class PromotionRepository extends AbstractPromotionRepo {
   Future<List<PromotionModel>> getSellerPromotions(String sellerId) async {
     _validateSellerId(sellerId);
 
-    final snapshot = await _promotions
-        .where('sellerId', isEqualTo: sellerId)
-        .get();
+    final snapshot = await _promotions.get();
 
-    return _mapDocuments(snapshot.docs);
+    return _mapDocuments(snapshot.docs)
+        .where((promotion) => promotion.sellerId == sellerId)
+        .toList(growable: false);
   }
 
   // ==========================================
@@ -158,10 +159,12 @@ class PromotionRepository extends AbstractPromotionRepo {
       return Stream.error(Exception('Invalid seller ID.'));
     }
 
-    return _promotions
-        .where('sellerId', isEqualTo: sellerId)
-        .snapshots()
-        .map((snapshot) => _mapDocuments(snapshot.docs));
+    return _promotions.snapshots().map(
+      (snapshot) =>
+          _mapDocuments(snapshot.docs)
+              .where((promotion) => promotion.sellerId == sellerId)
+              .toList(growable: false),
+    );
   }
 
   // ==========================================
@@ -375,15 +378,27 @@ class PromotionRepository extends AbstractPromotionRepo {
   List<PromotionModel> _mapDocuments(
     List<QueryDocumentSnapshot<Map<String, dynamic>>> documents,
   ) {
-    final promotions = documents.map((document) {
+    final promotions = <PromotionModel>[];
+    for (final document in documents) {
       try {
-        return PromotionModel.fromFirestore(document);
-      } catch (error) {
-        throw FormatException(
-          'Unable to read promotion ${document.id}: $error',
+        promotions.add(PromotionModel.fromFirestore(document));
+      } catch (error, stackTrace) {
+        // A single legacy or malformed Firestore document must not prevent
+        // every valid promotion from appearing in seller and buyer screens.
+        FlutterError.reportError(
+          FlutterErrorDetails(
+            exception: FormatException(
+              'Unable to read promotion ${document.id}: $error',
+            ),
+            stack: stackTrace,
+            library: 'promotions',
+            context: ErrorDescription(
+              'while decoding Firestore promotion ${document.id}',
+            ),
+          ),
         );
       }
-    }).toList();
+    }
 
     promotions.sort((a, b) {
       final first = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);

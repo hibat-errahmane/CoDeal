@@ -1,20 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../../../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
 import '../../repositories/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
+import '../../widgets/promotion_image_provider.dart';
 import '../groups/buying_group_detail_screen.dart';
 import '../groups/group_chat_screen.dart';
 import 'seller_orders_screens.dart';
 
 class SellerGroupsScreen extends StatefulWidget {
-  const SellerGroupsScreen({super.key, this.embedded = false, this.sellerId});
+  const SellerGroupsScreen({
+    super.key,
+    this.embedded = false,
+    this.sellerId,
+    this.initialPromotionId,
+  });
 
   final bool embedded;
   final String? sellerId;
+  final String? initialPromotionId;
 
   @override
   State<SellerGroupsScreen> createState() => _SellerGroupsScreenState();
@@ -26,9 +33,15 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
   String? _selectedPromoId;
 
   @override
+  void initState() {
+    super.initState();
+    _selectedPromoId = widget.initialPromotionId;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final promoRepo = context.watch<SellerPromotionRepository>();
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
     final sellerId = widget.sellerId ?? profile.sellerId;
     final sellerPromos = promoRepo.promotionsForSeller(sellerId);
@@ -127,18 +140,6 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
         children: [
           if (groupRepo.isLoading || promoRepo.isLoading)
             const LinearProgressIndicator(),
-          if (groupRepo.loadError != null || promoRepo.loadError != null)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                'Could not load live group data. '
-                '${groupRepo.loadError ?? promoRepo.loadError}',
-                style: const TextStyle(
-                  color: BuyingGroupColors.red,
-                  fontSize: 12,
-                ),
-              ),
-            ),
           const Text(
             'Community in motion.',
             style: TextStyle(
@@ -402,8 +403,8 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: Image.asset(
-                  promotion?.image ?? 'assets/images/headphones.png',
+                child: Image(
+                  image: promotionImageProvider(promotion?.image ?? ''),
                   width: 40,
                   height: 40,
                   fit: BoxFit.cover,
@@ -513,7 +514,7 @@ class SellerMessagesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final promoRepo = context.watch<SellerPromotionRepository>();
-    final groupRepo = context.watch<BuyingGroupRepository>();
+    final groupRepo = context.watch<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
     final promoIds = promoRepo
         .promotionsForSeller(profile.sellerId)
@@ -579,14 +580,14 @@ class SellerMessagesScreen extends StatelessWidget {
               Builder(
                 builder: (context) {
                   final promo = promoRepo.findById(group.promotionId);
-                  final lastMessage = group.messages.isNotEmpty
-                      ? group.messages.last.text
-                      : '${group.activeParticipantCount} participants · ${group.committedQuantity}/${group.targetQuantity} units';
+                  final chatSubtitle =
+                      '${group.activeParticipantCount} participants · '
+                      '${group.committedQuantity}/${group.targetQuantity} units';
                   return SurfaceCard(
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => GroupChatScreen(
-                          groupId: group.id,
+                          group: group,
                           promotion: promo,
                         ),
                       ),
@@ -595,8 +596,8 @@ class SellerMessagesScreen extends StatelessWidget {
                       children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(10),
-                          child: Image.asset(
-                            promo?.image ?? 'assets/images/headphones.png',
+                          child: Image(
+                            image: promotionImageProvider(promo?.image ?? ''),
                             width: 46,
                             height: 46,
                             fit: BoxFit.cover,
@@ -626,7 +627,7 @@ class SellerMessagesScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 2),
                               Text(
-                                lastMessage,
+                                chatSubtitle,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(

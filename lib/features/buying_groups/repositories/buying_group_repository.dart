@@ -51,6 +51,8 @@ abstract class BuyingGroupRepository extends ChangeNotifier {
   Future<BuyingGroup> joinGroup({
     required String groupId,
     required int quantity,
+    String? deliveryWilaya,
+    String? deliveryCity,
   });
 
   Future<BuyingGroup> leaveGroup({

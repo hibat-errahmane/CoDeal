@@ -50,7 +50,9 @@ service cloud.firestore {
 
     function groupTargetAllowed(promotion, targetUnits) {
       return targetUnits is int
-        && targetUnits <= promotion.stock - promotion.reservedUnits
+        && targetUnits <= promotion.stock - (
+          'reservedUnits' in promotion ? promotion.reservedUnits : 0
+        )
         && (!('minGroupTarget' in promotion)
           || targetUnits >= promotion.minGroupTarget)
         && (!('maxGroupTarget' in promotion)
@@ -78,16 +80,23 @@ service cloud.firestore {
     function stockMatches(groupId, promoId, before) {
       let p0 = get(promoPath(promoId)).data;
       let p1 = getAfter(promoPath(promoId)).data;
+      let reservedBefore = 'reservedUnits' in p0 ? p0.reservedUnits : 0;
 
       return p1.lastGroupId == groupId
-        && p1.reservedUnits - p0.reservedUnits
+        && p1.reservedUnits - reservedBefore
           == held(request.resource.data) - before;
     }
 
     function statusOk(d) {
-      return d.status == (
-        d.totalUnits >= d.targetUnits ? 'targetReached' : 'forming'
-      );
+      let target = 'targetUnits' in d
+        ? d.targetUnits
+        : ('targetQuantity' in d ? d.targetQuantity : null);
+
+      return target is int
+        && d.totalUnits is int
+        && d.status == (
+          d.totalUnits >= target ? 'targetReached' : 'forming'
+        );
     }
 
     // ==========================================
@@ -170,7 +179,9 @@ service cloud.firestore {
           && request.resource.data.reservedUnits >= 0
           && request.resource.data.reservedUnits <= resource.data.stock
           && request.resource.data.reservedUnits
-            - resource.data.reservedUnits
+            - ('reservedUnits' in resource.data
+              ? resource.data.reservedUnits
+              : 0)
             == held(
               getAfter(
                 groupPath(request.resource.data.lastGroupId)
@@ -221,6 +232,7 @@ service cloud.firestore {
         && request.resource.data.totalUnits > 0
         && request.resource.data.totalUnits
           == request.resource.data.members[request.auth.uid].qty
+        && request.resource.data.participantGoal is int
         && request.resource.data.participantGoal >= 2
         && statusOk(request.resource.data)
         && promotionIsActive(
@@ -253,7 +265,7 @@ service cloud.firestore {
 
       // UPDATE GROUP
       allow update: if signedIn()
-        && resource.data.status in ['forming', 'targetReached']
+        && resource.data.status in ['forming', 'open', 'targetReached']
         && stockMatches(
           groupId,
           resource.data.promotionId,
@@ -280,6 +292,12 @@ service cloud.firestore {
         let me = request.auth.uid;
         let before = resource.data;
         let after = request.resource.data;
+        let target = 'targetUnits' in before
+          ? before.targetUnits
+          : ('targetQuantity' in before ? before.targetQuantity : null);
+        let participantGoal = 'participantGoal' in before
+          ? before.participantGoal
+          : ('targetParticipants' in before ? before.targetParticipants : 6);
 
         let oldQty = me in before.members
           ? before.members[me].qty
@@ -292,29 +310,52 @@ service cloud.firestore {
         return (!('deadline' in before)
             || before.deadline == null
             || request.time < before.deadline)
+          && (!('lifecyclePhase' in before)
+            || before.lifecyclePhase
+              in [null, 'forming', 'targetReached', 'awaitingSeller'])
           && after.diff(before).affectedKeys().hasOnly([
             'members',
             'memberIds',
+            'targetUnits',
+            'participantGoal',
             'totalUnits',
             'status',
             'creatorId',
             'creatorName',
-            'updatedAt'
+            'updatedAt',
+            'lifecyclePhase'
           ])
+          && (
+            !after.diff(before).affectedKeys().hasAny(['lifecyclePhase'])
+            || (
+              after.status == 'forming'
+              && after.lifecyclePhase == 'forming'
+            )
+          )
+          && target is int
+          && after.targetUnits == target
+          && after.participantGoal == participantGoal
           && after.members.diff(before.members)
             .affectedKeys()
             .hasOnly([me])
           && after.memberIds.toSet()
             == after.members.keys().toSet()
           && after.memberIds.size() == after.members.size()
-          && after.memberIds.size() <= before.participantGoal
+          && after.memberIds.size() <= after.participantGoal
           && after.memberIds.size() > 0
           && newQty is int
           && newQty >= 0
           && (newQty > 0 || !(me in after.members))
           && (
             newQty <= oldQty
-            || promotionIsActive(get(promoPath(before.promotionId)).data)
+            || (
+              before.status in ['forming', 'open']
+              && (!('lifecyclePhase' in before)
+                || before.lifecyclePhase in [null, 'forming'])
+              && promotionIsActive(
+                get(promoPath(before.promotionId)).data
+              )
+            )
           )
           && (
             newQty > oldQty

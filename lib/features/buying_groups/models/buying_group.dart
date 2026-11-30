@@ -165,7 +165,10 @@ class BuyingGroup {
       creatorId: creatorId,
       creatorName: _stringValue(map['creatorName'], fallback: 'Group creator'),
       targetQuantity: _intValue(map['targetUnits'] ?? map['targetQuantity']),
-      targetParticipants: _intValue(map['participantGoal'], fallback: 6),
+      targetParticipants: _intValue(
+        map['participantGoal'] ?? map['targetParticipants'],
+        fallback: 6,
+      ),
       deadline: _dateValue(map['deadline']),
       participants: participants,
       cancelledBy: cancelledBy,
