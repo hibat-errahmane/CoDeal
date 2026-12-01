@@ -7,7 +7,7 @@ import '../../bloc/promotion/promotion_state.dart';
 import '../../models/promotion_model.dart';
 import '../../models/price_tier_model.dart';
 import '../../models/user_model.dart';
-import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
+import '../../providers/buying_groups_repository_scope.dart';
 
 import '../../theme/app_colors.dart';
 import '../../widgets/promotion_card.dart';

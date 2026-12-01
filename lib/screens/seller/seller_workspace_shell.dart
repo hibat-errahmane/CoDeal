@@ -4,7 +4,7 @@ import '../../widgets/buying_group_components.dart';
 import 'seller_business_profile_screen.dart';
 import 'seller_workspace_dashboard_screen.dart';
 import 'seller_groups_screen.dart';
-import 'seller_promotions_screen.dart';
+import 'seller_buying_group_promotions_screen.dart';
 
 class SellerWorkspaceShell extends StatefulWidget {
   const SellerWorkspaceShell({super.key, this.initialTab = 0});

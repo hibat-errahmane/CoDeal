@@ -6,7 +6,7 @@ import '../../models/promotion_model.dart';
 
 import '../../bloc/promotion/promotion_cubit.dart';
 import '../../bloc/promotion/promotion_state.dart';
-import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
+import '../../providers/buying_groups_repository_scope.dart';
 
 import '../../theme/app_colors.dart';
 
@@ -76,11 +76,6 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // ==========================================
   // NAVIGATION
   // ==========================================
-
-  void _showMessage(String message) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message)));
-  }
 
   void _openPromotion(PromotionModel promotion) {
     Navigator.of(context).push(

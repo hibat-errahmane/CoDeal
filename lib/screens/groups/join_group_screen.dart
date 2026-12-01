@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../bloc/buying_group/buying_group_cubit.dart';
+import '../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/buying_group.dart';
 import '../../models/seller_promotion.dart';
 import '../../widgets/buying_group_components.dart';

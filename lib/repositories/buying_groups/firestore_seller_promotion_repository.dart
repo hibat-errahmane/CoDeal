@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
-import '../models/seller_promotion.dart';
+import '../../models/seller_promotion.dart';
 import 'buying_group_repository.dart';
 import 'seller_promotion_repository.dart';
 

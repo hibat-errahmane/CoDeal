@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
 
-import '../../../bloc/buying_group/buying_group_cubit.dart';
-import '../../../models/user_model.dart';
+import '../bloc/buying_group/buying_group_cubit.dart';
+import '../models/user_model.dart';
 import '../models/buying_group.dart';
 import '../models/seller_promotion.dart';
-import '../repositories/buying_group_repository.dart';
-import '../repositories/firestore_buying_group_repository.dart';
-import '../repositories/firestore_seller_promotion_repository.dart';
-import '../repositories/seller_promotion_repository.dart';
+import '../repositories/buying_groups/buying_group_repository.dart';
+import '../repositories/buying_groups/firestore_buying_group_repository.dart';
+import '../repositories/buying_groups/firestore_seller_promotion_repository.dart';
+import '../repositories/buying_groups/seller_promotion_repository.dart';
 
 class BuyingGroupsRepositoryScope extends StatelessWidget {
   const BuyingGroupsRepositoryScope({

@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
-import 'package:codeal/features/buying_groups/models/buying_group.dart';
-import 'package:codeal/features/buying_groups/models/seller_promotion.dart';
-import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
+import 'package:codeal/models/buying_group.dart';
+import 'package:codeal/models/seller_promotion.dart';
+import 'package:codeal/repositories/buying_groups/buying_group_repository.dart';
 
 import 'support/dummy_buying_group_repository.dart';
 import 'support/dummy_seller_promotion_repository.dart';

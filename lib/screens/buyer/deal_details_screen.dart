@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../../bloc/buying_group/buying_group_cubit.dart';
-import '../../features/buying_groups/screens/groups/buying_group_detail_screen.dart';
-import '../../features/buying_groups/screens/groups/buying_groups_screen.dart';
-import '../../features/buying_groups/screens/groups/create_buying_group_screen.dart';
-import '../../features/buying_groups/widgets/buying_group_components.dart';
+import '../groups/buying_group_detail_screen.dart';
+import '../groups/buying_groups_screen.dart';
+import '../groups/create_buying_group_screen.dart';
+import '../../widgets/buying_group_components.dart';
 import '../../models/promotion_model.dart';
 import '../../models/price_tier_model.dart';
 import '../../repositories/promotion/promotion_repository.dart';

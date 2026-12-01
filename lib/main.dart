@@ -5,10 +5,10 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'bloc/auth/auth_cubit.dart';
 import 'bloc/auth/auth_state.dart';
-import 'features/buying_groups/providers/buying_groups_repository_scope.dart';
-import 'features/buying_groups/screens/groups/buying_groups_screen.dart';
-import 'features/buying_groups/screens/groups/create_buying_group_screen.dart';
-import 'features/buying_groups/screens/seller/seller_workspace_shell.dart';
+import 'providers/buying_groups_repository_scope.dart';
+import 'screens/groups/buying_groups_screen.dart';
+import 'screens/groups/create_buying_group_screen.dart';
+import 'screens/seller/seller_workspace_shell.dart';
 import 'firebase_options.dart';
 import 'screens/auth/auth_gate.dart';
 import 'screens/auth/onboarding_screen.dart';

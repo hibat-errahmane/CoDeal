@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../models/seller_promotion.dart';
+import '../../models/seller_promotion.dart';
 
 abstract class SellerPromotionRepository extends ChangeNotifier {
   bool get isLoading;

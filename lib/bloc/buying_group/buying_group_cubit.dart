@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../features/buying_groups/models/buying_group.dart';
-import '../../features/buying_groups/repositories/buying_group_repository.dart';
+import '../../models/buying_group.dart';
+import '../../repositories/buying_groups/buying_group_repository.dart';
 import 'buying_group_state.dart';
 
 class BuyingGroupCubit extends Cubit<BuyingGroupState> {

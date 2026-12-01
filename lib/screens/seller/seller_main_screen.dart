@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
-import '../../features/buying_groups/screens/seller/seller_business_profile_screen.dart';
-import '../../features/buying_groups/screens/seller/seller_create_promotion_screen.dart';
-import '../../features/buying_groups/screens/seller/seller_groups_screen.dart';
-import '../../features/buying_groups/screens/seller/seller_promotions_screen.dart';
-import '../../features/buying_groups/screens/seller/seller_workspace_dashboard_screen.dart';
+import '../../providers/buying_groups_repository_scope.dart';
+import 'seller_business_profile_screen.dart';
+import 'seller_create_promotion_screen.dart';
+import 'seller_groups_screen.dart';
+import 'seller_buying_group_promotions_screen.dart';
+import 'seller_workspace_dashboard_screen.dart';
 import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
 

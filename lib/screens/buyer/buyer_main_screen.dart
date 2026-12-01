@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/auth/auth_cubit.dart';
-import '../../features/buying_groups/providers/buying_groups_repository_scope.dart';
-import '../../features/buying_groups/screens/groups/buying_groups_screen.dart';
+import '../../providers/buying_groups_repository_scope.dart';
+import '../groups/buying_groups_screen.dart';
 import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
 import '../profile/edit_profile_screen.dart';

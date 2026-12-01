@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
-import '../models/buying_group.dart';
-import '../models/seller_promotion.dart';
+import '../../models/buying_group.dart';
+import '../../models/seller_promotion.dart';
 import 'buying_group_repository.dart';
 import 'seller_promotion_repository.dart';
 
@@ -58,9 +58,6 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
 
   @override
   String? get loadError => _loadError;
-
-  @override
-  String? chatLoadError(String groupId) => null;
 
   @override
   bool get isLoading => _isLoading;

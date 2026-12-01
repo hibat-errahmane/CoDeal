@@ -4,21 +4,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
-import 'package:codeal/features/buying_groups/models/buying_group.dart';
-import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
+import 'package:codeal/models/buying_group.dart';
+import 'package:codeal/repositories/buying_groups/buying_group_repository.dart';
 
 import 'support/dummy_buying_group_repository.dart';
 import 'support/dummy_seller_promotion_repository.dart';
 
-import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
-import 'package:codeal/features/buying_groups/screens/groups/buying_groups_screen.dart';
-import 'package:codeal/features/buying_groups/screens/groups/create_buying_group_screen.dart';
-import 'package:codeal/features/buying_groups/screens/groups/group_chat_screen.dart';
-import 'package:codeal/features/buying_groups/screens/groups/group_status_screens.dart';
-import 'package:codeal/features/buying_groups/screens/groups/invite_group_screen.dart';
-import 'package:codeal/features/buying_groups/screens/groups/join_group_screen.dart';
-import 'package:codeal/features/buying_groups/screens/groups/publish_buyer_request_screen.dart';
-import 'package:codeal/features/buying_groups/widgets/buying_group_dialogs.dart';
+import 'package:codeal/repositories/buying_groups/seller_promotion_repository.dart';
+import 'package:codeal/screens/groups/buying_groups_screen.dart';
+import 'package:codeal/screens/groups/create_buying_group_screen.dart';
+import 'package:codeal/screens/groups/group_chat_screen.dart';
+import 'package:codeal/screens/groups/group_status_screens.dart';
+import 'package:codeal/screens/groups/invite_group_screen.dart';
+import 'package:codeal/screens/groups/join_group_screen.dart';
+import 'package:codeal/screens/groups/publish_buyer_request_screen.dart';
+import 'package:codeal/widgets/buying_group_dialogs.dart';
 
 class _LoadingEmptyBuyingGroupRepository extends DummyBuyingGroupRepository {
   _LoadingEmptyBuyingGroupRepository({required super.promotions});

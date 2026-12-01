@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../models/buying_group.dart';
+import '../../models/buying_group.dart';
 
 class GroupActionException implements Exception {
   const GroupActionException(this.message);

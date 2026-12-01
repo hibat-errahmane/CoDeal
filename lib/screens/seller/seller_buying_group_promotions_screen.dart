@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../bloc/buying_group/buying_group_cubit.dart';
+import '../../bloc/buying_group/buying_group_cubit.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/seller_promotion_repository.dart';
+import '../../repositories/buying_groups/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 import '../../widgets/promotion_image_provider.dart';
 import 'seller_create_promotion_screen.dart';

@@ -4,13 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
-import 'package:codeal/features/buying_groups/repositories/buying_group_repository.dart';
+import 'package:codeal/repositories/buying_groups/buying_group_repository.dart';
 
 import 'support/dummy_buying_group_repository.dart';
 import 'support/dummy_seller_promotion_repository.dart';
 
-import 'package:codeal/features/buying_groups/repositories/seller_promotion_repository.dart';
-import 'package:codeal/features/buying_groups/screens/groups/buying_groups_screen.dart';
+import 'package:codeal/repositories/buying_groups/seller_promotion_repository.dart';
+import 'package:codeal/screens/groups/buying_groups_screen.dart';
 
 void main() {
   late DummySellerPromotionRepository promotions;

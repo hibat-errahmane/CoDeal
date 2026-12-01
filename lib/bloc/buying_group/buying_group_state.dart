@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import '../../features/buying_groups/models/buying_group.dart';
+import '../../models/buying_group.dart';
 
 class BuyingGroupState extends Equatable {
   const BuyingGroupState({

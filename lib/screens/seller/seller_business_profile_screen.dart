@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../bloc/auth/auth_cubit.dart';
+import '../../bloc/auth/auth_cubit.dart';
 import '../../models/seller_promotion.dart';
-import '../../repositories/buying_group_repository.dart';
-import '../../repositories/seller_promotion_repository.dart';
+import '../../repositories/buying_groups/buying_group_repository.dart';
+import '../../repositories/buying_groups/seller_promotion_repository.dart';
 import '../../widgets/buying_group_components.dart';
 import 'seller_workspace_shell.dart';
 
