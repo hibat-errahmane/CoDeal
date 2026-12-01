@@ -25,8 +25,6 @@ class _SellerCreatePromotionScreenState
   late final TextEditingController _nameController;
   late final TextEditingController _descController;
   late final TextEditingController _stockController;
-  late final TextEditingController _minTargetController;
-  late final TextEditingController _maxTargetController;
   late final TextEditingController _locationController;
   late final TextEditingController _initialGroupNameController;
 
@@ -50,12 +48,6 @@ class _SellerCreatePromotionScreenState
     _stockController = TextEditingController(
       text: editing == null ? '' : '${editing.totalStock}',
     );
-    _minTargetController = TextEditingController(
-      text: '${editing?.minGroupTarget ?? 5}',
-    );
-    _maxTargetController = TextEditingController(
-      text: '${editing?.maxGroupTarget ?? 12}',
-    );
     _locationController = TextEditingController(text: editing?.location ?? '');
     _initialGroupNameController = TextEditingController();
 
@@ -78,8 +70,6 @@ class _SellerCreatePromotionScreenState
     _nameController.dispose();
     _descController.dispose();
     _stockController.dispose();
-    _minTargetController.dispose();
-    _maxTargetController.dispose();
     _locationController.dispose();
     _initialGroupNameController.dispose();
     super.dispose();
@@ -168,7 +158,12 @@ class _SellerCreatePromotionScreenState
 
   void _addTier() {
     final stock = int.tryParse(_stockController.text.trim()) ?? 0;
-    final minTarget = int.tryParse(_minTargetController.text.trim()) ?? 2;
+    final groupTargets = _tiers
+        .map((tier) => tier.minQuantity)
+        .where((quantity) => quantity > 1)
+        .toList()
+      ..sort();
+    final minTarget = groupTargets.isEmpty ? 2 : groupTargets.first;
     final nextQuantity = _tiers.length < 2
         ? minTarget.clamp(2, stock > 1 ? stock : 2).toInt()
         : _tiers.last.minQuantity + 1;
@@ -177,6 +172,56 @@ class _SellerCreatePromotionScreenState
         PriceTier(minQuantity: nextQuantity, unitPrice: 0, savings: 0),
       );
     });
+  }
+
+  int _minGroupTarget(int stock) {
+    final targets = _tiers
+        .map((tier) => tier.minQuantity)
+        .where((quantity) => quantity > 1)
+        .toList()
+      ..sort();
+    return targets.isEmpty ? 2 : targets.first;
+  }
+
+  int _maxGroupTarget(int stock) {
+    final targets = _tiers
+        .map((tier) => tier.minQuantity)
+        .where((quantity) => quantity > 1)
+        .toList()
+      ..sort();
+    return targets.isEmpty ? (stock > 2 ? stock : 2) : targets.last;
+  }
+
+  Future<void> _chooseDeadline() async {
+    final now = DateTime.now();
+    final initialDate = _deadline.isBefore(now)
+        ? now.add(const Duration(days: 1))
+        : _deadline;
+    final date = await showDatePicker(
+      context: context,
+      initialDate: initialDate,
+      firstDate: DateTime(now.year, now.month, now.day),
+      lastDate: DateTime(now.year + 10),
+    );
+    if (date == null || !mounted) return;
+
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(_deadline),
+    );
+    if (time == null || !mounted) return;
+    final selected = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
+    if (!selected.isAfter(DateTime.now())) {
+      _showFormMessage('Choose a deadline in the future.');
+      return;
+    }
+    setState(() => _deadline = selected);
   }
 
   void _removeTier(int index) {
@@ -219,8 +264,8 @@ class _SellerCreatePromotionScreenState
     final repo = context.read<SellerPromotionRepository>();
     final profile = repo.businessProfile;
     final totalStock = int.parse(_stockController.text.trim());
-    final minTarget = int.tryParse(_minTargetController.text.trim()) ?? 5;
-    final maxTarget = int.tryParse(_maxTargetController.text.trim()) ?? 12;
+    final minTarget = _minGroupTarget(totalStock);
+    final maxTarget = _maxGroupTarget(totalStock);
 
     try {
       await repo.publishPromotion(
@@ -275,8 +320,8 @@ class _SellerCreatePromotionScreenState
       return;
     }
     final totalStock = int.parse(_stockController.text.trim());
-    final minTarget = int.tryParse(_minTargetController.text.trim()) ?? 5;
-    final maxTarget = int.tryParse(_maxTargetController.text.trim()) ?? 12;
+    final minTarget = _minGroupTarget(totalStock);
+    final maxTarget = _maxGroupTarget(totalStock);
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
@@ -712,44 +757,6 @@ class _SellerCreatePromotionScreenState
                     ),
                   ),
                   const SizedBox(height: 12),
-                  const Text(
-                    'Group target range (units)',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: BuyingGroupColors.ink,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextFormField(
-                          controller: _minTargetController,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Minimum',
-                            isDense: true,
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: TextFormField(
-                          controller: _maxTargetController,
-                          keyboardType: TextInputType.number,
-                          decoration: const InputDecoration(
-                            labelText: 'Maximum',
-                            isDense: true,
-                            border: OutlineInputBorder(),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 14),
-
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: const Text(
@@ -794,8 +801,22 @@ class _SellerCreatePromotionScreenState
                     ),
                     value: _hasDeadline,
                     activeThumbColor: BuyingGroupColors.green,
-                    onChanged: (v) => setState(() => _hasDeadline = v),
+                    onChanged: (v) {
+                      setState(() => _hasDeadline = v);
+                      if (v) _chooseDeadline();
+                    },
                   ),
+                  if (_hasDeadline) ...[
+                    const SizedBox(height: 4),
+                    OutlinedButton.icon(
+                      onPressed: _chooseDeadline,
+                      icon: const Icon(Icons.calendar_month_outlined),
+                      label: Text(
+                        '${MaterialLocalizations.of(context).formatMediumDate(_deadline)} · '
+                        '${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(_deadline))}',
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 8),
 
                   const Text(

@@ -39,8 +39,10 @@ class SellerBusinessProfileScreen extends StatelessWidget {
     );
 
     if (confirmed == true && context.mounted) {
-      Navigator.of(context, rootNavigator: true)
-          .popUntil((route) => route.isFirst);
+      Navigator.of(
+        context,
+        rootNavigator: true,
+      ).popUntil((route) => route.isFirst);
       context.read<AuthCubit>().signOut();
     }
   }

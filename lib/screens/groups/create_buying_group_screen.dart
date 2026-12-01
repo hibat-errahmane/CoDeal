@@ -19,7 +19,6 @@ class CreateBuyingGroupScreen extends StatefulWidget {
 
 class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
   final _formKey = GlobalKey<FormState>();
-  final _nameController = TextEditingController();
   String? _promotionId;
   int? _targetQuantity;
   int _initialQuantity = 1;
@@ -36,12 +35,6 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     _promotionId = widget.initialPromotionId;
   }
 
-  @override
-  void dispose() {
-    _nameController.dispose();
-    super.dispose();
-  }
-
   SellerPromotion? _selectedPromotion(List<SellerPromotion> promotions) {
     if (promotions.isEmpty) return null;
     final selectedId = _promotionId;
@@ -49,7 +42,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     for (final promotion in promotions) {
       if (promotion.id == selectedId) return promotion;
     }
-    return null;
+    return promotions.first;
   }
 
   int? _selectedTarget(SellerPromotion? promotion) {
@@ -61,15 +54,26 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     return promotion.quantityThresholds.first;
   }
 
+  List<SellerPromotion> _availablePromotions(
+    List<SellerPromotion> promotions,
+  ) => promotions
+      .where(
+        (promotion) =>
+            promotion.isLive &&
+            promotion.allowBuyerCreatedGroups &&
+            promotion.availableStock > 0 &&
+            promotion.quantityThresholds.any(
+              (quantity) => quantity <= promotion.availableStock,
+            ),
+      )
+      .toList(growable: false);
+
   Future<void> _submit(SellerPromotion promotion, int targetQuantity) async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _saving = true);
 
     final groups = context.read<BuyingGroupCubit>();
-    final enteredName = _nameController.text.trim();
-    final groupName = enteredName.isEmpty
-        ? '${promotion.productName} group'
-        : enteredName;
+    final groupName = '${promotion.productName} group';
     final location = [
       _selectedCity.trim(),
       _selectedWilaya.trim(),
@@ -110,7 +114,9 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
   @override
   Widget build(BuildContext context) {
     final promotionRepository = context.watch<SellerPromotionRepository>();
-    final promotions = promotionRepository.activePromotions;
+    final promotions = _availablePromotions(
+      promotionRepository.activePromotions,
+    );
     final selectedPromo = _selectedPromotion(promotions);
     final selectedTarget = _selectedTarget(selectedPromo);
 
@@ -172,7 +178,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
 
     final promo = selectedPromo;
     final target = selectedTarget ?? promo.quantityThresholds.first;
-    final currentTier = promo.getUnlockedTier(_initialQuantity);
+    final currentTier = promo.getUnlockedTier(target);
     final unitPrice = currentTier?.unitPrice ?? promo.lowestPrice;
     final subtotal = _initialQuantity * unitPrice;
 
@@ -214,6 +220,70 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
+            SurfaceCard(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Choose a promotion',
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w800,
+                      color: BuyingGroupColors.ink,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: promotions.map((promotion) {
+                      final selected = promotion.id == promo.id;
+                      return ChoiceChip(
+                        key: Key('promotion-choice-${promotion.id}'),
+                        avatar: Icon(
+                          selected
+                              ? Icons.check_circle
+                              : Icons.local_offer_outlined,
+                          size: 16,
+                          color: selected
+                              ? Colors.white
+                              : BuyingGroupColors.green,
+                        ),
+                        label: Text(
+                          '${promotion.productName} · ${promotion.sellerName}',
+                        ),
+                        selected: selected,
+                        selectedColor: BuyingGroupColors.green,
+                        labelStyle: TextStyle(
+                          color: selected
+                              ? Colors.white
+                              : BuyingGroupColors.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        onSelected: (_) {
+                          setState(() {
+                            _promotionId = promotion.id;
+                            _targetQuantity = null;
+                            _initialQuantity = 1;
+                            _hasDeadline = false;
+                          });
+                        },
+                      );
+                    }).toList(growable: false),
+                  ),
+                  const SizedBox(height: 4),
+                  const Text(
+                    'Only active promotions with group tiers and available stock are listed.',
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: BuyingGroupColors.muted,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 12),
+
             // Mini Product card
             SurfaceCard(
               child: Row(
@@ -272,27 +342,34 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             ),
             const SizedBox(height: 14),
 
-            // Group name input
             SurfaceCard(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  const Text(
-                    'Group name (optional)',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: BuyingGroupColors.ink,
-                    ),
+                  const Icon(
+                    Icons.groups_outlined,
+                    color: BuyingGroupColors.green,
                   ),
-                  const SizedBox(height: 6),
-                  TextFormField(
-                    key: const Key('group-name-field'),
-                    controller: _nameController,
-                    decoration: InputDecoration(
-                      hintText: '${promo.productName} group',
-                      isDense: true,
-                      border: const OutlineInputBorder(),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Group name',
+                          style: TextStyle(
+                            fontSize: 11,
+                            color: BuyingGroupColors.muted,
+                          ),
+                        ),
+                        Text(
+                          '${promo.productName} group',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w800,
+                            color: BuyingGroupColors.ink,
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

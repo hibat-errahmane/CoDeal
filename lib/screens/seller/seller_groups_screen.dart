@@ -457,12 +457,13 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
             ],
           ),
           const SizedBox(height: 4),
-          Text(
-            '${formatGroupDeadline(group.deadline)} · Buyer-created',
-            style: const TextStyle(
-              fontSize: 11,
-              color: BuyingGroupColors.muted,
-            ),
+          if (group.deadline != null) ...[
+            GroupDeadlineLabel(deadline: group.deadline),
+            const SizedBox(height: 4),
+          ],
+          const Text(
+            'Buyer-created',
+            style: TextStyle(fontSize: 11, color: BuyingGroupColors.muted),
           ),
           const SizedBox(height: 10),
           DualProgressBar(

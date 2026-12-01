@@ -53,10 +53,8 @@ service cloud.firestore {
         && targetUnits <= promotion.stock - (
           'reservedUnits' in promotion ? promotion.reservedUnits : 0
         )
-        && (!('minGroupTarget' in promotion)
-          || targetUnits >= promotion.minGroupTarget)
-        && (!('maxGroupTarget' in promotion)
-          || targetUnits <= promotion.maxGroupTarget);
+        && (!('quantityThresholds' in promotion)
+          || targetUnits in promotion.quantityThresholds);
     }
 
     function groupPath(id) {
@@ -164,6 +162,7 @@ service cloud.firestore {
               'isFeatured',
               'minGroupTarget',
               'maxGroupTarget',
+              'quantityThresholds',
               'allowBuyerCreatedGroups',
               'isVerifiedSeller',
               'updatedAt'
@@ -279,9 +278,17 @@ service cloud.firestore {
         );
 
       function expiry() {
+        let target = 'targetUnits' in resource.data
+          ? resource.data.targetUnits
+          : ('targetQuantity' in resource.data
+            ? resource.data.targetQuantity
+            : null);
+
         return 'deadline' in resource.data
           && resource.data.deadline != null
           && request.time >= resource.data.deadline
+          && target is int
+          && resource.data.totalUnits < target
           && request.resource.data.status == 'expired'
           && request.resource.data.diff(resource.data)
             .affectedKeys()
@@ -387,12 +394,13 @@ service cloud.firestore {
         let isCreator = request.auth.uid == resource.data.creatorId;
         let isPromotionSeller = promotion.sellerId == request.auth.uid;
 
-        return resource.data.status in ['forming', 'targetReached']
+        return resource.data.status in ['forming', 'open', 'targetReached']
           && (!('deadline' in resource.data)
             || resource.data.deadline == null
             || request.time < resource.data.deadline)
-          && resource.data.lifecyclePhase
-            in [null, 'forming', 'targetReached', 'awaitingSeller']
+          && (!('lifecyclePhase' in resource.data)
+            || resource.data.lifecyclePhase
+              in [null, 'forming', 'targetReached', 'awaitingSeller'])
           && (isCreator || isPromotionSeller)
           && request.resource.data.status == 'cancelled'
           && (

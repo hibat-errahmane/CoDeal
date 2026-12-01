@@ -585,23 +585,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           ),
           const SizedBox(height: 12),
 
-          Row(
-            children: [
-              const Icon(
-                Icons.event_outlined,
-                size: 15,
-                color: BuyingGroupColors.muted,
-              ),
-              const SizedBox(width: 6),
-              Text(
-                'Deadline · ${formatGroupDeadline(group.deadline)}',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: BuyingGroupColors.muted,
-                ),
-              ),
-            ],
-          ),
+          GroupDeadlineLabel(deadline: group.deadline),
           const SizedBox(height: 10),
 
           // Dual progress bars

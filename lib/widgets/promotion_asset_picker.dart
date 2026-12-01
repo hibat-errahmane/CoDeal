@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'promotion_image_provider.dart';
+
 /// Lets sellers choose a bundled product image without requiring cloud storage.
 class PromotionAssetPicker extends StatelessWidget {
   const PromotionAssetPicker({
@@ -10,11 +12,25 @@ class PromotionAssetPicker extends StatelessWidget {
   });
 
   static const assets = <String>[
+    'assets/images/AdjustableDumbbell.png',
+    'assets/images/bag.png',
+    'assets/images/bottle.png',
+    'assets/images/CasualBackpack.png',
+    'assets/images/ceramic_coffee_mug.png',
+    'assets/images/Classic Sunglasses.png',
+    'assets/images/ClassicWristwatch.png',
+    "assets/images/Capture d'écran 2026-12-01 090721.png",
     'assets/images/headphones.png',
     'assets/images/coffee.png',
+    'assets/images/Elegant_Silver_Ring.png',
+    'assets/images/honey_jar.png',
+    'assets/images/iphone_13.png',
+    'assets/images/modern_table_lamp.png',
+    'assets/images/sportif_sneakers.png',
     'assets/images/tote.png',
     'assets/images/serum.png',
-    'assets/images/bottle.png',
+    'assets/images/white_shirt.png',
+    'assets/images/WirelessGamingController.png',
   ];
 
   final String? selectedAsset;
@@ -50,7 +66,7 @@ class PromotionAssetPicker extends StatelessWidget {
                     ),
                   )
                 : Image(
-                    image: _imageProvider(selectedAsset!),
+                    image: promotionImageProvider(selectedAsset!),
                     fit: BoxFit.cover,
                     errorBuilder: (_, _, _) => const ColoredBox(
                       color: Color(0xFFE8F2EB),
@@ -115,14 +131,15 @@ class PromotionAssetPicker extends StatelessWidget {
     );
   }
 
-  static String _assetLabel(String path) =>
-      path.split('/').last.replaceFirst('.png', '').replaceAll('_', ' ');
-
-  static ImageProvider<Object> _imageProvider(String source) {
-    final uri = Uri.tryParse(source);
-    if (uri != null && (uri.scheme == 'https' || uri.scheme == 'http')) {
-      return NetworkImage(source);
-    }
-    return AssetImage(source);
+  static String _assetLabel(String path) {
+    final filename = path.split('/').last;
+    if (filename.startsWith("Capture d'écran")) return 'Wooden chair';
+    return filename
+        .replaceFirst('.png', '')
+        .replaceAll('_', ' ')
+        .replaceAllMapped(
+          RegExp(r'([a-z])([A-Z])'),
+          (match) => '${match[1]} ${match[2]}',
+        );
   }
 }

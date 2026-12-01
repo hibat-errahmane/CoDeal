@@ -263,12 +263,12 @@ class BuyingGroup {
 
   BuyingGroupStatus statusAt(DateTime now) {
     if (isCancelled) return BuyingGroupStatus.cancelled;
+    if (committedQuantity >= targetQuantity) {
+      return BuyingGroupStatus.targetReached;
+    }
     final deadlineAt = deadline;
     if (deadlineAt != null && !now.isBefore(deadlineAt)) {
       return BuyingGroupStatus.expired;
-    }
-    if (committedQuantity >= targetQuantity) {
-      return BuyingGroupStatus.targetReached;
     }
     return BuyingGroupStatus.open;
   }

@@ -492,14 +492,17 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                 Text(
                   '${group.name} · CD-G1048\n'
                   'Exact participants ${group.activeParticipantCount}/${group.targetParticipants} · Quantity ${group.committedQuantity}/${group.targetQuantity}\n'
-                  'Both targets reached · Joining locked\n'
-                  'Deadline: ${formatGroupDeadline(group.deadline)}',
+                  'Both targets reached · Joining locked',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
                     height: 1.45,
                   ),
                 ),
+                if (group.deadline != null) ...[
+                  const SizedBox(height: 8),
+                  GroupDeadlineLabel(deadline: group.deadline),
+                ],
               ],
             ),
           ),

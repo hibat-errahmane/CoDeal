@@ -32,6 +32,9 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         );
       },
     );
+    _expiryTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (!_isDisposed) _expireOverdueGroups(_groups);
+    });
   }
 
   final FirebaseFirestore _db;
@@ -40,6 +43,8 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   final List<BuyingGroup> _groups = [];
   late final StreamSubscription<QuerySnapshot<Map<String, dynamic>>>
   _groupsSubscription;
+  late final Timer _expiryTimer;
+  final Set<String> _expiringGroupIds = {};
   String? _loadError;
   bool _isDisposed = false;
   bool _isLoading = true;
@@ -121,12 +126,21 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
 
     final groupRef = _groupsRef.doc();
     final promotionRef = _db.collection('promotions').doc(promotionId);
+    final userRef = _db.collection('users').doc(_actor.id);
 
     return _runAction(
       () => _db.runTransaction((transaction) async {
         final promotionSnapshot = await transaction.get(promotionRef);
+        final userSnapshot = await transaction.get(userRef);
         if (!promotionSnapshot.exists || promotionSnapshot.data() == null) {
           throw const GroupActionException('This promotion is unavailable.');
+        }
+        final userData = userSnapshot.data();
+        final creatorName = userData?['fullName']?.toString().trim() ?? '';
+        if (!userSnapshot.exists || creatorName.isEmpty) {
+          throw const GroupActionException(
+            'Complete your profile name before creating a group.',
+          );
         }
 
         final promotionData = promotionSnapshot.data()!;
@@ -148,7 +162,10 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
             'Choose a quantity threshold offered by this promotion.',
           );
         }
-        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        final reservedUnits = _readInt(
+          promotionData['reservedUnits'],
+          fallback: 0,
+        );
         final availableStock = _availablePromotionStock(promotionData);
         if (targetQuantity > availableStock ||
             initialQuantity > availableStock) {
@@ -168,7 +185,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           promotionId: promotionId,
           name: cleanName,
           creatorId: _actor.id,
-          creatorName: _actor.name,
+          creatorName: creatorName,
           targetQuantity: targetQuantity,
           targetParticipants: targetParticipants,
           deadline: groupDeadline,
@@ -181,7 +198,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           participants: [
             GroupParticipant(
               userId: _actor.id,
-              userName: _actor.name,
+              userName: creatorName,
               quantity: initialQuantity,
               joinedAt: currentTime,
               isCreator: true,
@@ -401,7 +418,10 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
             'You are the last member. Cancel the group instead of leaving it.',
           );
         }
-        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        final reservedUnits = _readInt(
+          promotionData['reservedUnits'],
+          fallback: 0,
+        );
         if (reservedUnits < quantity) {
           throw const GroupActionException(
             'Promotion stock reservations are inconsistent. The group was not changed.',
@@ -612,7 +632,10 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           throw const GroupActionException('This promotion is unavailable.');
         }
         final promotionData = promotionSnapshot.data()!;
-        final reservedUnits = _readInt(promotionData['reservedUnits']);
+        final reservedUnits = _readInt(
+          promotionData['reservedUnits'],
+          fallback: 0,
+        );
         if (reservedUnits < group.committedQuantity) {
           throw const GroupActionException(
             'Promotion stock reservations are inconsistent. The group was not cancelled.',
@@ -725,11 +748,16 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     for (final group in groups) {
       if (group.deadline != null &&
           !currentTime.isBefore(group.deadline!) &&
-          !group.isCancelled) {
+          !group.isCancelled &&
+          group.committedQuantity < group.targetQuantity &&
+          _expiringGroupIds.add(group.id)) {
         unawaited(
           _expireGroup(group.id).then<void>(
-            (_) {},
+            (_) {
+              _expiringGroupIds.remove(group.id);
+            },
             onError: (Object error, StackTrace stackTrace) {
+              _expiringGroupIds.remove(group.id);
               FlutterError.reportError(
                 FlutterErrorDetails(
                   exception: error,
@@ -756,6 +784,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
       final group = BuyingGroup.fromMap(groupId, groupData);
       if (group.deadline == null ||
           currentTime.isBefore(group.deadline!) ||
+          group.committedQuantity >= group.targetQuantity ||
           groupData['status'] == 'expired' ||
           groupData['status'] == 'cancelled') {
         return;
@@ -766,7 +795,10 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         throw const GroupActionException('This promotion is unavailable.');
       }
       final promotionData = promotionSnapshot.data()!;
-      final reservedUnits = _readInt(promotionData['reservedUnits']);
+      final reservedUnits = _readInt(
+        promotionData['reservedUnits'],
+        fallback: 0,
+      );
       if (reservedUnits < group.committedQuantity) {
         throw const GroupActionException(
           'Promotion stock reservations are inconsistent. The group was not expired.',
@@ -841,7 +873,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
 
   static int _availablePromotionStock(Map<String, dynamic> promotionData) {
     final stock = _readInt(promotionData['stock']);
-    final reserved = _readInt(promotionData['reservedUnits']);
+    final reserved = _readInt(promotionData['reservedUnits'], fallback: 0);
     if (stock < 1 || reserved < 0 || reserved > stock) {
       throw const GroupActionException(
         'Promotion stock data is inconsistent. The group was not changed.',
@@ -870,6 +902,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   @override
   void dispose() {
     _isDisposed = true;
+    _expiryTimer.cancel();
     unawaited(_groupsSubscription.cancel());
     super.dispose();
   }

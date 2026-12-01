@@ -513,13 +513,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  'Deadline · ${formatGroupDeadline(group.deadline)}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: BuyingGroupColors.muted,
-                  ),
-                ),
+                GroupDeadlineLabel(deadline: group.deadline),
               ],
             ),
           ),
@@ -899,7 +893,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
             ),
           ),
 
-          if (isMember) ...[
+          if (canLeave) ...[
             const SizedBox(height: 10),
             Center(
               child: TextButton(
@@ -909,6 +903,24 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   style: TextStyle(
                     color: BuyingGroupColors.muted,
                     fontSize: 12,
+                  ),
+                ),
+              ),
+            ),
+          ],
+          if (canCancelGroup) ...[
+            const SizedBox(height: 8),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () => _showCancelGroupDialog(group),
+                icon: const Icon(Icons.cancel_outlined),
+                label: const Text('Cancel group'),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: BuyingGroupColors.red,
+                  side: const BorderSide(color: BuyingGroupColors.red),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),

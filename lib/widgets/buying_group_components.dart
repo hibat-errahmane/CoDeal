@@ -203,6 +203,45 @@ String formatGroupDeadline(DateTime? deadline) {
       '${deadline.hour.toString().padLeft(2, '0')}:${deadline.minute.toString().padLeft(2, '0')}';
 }
 
+class GroupDeadlineLabel extends StatelessWidget {
+  const GroupDeadlineLabel({super.key, required this.deadline});
+
+  final DateTime? deadline;
+
+  @override
+  Widget build(BuildContext context) {
+    final value = deadline;
+    if (value == null) return const SizedBox.shrink();
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+      decoration: BoxDecoration(
+        color: BuyingGroupColors.amberTint,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(
+            Icons.event_outlined,
+            size: 14,
+            color: BuyingGroupColors.amber,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            'Deadline · ${formatGroupDeadline(value)}',
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: BuyingGroupColors.amber,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class GroupStatusBadge extends StatelessWidget {
   const GroupStatusBadge({super.key, required this.status, this.label});
 

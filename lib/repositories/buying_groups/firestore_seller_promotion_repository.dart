@@ -214,6 +214,7 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
             },
           )
           .toList(growable: false),
+      'quantityThresholds': promotion.quantityThresholds,
       'stock': promotion.totalStock,
       'deadline': promotion.deadline == null
           ? null
@@ -261,7 +262,7 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
   @override
   Future<void> updateBusinessProfile(SellerBusinessProfile profile) async {
     _requireOwner(profile.sellerId);
-    await _usersRef.doc(profile.sellerId).update({
+    await _usersRef.doc(profile.sellerId).set({
       'fullName': profile.ownerName,
       'storeName': profile.storeName,
       'storeDescription': profile.description,
@@ -273,7 +274,7 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
       'commune': profile.city,
       'storeWebsite': profile.website,
       'updatedAt': FieldValue.serverTimestamp(),
-    });
+    }, SetOptions(merge: true));
     _businessProfile = profile;
     notifyListeners();
   }
