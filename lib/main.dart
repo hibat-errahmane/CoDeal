@@ -5,10 +5,15 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'bloc/auth/auth_cubit.dart';
 import 'bloc/auth/auth_state.dart';
+
+import 'features/saved_promotions/data/saved_promotion_repository.dart';
+import 'features/saved_promotions/logic/saved_promotions_cubit.dart';
+
 import 'providers/buying_groups_repository_scope.dart';
 import 'screens/groups/buying_groups_screen.dart';
 import 'screens/groups/create_buying_group_screen.dart';
 import 'screens/seller/seller_workspace_shell.dart';
+
 import 'firebase_options.dart';
 import 'screens/auth/auth_gate.dart';
 import 'screens/auth/onboarding_screen.dart';
@@ -31,7 +36,15 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiBlocProvider(
-      providers: [BlocProvider(create: (_) => AuthCubit())],
+      providers: [
+        // Existing authentication Cubit
+        BlocProvider(create: (_) => AuthCubit()),
+
+        // SQLite Saved Promotions Cubit
+        BlocProvider(
+          create: (_) => SavedPromotionsCubit(SavedPromotionRepository()),
+        ),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'CoDeal',
@@ -46,8 +59,10 @@ class MyApp extends StatelessWidget {
           '/onboarding': (context) => const OnboardingScreen(),
           '/onboarding2': (context) => const OnboardingScreen2(),
           '/onboarding3': (context) => const OnboardingScreen3(),
+
           '/buying-groups': (context) {
             final promotionId = ModalRoute.of(context)?.settings.arguments;
+
             return LiveBuyingGroupsRoute(
               child: BuyingGroupsScreen(
                 showBackButton: true,
@@ -55,8 +70,10 @@ class MyApp extends StatelessWidget {
               ),
             );
           },
+
           '/buying-groups/create': (context) {
             final promotionId = ModalRoute.of(context)?.settings.arguments;
+
             return LiveBuyingGroupsRoute(
               useNestedNavigator: false,
               child: CreateBuyingGroupScreen(
@@ -64,8 +81,10 @@ class MyApp extends StatelessWidget {
               ),
             );
           },
+
           '/seller-workspace': (context) {
             final initialTab = ModalRoute.of(context)?.settings.arguments;
+
             return LiveBuyingGroupsRoute(
               sellerOnly: true,
               child: SellerWorkspaceShell(
@@ -101,20 +120,24 @@ class LiveBuyingGroupsRoute extends StatelessWidget {
             body: Center(child: CircularProgressIndicator()),
           );
         }
+
         if (state is! AuthSuccess) {
           return _buildError(context, 'Sign in before opening buying groups.');
         }
 
         final user = state.user;
+
         if (sellerOnly && !user.isSeller) {
           return _buildError(
             context,
             'A seller account is required for this screen.',
           );
         }
+
         if (useNestedNavigator) {
           return BuyingGroupsRepositoryNavigator(user: user, child: child);
         }
+
         return BuyingGroupsRepositoryScope(user: user, child: child);
       },
     );

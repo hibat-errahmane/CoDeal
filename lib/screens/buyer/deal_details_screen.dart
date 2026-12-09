@@ -14,6 +14,12 @@ import '../../theme/app_colors.dart';
 import '../../widgets/promotion_image.dart';
 import '../../widgets/price_tier_card.dart';
 
+import '../../bloc/auth/auth_cubit.dart';
+import '../../bloc/auth/auth_state.dart';
+
+import '../../features/saved_promotions/logic/saved_promotions_cubit.dart';
+import '../../features/saved_promotions/logic/saved_promotions_state.dart';
+
 class DealDetailsScreen extends StatefulWidget {
   final PromotionModel promotion;
   final PriceTierModel? initialTier;
@@ -99,6 +105,32 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
     widget.onTierSelected?.call(promotion, tier);
   }
 
+  Future<void> _savePromotion(PromotionModel promotion) async {
+    final authState = context.read<AuthCubit>().state;
+
+    if (authState is! AuthSuccess) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please sign in to save promotions.')),
+      );
+      return;
+    }
+
+    final cubit = context.read<SavedPromotionsCubit>();
+
+    await cubit.savePromotion(promotion, authState.user.uid);
+
+    if (!mounted) return;
+
+    final currentState = cubit.state;
+
+    final message = currentState is SavedPromotionsError
+        ? 'Unable to save promotion: ${currentState.message}'
+        : 'Promotion saved successfully!';
+
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -172,6 +204,27 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
                       const SizedBox(height: 20),
 
                       _buildProductInformation(promotion),
+
+                      const SizedBox(height: 16),
+
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton.icon(
+                          onPressed: () {
+                            _savePromotion(promotion);
+                          },
+                          icon: const Icon(Icons.bookmark_add_outlined),
+                          label: const Text('Save promotion'),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: AppColors.primary,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            side: const BorderSide(color: AppColors.primary),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                        ),
+                      ),
 
                       const SizedBox(height: 20),
 

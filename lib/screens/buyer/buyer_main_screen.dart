@@ -3,12 +3,16 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../bloc/auth/auth_cubit.dart';
 import '../../providers/buying_groups_repository_scope.dart';
-import '../groups/buying_groups_screen.dart';
 import '../../models/user_model.dart';
 import '../../theme/app_colors.dart';
+
+import '../groups/buying_groups_screen.dart';
 import '../profile/edit_profile_screen.dart';
+
 import 'buyer_home_screen.dart';
 import 'explore_screen.dart';
+
+import '../../features/saved_promotions/presentation/saved_promotions_screen.dart';
 
 class BuyerMainScreen extends StatefulWidget {
   final UserModel user;
@@ -34,35 +38,56 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
   @override
   Widget build(BuildContext context) {
     final pages = <Widget>[
+      // 0 - Home
       BuyerHomeScreen(user: widget.user, onOpenExplore: _openExplore),
+
+      // 1 - Explore
       ExploreScreen(user: widget.user),
+
+      // 2 - Saved Promotions (SQLite)
+      SavedPromotionsScreen(userId: widget.user.uid),
+
+      // 3 - Buying Groups
       BuyingGroupsRepositoryNavigator(
         user: widget.user,
         child: const BuyingGroupsScreen(),
       ),
+
+      // 4 - Profile
       _BuyerProfileTab(user: widget.user),
     ];
 
     return Scaffold(
       body: IndexedStack(index: _selectedIndex, children: pages),
+
       bottomNavigationBar: NavigationBar(
         selectedIndex: _selectedIndex,
         onDestinationSelected: _onTabSelected,
         backgroundColor: Colors.white,
         indicatorColor: const Color(0xFFE6F1EB),
         elevation: 0,
+
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
             label: 'Home',
           ),
+
           NavigationDestination(icon: Icon(Icons.search), label: 'Explore'),
+
+          NavigationDestination(
+            icon: Icon(Icons.bookmark_border),
+            selectedIcon: Icon(Icons.bookmark),
+            label: 'Saved',
+          ),
+
           NavigationDestination(
             icon: Icon(Icons.groups_outlined),
             selectedIcon: Icon(Icons.groups),
             label: 'My Groups',
           ),
+
           NavigationDestination(
             icon: Icon(Icons.person_outline),
             selectedIcon: Icon(Icons.person),
@@ -83,11 +108,13 @@ class _BuyerProfileTab extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.background,
+
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         automaticallyImplyLeading: false,
+
         title: const Text(
           'My Profile',
           style: TextStyle(
@@ -96,21 +123,25 @@ class _BuyerProfileTab extends StatelessWidget {
             fontSize: 20,
           ),
         ),
+
         actions: [
           IconButton(
             tooltip: 'Sign out',
             icon: const Icon(Icons.logout_rounded, color: AppColors.primary),
+
             onPressed: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog(
                   title: const Text('Sign out'),
                   content: const Text('Are you sure you want to sign out?'),
+
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(ctx).pop(false),
                       child: const Text('Cancel'),
                     ),
+
                     ElevatedButton(
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
@@ -130,29 +161,36 @@ class _BuyerProfileTab extends StatelessWidget {
           ),
         ],
       ),
+
       body: ListView(
         padding: const EdgeInsets.all(20),
+
         children: [
           Container(
             padding: const EdgeInsets.all(20),
+
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
+
             child: Row(
               children: [
                 CircleAvatar(
                   radius: 32,
                   backgroundColor: const Color(0xFFE6F1EB),
+
                   backgroundImage: user.photoUrl != null
                       ? NetworkImage(user.photoUrl!)
                       : null,
+
                   child: user.photoUrl == null
                       ? Text(
                           user.fullName.isNotEmpty
                               ? user.fullName[0].toUpperCase()
                               : '?',
+
                           style: const TextStyle(
                             fontSize: 24,
                             fontWeight: FontWeight.bold,
@@ -161,10 +199,13 @@ class _BuyerProfileTab extends StatelessWidget {
                         )
                       : null,
                 ),
+
                 const SizedBox(width: 16),
+
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+
                     children: [
                       Text(
                         user.fullName,
@@ -174,7 +215,9 @@ class _BuyerProfileTab extends StatelessWidget {
                           color: AppColors.textDark,
                         ),
                       ),
+
                       const SizedBox(height: 4),
+
                       Text(
                         user.email,
                         style: const TextStyle(
@@ -182,18 +225,23 @@ class _BuyerProfileTab extends StatelessWidget {
                           color: AppColors.textGrey,
                         ),
                       ),
+
                       const SizedBox(height: 6),
+
                       Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 8,
                           vertical: 2,
                         ),
+
                         decoration: BoxDecoration(
                           color: const Color(0xFFE6F1EB),
                           borderRadius: BorderRadius.circular(6),
                         ),
+
                         child: Text(
                           user.isSeller ? 'Seller Account' : 'Buyer Account',
+
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -207,13 +255,16 @@ class _BuyerProfileTab extends StatelessWidget {
               ],
             ),
           ),
+
           const SizedBox(height: 20),
+
           Container(
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(color: AppColors.border),
             ),
+
             child: Column(
               children: [
                 ListTile(
@@ -221,14 +272,17 @@ class _BuyerProfileTab extends StatelessWidget {
                     Icons.person_outline,
                     color: AppColors.primary,
                   ),
+
                   title: const Text(
                     'Edit profile',
                     style: TextStyle(fontWeight: FontWeight.w600),
                   ),
+
                   trailing: const Icon(
                     Icons.chevron_right,
                     color: AppColors.textGrey,
                   ),
+
                   onTap: () {
                     Navigator.of(context).push(
                       MaterialPageRoute(
@@ -237,37 +291,49 @@ class _BuyerProfileTab extends StatelessWidget {
                     );
                   },
                 ),
+
                 const Divider(height: 1, indent: 16, endIndent: 16),
+
                 ListTile(
                   leading: const Icon(
                     Icons.phone_outlined,
                     color: AppColors.primary,
                   ),
+
                   title: const Text('Phone Number'),
+
                   subtitle: Text(
                     user.phoneNumber.isEmpty ? 'Not set' : user.phoneNumber,
                   ),
                 ),
+
                 if (user.wilaya != null && user.wilaya!.isNotEmpty) ...[
                   const Divider(height: 1, indent: 16, endIndent: 16),
+
                   ListTile(
                     leading: const Icon(
                       Icons.location_on_outlined,
                       color: AppColors.primary,
                     ),
+
                     title: const Text('Location'),
+
                     subtitle: Text('${user.commune ?? ''}, ${user.wilaya}'),
                   ),
                 ],
               ],
             ),
           ),
+
           const SizedBox(height: 24),
+
           SizedBox(
             width: double.infinity,
             height: 48,
+
             child: OutlinedButton.icon(
               icon: const Icon(Icons.logout, color: Colors.red),
+
               label: const Text(
                 'Sign out',
                 style: TextStyle(
@@ -275,28 +341,35 @@ class _BuyerProfileTab extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
+
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: Colors.red),
+
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
+
               onPressed: () async {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
                     title: const Text('Sign out'),
+
                     content: const Text('Are you sure you want to sign out?'),
+
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.of(ctx).pop(false),
                         child: const Text('Cancel'),
                       ),
+
                       ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: Colors.red,
                           foregroundColor: Colors.white,
                         ),
+
                         onPressed: () => Navigator.of(ctx).pop(true),
                         child: const Text('Sign out'),
                       ),
