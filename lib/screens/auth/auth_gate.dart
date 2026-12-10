@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../admin/admin_main_screen.dart';
+
 import '../../bloc/seller_promotion/seller_promotion_cubit.dart';
 import '../../bloc/auth/auth_cubit.dart';
 import '../../bloc/auth/auth_state.dart';
@@ -49,8 +51,15 @@ class _AuthGateState extends State<AuthGate> {
 
         return BlocBuilder<AuthCubit, AuthState>(
           builder: (context, state) {
+
             // AUTHENTICATED USER
             if (state is AuthSuccess) {
+
+              // ADMIN WORKSPACE
+              if (state.user.role.toLowerCase() == 'admin') {
+                return AdminMainScreen(user: state.user);
+              }
+
               // BUYER WORKSPACE
               if (state.user.isCustomer) {
                 return BlocProvider<PromotionCubit>(
@@ -224,7 +233,10 @@ class _AuthGateState extends State<AuthGate> {
               const SizedBox(height: 12),
               Text(message, textAlign: TextAlign.center),
               const SizedBox(height: 24),
-              ElevatedButton(onPressed: _retry, child: const Text('Try again')),
+              ElevatedButton(
+                onPressed: _retry,
+                child: const Text('Try again'),
+              ),
               TextButton(
                 onPressed: () {
                   context.read<AuthCubit>().signOut();

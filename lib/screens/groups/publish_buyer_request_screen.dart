@@ -1,9 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
-import '../../bloc/buying_group/buying_group_cubit.dart';
-import '../../models/buying_group.dart';
-import '../../repositories/buying_groups/seller_promotion_repository.dart';
+import 'package:flutter/material.dart';
+
+import '../../repositories/buyer_requests/firestore_buyer_request_repository.dart';
 import '../../widgets/buying_group_components.dart';
 
 class PublishBuyerRequestScreen extends StatefulWidget {
@@ -14,85 +12,232 @@ class PublishBuyerRequestScreen extends StatefulWidget {
       _PublishBuyerRequestScreenState();
 }
 
-class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
-  int _step =
-      1; // 1 = product details, 2 = group setup, 3 = review, 4 = published
+class _PublishBuyerRequestScreenState
+    extends State<PublishBuyerRequestScreen> {
+  // ==========================================
+  // PUBLICATION STEPS
+  // ==========================================
+
+  int _step = 1;
+
+  // ==========================================
+  // FIRESTORE REPOSITORY
+  // ==========================================
+
+  final FirestoreBuyerRequestRepository _requestRepository =
+      FirestoreBuyerRequestRepository();
+
+  String? _createdRequestId;
+
+  // ==========================================
+  // FORM CONTROLLERS
+  // ==========================================
 
   final _productNameController = TextEditingController();
   final _descriptionController = TextEditingController();
+
+  final _participantGoalController =
+      TextEditingController(text: '8');
+
+  final _myQuantityController =
+      TextEditingController(text: '2');
+
+  final _wilayaController = TextEditingController();
+  final _cityController = TextEditingController();
+
+  // ==========================================
+  // PRODUCT INFORMATION
+  // ==========================================
+
   String _condition = 'New';
   String _category = 'Electronics';
+
+  // ==========================================
+  // GROUP INFORMATION
+  // ==========================================
 
   int _participantGoal = 8;
   int _myQuantity = 2;
   int _targetQuantity = 10;
+
   String _wilaya = '';
   String _city = '';
+
   bool _deliveryAvailable = false;
+
   bool _deadlineEnabled = true;
-  DateTime _deadline = DateTime.now().add(const Duration(days: 5));
+
+  DateTime _deadline =
+      DateTime.now().add(const Duration(days: 5));
 
   bool _submitting = false;
-  BuyingGroup? _createdGroup;
+
+  // ==========================================
+  // DISPOSE
+  // ==========================================
 
   @override
   void dispose() {
     _productNameController.dispose();
     _descriptionController.dispose();
+    _participantGoalController.dispose();
+    _myQuantityController.dispose();
+    _wilayaController.dispose();
+    _cityController.dispose();
+
     super.dispose();
   }
 
-  Future<void> _publishRequest() async {
-    final repo = context.read<BuyingGroupCubit>();
-    final promoRepo = context.read<SellerPromotionRepository>();
-    final activePromotions = promoRepo.activePromotions;
-    if (activePromotions.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('There are no active seller promotions to join yet.'),
-        ),
-      );
-      return;
+  // ==========================================
+  // HELPER: SHOW MESSAGE
+  // ==========================================
+
+  void _showMessage(String message, {bool error = false}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor:
+            error ? BuyingGroupColors.red : BuyingGroupColors.green,
+      ),
+    );
+  }
+
+  // ==========================================
+  // STEP 1 VALIDATION
+  // ==========================================
+
+  bool _validateProductDetails() {
+    if (_productNameController.text.trim().isEmpty) {
+      _showMessage('Please enter a product name.', error: true);
+      return false;
     }
+
+    return true;
+  }
+
+  // ==========================================
+  // STEP 2 VALIDATION
+  // ==========================================
+
+  bool _validateGroupDetails() {
+    final participants =
+        int.tryParse(_participantGoalController.text);
+
+    final quantity =
+        int.tryParse(_myQuantityController.text);
+
+    if (participants == null || participants < 2) {
+      _showMessage(
+        'At least two participants are required.',
+        error: true,
+      );
+      return false;
+    }
+
+    if (quantity == null || quantity < 1) {
+      _showMessage(
+        'Enter a valid initial quantity.',
+        error: true,
+      );
+      return false;
+    }
+
+    if (quantity > _targetQuantity) {
+      _showMessage(
+        'Your quantity cannot exceed the group target.',
+        error: true,
+      );
+      return false;
+    }
+
+    if (_deadlineEnabled && !_deadline.isAfter(DateTime.now())) {
+      _showMessage(
+        'Please select a future deadline.',
+        error: true,
+      );
+      return false;
+    }
+
+    _participantGoal = participants;
+    _myQuantity = quantity;
+    _wilaya = _wilayaController.text.trim();
+    _city = _cityController.text.trim();
+
+    return true;
+  }
+
+  // ==========================================
+  // PUBLISH BUYER REQUEST TO FIRESTORE
+  // ==========================================
+
+  Future<void> _publishRequest() async {
+    if (_submitting) return;
+
+    if (!_validateProductDetails()) return;
+    if (!_validateGroupDetails()) return;
+
     setState(() => _submitting = true);
 
     try {
-      final group = await repo.createGroup(
-        promotionId: activePromotions.first.id,
-        name: '${_productNameController.text} request',
-        targetQuantity: _targetQuantity,
+      final requestId =
+          await _requestRepository.publishRequest(
+        productName: _productNameController.text.trim(),
+        description: _descriptionController.text.trim(),
+        category: _category,
+        condition: _condition,
+        participantGoal: _participantGoal,
         initialQuantity: _myQuantity,
+        targetQuantity: _targetQuantity,
+        wilaya: _wilaya,
+        city: _city,
+        deliveryAvailable: _deliveryAvailable,
         deadline: _deadlineEnabled ? _deadline : null,
       );
+
       if (!mounted) return;
+
       setState(() {
-        _createdGroup = group;
+        _createdRequestId = requestId;
         _step = 4;
       });
+
+      _showMessage('Buyer request published successfully!');
     } catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.toString()),
-          backgroundColor: BuyingGroupColors.red,
-        ),
+
+      _showMessage(
+        e.toString().replaceFirst('Exception: ', ''),
+        error: true,
       );
     } finally {
-      if (mounted) setState(() => _submitting = false);
+      if (mounted) {
+        setState(() => _submitting = false);
+      }
     }
   }
 
+  // ==========================================
+  // MAIN BUILD
+  // ==========================================
+
   @override
   Widget build(BuildContext context) {
-    if (_step == 4) return _buildPublished();
+    if (_step == 4) {
+      return _buildPublished();
+    }
 
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
+
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
+
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: BuyingGroupColors.ink),
+          icon: const Icon(
+            Icons.arrow_back,
+            color: BuyingGroupColors.ink,
+          ),
           onPressed: () {
             if (_step > 1) {
               setState(() => _step--);
@@ -101,6 +246,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             }
           },
         ),
+
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -108,14 +254,15 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               _step == 1
                   ? 'Publish a request'
                   : _step == 2
-                  ? 'Group setup'
-                  : 'Review request',
+                      ? 'Group setup'
+                      : 'Review request',
               style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
               ),
             ),
+
             const Text(
               'BUYER WORKSPACE',
               style: TextStyle(
@@ -128,17 +275,23 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
           ],
         ),
       ),
+
       body: _step == 1
           ? _buildStep1()
           : _step == 2
-          ? _buildStep2()
-          : _buildStep3(),
+              ? _buildStep2()
+              : _buildStep3(),
     );
   }
+
+  // ==========================================
+  // STEP 1: PRODUCT DETAILS
+  // ==========================================
 
   Widget _buildStep1() {
     return ListView(
       padding: const EdgeInsets.all(16),
+
       children: [
         const Text(
           '1 of 3 · Product details',
@@ -148,7 +301,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             color: BuyingGroupColors.green,
           ),
         ),
+
         const SizedBox(height: 4),
+
         const Text(
           'Bring buyers together.',
           style: TextStyle(
@@ -157,20 +312,25 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             color: BuyingGroupColors.greenDark,
           ),
         ),
+
         const SizedBox(height: 6),
+
         const Text(
-          'Publish a buyer request, not a seller promotion. Coordinate demand; the seller defines quantity-based prices.',
+          'Publish a buyer request, not a seller promotion. '
+          'Coordinate demand; the seller defines quantity-based prices.',
           style: TextStyle(
             fontSize: 13,
             color: BuyingGroupColors.muted,
             height: 1.4,
           ),
         ),
+
         const SizedBox(height: 20),
 
         SurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
               const Text(
                 'Product name',
@@ -180,14 +340,18 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               TextField(
                 controller: _productNameController,
                 decoration: const InputDecoration(
+                  hintText: 'Enter product name',
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -198,15 +362,19 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               TextField(
                 controller: _descriptionController,
                 maxLines: 3,
                 decoration: const InputDecoration(
+                  hintText: 'Describe what you are looking for...',
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -217,20 +385,32 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               DropdownButtonFormField<String>(
-                value: _condition,
+                initialValue: _condition,
                 decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
+
                 items: ['New', 'Like New', 'Good']
-                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+                    .map(
+                      (c) => DropdownMenuItem(
+                        value: c,
+                        child: Text(c),
+                      ),
+                    )
                     .toList(),
+
                 onChanged: (val) {
-                  if (val != null) setState(() => _condition = val);
+                  if (val != null) {
+                    setState(() => _condition = val);
+                  }
                 },
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -241,30 +421,53 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               DropdownButtonFormField<String>(
-                value: _category,
+                initialValue: _category,
                 decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
-                items: ['Electronics', 'Fashion', 'Beauty', 'Home']
-                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
+
+                items: [
+                  'Electronics',
+                  'Fashion',
+                  'Beauty',
+                  'Home',
+                ]
+                    .map(
+                      (c) => DropdownMenuItem(
+                        value: c,
+                        child: Text(c),
+                      ),
+                    )
                     .toList(),
+
                 onChanged: (val) {
-                  if (val != null) setState(() => _category = val);
+                  if (val != null) {
+                    setState(() => _category = val);
+                  }
                 },
               ),
             ],
           ),
         ),
+
         const SizedBox(height: 24),
 
         SizedBox(
           width: double.infinity,
           height: 48,
+
           child: ElevatedButton(
-            onPressed: () => setState(() => _step = 2),
+            onPressed: () {
+              if (!_validateProductDetails()) return;
+
+              setState(() => _step = 2);
+            },
+
             style: ElevatedButton.styleFrom(
               backgroundColor: BuyingGroupColors.green,
               foregroundColor: Colors.white,
@@ -272,6 +475,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
+
             child: const Text(
               'Continue to group setup',
               style: TextStyle(fontWeight: FontWeight.w700),
@@ -282,9 +486,14 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
+  // ==========================================
+  // STEP 2: GROUP SETUP
+  // ==========================================
+
   Widget _buildStep2() {
     return ListView(
       padding: const EdgeInsets.all(16),
+
       children: [
         const Text(
           '2 of 3 · Participants and quantity',
@@ -294,7 +503,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             color: BuyingGroupColors.green,
           ),
         ),
+
         const SizedBox(height: 4),
+
         const Text(
           'Set an exact group size.',
           style: TextStyle(
@@ -303,20 +514,25 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             color: BuyingGroupColors.greenDark,
           ),
         ),
+
         const SizedBox(height: 6),
+
         const Text(
-          'Exact participant capacity AND target units must both be reached. Count people and units separately.',
+          'Exact participant capacity AND target units must both '
+          'be reached. Count people and units separately.',
           style: TextStyle(
             fontSize: 13,
             color: BuyingGroupColors.muted,
             height: 1.4,
           ),
         ),
+
         const SizedBox(height: 20),
 
         SurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
               const Text(
                 'Participant goal · separate from units',
@@ -326,19 +542,24 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               TextField(
+                controller: _participantGoalController,
                 keyboardType: TextInputType.number,
+
                 decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
-                controller: TextEditingController(text: '$_participantGoal'),
+
                 onChanged: (val) {
-                  final parsed = int.tryParse(val);
-                  if (parsed != null && parsed > 0) _participantGoal = parsed;
+                  _participantGoal =
+                      int.tryParse(val) ?? 0;
                 },
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -349,19 +570,23 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               TextField(
+                controller: _myQuantityController,
                 keyboardType: TextInputType.number,
+
                 decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
-                controller: TextEditingController(text: '$_myQuantity'),
+
                 onChanged: (val) {
-                  final parsed = int.tryParse(val);
-                  if (parsed != null && parsed > 0) _myQuantity = parsed;
+                  _myQuantity = int.tryParse(val) ?? 0;
                 },
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -372,23 +597,33 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               DropdownButtonFormField<int>(
-                value: _targetQuantity,
+                initialValue: _targetQuantity,
+
                 decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
+
                 items: [5, 8, 10, 12]
                     .map(
-                      (u) =>
-                          DropdownMenuItem(value: u, child: Text('$u units')),
+                      (u) => DropdownMenuItem(
+                        value: u,
+                        child: Text('$u units'),
+                      ),
                     )
                     .toList(),
+
                 onChanged: (val) {
-                  if (val != null) setState(() => _targetQuantity = val);
+                  if (val != null) {
+                    setState(() => _targetQuantity = val);
+                  }
                 },
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -399,15 +634,18 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               TextField(
+                controller: _wilayaController,
                 decoration: const InputDecoration(
+                  hintText: 'Enter wilaya',
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
-                controller: TextEditingController(text: _wilaya),
-                onChanged: (val) => _wilaya = val,
               ),
+
               const SizedBox(height: 14),
 
               const Text(
@@ -418,54 +656,77 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 6),
+
               TextField(
+                controller: _cityController,
                 decoration: const InputDecoration(
+                  hintText: 'Enter city or commune',
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
-                controller: TextEditingController(text: _city),
-                onChanged: (val) => _city = val,
               ),
+
               const SizedBox(height: 14),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
+
                 children: [
-                  const Text(
-                    'Offer delivery for this publication',
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: BuyingGroupColors.ink,
+                  const Expanded(
+                    child: Text(
+                      'Offer delivery for this publication',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        color: BuyingGroupColors.ink,
+                      ),
                     ),
                   ),
+
                   Switch(
                     value: _deliveryAvailable,
                     activeThumbColor: BuyingGroupColors.green,
-                    onChanged: (val) =>
-                        setState(() => _deliveryAvailable = val),
+
+                    onChanged: (val) {
+                      setState(() => _deliveryAvailable = val);
+                    },
                   ),
                 ],
               ),
             ],
           ),
         ),
+
         const SizedBox(height: 12),
+
         GroupDeadlineControl(
           enabled: _deadlineEnabled,
           deadline: _deadline,
-          onEnabledChanged: (enabled) =>
-              setState(() => _deadlineEnabled = enabled),
-          onDeadlineChanged: (deadline) => setState(() => _deadline = deadline),
+
+          onEnabledChanged: (enabled) {
+            setState(() => _deadlineEnabled = enabled);
+          },
+
+          onDeadlineChanged: (deadline) {
+            setState(() => _deadline = deadline);
+          },
         ),
+
         const SizedBox(height: 24),
 
         SizedBox(
           width: double.infinity,
           height: 48,
+
           child: ElevatedButton(
-            onPressed: () => setState(() => _step = 3),
+            onPressed: () {
+              if (!_validateGroupDetails()) return;
+
+              setState(() => _step = 3);
+            },
+
             style: ElevatedButton.styleFrom(
               backgroundColor: BuyingGroupColors.green,
               foregroundColor: Colors.white,
@@ -473,6 +734,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
+
             child: const Text(
               'Review request',
               style: TextStyle(fontWeight: FontWeight.w700),
@@ -483,9 +745,14 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
+  // ==========================================
+  // STEP 3: REVIEW REQUEST
+  // ==========================================
+
   Widget _buildStep3() {
     return ListView(
       padding: const EdgeInsets.all(16),
+
       children: [
         const Text(
           '3 of 3 · Check before publishing',
@@ -495,7 +762,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             color: BuyingGroupColors.green,
           ),
         ),
+
         const SizedBox(height: 4),
+
         const Text(
           'Ready to coordinate?',
           style: TextStyle(
@@ -504,11 +773,13 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             color: BuyingGroupColors.greenDark,
           ),
         ),
+
         const SizedBox(height: 16),
 
         SurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+
             children: [
               Text(
                 _productNameController.text,
@@ -518,7 +789,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 4),
+
               Text(
                 '$_condition · $_category',
                 style: const TextStyle(
@@ -526,24 +799,44 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.muted,
                 ),
               ),
+
+              if (_descriptionController.text.trim().isNotEmpty) ...[
+                const SizedBox(height: 10),
+
+                Text(
+                  _descriptionController.text.trim(),
+                  style: const TextStyle(
+                    fontSize: 13,
+                    color: BuyingGroupColors.ink,
+                  ),
+                ),
+              ],
+
               const SizedBox(height: 12),
+
               Text(
-                'Goal: $_participantGoal participants · 1 person committed',
+                'Goal: $_participantGoal participants · '
+                '1 person committed',
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: BuyingGroupColors.greenDark,
                 ),
               ),
+
               const SizedBox(height: 4),
+
               Text(
-                'Your commitment: $_myQuantity units · Target: $_targetQuantity units',
+                'Your commitment: $_myQuantity units · '
+                'Target: $_targetQuantity units',
                 style: const TextStyle(
                   fontSize: 13,
                   color: BuyingGroupColors.ink,
                 ),
               ),
+
               const SizedBox(height: 4),
+
               Text(
                 'Location: $_city, $_wilaya',
                 style: const TextStyle(
@@ -551,18 +844,26 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   color: BuyingGroupColors.muted,
                 ),
               ),
+
               const SizedBox(height: 4),
+
               Text(
-                _deliveryAvailable ? 'Delivery available' : 'Pickup only',
+                _deliveryAvailable
+                    ? 'Delivery available'
+                    : 'Pickup only',
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
                   color: BuyingGroupColors.green,
                 ),
               ),
+
               const SizedBox(height: 4),
+
               Text(
-                'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null)}',
+                'Deadline: ${formatGroupDeadline(
+                  _deadlineEnabled ? _deadline : null,
+                )}',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -571,13 +872,16 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             ],
           ),
         ),
+
         const SizedBox(height: 24),
 
         SizedBox(
           width: double.infinity,
           height: 48,
+
           child: ElevatedButton(
             onPressed: _submitting ? null : _publishRequest,
+
             style: ElevatedButton.styleFrom(
               backgroundColor: BuyingGroupColors.green,
               foregroundColor: Colors.white,
@@ -585,6 +889,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
+
             child: _submitting
                 ? const SizedBox(
                     width: 20,
@@ -604,15 +909,22 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
+  // ==========================================
+  // STEP 4: PUBLICATION SUCCESS
+  // ==========================================
+
   Widget _buildPublished() {
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
+
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        title: Column(
+
+        title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+
+          children: [
             Text(
               'Request published',
               style: TextStyle(
@@ -621,6 +933,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 fontWeight: FontWeight.w800,
               ),
             ),
+
             Text(
               'BUYER WORKSPACE · LIVE',
               style: TextStyle(
@@ -632,67 +945,122 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
           ],
         ),
       ),
+
       body: ListView(
         padding: const EdgeInsets.all(20),
+
         children: [
+          const Icon(
+            Icons.check_circle_rounded,
+            size: 70,
+            color: BuyingGroupColors.green,
+          ),
+
+          const SizedBox(height: 16),
+
           const Text(
-            'Your group is published.',
+            'Your request is published!',
+            textAlign: TextAlign.center,
+
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
               color: BuyingGroupColors.greenDark,
             ),
           ),
+
           const SizedBox(height: 6),
+
           Text(
             _productNameController.text,
+            textAlign: TextAlign.center,
+
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: BuyingGroupColors.ink,
             ),
           ),
+
           const SizedBox(height: 16),
 
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+
               children: [
                 Text(
-                  '1 people · goal $_participantGoal · $_myQuantity/$_targetQuantity units committed',
+                  '1 participant · goal $_participantGoal · '
+                  '$_myQuantity/$_targetQuantity units committed',
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
                     color: BuyingGroupColors.greenDark,
                   ),
                 ),
+
                 const SizedBox(height: 8),
+
                 const Text(
-                  'Your request is now available to other buyers. Invite participants and coordinate quantities.',
+                  'Your request has been saved in CoDeal. '
+                  'Other buyers can discover it and coordinate '
+                  'their quantities.',
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
                     height: 1.4,
                   ),
                 ),
-                const SizedBox(height: 8),
+
+                const SizedBox(height: 12),
+
                 Text(
-                  'Deadline: ${formatGroupDeadline(_createdGroup?.deadline)}',
+                  'Deadline: ${formatGroupDeadline(
+                    _deadlineEnabled ? _deadline : null,
+                  )}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
                   ),
                 ),
+
+                const SizedBox(height: 10),
+
+                const Divider(),
+
+                const SizedBox(height: 6),
+
+                const Text(
+                  'Publication reference',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: BuyingGroupColors.muted,
+                  ),
+                ),
+
+                const SizedBox(height: 4),
+
+                SelectableText(
+                  _createdRequestId ?? '',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    color: BuyingGroupColors.greenDark,
+                  ),
+                ),
               ],
             ),
           ),
+
           const SizedBox(height: 24),
 
           SizedBox(
             width: double.infinity,
             height: 48,
+
             child: ElevatedButton(
               onPressed: () => Navigator.of(context).pop(),
+
               style: ElevatedButton.styleFrom(
                 backgroundColor: BuyingGroupColors.green,
                 foregroundColor: Colors.white,
@@ -700,30 +1068,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
+
               child: const Text(
-                'View my published request',
+                'Back to buyer workspace',
                 style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ),
-          const SizedBox(height: 10),
-          SizedBox(
-            width: double.infinity,
-            height: 48,
-            child: OutlinedButton(
-              onPressed: () => Navigator.of(context).pop(),
-              style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: BuyingGroupColors.border),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-              ),
-              child: const Text(
-                'Go to My Groups',
-                style: TextStyle(
-                  color: BuyingGroupColors.ink,
-                  fontWeight: FontWeight.w600,
-                ),
               ),
             ),
           ),
