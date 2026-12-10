@@ -10,6 +10,7 @@ import 'package:codeal/features/buying_groups/presentation/providers/buying_grou
 import 'package:codeal/features/buying_groups/presentation/screens/buying_groups_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/create_buying_group_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 /// Central place for route names and builders.
 abstract final class AppRoutes {
@@ -117,7 +118,7 @@ class LiveBuyingGroupsRoute extends StatelessWidget {
               const SizedBox(height: 12),
               TextButton(
                 onPressed: () => Navigator.of(context).maybePop(),
-                child: const Text('Go back'),
+                child: Text(context.l10n.goBack),
               ),
             ],
           ),

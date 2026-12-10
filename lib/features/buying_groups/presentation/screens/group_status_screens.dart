@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
 import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 Widget groupLifecycleScreenFor(
   BuyingGroup group,
@@ -51,8 +53,8 @@ class FormingGroupScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: BuyingGroupColors.ink),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
-          'Group forming',
+        title: Text(
+          context.l10n.groupFormingHeader,
           style: TextStyle(
             color: BuyingGroupColors.ink,
             fontSize: 17,
@@ -67,8 +69,8 @@ class FormingGroupScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Collecting commitments',
+                Text(
+                  context.l10n.collectingCommitments,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -77,9 +79,11 @@ class FormingGroupScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${group.name} is still forming. The group needs '
-                  '${group.targetQuantity} units and '
-                  '${group.targetParticipants} participants to reach its goals.',
+                  context.l10n.groupNeedsTargets(
+                    group.name,
+                    group.targetQuantity,
+                    group.targetParticipants,
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -102,7 +106,7 @@ class FormingGroupScreen extends StatelessWidget {
             const SizedBox(height: 12),
             SurfaceCard(
               child: Text(
-                'Deal: ${promotion!.productName}',
+                context.l10n.dealProductName(promotion!.productName),
                 style: const TextStyle(
                   fontSize: 13,
                   color: BuyingGroupColors.ink,
@@ -138,9 +142,9 @@ class TargetReachedScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Target reached',
+              context.l10n.groupTargetReachedHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -165,8 +169,8 @@ class TargetReachedScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Target Reached',
+                Text(
+                  context.l10n.groupTargetReachedHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -175,7 +179,11 @@ class TargetReachedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${group.name} · Both targets satisfied. ${group.targetParticipants} exact participants and ${group.targetQuantity} committed units.',
+                  context.l10n.bothTargetsSatisfiedSummary(
+                    group.name,
+                    group.targetParticipants,
+                    group.targetQuantity,
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -197,8 +205,8 @@ class TargetReachedScreen extends StatelessWidget {
                   unitsTarget: group.targetQuantity,
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Both targets reached · Joining locked',
+                Text(
+                  context.l10n.bothTargetsJoiningLocked,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -213,7 +221,9 @@ class TargetReachedScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$price DZD / unit locked',
+                  context.l10n.unitPriceLocked(
+                    formatPrice(price, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -222,15 +232,17 @@ class TargetReachedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Current and target: $price DZD/unit',
+                  context.l10n.currentAndTargetUnitPrice(
+                    formatPrice(price, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
                   ),
                 ),
                 const SizedBox(height: 2),
-                const Text(
-                  'Final pricing tier · 0 units remaining',
+                Text(
+                  context.l10n.finalTierUnitsRemaining(0),
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -238,7 +250,9 @@ class TargetReachedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Your group total: $total DZD',
+                  context.l10n.yourGroupTotal(
+                    formatPrice(total, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -246,8 +260,8 @@ class TargetReachedScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'No new members or quantity changes after success.',
+                Text(
+                  context.l10n.noChangesAfterGroupSuccess,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -274,8 +288,8 @@ class TargetReachedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'View seller response status',
+              child: Text(
+                context.l10n.viewSellerResponseStatus,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -292,8 +306,8 @@ class TargetReachedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to group details',
+              child: Text(
+                context.l10n.groupDetailsBackAction,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -315,7 +329,7 @@ class AwaitingSellerScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final seller = promotion?.sellerName ?? 'Verdant Market';
+    final seller = promotion?.sellerName ?? context.l10n.sellerNameFallback;
     final price = group.unitPrice;
 
     return Scaffold(
@@ -329,9 +343,9 @@ class AwaitingSellerScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Awaiting seller',
+              context.l10n.awaitingSellerHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -356,8 +370,8 @@ class AwaitingSellerScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Awaiting Seller',
+                Text(
+                  context.l10n.awaitingSellerTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -366,7 +380,7 @@ class AwaitingSellerScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Both targets reached. Joining is locked. $seller is checking stock and fulfilment.',
+                  context.l10n.sellerCheckingStock(seller),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -388,8 +402,8 @@ class AwaitingSellerScreen extends StatelessWidget {
                   unitsTarget: group.targetQuantity,
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Both targets reached · Joining locked',
+                Text(
+                  context.l10n.bothTargetsJoiningLocked,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -403,8 +417,8 @@ class AwaitingSellerScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Your commitment is protected',
+                Text(
+                  context.l10n.yourCommitmentProtected,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -413,15 +427,17 @@ class AwaitingSellerScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Committed at $price DZD / unit',
+                  context.l10n.committedAtUnitPrice(
+                    formatPrice(price, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Seller response due in 24 hours. No response in time releases commitments automatically.',
+                Text(
+                  context.l10n.sellerResponseWithinHours(24),
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -434,9 +450,9 @@ class AwaitingSellerScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'What happens next',
+                  context.l10n.whatHappensNext,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -445,7 +461,7 @@ class AwaitingSellerScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Acceptance → Seller Confirmed → buyer orders created automatically. Rejection or no response closes the group and releases commitments.',
+                  context.l10n.sellerResponseOutcomes,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -462,8 +478,8 @@ class AwaitingSellerScreen extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Checking latest seller status...'),
+                  SnackBar(
+                    content: Text(context.l10n.checkingLatestSellerStatus),
                   ),
                 );
               },
@@ -474,8 +490,8 @@ class AwaitingSellerScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Refresh seller response',
+              child: Text(
+                context.l10n.refreshSellerResponse,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -496,8 +512,8 @@ class AwaitingSellerScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'View commitment rules',
+              child: Text(
+                context.l10n.viewCommitmentRules,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -527,9 +543,9 @@ class GroupRulesScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Group rules',
+              context.l10n.groupRulesTitle,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -551,28 +567,28 @@ class GroupRulesScreen extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           _RuleCard(
-            title: 'Two targets. One clear commitment.',
-            body: 'Success requires EXACT participant capacity and at least the target quantity. Units alone never trigger success.',
+            title: context.l10n.twoTargetsOneCommitmentTitle,
+            body: context.l10n.twoTargetsRule,
           ),
           const SizedBox(height: 12),
           _RuleCard(
-            title: 'While Forming',
-            body: 'Join once per account. Use whole quantities within available stock. Leave with confirmation or change your quantity. If capacity is full but units are short, only existing members can increase quantities.',
+            title: context.l10n.whileFormingTitle,
+            body: context.l10n.whileFormingRule,
           ),
           const SizedBox(height: 12),
           _RuleCard(
-            title: 'After both targets',
-            body: 'Joining and quantity edits lock. Seller acceptance creates buyer orders automatically. Rejection, expiration or cancellation releases commitments.',
+            title: context.l10n.afterBothTargetsTitle,
+            body: context.l10n.afterBothTargetsRule,
           ),
           const SizedBox(height: 12),
           _RuleCard(
-            title: 'Price protection and fulfilment',
-            body: 'Seller edits cannot raise a committed unit price or reduce stock below reserved units. A changed quantity must be reviewed before confirmation. Delivery is optional; pickup remains available.',
+            title: context.l10n.priceProtectionFulfilmentTitle,
+            body: context.l10n.priceProtectionFulfilmentRule,
           ),
           const SizedBox(height: 12),
           _RuleCard(
-            title: 'No money handled by CoDeal',
-            body: 'Buyers pay sellers entirely outside CoDeal. Order totals are informational. The 5% commission is theoretical only and never collected revenue.',
+            title: context.l10n.noMoneyHandledTitle,
+            body: context.l10n.noMoneyHandledRule,
           ),
           const SizedBox(height: 20),
           SizedBox(
@@ -587,8 +603,8 @@ class GroupRulesScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to my group',
+              child: Text(
+                context.l10n.backToMyGroup,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -641,7 +657,7 @@ class SellerConfirmedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final seller = promotion?.sellerName ?? 'Verdant Market';
+    final seller = promotion?.sellerName ?? context.l10n.sellerNameFallback;
 
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -654,9 +670,9 @@ class SellerConfirmedScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Seller confirmed',
+              context.l10n.sellerConfirmedHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -681,8 +697,8 @@ class SellerConfirmedScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Seller Confirmed',
+                Text(
+                  context.l10n.sellerConfirmedTitle,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -691,7 +707,10 @@ class SellerConfirmedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '$seller accepted all ${group.targetQuantity} units at the agreed price.',
+                  context.l10n.sellerAcceptedAllUnits(
+                    seller,
+                    group.targetQuantity,
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -713,9 +732,9 @@ class SellerConfirmedScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Buyer orders created automatically',
+                  context.l10n.buyerOrdersCreatedAutomatically,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -724,7 +743,7 @@ class SellerConfirmedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Orders created for all committed participants.\nNext: Order Confirmed, then Preparing.\nCoDeal never handles buyer or seller funds.',
+                  context.l10n.ordersCreatedNextSteps,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -752,8 +771,8 @@ class SellerConfirmedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Open my confirmed order',
+              child: Text(
+                context.l10n.openMyConfirmedOrder,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -775,8 +794,8 @@ class SellerConfirmedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'View order summary',
+              child: Text(
+                context.l10n.viewOrderSummary,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -807,9 +826,9 @@ class SellerRejectedScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Seller rejected',
+              context.l10n.sellerRejectedHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -833,9 +852,9 @@ class SellerRejectedScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Seller rejected',
+                  context.l10n.sellerRejectedHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -844,7 +863,9 @@ class SellerRejectedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'The seller could not fulfil the requested stock. Reason: supplier shortage. Commitments released; no orders created. This group is closed.',
+                  context.l10n.sellerRejectedReason(
+                    context.l10n.supplierShortage,
+                  ),
                   style: TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -859,8 +880,8 @@ class SellerRejectedScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Closed · No joining',
+                Text(
+                  context.l10n.closedNoJoining,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -869,7 +890,7 @@ class SellerRejectedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Planned target price: ${group.unitPrice} DZD/unit. Start a new group from an available deal; do not restart this closed group.',
+                  '${context.l10n.plannedTargetPrice(formatPrice(group.unitPrice, context.l10n.dzdCurrency))} ${context.l10n.newGroupFromAvailableDeal}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -891,8 +912,8 @@ class SellerRejectedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Find another group',
+              child: Text(
+                context.l10n.findAnotherGroup,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -920,9 +941,9 @@ class ExpiredGroupScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Expired',
+              context.l10n.expiredGroupHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -947,8 +968,8 @@ class ExpiredGroupScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Expired',
+                Text(
+                  context.l10n.expiredGroupHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -957,7 +978,7 @@ class ExpiredGroupScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${group.name} · Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.',
+                  context.l10n.expiredGroupSummary(group.name),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -980,9 +1001,9 @@ class ExpiredGroupScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Closed · No joining',
+                  context.l10n.closedNoJoining,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -991,7 +1012,7 @@ class ExpiredGroupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Start a new group from an available deal; do not restart this closed group.',
+                  context.l10n.newGroupFromAvailableDeal,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1013,8 +1034,8 @@ class ExpiredGroupScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to my groups',
+              child: Text(
+                context.l10n.backToMyGroups,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1032,9 +1053,9 @@ class CancelledGroupScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cancellationSource = switch (group.cancelledBy) {
-      GroupCancellationSource.creator => 'the group creator',
-      GroupCancellationSource.seller => 'the seller',
-      null => 'not recorded',
+      GroupCancellationSource.creator => context.l10n.groupCreatorActor,
+      GroupCancellationSource.seller => context.l10n.sellerRole,
+      null => context.l10n.cancellationSourceNotRecorded,
     };
 
     return Scaffold(
@@ -1048,9 +1069,9 @@ class CancelledGroupScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Cancelled',
+              context.l10n.cancelledGroupHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1076,7 +1097,7 @@ class CancelledGroupScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Cancelled',
+                  context.l10n.cancelledGroupHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -1085,7 +1106,7 @@ class CancelledGroupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Cancelled by $cancellationSource. All reservations released. No buyer orders were created. This group is closed.',
+                  context.l10n.cancelledGroupReason(cancellationSource),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -1099,9 +1120,9 @@ class CancelledGroupScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Closed · No joining',
+                  context.l10n.closedNoJoining,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1110,7 +1131,7 @@ class CancelledGroupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Start a new group from an available deal; do not restart this closed group.',
+                  context.l10n.newGroupFromAvailableDeal,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1132,8 +1153,8 @@ class CancelledGroupScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to my groups',
+              child: Text(
+                context.l10n.backToMyGroups,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1152,7 +1173,7 @@ class OrderConfirmedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final seller = promotion?.sellerName ?? 'Verdant Market';
+    final seller = promotion?.sellerName ?? context.l10n.sellerNameFallback;
     final product = promotion?.productName ?? group.name;
 
     return Scaffold(
@@ -1166,9 +1187,9 @@ class OrderConfirmedScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Order confirmed',
+              context.l10n.orderConfirmedHeader,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1192,9 +1213,9 @@ class OrderConfirmedScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Order Confirmed',
+                  context.l10n.orderConfirmedHeader,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -1203,7 +1224,7 @@ class OrderConfirmedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'CD-1048 · Created automatically after seller acceptance. No checkout or payment step.',
+                  context.l10n.orderCreatedAfterAcceptance('CD-1048'),
                   style: TextStyle(fontSize: 13, color: BuyingGroupColors.ink),
                 ),
               ],
@@ -1215,7 +1236,7 @@ class OrderConfirmedScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '$product · 2 units',
+                  context.l10n.productQuantitySummary(product, 2),
                   style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1224,7 +1245,10 @@ class OrderConfirmedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Protected unit price ${group.unitPrice} DZD · Order total ${group.unitPrice * 2} DZD · Free delivery',
+                  context.l10n.protectedPriceOrderTotals(
+                    formatPrice(group.unitPrice, context.l10n.dzdCurrency),
+                    formatPrice(group.unitPrice * 2, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -1232,7 +1256,7 @@ class OrderConfirmedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Seller: $seller · ${group.location}',
+                  context.l10n.sellerLocationSummary(seller, group.location),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1245,9 +1269,9 @@ class OrderConfirmedScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Next: Preparing',
+                  context.l10n.nextPreparing,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1256,7 +1280,7 @@ class OrderConfirmedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Your seller is preparing your order. You will receive an update when it is ready for delivery or pickup.',
+                  context.l10n.sellerPreparingOrder,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1283,8 +1307,8 @@ class OrderConfirmedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Track delivery',
+              child: Text(
+                context.l10n.trackDelivery,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1306,8 +1330,8 @@ class OrderConfirmedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'View order summary',
+              child: Text(
+                context.l10n.viewOrderSummary,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -1348,7 +1372,9 @@ class OrderTrackingScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              isPickup ? 'Pickup tracking' : 'Order tracking',
+              isPickup
+                  ? context.l10n.pickupTracking
+                  : context.l10n.orderTracking,
               style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1375,8 +1401,8 @@ class OrderTrackingScreen extends StatelessWidget {
               children: [
                 Text(
                   isPickup
-                      ? 'Preparing · Pickup selected'
-                      : 'Preparing · Delivery selected',
+                      ? context.l10n.preparingPickupSelected
+                      : context.l10n.preparingDeliverySelected,
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -1385,7 +1411,11 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'CD-1048 · ${promotion?.productName ?? group.name} · 2 units',
+                  context.l10n.orderIdProductQuantity(
+                    'CD-1048',
+                    promotion?.productName ?? group.name,
+                    2,
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -1393,7 +1423,10 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Protected total ${group.unitPrice * 2} DZD · ${group.location}',
+                  context.l10n.protectedTotalAtLocation(
+                    formatPrice(group.unitPrice * 2, context.l10n.dzdCurrency),
+                    group.location,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1407,9 +1440,9 @@ class OrderTrackingScreen extends StatelessWidget {
             SurfaceCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
-                    'Pickup code · 4826',
+                    context.l10n.pickupCodeLabel('4826'),
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
@@ -1418,7 +1451,7 @@ class OrderTrackingScreen extends StatelessWidget {
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Share this code only at handover. Collect within the agreed seller opening hours.',
+                    context.l10n.pickupCodeInstructions,
                     style: TextStyle(
                       fontSize: 12,
                       color: BuyingGroupColors.muted,
@@ -1432,9 +1465,9 @@ class OrderTrackingScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Order timeline',
+                  context.l10n.orderTimeline,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1443,7 +1476,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 10),
                 Text(
-                  '✓ Target Reached · Both targets satisfied',
+                  context.l10n.targetReachedTimeline,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.green,
@@ -1452,7 +1485,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  '✓ Seller Confirmed · Stock reserved',
+                  context.l10n.sellerConfirmedTimeline,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.green,
@@ -1461,7 +1494,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  '✓ Order Confirmed · Created automatically',
+                  context.l10n.orderConfirmedTimeline,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.green,
@@ -1470,7 +1503,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  '● Preparing · Seller packing units',
+                  context.l10n.preparingTimeline,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.greenDark,
@@ -1479,7 +1512,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  '○ Out for delivery / Ready for collection',
+                  context.l10n.outForDeliveryTimeline,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1487,7 +1520,7 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  '○ Completed · After receipt confirmation',
+                  context.l10n.completedTimeline,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1516,8 +1549,8 @@ class OrderTrackingScreen extends StatelessWidget {
               ),
               child: Text(
                 isPickup
-                    ? 'Confirm collected and complete'
-                    : 'Confirm delivered and complete',
+                    ? context.l10n.confirmCollectedComplete
+                    : context.l10n.confirmDeliveredComplete,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1547,9 +1580,9 @@ class OrderCompletedScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Order completed',
+              context.l10n.orderCompleted,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1573,9 +1606,9 @@ class OrderCompletedScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Delivered / Collected → Completed',
+                  context.l10n.deliveredCollectedCompleted,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -1584,7 +1617,7 @@ class OrderCompletedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'CD-1048 · Receipt confirmed. Your order is complete.',
+                  context.l10n.orderReceiptConfirmed('CD-1048'),
                   style: TextStyle(fontSize: 13, color: BuyingGroupColors.ink),
                 ),
               ],
@@ -1595,8 +1628,8 @@ class OrderCompletedScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Your order summary',
+                Text(
+                  context.l10n.yourOrderSummary,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1605,7 +1638,11 @@ class OrderCompletedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${promotion?.productName ?? group.name} · 2 x ${group.unitPrice} DZD',
+                  context.l10n.productUnitPriceSummary(
+                    promotion?.productName ?? group.name,
+                    2,
+                    formatPrice(group.unitPrice, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -1613,7 +1650,13 @@ class OrderCompletedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Total ${group.unitPrice * 2} DZD · Saved ${(group.originalPrice - group.unitPrice) * 2} DZD',
+                  context.l10n.totalAndSavings(
+                    formatPrice(group.unitPrice * 2, context.l10n.dzdCurrency),
+                    formatPrice(
+                      (group.originalPrice - group.unitPrice) * 2,
+                      context.l10n.dzdCurrency,
+                    ),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -1621,8 +1664,8 @@ class OrderCompletedScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'This is an order record, not a payment receipt.',
+                Text(
+                  context.l10n.orderRecordNotReceipt,
                   style: TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -1635,9 +1678,9 @@ class OrderCompletedScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Every step complete',
+                  context.l10n.everyStepComplete,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1646,7 +1689,7 @@ class OrderCompletedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  '✓ Forming → Target Reached\n✓ Awaiting Seller → Seller Confirmed\n✓ Order Confirmed → Preparing\n✓ Delivered/Collected → Completed',
+                  context.l10n.orderLifecycleCompleteSummary,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.green,
@@ -1663,7 +1706,7 @@ class OrderCompletedScreen extends StatelessWidget {
             child: ElevatedButton(
               onPressed: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Feedback form opened.')),
+                  SnackBar(content: Text(context.l10n.feedbackFormOpened)),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -1673,8 +1716,8 @@ class OrderCompletedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Rate product and seller',
+              child: Text(
+                context.l10n.rateProductAndSeller,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1691,8 +1734,8 @@ class OrderCompletedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to my orders',
+              child: Text(
+                context.l10n.backToMyOrders,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -1725,9 +1768,9 @@ class OrderSummaryScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Order summary',
+              context.l10n.orderSummaryTitle,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1762,15 +1805,18 @@ class OrderSummaryScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${promotion?.sellerName ?? 'Verdant Market'} · ${group.name}',
+                  context.l10n.sellerGroupNameSummary(
+                    promotion?.sellerName ?? context.l10n.sellerNameFallback,
+                    group.name,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
                   ),
                 ),
                 const SizedBox(height: 2),
-                const Text(
-                  'Order CD-1048',
+                Text(
+                  context.l10n.orderIdLabel('CD-1048'),
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1793,8 +1839,8 @@ class OrderSummaryScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Your protected order price',
+                Text(
+                  context.l10n.protectedOrderPrice,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1803,7 +1849,11 @@ class OrderSummaryScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '2 units × ${group.unitPrice} DZD = ${group.unitPrice * 2} DZD',
+                  context.l10n.unitPriceCalculation(
+                    2,
+                    formatPrice(group.unitPrice, context.l10n.dzdCurrency),
+                    formatPrice(group.unitPrice * 2, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 13,
                     color: BuyingGroupColors.ink,
@@ -1812,7 +1862,16 @@ class OrderSummaryScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Original: ${group.originalPrice * 2} DZD · Savings: ${(group.originalPrice - group.unitPrice) * 2} DZD',
+                  context.l10n.originalAndSavings(
+                    formatPrice(
+                      group.originalPrice * 2,
+                      context.l10n.dzdCurrency,
+                    ),
+                    formatPrice(
+                      (group.originalPrice - group.unitPrice) * 2,
+                      context.l10n.dzdCurrency,
+                    ),
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.green,
@@ -1820,7 +1879,7 @@ class OrderSummaryScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Delivery: free, or pickup in ${group.location}',
+                  context.l10n.deliveryFreeOrPickup(group.location),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1833,9 +1892,9 @@ class OrderSummaryScreen extends StatelessWidget {
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Text(
-                  'Order created automatically',
+                  context.l10n.orderCreatedAutomatically,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -1844,7 +1903,7 @@ class OrderSummaryScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Seller acceptance creates one order per buyer. CoDeal never processes payments. Buyers pay sellers outside CoDeal.',
+                  context.l10n.orderCreatedPolicy,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1872,8 +1931,8 @@ class OrderSummaryScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'View confirmed order',
+              child: Text(
+                context.l10n.viewConfirmedOrder,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1894,8 +1953,8 @@ class OrderSummaryScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Group commitment rules',
+              child: Text(
+                context.l10n.groupCommitmentRules,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,

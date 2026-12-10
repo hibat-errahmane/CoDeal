@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/features/promotions/data/models/price_tier_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 // Shared price formatting.
-String formatPrice(double price) {
+String formatPrice(num price, String currency) {
   final parts = price.toStringAsFixed(2).split('.');
 
   final integer = parts.first.replaceAllMapped(
@@ -13,10 +14,10 @@ String formatPrice(double price) {
   );
 
   if (parts.last == '00') {
-    return '$integer DA';
+    return '\u2066$integer $currency\u2069';
   }
 
-  return '$integer.${parts.last} DA';
+  return '\u2066$integer.${parts.last} $currency\u2069';
 }
 
 class PriceTierCard extends StatelessWidget {
@@ -76,11 +77,12 @@ class PriceTierCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final savings = tier.savingsPerUnit(basePrice);
 
     final label = tier.isBuyAlone
-        ? 'Buy alone'
-        : '${tier.minQuantity}+ group units';
+        ? l10n.buyAlone
+        : l10n.groupUnitsLabel(tier.minQuantity);
 
     return Container(
       width: double.infinity,
@@ -125,7 +127,7 @@ class PriceTierCard extends StatelessWidget {
           const SizedBox(height: 5),
 
           Text(
-            formatPrice(tier.pricePerUnit),
+            formatPrice(tier.pricePerUnit, l10n.dzdCurrency),
 
             style: TextStyle(
               fontSize: compact ? 16 : 20,
@@ -138,22 +140,26 @@ class PriceTierCard extends StatelessWidget {
           const SizedBox(height: 5),
 
           _informationRow(
-            'Total group quantity',
-            '${tier.minQuantity} '
-                '${tier.minQuantity == 1 ? 'unit' : 'units'}',
+            l10n.totalGroupQuantity,
+            '${tier.minQuantity} ${tier.minQuantity == 1 ? l10n.unitSingular : l10n.unitPlural}',
           ),
 
           const SizedBox(height: 4),
 
           _informationRow(
-            'Savings per unit',
-            savings > 0 ? formatPrice(savings) : 'No savings',
+            l10n.savingsPerUnit,
+            savings > 0
+                ? formatPrice(savings, l10n.dzdCurrency)
+                : l10n.noSavings,
             highlight: savings > 0,
           ),
 
           const SizedBox(height: 4),
 
-          _informationRow('Unit price', formatPrice(tier.pricePerUnit)),
+          _informationRow(
+            l10n.unitPrice,
+            formatPrice(tier.pricePerUnit, l10n.dzdCurrency),
+          ),
 
           const SizedBox(height: 8),
 
@@ -180,9 +186,11 @@ class PriceTierCard extends StatelessWidget {
 
               child: Text(
                 !isEnabled
-                    ? 'Unavailable'
+                    ? l10n.unavailable
                     : buttonLabel ??
-                          (tier.isBuyAlone ? 'Choose this deal' : 'Join group'),
+                          (tier.isBuyAlone
+                              ? l10n.chooseThisDeal
+                              : l10n.joinGroup),
 
                 textAlign: TextAlign.center,
 

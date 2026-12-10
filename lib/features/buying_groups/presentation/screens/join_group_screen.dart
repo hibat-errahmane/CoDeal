@@ -6,6 +6,7 @@ import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
 import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class JoinGroupScreen extends StatefulWidget {
   const JoinGroupScreen({super.key, required this.group, this.promotion});
@@ -62,8 +63,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
     final maxQuantity = repo.maxJoinQuantity(widget.group.id);
     if (_quantity < 1 || _quantity > maxQuantity) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('This group no longer has units available to join.'),
+        SnackBar(
+          content: Text(context.l10n.groupNoUnitsAvailable),
           backgroundColor: BuyingGroupColors.red,
         ),
       );
@@ -81,7 +82,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Successfully joined ${widget.group.name} for $_quantity units!',
+            context.l10n.joinedGroupSuccess(widget.group.name, _quantity),
           ),
           backgroundColor: BuyingGroupColors.green,
         ),
@@ -102,6 +103,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
       appBar: AppBar(
@@ -121,15 +123,15 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              _step == 1 ? 'Join this group' : 'Review commitment',
+              _step == 1 ? l10n.joinThisGroup : l10n.reviewCommitment,
               style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const Text(
-              'BUYER WORKSPACE',
+            Text(
+              l10n.buyerWorkspace,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -145,6 +147,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
   }
 
   Widget _buildStep1() {
+    final l10n = context.l10n;
     final repo = context.watch<BuyingGroupCubit>();
     final maxUnits = repo.maxJoinQuantity(widget.group.id);
     final currentGroup = repo.findById(widget.group.id) ?? widget.group;
@@ -206,14 +209,17 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                       ),
                     ),
                     Text(
-                      '${widget.promotion?.sellerName ?? 'Verdant Market'} ✓',
+                      '${widget.promotion?.sellerName ?? l10n.defaultSellerName} ✓',
                       style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,
                       ),
                     ),
                     Text(
-                      'Target: ${currentGroup.targetQuantity} units · $unitPrice DZD / unit',
+                      l10n.targetQuantityPrice(
+                        currentGroup.targetQuantity,
+                        unitPrice.toString(),
+                      ),
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -229,7 +235,12 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         const SizedBox(height: 14),
 
         Text(
-          '${currentGroup.activeParticipantCount} participants · capacity ${currentGroup.targetParticipants} · ${currentGroup.committedQuantity}/${currentGroup.targetQuantity} units committed',
+          l10n.groupParticipationSummary(
+            currentGroup.activeParticipantCount,
+            currentGroup.targetParticipants,
+            currentGroup.committedQuantity,
+            currentGroup.targetQuantity,
+          ),
           style: const TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -239,8 +250,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         const SizedBox(height: 4),
         Text(
           currentGroup.deliveryAvailable
-              ? 'Delivery available · Pickup also available'
-              : 'Delivery not available · Pickup only',
+              ? l10n.deliveryAndPickupAvailable
+              : l10n.deliveryUnavailablePickupOnly,
           style: const TextStyle(
             fontSize: 12,
             fontWeight: FontWeight.w700,
@@ -254,8 +265,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Choose location for this group',
+              Text(
+                l10n.chooseGroupLocation,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w700,
@@ -263,14 +274,14 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                 ),
               ),
               const SizedBox(height: 4),
-              const Text(
-                'Choose where you will receive this order.',
+              Text(
+                l10n.receiveOrderLocationHelp,
                 style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
               ),
               const SizedBox(height: 14),
 
-              const Text(
-                'Wilaya for this group',
+              Text(
+                l10n.groupWilayaLabel,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -316,8 +327,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 12),
 
-              const Text(
-                'City / commune for this group',
+              Text(
+                l10n.groupCityLabel,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -357,8 +368,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 14),
 
-              const Text(
-                'Your quantity · units',
+              Text(
+                l10n.yourQuantityUnits,
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -386,7 +397,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                       border: Border.all(color: BuyingGroupColors.border),
                     ),
                     child: Text(
-                      '$_quantity units',
+                      l10n.unitCount(_quantity),
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -405,7 +416,15 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                '$_quantity × $unitPrice DZD = $subtotal DZD. After joining: $afterParts/${currentGroup.targetParticipants} participants and $afterUnits/${currentGroup.targetQuantity} units. Participant capacity is a limit; the unit target controls when the group is full.',
+                l10n.joinCommitmentSummary(
+                  _quantity,
+                  unitPrice.toString(),
+                  subtotal.toString(),
+                  afterParts,
+                  currentGroup.targetParticipants,
+                  afterUnits,
+                  currentGroup.targetQuantity,
+                ),
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -442,7 +461,9 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
             ),
             child: Text(
-              maxUnits < 1 ? 'No units available to join' : 'Review commitment',
+              maxUnits < 1
+                  ? l10n.noUnitsAvailableToJoin
+                  : l10n.reviewCommitmentAction,
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
@@ -451,8 +472,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         Center(
           child: TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'Cancel',
+            child: Text(
+              l10n.cancel,
               style: TextStyle(color: BuyingGroupColors.muted),
             ),
           ),
@@ -462,6 +483,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
   }
 
   Widget _buildStep2() {
+    final l10n = context.l10n;
     final repo = context.watch<BuyingGroupCubit>();
     final currentGroup = repo.findById(widget.group.id) ?? widget.group;
     final unitPrice = currentGroup.unitPrice;
@@ -474,8 +496,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        const Text(
-          'Review your commitment',
+        Text(
+          l10n.reviewYourCommitment,
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
@@ -519,14 +541,17 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                       ),
                     ),
                     Text(
-                      '${widget.promotion?.sellerName ?? 'Verdant Market'} ✓',
+                      '${widget.promotion?.sellerName ?? l10n.defaultSellerName} ✓',
                       style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,
                       ),
                     ),
                     Text(
-                      'Target: ${currentGroup.targetQuantity} units · $unitPrice DZD / unit',
+                      l10n.targetQuantityPrice(
+                        currentGroup.targetQuantity,
+                        unitPrice.toString(),
+                      ),
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -546,7 +571,10 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${currentGroup.name} · capacity: ${currentGroup.targetParticipants} participants',
+                l10n.groupCapacitySummary(
+                  currentGroup.name,
+                  currentGroup.targetParticipants,
+                ),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -555,7 +583,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Your location: $_selectedCity, $_selectedWilaya',
+                l10n.yourLocationSummary(_selectedCity, _selectedWilaya),
                 style: const TextStyle(
                   fontSize: 13,
                   color: BuyingGroupColors.ink,
@@ -563,7 +591,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Your commitment: $_quantity units',
+                l10n.yourCommitmentSummary(_quantity),
                 style: const TextStyle(
                   fontSize: 13,
                   color: BuyingGroupColors.ink,
@@ -571,7 +599,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Target unit price: $unitPrice DZD',
+                l10n.targetUnitPriceSummary(unitPrice.toString()),
                 style: const TextStyle(
                   fontSize: 13,
                   color: BuyingGroupColors.ink,
@@ -579,7 +607,7 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Target subtotal: $subtotal DZD',
+                l10n.targetSubtotalSummary(subtotal.toString()),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w800,
@@ -597,8 +625,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
             children: [
               Text(
                 currentGroup.deliveryAvailable
-                    ? 'Delivery available · Pickup also available'
-                    : 'Delivery not available · Pickup only',
+                    ? l10n.deliveryAndPickupAvailable
+                    : l10n.deliveryUnavailablePickupOnly,
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -608,8 +636,11 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
               const SizedBox(height: 6),
               Text(
                 currentGroup.deliveryAvailable
-                    ? 'Delivery to $_selectedCity, or pickup from ${widget.promotion?.sellerName ?? 'the seller'}.'
-                    : 'No delivery is available. Coordinate pickup in ${currentGroup.location}.',
+                    ? l10n.deliveryToCityOrPickup(
+                        _selectedCity,
+                        widget.promotion?.sellerName ?? l10n.theSeller,
+                      )
+                    : l10n.noDeliveryCoordinatePickup(currentGroup.location),
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -626,7 +657,12 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'After joining: $afterParts participants · capacity ${currentGroup.targetParticipants} · $afterUnits/${currentGroup.targetQuantity} units',
+                l10n.afterJoiningSummary(
+                  afterParts,
+                  currentGroup.targetParticipants,
+                  afterUnits,
+                  currentGroup.targetQuantity,
+                ),
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
@@ -634,8 +670,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Join once per account. Your quantity and agreed price are reserved. Seller acceptance creates orders automatically; no checkout.',
+              Text(
+                l10n.joinPolicyNote,
                 style: TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -678,8 +714,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                       color: Colors.white,
                     ),
                   )
-                : const Text(
-                    'Confirm and join group',
+                : Text(
+                    l10n.confirmAndJoinGroup,
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
           ),
@@ -696,8 +732,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'Edit location or quantity',
+            child: Text(
+              l10n.editLocationOrQuantity,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontWeight: FontWeight.w600,
@@ -709,8 +745,8 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         Center(
           child: TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text(
-              'Cancel',
+            child: Text(
+              l10n.cancel,
               style: TextStyle(color: BuyingGroupColors.muted),
             ),
           ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 abstract final class BuyingGroupColors {
   static const canvas = Color(0xFFF5F7F4);
@@ -112,7 +113,7 @@ class GroupDeadlineControl extends StatelessWidget {
     );
     if (!selectedDeadline.isAfter(DateTime.now())) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Choose a deadline in the future.')),
+        SnackBar(content: Text(context.l10n.chooseDeadlineInFuture)),
       );
       return;
     }
@@ -122,28 +123,29 @@ class GroupDeadlineControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return SurfaceCard(
       child: Column(
         children: [
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Set a group deadline',
-                      style: TextStyle(
+                      l10n.setGroupDeadline,
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
                         color: BuyingGroupColors.ink,
                       ),
                     ),
-                    SizedBox(height: 2),
+                    const SizedBox(height: 2),
                     Text(
-                      'Optional · off means no deadline',
-                      style: TextStyle(
+                      l10n.optionalOffNoDeadline,
+                      style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,
                       ),
@@ -168,16 +170,19 @@ class GroupDeadlineControl extends StatelessWidget {
                   Icons.event_outlined,
                   color: BuyingGroupColors.green,
                 ),
-                title: const Text(
-                  'Deadline date and time',
-                  style: TextStyle(
+                title: Text(
+                  l10n.deadlineDateTime,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: BuyingGroupColors.ink,
                   ),
                 ),
                 subtitle: Text(
-                  formatGroupDeadline(deadline),
+                  formatGroupDeadline(
+                    deadline,
+                    noDeadlineLabel: context.l10n.noDeadline,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -197,8 +202,11 @@ class GroupDeadlineControl extends StatelessWidget {
   }
 }
 
-String formatGroupDeadline(DateTime? deadline) {
-  if (deadline == null) return 'No deadline';
+String formatGroupDeadline(
+  DateTime? deadline, {
+  required String noDeadlineLabel,
+}) {
+  if (deadline == null) return noDeadlineLabel;
   return '${deadline.day.toString().padLeft(2, '0')}/${deadline.month.toString().padLeft(2, '0')}/${deadline.year} · '
       '${deadline.hour.toString().padLeft(2, '0')}:${deadline.minute.toString().padLeft(2, '0')}';
 }
@@ -229,7 +237,12 @@ class GroupDeadlineLabel extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           Text(
-            'Deadline · ${formatGroupDeadline(value)}',
+            context.l10n.deadlineWithDate(
+              formatGroupDeadline(
+                value,
+                noDeadlineLabel: context.l10n.noDeadline,
+              ),
+            ),
             style: const TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -254,26 +267,27 @@ class GroupStatusBadge extends StatelessWidget {
     Color fg;
     String text;
 
+    final l10n = context.l10n;
     switch (status) {
       case BuyingGroupStatus.open:
         bg = BuyingGroupColors.greenTint;
         fg = BuyingGroupColors.green;
-        text = label ?? 'Forming';
+        text = label ?? l10n.statusFormingLabel;
         break;
       case BuyingGroupStatus.targetReached:
         bg = BuyingGroupColors.greenLight;
         fg = BuyingGroupColors.greenDark;
-        text = label ?? 'Target reached';
+        text = label ?? l10n.statusTargetReachedLabel;
         break;
       case BuyingGroupStatus.expired:
         bg = BuyingGroupColors.redTint;
         fg = BuyingGroupColors.red;
-        text = label ?? 'Expired';
+        text = label ?? l10n.filterExpired;
         break;
       case BuyingGroupStatus.cancelled:
         bg = BuyingGroupColors.redTint;
         fg = BuyingGroupColors.red;
-        text = label ?? 'Cancelled';
+        text = label ?? l10n.filterCancelled;
         break;
     }
 
@@ -307,6 +321,7 @@ class DualProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final partRatio =
         (participantsCurrent /
                 (participantsTarget > 0 ? participantsTarget : 1))
@@ -321,7 +336,10 @@ class DualProgressBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Participants · $participantsCurrent/$participantsTarget',
+              l10n.participantsProgress(
+                participantsCurrent,
+                participantsTarget,
+              ),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -347,7 +365,7 @@ class DualProgressBar extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Committed units · $unitsCurrent/$unitsTarget',
+              l10n.committedUnitsProgress(unitsCurrent, unitsTarget),
               style: const TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -385,6 +403,7 @@ class CoDealBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -402,28 +421,28 @@ class CoDealBottomNav extends StatelessWidget {
               _NavItem(
                 icon: Icons.home_outlined,
                 activeIcon: Icons.home,
-                label: 'Home',
+                label: l10n.navHome,
                 selected: currentIndex == 0,
                 onTap: () => onTap(0),
               ),
               _NavItem(
                 icon: Icons.search_outlined,
                 activeIcon: Icons.search,
-                label: 'Explore',
+                label: l10n.navExplore,
                 selected: currentIndex == 1,
                 onTap: () => onTap(1),
               ),
               _NavItem(
                 icon: Icons.group_outlined,
                 activeIcon: Icons.group,
-                label: 'My Groups',
+                label: l10n.navMyGroups,
                 selected: currentIndex == 2,
                 onTap: () => onTap(2),
               ),
               _NavItem(
                 icon: Icons.person_outline,
                 activeIcon: Icons.person,
-                label: 'Profile',
+                label: l10n.navProfile,
                 selected: currentIndex == 3,
                 onTap: () => onTap(3),
               ),
@@ -447,6 +466,7 @@ class SellerBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Container(
       decoration: const BoxDecoration(
         color: Colors.white,
@@ -464,35 +484,35 @@ class SellerBottomNav extends StatelessWidget {
               _NavItem(
                 icon: Icons.grid_view_outlined,
                 activeIcon: Icons.grid_view_rounded,
-                label: 'Dashboard',
+                label: l10n.navDashboard,
                 selected: currentIndex == 0,
                 onTap: () => onTap(0),
               ),
               _NavItem(
                 icon: Icons.local_offer_outlined,
                 activeIcon: Icons.local_offer,
-                label: 'Promotions',
+                label: l10n.navPromotions,
                 selected: currentIndex == 1,
                 onTap: () => onTap(1),
               ),
               _NavItem(
                 icon: Icons.group_outlined,
                 activeIcon: Icons.group,
-                label: 'Groups',
+                label: l10n.navGroups,
                 selected: currentIndex == 2,
                 onTap: () => onTap(2),
               ),
               _NavItem(
                 icon: Icons.chat_bubble_outline,
                 activeIcon: Icons.chat_bubble,
-                label: 'Messages',
+                label: l10n.navMessages,
                 selected: currentIndex == 3,
                 onTap: () => onTap(3),
               ),
               _NavItem(
                 icon: Icons.storefront_outlined,
                 activeIcon: Icons.storefront,
-                label: 'Business',
+                label: l10n.navBusiness,
                 selected: currentIndex == 4,
                 onTap: () => onTap(4),
               ),

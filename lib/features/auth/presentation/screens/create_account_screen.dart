@@ -7,6 +7,7 @@ import 'package:codeal/features/auth/presentation/screens/complete_profile_scree
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class CreateAccountScreen extends StatefulWidget {
   final String role;
@@ -207,11 +208,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   Widget _buildForm(bool isLoading) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Create your account',
+        Text(
+          l10n.createAccountHeading,
           style: TextStyle(
             fontSize: 30,
             fontWeight: FontWeight.bold,
@@ -221,8 +223,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
         const SizedBox(height: 8),
 
-        const Text(
-          'Join CoDeal and start saving together.',
+        Text(
+          l10n.createAccountSupportingText,
           style: TextStyle(fontSize: 15, color: textGrey),
         ),
 
@@ -232,12 +234,12 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
         const SizedBox(height: 18),
 
-        const Row(
+        Row(
           children: [
             Expanded(child: Divider(color: border)),
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 12),
-              child: Text('or', style: TextStyle(color: textGrey)),
+              child: Text(l10n.orDivider, style: TextStyle(color: textGrey)),
             ),
             Expanded(child: Divider(color: border)),
           ],
@@ -254,46 +256,46 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           const SizedBox(height: 16),
         ],
 
-        _buildLabel('Full name'),
+        _buildLabel(l10n.fullNameLabel),
 
         _buildTextField(
           controller: _fullNameController,
-          hint: 'Enter your full name',
+          hint: l10n.fullNameHint,
           icon: Icons.person_outline,
           keyboardType: TextInputType.name,
         ),
 
         const SizedBox(height: 18),
 
-        _buildLabel('Email address'),
+        _buildLabel(l10n.emailLabel),
 
         _buildTextField(
           controller: _emailController,
-          hint: 'Enter your email address',
+          hint: l10n.emailAddressHint,
           icon: Icons.email_outlined,
           keyboardType: TextInputType.emailAddress,
           hasError: _emailController.text.isNotEmpty && !_validEmail,
         ),
 
         if (_emailController.text.isNotEmpty && !_validEmail)
-          _buildFieldError('Enter a valid email address.'),
+          _buildFieldError(l10n.invalidEmailAddressError),
 
         const SizedBox(height: 18),
 
-        _buildLabel('Phone number'),
+        _buildLabel(l10n.phoneNumber),
 
         _buildPhoneField(),
 
         if (_phoneController.text.isNotEmpty && !_validPhone)
-          _buildFieldError('Enter 9 digits starting with 5, 6 or 7.'),
+          _buildFieldError(l10n.phoneNumberValidationError),
 
         const SizedBox(height: 18),
 
-        _buildLabel('Password'),
+        _buildLabel(l10n.passwordLabel),
 
         _buildTextField(
           controller: _passwordController,
-          hint: 'Create a password',
+          hint: l10n.createPasswordHint,
           icon: Icons.lock_outline,
           obscureText: _obscurePassword,
           suffixIcon: IconButton(
@@ -313,27 +315,30 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
 
         const SizedBox(height: 12),
 
-        _buildPasswordRequirement('At least 8 characters', _hasMinLength),
+        _buildPasswordRequirement(
+          l10n.passwordMinLengthRequirement,
+          _hasMinLength,
+        ),
 
         _buildPasswordRequirement(
-          'At least one uppercase letter',
+          l10n.passwordUppercaseRequirement,
           _hasUppercase,
         ),
 
         _buildPasswordRequirement(
-          'At least one lowercase letter',
+          l10n.passwordLowercaseRequirement,
           _hasLowercase,
         ),
 
-        _buildPasswordRequirement('At least one number', _hasNumber),
+        _buildPasswordRequirement(l10n.passwordNumberRequirement, _hasNumber),
 
         const SizedBox(height: 18),
 
-        _buildLabel('Confirm password'),
+        _buildLabel(l10n.confirmPasswordLabel),
 
         _buildTextField(
           controller: _confirmPasswordController,
-          hint: 'Confirm your password',
+          hint: l10n.confirmPasswordHint,
           icon: Icons.lock_outline,
           obscureText: _obscureConfirmPassword,
           hasError:
@@ -354,7 +359,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         ),
 
         if (_confirmPasswordController.text.isNotEmpty && !_passwordsMatch)
-          _buildFieldError('Passwords do not match.'),
+          _buildFieldError(l10n.passwordMismatchError),
 
         const SizedBox(height: 20),
 
@@ -386,8 +391,8 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
                       color: primary,
                     ),
                   )
-                : const Text(
-                    'Create account',
+                : Text(
+                    l10n.createAccount,
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
           ),
@@ -399,16 +404,13 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           child: Wrap(
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              const Text(
-                'Already have an account? ',
-                style: TextStyle(color: textGrey),
-              ),
+              Text(l10n.alreadyHaveAccount, style: TextStyle(color: textGrey)),
               TextButton(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text(
-                  'Sign in',
+                child: Text(
+                  l10n.signIn,
                   style: TextStyle(color: primary, fontWeight: FontWeight.bold),
                 ),
               ),
@@ -420,6 +422,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   Widget _buildGoogleButton(bool isLoading) {
+    final l10n = context.l10n;
     return SizedBox(
       width: double.infinity,
       height: 50,
@@ -442,9 +445,9 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
         child: Row(
           children: [
             Image.asset('assets/images/google_logo.png', width: 20, height: 20),
-            const Expanded(
+            Expanded(
               child: Text(
-                'Continue with Google',
+                l10n.continueWithGoogle,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
@@ -457,6 +460,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   Widget _buildRoleSelector() {
+    final l10n = context.l10n;
     return Container(
       padding: const EdgeInsets.all(5),
       decoration: BoxDecoration(
@@ -466,17 +470,25 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       child: Row(
         children: [
           Expanded(
-            child: _buildRoleOption('Customer', Icons.shopping_bag_outlined),
+            child: _buildRoleOption(
+              'Customer',
+              l10n.customerRole,
+              Icons.shopping_bag_outlined,
+            ),
           ),
           Expanded(
-            child: _buildRoleOption('Seller', Icons.storefront_outlined),
+            child: _buildRoleOption(
+              'Seller',
+              l10n.sellerRole,
+              Icons.storefront_outlined,
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRoleOption(String role, IconData icon) {
+  Widget _buildRoleOption(String role, String label, IconData icon) {
     final isSelected = selectedRole == role;
 
     return InkWell(
@@ -498,7 +510,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             Icon(icon, size: 19, color: isSelected ? Colors.white : textGrey),
             const SizedBox(width: 7),
             Text(
-              role,
+              label,
               style: TextStyle(
                 color: isSelected ? Colors.white : textGrey,
                 fontWeight: FontWeight.w600,
@@ -569,6 +581,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   Widget _buildPhoneField() {
+    final l10n = context.l10n;
     final hasError = _phoneController.text.isNotEmpty && !_validPhone;
 
     return TextField(
@@ -582,7 +595,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       ],
 
       decoration: InputDecoration(
-        hintText: '555 123 456',
+        hintText: l10n.phoneNumberHint,
         hintStyle: const TextStyle(color: textGrey, fontSize: 14),
 
         prefixIcon: const Padding(
@@ -658,6 +671,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   Widget _buildTermsCheckbox() {
+    final l10n = context.l10n;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -670,24 +684,24 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
             });
           },
         ),
-        const Expanded(
+        Expanded(
           child: Padding(
             padding: EdgeInsets.only(top: 12),
             child: Text.rich(
               TextSpan(
-                text: 'I agree to the ',
+                text: l10n.agreeToTermsPrefix,
                 style: TextStyle(color: textGrey, fontSize: 13),
                 children: [
                   TextSpan(
-                    text: 'Terms of Service',
+                    text: l10n.termsOfService,
                     style: TextStyle(
                       color: primary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  TextSpan(text: ' and '),
+                  TextSpan(text: l10n.andSeparator),
                   TextSpan(
-                    text: 'Privacy Policy.',
+                    text: l10n.privacyPolicy,
                     style: TextStyle(
                       color: primary,
                       fontWeight: FontWeight.w600,
@@ -703,6 +717,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
   }
 
   Widget _buildErrorBanner() {
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(13),
@@ -717,7 +732,7 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              _errorMessage ?? '',
+              l10n.authError(_errorMessage ?? ''),
               style: const TextStyle(color: Colors.red, fontSize: 13),
             ),
           ),

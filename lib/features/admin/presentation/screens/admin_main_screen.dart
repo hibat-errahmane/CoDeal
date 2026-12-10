@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -10,18 +9,15 @@ import 'package:codeal/features/admin/presentation/screens/admin_home_screen.dar
 import 'package:codeal/features/admin/presentation/screens/admin_buyers_screen.dart';
 import 'package:codeal/features/admin/presentation/screens/admin_sellers_screen.dart';
 import 'package:codeal/features/admin/presentation/screens/admin_promotions_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class AdminMainScreen extends StatefulWidget {
   final UserModel user;
 
-  const AdminMainScreen({
-    super.key,
-    required this.user,
-  });
+  const AdminMainScreen({super.key, required this.user});
 
   @override
-  State<AdminMainScreen> createState() =>
-      _AdminMainScreenState();
+  State<AdminMainScreen> createState() => _AdminMainScreenState();
 }
 
 class _AdminMainScreenState extends State<AdminMainScreen> {
@@ -37,18 +33,16 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Sign out'),
-        content: const Text(
-          'Are you sure you want to sign out?',
-        ),
+        title: Text(ctx.l10n.logOut),
+        content: Text(ctx.l10n.adminSignOutConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(ctx.l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('Sign out'),
+            child: Text(ctx.l10n.logOut),
           ),
         ],
       ),
@@ -61,16 +55,12 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final pages = [
-      AdminHomeScreen(
-        adminName: widget.user.fullName,
-        onOpenTab: _changeTab,
-      ),
+      AdminHomeScreen(adminName: widget.user.fullName, onOpenTab: _changeTab),
       const AdminBuyersScreen(),
       const AdminSellersScreen(),
-      AdminPromotionsScreen(
-        adminId: widget.user.uid,
-      ),
+      AdminPromotionsScreen(adminId: widget.user.uid),
     ];
 
     return Scaffold(
@@ -81,7 +71,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
         elevation: 0,
         surfaceTintColor: Colors.transparent,
 
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
@@ -93,7 +83,7 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
               ),
             ),
             Text(
-              'ADMIN DASHBOARD',
+              l10n.adminDashboardLabel,
               style: TextStyle(
                 color: AppColors.textGrey,
                 fontSize: 9,
@@ -119,20 +109,14 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
           const SizedBox(width: 8),
           IconButton(
             onPressed: _logout,
-            icon: const Icon(
-              Icons.logout_rounded,
-              color: AppColors.primary,
-            ),
+            icon: const Icon(Icons.logout_rounded, color: AppColors.primary),
           ),
         ],
       ),
 
       body: SafeArea(
         top: false,
-        child: IndexedStack(
-          index: _selectedIndex,
-          children: pages,
-        ),
+        child: IndexedStack(index: _selectedIndex, children: pages),
       ),
 
       bottomNavigationBar: NavigationBar(
@@ -142,26 +126,26 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
         indicatorColor: const Color(0xFFE6F1EB),
         elevation: 0,
 
-        destinations: const [
+        destinations: [
           NavigationDestination(
             icon: Icon(Icons.dashboard_outlined),
             selectedIcon: Icon(Icons.dashboard),
-            label: 'Overview',
+            label: l10n.adminOverviewTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.shopping_bag_outlined),
             selectedIcon: Icon(Icons.shopping_bag),
-            label: 'Buyers',
+            label: l10n.adminBuyersTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.storefront_outlined),
             selectedIcon: Icon(Icons.storefront),
-            label: 'Sellers',
+            label: l10n.adminSellersTab,
           ),
           NavigationDestination(
             icon: Icon(Icons.inventory_2_outlined),
             selectedIcon: Icon(Icons.inventory_2),
-            label: 'Promotions',
+            label: l10n.adminPromotionsTab,
           ),
         ],
       ),

@@ -10,6 +10,7 @@ import 'package:codeal/features/promotions/presentation/widgets/promotion_image_
 import 'package:codeal/features/buying_groups/presentation/screens/buying_group_detail_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/group_chat_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_orders_screens.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SellerGroupsScreen extends StatefulWidget {
   const SellerGroupsScreen({
@@ -514,6 +515,7 @@ class SellerMessagesScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final promoRepo = context.watch<SellerPromotionRepository>();
     final groupRepo = context.watch<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
@@ -532,18 +534,18 @@ class SellerMessagesScreen extends StatelessWidget {
         elevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Messages',
-              style: TextStyle(
+              l10n.messagesTitle,
+              style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
-              style: TextStyle(
+              l10n.sellerWorkspaceHeader,
+              style: const TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 9,
                 fontWeight: FontWeight.w800,
@@ -555,25 +557,28 @@ class SellerMessagesScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Group conversations',
-            style: TextStyle(
+          Text(
+            l10n.groupConversations,
+            style: const TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
               color: BuyingGroupColors.ink,
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Coordinate delivery, pickup hours, and stock updates directly with your buying groups.',
-            style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
+          Text(
+            l10n.groupConversationsSubtitle,
+            style: const TextStyle(
+              fontSize: 12,
+              color: BuyingGroupColors.muted,
+            ),
           ),
           const SizedBox(height: 16),
           if (sellerGroups.isEmpty)
-            const SurfaceCard(
+            SurfaceCard(
               child: Text(
-                'No active group chats yet.',
-                style: TextStyle(color: BuyingGroupColors.muted),
+                l10n.noActiveGroupChats,
+                style: const TextStyle(color: BuyingGroupColors.muted),
               ),
             )
           else
@@ -587,10 +592,8 @@ class SellerMessagesScreen extends StatelessWidget {
                   return SurfaceCard(
                     onTap: () => Navigator.of(context).push(
                       MaterialPageRoute<void>(
-                        builder: (_) => GroupChatScreen(
-                          group: group,
-                          promotion: promo,
-                        ),
+                        builder: (_) =>
+                            GroupChatScreen(group: group, promotion: promo),
                       ),
                     ),
                     child: Row(

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/features/promotions/logic/promotion_cubit.dart';
 import 'package:codeal/features/promotions/logic/promotion_state.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 import 'package:codeal/features/promotions/data/models/promotion_model.dart';
 import 'package:codeal/features/promotions/data/models/price_tier_model.dart';
@@ -109,6 +110,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   }
 
   Widget _buildContent(PromotionLoaded state) {
+    final l10n = context.l10n;
     return RefreshIndicator(
       color: AppColors.primary,
 
@@ -127,9 +129,9 @@ class _ExploreScreenState extends State<ExploreScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-                const Text(
-                  'Explore',
-                  style: TextStyle(
+                Text(
+                  l10n.exploreTitle,
+                  style: const TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.w800,
                     letterSpacing: -0.6,
@@ -139,9 +141,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                 const SizedBox(height: 6),
 
-                const Text(
-                  'Find your next great deal.',
-                  style: TextStyle(fontSize: 14, color: AppColors.textGrey),
+                Text(
+                  l10n.exploreSubtitle,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    color: AppColors.textGrey,
+                  ),
                 ),
 
                 const SizedBox(height: 20),
@@ -177,6 +182,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // SEARCH BAR
 
   Widget _buildSearchBar() {
+    final l10n = context.l10n;
     return TextField(
       controller: _searchController,
 
@@ -188,7 +194,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       },
 
       decoration: InputDecoration(
-        hintText: 'Search promotions...',
+        hintText: l10n.searchPromotionsHint,
 
         hintStyle: const TextStyle(fontSize: 13, color: AppColors.textGrey),
 
@@ -197,7 +203,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
         suffixIcon: _searchController.text.isEmpty
             ? null
             : IconButton(
-                tooltip: 'Clear search',
+                tooltip: l10n.clearSearch,
                 onPressed: () {
                   _searchController.clear();
                   context.read<PromotionCubit>().clearSearch();
@@ -230,6 +236,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
   Widget _buildCategories(PromotionLoaded state) {
     final cubit = context.read<PromotionCubit>();
+    final l10n = context.l10n;
 
     final categories = <String>[
       'All',
@@ -246,10 +253,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
               : state.selectedCategory?.toLowerCase() == category.toLowerCase();
 
           return Padding(
-            padding: const EdgeInsets.only(right: 8),
+            padding: const EdgeInsetsDirectional.only(end: 8),
 
             child: ChoiceChip(
-              label: Text(category),
+              label: Text(
+                category == 'All' ? l10n.all : l10n.localizeCategory(category),
+              ),
 
               selected: isSelected,
 
@@ -286,12 +295,15 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // LOCATION FILTER
 
   Widget _buildLocationFilter(PromotionLoaded state) {
+    final l10n = context.l10n;
     return OutlinedButton.icon(
       onPressed: _showLocationPicker,
 
       icon: const Icon(Icons.location_on_outlined, size: 18),
 
-      label: Text(state.selectedCity ?? state.selectedWilaya ?? 'Location'),
+      label: Text(
+        state.selectedCity ?? state.selectedWilaya ?? l10n.filterLocation,
+      ),
 
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primary,
@@ -327,6 +339,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
 
       builder: (sheetContext) {
+        final l10n = sheetContext.l10n;
         return SafeArea(
           child: SizedBox(
             height: MediaQuery.sizeOf(sheetContext).height * 0.55,
@@ -347,8 +360,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
                 const SizedBox(height: 18),
 
-                const Text(
-                  'Select location',
+                Text(
+                  l10n.selectLocation,
 
                   style: TextStyle(
                     fontSize: 20,
@@ -368,7 +381,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           color: AppColors.primary,
                         ),
 
-                        title: const Text('All locations'),
+                        title: Text(l10n.allLocations),
 
                         onTap: () {
                           cubit.selectLocation();
@@ -407,11 +420,12 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // RESULTS HEADER
 
   Widget _buildResultsHeader(PromotionLoaded state) {
+    final l10n = context.l10n;
     return Row(
       children: [
         Expanded(
           child: Text(
-            '${state.resultCount} deals found',
+            l10n.dealsFoundCount(state.resultCount),
 
             style: const TextStyle(
               fontSize: 14,
@@ -429,8 +443,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
               context.read<PromotionCubit>().resetSearchAndFilters();
             },
 
-            child: const Text(
-              'Clear all',
+            child: Text(
+              l10n.clearAll,
               style: TextStyle(color: AppColors.primary),
             ),
           ),
@@ -479,6 +493,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // EMPTY STATE
 
   Widget _buildEmptyState() {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 60),
@@ -489,8 +504,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
             const SizedBox(height: 16),
 
-            const Text(
-              'No deals found',
+            Text(
+              l10n.emptyDealsTitle,
               style: TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
@@ -500,8 +515,8 @@ class _ExploreScreenState extends State<ExploreScreen> {
 
             const SizedBox(height: 8),
 
-            const Text(
-              'Try another search or change your filters.',
+            Text(
+              l10n.changeSearchOrFilters,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 13, color: AppColors.textGrey),
             ),
@@ -515,7 +530,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 context.read<PromotionCubit>().resetSearchAndFilters();
               },
 
-              child: const Text('Clear filters'),
+              child: Text(l10n.clearFilters),
             ),
           ],
         ),
@@ -526,6 +541,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
   // ERROR STATE
 
   Widget _buildError(String message) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -547,7 +563,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 context.read<PromotionCubit>().loadPromotions();
               },
 
-              child: const Text('Try again'),
+              child: Text(l10n.tryAgain),
             ),
           ],
         ),

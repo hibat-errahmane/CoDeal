@@ -5,6 +5,7 @@ import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class AuthenticatedScreen extends StatelessWidget {
   final UserModel user;
@@ -13,6 +14,7 @@ class AuthenticatedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final isSeller = user.role.toLowerCase() == 'seller';
 
     return BlocConsumer<AuthCubit, AuthState>(
@@ -33,9 +35,9 @@ class AuthenticatedScreen extends StatelessWidget {
             backgroundColor: Colors.white,
             automaticallyImplyLeading: false,
 
-            title: const Text(
-              'CoDeal',
-              style: TextStyle(
+            title: Text(
+              l10n.appTitle,
+              style: const TextStyle(
                 color: AppColors.primary,
                 fontWeight: FontWeight.bold,
               ),
@@ -43,7 +45,7 @@ class AuthenticatedScreen extends StatelessWidget {
 
             actions: [
               IconButton(
-                tooltip: 'Sign out',
+                tooltip: l10n.signOut,
                 onPressed: isLoading
                     ? null
                     : () {
@@ -77,7 +79,7 @@ class AuthenticatedScreen extends StatelessWidget {
                   const SizedBox(height: 24),
 
                   Text(
-                    'Welcome, ${user.fullName}!',
+                    l10n.authenticatedWelcome(user.fullName),
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 26,
@@ -109,7 +111,7 @@ class AuthenticatedScreen extends StatelessWidget {
                     ),
 
                     child: Text(
-                      isSeller ? 'Seller account' : 'Customer account',
+                      isSeller ? l10n.sellerAccount : l10n.buyerAccount,
                       style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
@@ -119,8 +121,8 @@ class AuthenticatedScreen extends StatelessWidget {
 
                   const SizedBox(height: 30),
 
-                  const Text(
-                    'You are successfully authenticated.',
+                  Text(
+                    l10n.authenticatedSuccessMessage,
                     textAlign: TextAlign.center,
                     style: TextStyle(color: AppColors.textGrey),
                   ),

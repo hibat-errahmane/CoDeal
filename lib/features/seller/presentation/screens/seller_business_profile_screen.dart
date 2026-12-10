@@ -7,6 +7,8 @@ import 'package:codeal/features/buying_groups/data/repositories/buying_group_rep
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/widgets/language_selector.dart';
 
 class SellerBusinessProfileScreen extends StatelessWidget {
   const SellerBusinessProfileScreen({super.key, this.onSwitchTab});
@@ -14,17 +16,16 @@ class SellerBusinessProfileScreen extends StatelessWidget {
   final ValueChanged<int>? onSwitchTab;
 
   Future<void> _confirmSignOut(BuildContext context) async {
+    final l10n = context.l10n;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
-        title: const Text('Log Out'),
-        content: const Text(
-          'Are you sure you want to log out of your seller account?',
-        ),
+        title: Text(l10n.logOut),
+        content: Text(l10n.logOutSellerConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogCtx).pop(false),
-            child: const Text('Cancel'),
+            child: Text(l10n.cancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -32,7 +33,7 @@ class SellerBusinessProfileScreen extends StatelessWidget {
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.of(dialogCtx).pop(true),
-            child: const Text('Log Out'),
+            child: Text(l10n.logOut),
           ),
         ],
       ),
@@ -49,6 +50,7 @@ class SellerBusinessProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final promoRepo = context.watch<SellerPromotionRepository>();
     final groupRepo = context.watch<BuyingGroupRepository>();
     final profile = promoRepo.businessProfile;
@@ -64,11 +66,17 @@ class SellerBusinessProfileScreen extends StatelessWidget {
     );
 
     final verificationLabel = switch (profile.verificationState) {
-      BusinessVerificationState.verified => 'Business verification · Verified',
-      BusinessVerificationState.inReview => 'Business verification · In review',
+      BusinessVerificationState.verified => l10n.businessVerificationState(
+        l10n.sellerVerifiedBadge,
+      ),
+      BusinessVerificationState.inReview => l10n.businessVerificationState(
+        l10n.sellerInReview,
+      ),
       BusinessVerificationState.changesRequired =>
-        'Business verification · Action needed',
-      BusinessVerificationState.unverified => 'Business verification · Start',
+        l10n.businessVerificationState(l10n.sellerChangesRequired),
+      BusinessVerificationState.unverified => l10n.businessVerificationState(
+        l10n.sellerStartVerification,
+      ),
     };
 
     return Scaffold(
@@ -78,18 +86,18 @@ class SellerBusinessProfileScreen extends StatelessWidget {
         elevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Business Profile',
-              style: TextStyle(
+              l10n.businessProfileTitle,
+              style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
-              style: TextStyle(
+              l10n.sellerWorkspaceHeader,
+              style: const TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 9,
                 fontWeight: FontWeight.w800,
@@ -151,8 +159,8 @@ class SellerBusinessProfileScreen extends StatelessWidget {
                         Text(
                           profile.verificationState ==
                                   BusinessVerificationState.verified
-                              ? 'Verified business'
-                              : 'Pending verification',
+                              ? l10n.sellerVerifiedBusiness
+                              : l10n.sellerPendingVerification,
                           style: const TextStyle(
                             fontSize: 12,
                             color: BuyingGroupColors.muted,
@@ -201,12 +209,18 @@ class SellerBusinessProfileScreen extends StatelessWidget {
             children: [
               _StatBox(
                 value: '${activePromos.length}',
-                label: 'Active\npromotions',
+                label: l10n.sellerActivePromotions,
               ),
               const SizedBox(width: 10),
-              _StatBox(value: '${sellerGroups.length}', label: 'Groups'),
+              _StatBox(
+                value: '${sellerGroups.length}',
+                label: l10n.sellerGroups,
+              ),
               const SizedBox(width: 10),
-              _StatBox(value: '$totalBuyers', label: 'Participating\nbuyers'),
+              _StatBox(
+                value: '$totalBuyers',
+                label: l10n.sellerParticipatingBuyers,
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -215,8 +229,8 @@ class SellerBusinessProfileScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Business details',
+                Text(
+                  l10n.sellerBusinessDetails,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -264,16 +278,16 @@ class SellerBusinessProfileScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'Manage Promotions',
-                        style: TextStyle(
+                      Text(
+                        l10n.managePromotions,
+                        style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
                           color: BuyingGroupColors.ink,
                         ),
                       ),
                       Text(
-                        'Your ${activePromos.length} active promotions',
+                        l10n.yourActivePromosCount(activePromos.length),
                         style: const TextStyle(
                           fontSize: 11,
                           color: BuyingGroupColors.muted,
@@ -293,16 +307,22 @@ class SellerBusinessProfileScreen extends StatelessWidget {
             child: Column(
               children: [
                 _MenuRow(
+                  icon: Icons.language,
+                  label: l10n.language,
+                  onTap: () => showLanguagePickerSheet(context),
+                ),
+                const Divider(height: 1),
+                _MenuRow(
                   icon: Icons.notifications_none,
-                  label: 'Notifications',
+                  label: l10n.notifications,
                   onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Notifications are enabled.')),
+                    SnackBar(content: Text(l10n.notificationsEnabled)),
                   ),
                 ),
                 const Divider(height: 1),
                 _MenuRow(
                   icon: Icons.settings_outlined,
-                  label: 'Settings',
+                  label: l10n.settings,
                   onTap: () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
                       builder: (_) => const SellerEditProfileScreen(),
@@ -312,11 +332,9 @@ class SellerBusinessProfileScreen extends StatelessWidget {
                 const Divider(height: 1),
                 _MenuRow(
                   icon: Icons.help_outline,
-                  label: 'Help and Support',
+                  label: l10n.helpAndSupport,
                   onTap: () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Contact support@codeal.example'),
-                    ),
+                    SnackBar(content: Text(l10n.sellerContactSupportEmail)),
                   ),
                 ),
               ],
@@ -342,10 +360,10 @@ class SellerBusinessProfileScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 12),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Log Out',
-                    style: TextStyle(
+                    l10n.logOut,
+                    style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
                       color: BuyingGroupColors.red,
@@ -360,7 +378,7 @@ class SellerBusinessProfileScreen extends StatelessWidget {
 
           Center(
             child: Text(
-              'Business workspace · ${profile.storeName}\nOnly your business\'s promotions appear here.',
+              l10n.sellerBusinessWorkspaceSummary(profile.storeName),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 11,
@@ -537,6 +555,7 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
   late TextEditingController _addressController;
   late String _wilaya;
   late String _city;
+  bool _isSaving = false;
 
   @override
   void initState() {
@@ -568,32 +587,47 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
   }
 
   Future<void> _save() async {
-    final repo = context.read<SellerPromotionRepository>();
-    final updated = repo.businessProfile.copyWith(
-      ownerName: _ownerController.text.trim(),
-      email: _emailController.text.trim(),
-      phone: _phoneController.text.trim(),
-      storeName: _storeNameController.text.trim(),
-      description: _descController.text.trim(),
-      category: _categoryController.text.trim(),
-      website: _websiteController.text.trim(),
-      address: _addressController.text.trim(),
-      wilaya: _wilaya,
-      city: _city,
-    );
-    await repo.updateBusinessProfile(updated);
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Store & profile details saved.'),
-        backgroundColor: BuyingGroupColors.green,
-      ),
-    );
-    Navigator.of(context).pop();
+    if (_isSaving) return;
+    setState(() => _isSaving = true);
+    try {
+      final repo = context.read<SellerPromotionRepository>();
+      final updated = repo.businessProfile.copyWith(
+        ownerName: _ownerController.text.trim(),
+        email: _emailController.text.trim(),
+        phone: _phoneController.text.trim(),
+        storeName: _storeNameController.text.trim(),
+        description: _descController.text.trim(),
+        category: _categoryController.text.trim(),
+        website: _websiteController.text.trim(),
+        address: _addressController.text.trim(),
+        wilaya: _wilaya,
+        city: _city,
+      );
+      await repo.updateBusinessProfile(updated);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(context.l10n.sellerProfileStoreSaved),
+          backgroundColor: BuyingGroupColors.green,
+        ),
+      );
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(error.toString()),
+          backgroundColor: BuyingGroupColors.red,
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
       appBar: AppBar(
@@ -605,9 +639,9 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Edit profile & store',
+              l10n.sellerEditProfileAndStore,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -615,7 +649,7 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -628,8 +662,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
         children: [
-          const Text(
-            'Personal details',
+          Text(
+            l10n.sellerPersonalDetails,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -641,8 +675,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Full name',
+                Text(
+                  l10n.fullNameLabel,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -654,8 +688,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Email',
+                Text(
+                  l10n.emailLabel,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -667,8 +701,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Phone number',
+                Text(
+                  l10n.phoneNumber,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -684,8 +718,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
           ),
           const SizedBox(height: 16),
 
-          const Text(
-            'Store details',
+          Text(
+            l10n.sellerStoreDetails,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -697,8 +731,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Store name',
+                Text(
+                  l10n.sellerStoreName,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -710,8 +744,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Description',
+                Text(
+                  l10n.sellerDescription,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -724,8 +758,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Category',
+                Text(
+                  l10n.sellerCategory,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -737,8 +771,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Website',
+                Text(
+                  l10n.sellerWebsite,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -750,8 +784,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Store address',
+                Text(
+                  l10n.sellerStoreAddress,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -763,32 +797,50 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Wilaya',
+                Text(
+                  l10n.wilayaLabel,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<String>(
-                  initialValue: _wilaya,
+                  initialValue: _wilaya.isEmpty ? null : _wilaya,
                   decoration: const InputDecoration(
                     isDense: true,
                     border: OutlineInputBorder(),
                   ),
-                  items: ['Alger', 'Oran', 'Constantine', 'Blida', 'Sétif']
-                      .map((w) => DropdownMenuItem(value: w, child: Text(w)))
-                      .toList(),
+                  items:
+                      [
+                            'Alger',
+                            'Oran',
+                            'Constantine',
+                            'Blida',
+                            'Sétif',
+                            if (_wilaya.isNotEmpty &&
+                                ![
+                                  'Alger',
+                                  'Oran',
+                                  'Constantine',
+                                  'Blida',
+                                  'Sétif',
+                                ].contains(_wilaya))
+                              _wilaya,
+                          ]
+                          .map(
+                            (w) => DropdownMenuItem(value: w, child: Text(w)),
+                          )
+                          .toList(),
                   onChanged: (v) {
                     if (v != null) setState(() => _wilaya = v);
                   },
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'City / commune',
+                Text(
+                  l10n.sellerCityCommune,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
                 DropdownButtonFormField<String>(
-                  initialValue: _city,
+                  initialValue: _city.isEmpty ? null : _city,
                   decoration: const InputDecoration(
                     isDense: true,
                     border: OutlineInputBorder(),
@@ -800,6 +852,15 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                             'Kouba',
                             'Chéraga',
                             'Oran Centre',
+                            if (_city.isNotEmpty &&
+                                ![
+                                  'Alger Centre',
+                                  'Bab Ezzouar',
+                                  'Kouba',
+                                  'Chéraga',
+                                  'Oran Centre',
+                                ].contains(_city))
+                              _city,
                           ]
                           .map(
                             (c) => DropdownMenuItem(value: c, child: Text(c)),
@@ -818,7 +879,7 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
             width: double.infinity,
             height: 48,
             child: ElevatedButton(
-              onPressed: _save,
+              onPressed: _isSaving ? null : _save,
               style: ElevatedButton.styleFrom(
                 backgroundColor: BuyingGroupColors.green,
                 foregroundColor: Colors.white,
@@ -826,10 +887,19 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Save changes',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
+              child: _isSaving
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                  : Text(
+                      l10n.sellerSaveChanges,
+                      style: const TextStyle(fontWeight: FontWeight.w700),
+                    ),
             ),
           ),
           const SizedBox(height: 10),
@@ -845,8 +915,8 @@ class _SellerEditProfileScreenState extends State<SellerEditProfileScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Cancel',
+              child: Text(
+                l10n.cancel,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -865,6 +935,7 @@ class BusinessVerifiedScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final profile = context.watch<SellerPromotionRepository>().businessProfile;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -877,9 +948,9 @@ class BusinessVerifiedScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Business verified',
+              l10n.sellerBusinessVerified,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -887,7 +958,7 @@ class BusinessVerifiedScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -902,11 +973,11 @@ class BusinessVerifiedScreen extends StatelessWidget {
         children: [
           SurfaceCard(
             backgroundColor: BuyingGroupColors.greenTint,
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'VERIFIED',
+                  l10n.sellerVerifiedBadge,
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
@@ -915,7 +986,7 @@ class BusinessVerifiedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Your business is verified',
+                  l10n.sellerBusinessIsVerified,
                   style: TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
@@ -924,7 +995,7 @@ class BusinessVerifiedScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Approved 22 Oct, 09:00. Your store now shows a verified-business badge.',
+                  l10n.sellerApprovedDescription(l10n.sellerApprovalDate),
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -949,7 +1020,11 @@ class BusinessVerifiedScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Application #${profile.applicationId}\n${profile.address}\n${profile.email}',
+                  l10n.sellerApplicationDetails(
+                    profile.applicationId,
+                    profile.address,
+                    profile.email,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -957,8 +1032,8 @@ class BusinessVerifiedScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 10),
-                const Text(
-                  'Business registration · verified\nRepresentative ID · verified\nAddress proof · verified',
+                Text(
+                  l10n.sellerDocumentsVerified,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -969,8 +1044,8 @@ class BusinessVerifiedScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'What happens next?',
+          Text(
+            l10n.sellerWhatHappensNext,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -978,8 +1053,8 @@ class BusinessVerifiedScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'You can publish promotions and accept group orders. Keep your details current; material changes may require another review.',
+          Text(
+            l10n.sellerVerifiedNextSteps,
             style: TextStyle(
               fontSize: 12,
               color: BuyingGroupColors.muted,
@@ -1004,8 +1079,8 @@ class BusinessVerifiedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Go to seller dashboard',
+              child: Text(
+                l10n.sellerGoToDashboard,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1026,8 +1101,8 @@ class BusinessVerifiedScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Update verification details',
+              child: Text(
+                l10n.sellerUpdateVerificationDetails,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -1046,6 +1121,7 @@ class UpdateDocumentsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final profile = context.watch<SellerPromotionRepository>().businessProfile;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -1058,9 +1134,9 @@ class UpdateDocumentsScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Update documents',
+              l10n.sellerUpdateDocuments,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1068,7 +1144,7 @@ class UpdateDocumentsScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -1083,11 +1159,11 @@ class UpdateDocumentsScreen extends StatelessWidget {
         children: [
           SurfaceCard(
             backgroundColor: BuyingGroupColors.amberTint,
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'CHANGES REQUIRED',
+                  l10n.sellerChangesRequired,
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
@@ -1096,7 +1172,7 @@ class UpdateDocumentsScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'One document needs attention',
+                  l10n.sellerDocumentNeedsAttention,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,
@@ -1105,7 +1181,7 @@ class UpdateDocumentsScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Your address document is not readable. Upload a clearer copy with the full business address and issue date visible.',
+                  l10n.sellerAddressDocumentUnreadable,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -1129,7 +1205,11 @@ class UpdateDocumentsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Application #${profile.applicationId}\n${profile.address}\n${profile.email}',
+                  l10n.sellerApplicationDetails(
+                    profile.applicationId,
+                    profile.address,
+                    profile.email,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1137,8 +1217,8 @@ class UpdateDocumentsScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Business registration · accepted\nRepresentative ID · accepted\nAddress proof · replace blurry image',
+                Text(
+                  l10n.sellerDocumentsAcceptedWithAddressIssue,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -1165,8 +1245,8 @@ class UpdateDocumentsScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Replace address proof',
+              child: Text(
+                l10n.sellerReplaceAddressProof,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1177,8 +1257,8 @@ class UpdateDocumentsScreen extends StatelessWidget {
             height: 46,
             child: OutlinedButton(
               onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Verification support contacted.'),
+                SnackBar(
+                  content: Text(l10n.sellerVerificationSupportContacted),
                 ),
               ),
               style: OutlinedButton.styleFrom(
@@ -1187,8 +1267,8 @@ class UpdateDocumentsScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Contact verification support',
+              child: Text(
+                l10n.sellerContactVerificationSupport,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -1246,6 +1326,7 @@ class _BusinessVerificationFormScreenState
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
       appBar: AppBar(
@@ -1257,9 +1338,9 @@ class _BusinessVerificationFormScreenState
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Business verification',
+              l10n.sellerBusinessVerification,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1267,7 +1348,7 @@ class _BusinessVerificationFormScreenState
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -1280,8 +1361,8 @@ class _BusinessVerificationFormScreenState
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
         children: [
-          const Text(
-            '1 Business details → 2 Documents → 3 Review',
+          Text(
+            l10n.sellerVerificationStepsDetails,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1289,8 +1370,8 @@ class _BusinessVerificationFormScreenState
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Build trust with every group.',
+          Text(
+            l10n.sellerBuildTrust,
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
@@ -1298,8 +1379,8 @@ class _BusinessVerificationFormScreenState
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Your legal business information is used to verify your store. Required fields are marked *.',
+          Text(
+            l10n.sellerVerificationIntro,
             style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
           ),
           const SizedBox(height: 16),
@@ -1308,8 +1389,8 @@ class _BusinessVerificationFormScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Legal business name *',
+                Text(
+                  l10n.sellerLegalBusinessName,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1321,8 +1402,8 @@ class _BusinessVerificationFormScreenState
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Business type *',
+                Text(
+                  l10n.sellerBusinessType,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1332,16 +1413,26 @@ class _BusinessVerificationFormScreenState
                     isDense: true,
                     border: OutlineInputBorder(),
                   ),
-                  items: ['Registered retailer', 'Wholesaler', 'Manufacturer']
-                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
-                      .toList(),
+                  items:
+                      [
+                            ('Registered retailer', l10n.sellerRetailer),
+                            ('Wholesaler', l10n.sellerWholesaler),
+                            ('Manufacturer', l10n.sellerManufacturer),
+                          ]
+                          .map(
+                            (item) => DropdownMenuItem(
+                              value: item.$1,
+                              child: Text(item.$2),
+                            ),
+                          )
+                          .toList(),
                   onChanged: (v) {
                     if (v != null) setState(() => _businessType = v);
                   },
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Registration number *',
+                Text(
+                  l10n.sellerRegistrationNumber,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1353,8 +1444,8 @@ class _BusinessVerificationFormScreenState
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Tax identification number *',
+                Text(
+                  l10n.sellerTaxId,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1366,8 +1457,8 @@ class _BusinessVerificationFormScreenState
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Registered address *',
+                Text(
+                  l10n.sellerRegisteredAddress,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1379,8 +1470,8 @@ class _BusinessVerificationFormScreenState
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Business email *',
+                Text(
+                  l10n.sellerBusinessEmail,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1392,8 +1483,8 @@ class _BusinessVerificationFormScreenState
                   ),
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Business phone *',
+                Text(
+                  l10n.sellerBusinessPhone,
                   style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 6),
@@ -1435,8 +1526,8 @@ class _BusinessVerificationFormScreenState
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Continue to documents',
+              child: Text(
+                l10n.sellerContinueToDocuments,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1454,8 +1545,8 @@ class _BusinessVerificationFormScreenState
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Save and finish later',
+              child: Text(
+                l10n.sellerSaveAndFinishLater,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w600,
@@ -1500,6 +1591,7 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final promoRepo = context.watch<SellerPromotionRepository>();
     final profile = promoRepo.businessProfile;
     final canSubmit = _confirmed && _addressUploaded;
@@ -1515,9 +1607,9 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Business documents',
+              l10n.sellerBusinessDocuments,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1525,7 +1617,7 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -1538,8 +1630,8 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 14, 16, 32),
         children: [
-          const Text(
-            '✓ Details → 2 Documents → 3 Review',
+          Text(
+            l10n.sellerVerificationStepsDocuments,
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
@@ -1547,8 +1639,8 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Verify your business.',
+          Text(
+            l10n.sellerVerifyBusiness,
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.w800,
@@ -1556,43 +1648,41 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Use clear, complete documents that match your business name and registered address.',
+          Text(
+            l10n.sellerDocumentsIntro,
             style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
           ),
           const SizedBox(height: 16),
 
           _DocCard(
-            title: 'Business registration *',
-            status: '✓ Uploaded · PDF · 1.2 MB',
-            subtitle: 'Commercial register · all pages visible',
-            buttonLabel: 'Replace document',
+            title: l10n.sellerBusinessRegistrationDocument,
+            status: l10n.sellerUploadedFileSummary('PDF', '1.2 MB'),
+            subtitle: l10n.sellerCommercialRegisterHelp,
+            buttonLabel: l10n.sellerReplaceDocument,
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Business registration file selected.'),
-              ),
+              SnackBar(content: Text(l10n.sellerRegistrationFileSelected)),
             ),
           ),
           const SizedBox(height: 10),
           _DocCard(
-            title: 'Representative identity *',
-            status: '✓ Uploaded · JPG · 2.1 MB',
-            subtitle: 'Government-issued ID · front and back',
-            buttonLabel: 'Replace document',
+            title: l10n.sellerRepresentativeIdentity,
+            status: l10n.sellerUploadedFileSummary('JPG', '2.1 MB'),
+            subtitle: l10n.sellerGovernmentIdHelp,
+            buttonLabel: l10n.sellerReplaceDocument,
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Representative ID file selected.')),
+              SnackBar(content: Text(l10n.sellerRepresentativeFileSelected)),
             ),
           ),
           const SizedBox(height: 10),
           _DocCard(
-            title: 'Proof of business address *',
+            title: l10n.sellerAddressProof,
             status: _addressUploaded
-                ? '✓ Uploaded · PDF · 0.9 MB'
-                : 'Upload required',
-            subtitle: 'Utility bill or lease · issued within 3 months',
+                ? l10n.sellerAddressProofUploaded
+                : l10n.sellerUploadRequired,
+            subtitle: l10n.sellerAddressProofHelp,
             buttonLabel: _addressUploaded
-                ? 'Replace address document'
-                : 'Upload address document',
+                ? l10n.sellerReplaceAddressDocument
+                : l10n.sellerUploadAddressDocument,
             uploaded: _addressUploaded,
             onPressed: () async {
               await promoRepo.markDocumentUploaded('address');
@@ -1601,8 +1691,8 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
             },
           ),
           const SizedBox(height: 10),
-          const Text(
-            'Accepted: PDF, JPG or PNG · up to 10 MB per document',
+          Text(
+            l10n.sellerAcceptedFileTypes,
             style: TextStyle(fontSize: 11, color: BuyingGroupColors.muted),
           ),
           const SizedBox(height: 12),
@@ -1616,16 +1706,16 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
               activeColor: BuyingGroupColors.green,
               value: _confirmed,
               onChanged: (v) => setState(() => _confirmed = v ?? false),
-              title: const Text(
-                'I confirm these details are accurate.',
+              title: Text(
+                l10n.sellerConfirmDetailsAccurate,
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
                   color: BuyingGroupColors.ink,
                 ),
               ),
-              subtitle: const Text(
-                'Documents are shared only with the verification team and are not visible on your public store profile.',
+              subtitle: Text(
+                l10n.sellerDocumentPrivacy,
                 style: TextStyle(fontSize: 11, color: BuyingGroupColors.muted),
               ),
             ),
@@ -1667,8 +1757,8 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
               ),
               child: Text(
                 _addressUploaded
-                    ? 'Submit for verification'
-                    : 'Upload address proof to continue',
+                    ? l10n.sellerSubmitForVerification
+                    : l10n.sellerUploadAddressProofToContinue,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -1762,6 +1852,7 @@ class VerificationStatusScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final profile = context.watch<SellerPromotionRepository>().businessProfile;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -1774,9 +1865,9 @@ class VerificationStatusScreen extends StatelessWidget {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Verification status',
+              l10n.sellerVerificationStatus,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -1784,7 +1875,7 @@ class VerificationStatusScreen extends StatelessWidget {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -1799,11 +1890,11 @@ class VerificationStatusScreen extends StatelessWidget {
         children: [
           SurfaceCard(
             backgroundColor: BuyingGroupColors.greenTint,
-            child: const Column(
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'IN REVIEW',
+                  l10n.sellerInReview,
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w800,
@@ -1812,7 +1903,7 @@ class VerificationStatusScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Your application is in review',
+                  l10n.sellerApplicationInReview,
                   style: TextStyle(
                     fontSize: 19,
                     fontWeight: FontWeight.w800,
@@ -1821,7 +1912,7 @@ class VerificationStatusScreen extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Submitted just now. You do not need to resubmit while the review is pending.',
+                  l10n.sellerSubmittedReviewPending,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -1845,7 +1936,11 @@ class VerificationStatusScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Application #${profile.applicationId}\n${profile.address}\n${profile.email}',
+                  l10n.sellerApplicationDetails(
+                    profile.applicationId,
+                    profile.address,
+                    profile.email,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1853,8 +1948,8 @@ class VerificationStatusScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
-                  'Business registration · received\nRepresentative ID · received\nAddress proof · received',
+                Text(
+                  l10n.sellerDocumentsReceived,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -1865,8 +1960,8 @@ class VerificationStatusScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Text(
-            'What happens next?',
+          Text(
+            l10n.sellerWhatHappensNext,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w800,
@@ -1874,8 +1969,8 @@ class VerificationStatusScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'We will notify you when the review is complete. Your store remains unverified until approval. You can keep preparing promotions as drafts.',
+          Text(
+            l10n.sellerReviewCompletedNextSteps,
             style: TextStyle(
               fontSize: 12,
               color: BuyingGroupColors.muted,
@@ -1900,8 +1995,8 @@ class VerificationStatusScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to business profile',
+              child: Text(
+                l10n.sellerBackToBusinessProfile,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),

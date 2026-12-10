@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class LeaveGroupConfirmationDialog extends StatelessWidget {
   const LeaveGroupConfirmationDialog({
@@ -36,9 +38,15 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final participantsBefore = group.activeParticipantCount;
-    final participantsAfter = (participantsBefore - 1).clamp(0, group.targetParticipants);
+    final participantsAfter = (participantsBefore - 1).clamp(
+      0,
+      group.targetParticipants,
+    );
     final unitsBefore = group.committedQuantity;
-    final unitsAfter = (unitsBefore - userQuantity).clamp(0, group.targetQuantity);
+    final unitsAfter = (unitsBefore - userQuantity).clamp(
+      0,
+      group.targetQuantity,
+    );
 
     return Container(
       decoration: const BoxDecoration(
@@ -63,8 +71,8 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Leave this group?',
+            Text(
+              context.l10n.leaveGroupQuestion,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -73,7 +81,7 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Your $userQuantity committed units will be released. Your place and agreed price will not be reserved. You can leave only while the group is Forming.',
+              context.l10n.leaveGroupExplanation(userQuantity),
               style: const TextStyle(
                 fontSize: 14,
                 color: BuyingGroupColors.ink,
@@ -92,7 +100,7 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'After leaving ${group.name}',
+                    context.l10n.afterLeavingGroup(group.name),
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -101,18 +109,35 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    'Participants $participantsBefore/${group.targetParticipants} → $participantsAfter/${group.targetParticipants}',
-                    style: const TextStyle(fontSize: 13, color: BuyingGroupColors.ink),
+                    context.l10n.participantCountChange(
+                      participantsBefore,
+                      group.targetParticipants,
+                      participantsAfter,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: BuyingGroupColors.ink,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Committed units $unitsBefore/${group.targetQuantity} → $unitsAfter/${group.targetQuantity}',
-                    style: const TextStyle(fontSize: 13, color: BuyingGroupColors.ink),
+                    context.l10n.committedUnitsChange(
+                      unitsBefore,
+                      group.targetQuantity,
+                      unitsAfter,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: BuyingGroupColors.ink,
+                    ),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Both targets will still be required.',
-                    style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
+                  Text(
+                    context.l10n.bothTargetsStillRequired,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: BuyingGroupColors.muted,
+                    ),
                   ),
                 ],
               ),
@@ -125,10 +150,12 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(false),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: BuyingGroupColors.border),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                child: const Text(
-                  'Stay in group',
+                child: Text(
+                  context.l10n.stayInGroup,
                   style: TextStyle(
                     color: BuyingGroupColors.greenDark,
                     fontWeight: FontWeight.w700,
@@ -149,10 +176,12 @@ class LeaveGroupConfirmationDialog extends StatelessWidget {
                   backgroundColor: BuyingGroupColors.green,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 child: Text(
-                  'Leave and release $userQuantity units',
+                  context.l10n.leaveAndReleaseUnits(userQuantity),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -228,8 +257,8 @@ class IncreaseQuantityDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Increase your quantity?',
+            Text(
+              context.l10n.increaseQuantityQuestion,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -238,8 +267,17 @@ class IncreaseQuantityDialog extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(
-              '${group.name} · Capacity full\nParticipants ${group.activeParticipantCount}/${group.targetParticipants} · Units $currentGroupUnits/${group.targetQuantity}',
-              style: const TextStyle(fontSize: 13, color: BuyingGroupColors.muted),
+              context.l10n.fullGroupSummary(
+                group.name,
+                group.activeParticipantCount,
+                group.targetParticipants,
+                currentGroupUnits,
+                group.targetQuantity,
+              ),
+              style: const TextStyle(
+                fontSize: 13,
+                color: BuyingGroupColors.muted,
+              ),
             ),
             const SizedBox(height: 18),
             Container(
@@ -252,36 +290,70 @@ class IncreaseQuantityDialog extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Your quantity: $userCurrentQuantity → $newQuantity units',
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: BuyingGroupColors.greenDark),
+                    context.l10n.quantityChangeSummary(
+                      userCurrentQuantity,
+                      newQuantity,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.greenDark,
+                    ),
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    'Group units: $currentGroupUnits → $newGroupUnits/${group.targetQuantity}',
-                    style: const TextStyle(fontSize: 13, color: BuyingGroupColors.ink),
+                    context.l10n.groupUnitsChangeSummary(
+                      currentGroupUnits,
+                      newGroupUnits,
+                      group.targetQuantity,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: BuyingGroupColors.ink,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Target tier: ${group.unitPrice} DZD/unit',
-                    style: const TextStyle(fontSize: 13, color: BuyingGroupColors.ink),
+                    context.l10n.targetTierPriceSummary(
+                      formatPrice(group.unitPrice, context.l10n.dzdCurrency),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: BuyingGroupColors.ink,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'New committed total: $newSubtotal DZD',
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: BuyingGroupColors.greenDark),
+                    context.l10n.newCommittedTotal(
+                      formatPrice(newSubtotal, context.l10n.dzdCurrency),
+                    ),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.greenDark,
+                    ),
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Participant capacity remains exactly ${group.targetParticipants}.',
-                    style: const TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
+                    context.l10n.participantCapacityRemainsExact(
+                      group.targetParticipants,
+                    ),
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: BuyingGroupColors.muted,
+                    ),
                   ),
                 ],
               ),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Whole quantities only. Reserve the additional units only if stock is still available. If stock changes, keep the original commitment and retry.',
-              style: TextStyle(fontSize: 13, color: BuyingGroupColors.muted, height: 1.4),
+            Text(
+              context.l10n.wholeQuantitiesOnlyNotice,
+              style: TextStyle(
+                fontSize: 13,
+                color: BuyingGroupColors.muted,
+                height: 1.4,
+              ),
             ),
             const SizedBox(height: 20),
             SizedBox(
@@ -296,10 +368,12 @@ class IncreaseQuantityDialog extends StatelessWidget {
                   backgroundColor: BuyingGroupColors.green,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
                 child: Text(
-                  'Confirm $newQuantity units · both targets reached',
+                  context.l10n.confirmQuantityBothTargets(newQuantity),
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),
@@ -309,8 +383,11 @@ class IncreaseQuantityDialog extends StatelessWidget {
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(false),
                 child: Text(
-                  'Keep $userCurrentQuantity units',
-                  style: const TextStyle(color: BuyingGroupColors.green, fontWeight: FontWeight.w700),
+                  context.l10n.keepCurrentQuantity(userCurrentQuantity),
+                  style: const TextStyle(
+                    color: BuyingGroupColors.green,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
@@ -322,14 +399,14 @@ class IncreaseQuantityDialog extends StatelessWidget {
 }
 
 class ConnectionLostDialog extends StatelessWidget {
-  const ConnectionLostDialog({
-    super.key,
-    required this.onRetry,
-  });
+  const ConnectionLostDialog({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 
-  static Future<void> show(BuildContext context, {required VoidCallback onRetry}) {
+  static Future<void> show(
+    BuildContext context, {
+    required VoidCallback onRetry,
+  }) {
     return showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -363,8 +440,8 @@ class ConnectionLostDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Connection lost',
+            Text(
+              context.l10n.connectionLost,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -372,9 +449,13 @@ class ConnectionLostDialog extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 10),
-            const Text(
-              'I couldn\'t refresh the group. Your last saved commitment is unchanged. Check your connection and try again.',
-              style: TextStyle(fontSize: 14, color: BuyingGroupColors.ink, height: 1.4),
+            Text(
+              context.l10n.groupRefreshError,
+              style: TextStyle(
+                fontSize: 14,
+                color: BuyingGroupColors.ink,
+                height: 1.4,
+              ),
             ),
             const SizedBox(height: 18),
             Container(
@@ -384,17 +465,25 @@ class ConnectionLostDialog extends StatelessWidget {
                 borderRadius: BorderRadius.circular(14),
                 border: Border.all(color: BuyingGroupColors.border),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'No duplicate requests',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: BuyingGroupColors.greenDark),
+                    context.l10n.noDuplicateRequests,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: BuyingGroupColors.greenDark,
+                    ),
                   ),
                   SizedBox(height: 6),
                   Text(
-                    'Retry uses the same request. Joining twice cannot create two memberships or duplicate orders.',
-                    style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted, height: 1.35),
+                    context.l10n.retrySameRequestExplanation,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: BuyingGroupColors.muted,
+                      height: 1.35,
+                    ),
                   ),
                 ],
               ),
@@ -412,9 +501,14 @@ class ConnectionLostDialog extends StatelessWidget {
                   backgroundColor: BuyingGroupColors.green,
                   foregroundColor: Colors.white,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                child: const Text('Retry group refresh', style: TextStyle(fontWeight: FontWeight.w700)),
+                child: Text(
+                  context.l10n.retryGroupRefresh,
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
               ),
             ),
             const SizedBox(height: 10),
@@ -425,9 +519,17 @@ class ConnectionLostDialog extends StatelessWidget {
                 onPressed: () => Navigator.of(context).pop(),
                 style: OutlinedButton.styleFrom(
                   side: const BorderSide(color: BuyingGroupColors.border),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
                 ),
-                child: const Text('Keep last saved view', style: TextStyle(color: BuyingGroupColors.ink, fontWeight: FontWeight.w600)),
+                child: Text(
+                  context.l10n.keepLastSavedView,
+                  style: TextStyle(
+                    color: BuyingGroupColors.ink,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
             ),
           ],

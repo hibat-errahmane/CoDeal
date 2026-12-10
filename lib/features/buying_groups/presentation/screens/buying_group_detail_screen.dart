@@ -13,6 +13,8 @@ import 'package:codeal/features/buying_groups/presentation/screens/group_chat_sc
 import 'package:codeal/features/buying_groups/presentation/screens/group_status_screens.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/invite_group_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/join_group_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
 
 class BuyingGroupDetailScreen extends StatefulWidget {
   const BuyingGroupDetailScreen({
@@ -64,8 +66,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           );
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Left group and released committed units.'),
+            SnackBar(
+              content: Text(context.l10n.leftGroupSuccess),
               backgroundColor: BuyingGroupColors.green,
             ),
           );
@@ -89,19 +91,16 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Cancel this group?'),
-        content: const Text(
-          'This will close the group for everyone. Only the group creator or '
-          'the promotion seller can cancel it.',
-        ),
+        title: Text(dialogContext.l10n.cancelGroupQuestion),
+        content: Text(dialogContext.l10n.cancelGroupExplanation),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Keep group'),
+            child: Text(dialogContext.l10n.keepGroup),
           ),
           ElevatedButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Cancel group'),
+            child: Text(dialogContext.l10n.cancelGroupAction),
           ),
         ],
       ),
@@ -114,11 +113,11 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
       if (!mounted) return;
       final cancelledBy =
           cancelledGroup.cancelledBy == GroupCancellationSource.creator
-          ? 'creator'
-          : 'seller';
+          ? context.l10n.groupCreatorActor
+          : context.l10n.sellerRole;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Group cancelled by the $cancelledBy.'),
+          content: Text(context.l10n.groupCancelledBy(cancelledBy)),
           backgroundColor: BuyingGroupColors.green,
         ),
       );
@@ -153,8 +152,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           await repo.joinGroup(groupId: group.id, quantity: additionalQuantity);
           if (!mounted) return;
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Your commitment has been increased.'),
+            SnackBar(
+              content: Text(context.l10n.commitmentIncreaseSuccess),
               backgroundColor: BuyingGroupColors.green,
             ),
           );
@@ -183,8 +182,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
     if (group == null) {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(title: const Text('Group details')),
-        body: const Center(child: Text('Buying group not found.')),
+        appBar: AppBar(title: Text(context.l10n.groupDetails)),
+        body: Center(child: Text(context.l10n.groupNotFound)),
       );
     }
 
@@ -239,7 +238,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Group details',
+              context.l10n.groupDetails,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -248,8 +247,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
             ),
             Text(
               widget.isSellerView
-                  ? 'Back to Seller Groups'
-                  : 'Back to My Groups',
+                  ? context.l10n.backToSellerGroups
+                  : context.l10n.backToMyGroups,
               style: TextStyle(color: BuyingGroupColors.muted, fontSize: 11),
             ),
           ],
@@ -267,10 +266,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
               } else if (val == 'chat') {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => GroupChatScreen(
-                      group: group,
-                      promotion: promotion,
-                    ),
+                    builder: (_) =>
+                        GroupChatScreen(group: group, promotion: promotion),
                   ),
                 );
               } else if (val == 'invite') {
@@ -301,31 +298,31 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
             },
             itemBuilder: (_) => [
               if (!widget.isSellerView)
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'invite',
-                  child: Text('Invite Friends'),
+                  child: Text(context.l10n.inviteFriends),
                 ),
               if (isMember)
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'chat',
-                  child: Text('Open Group Chat'),
+                  child: Text(context.l10n.openGroupChat),
                 ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'rules',
-                child: Text('Group Commitment Rules'),
+                child: Text(context.l10n.groupCommitmentRules),
               ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'status',
-                child: Text('Group Lifecycle Status'),
+                child: Text(context.l10n.groupLifecycleStatus),
               ),
               if (canCancelGroup)
-                const PopupMenuItem(
+                PopupMenuItem(
                   value: 'cancel',
-                  child: Text('Cancel group'),
+                  child: Text(context.l10n.cancelGroupAction),
                 ),
-              const PopupMenuItem(
+              PopupMenuItem(
                 value: 'connection',
-                child: Text('Connection Help'),
+                child: Text(context.l10n.connectionHelp),
               ),
             ],
           ),
@@ -354,7 +351,10 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      'You\'re in! Welcome to ${group.name}. ${groups.currentActor.name} is included in the totals below.',
+                      context.l10n.joinedGroupWelcome(
+                        group.name,
+                        groups.currentActor.name,
+                      ),
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -383,12 +383,12 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
               children: [
                 Text(
                   status == BuyingGroupStatus.targetReached
-                      ? 'Target Reached · Both goals met'
+                      ? context.l10n.targetReachedBothGoalsMet
                       : status == BuyingGroupStatus.expired
-                      ? 'Expired · Commitments released'
+                      ? context.l10n.expiredCommitmentsReleased
                       : status == BuyingGroupStatus.cancelled
-                      ? 'Cancelled · Group closed'
-                      : '1 Forming · current step',
+                      ? context.l10n.cancelledGroupClosed
+                      : context.l10n.formingCurrentStep,
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -396,8 +396,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Target Reached → Awaiting Seller → Seller Confirmed → Order Confirmed → Preparing → Delivered/Collected → Completed',
+                Text(
+                  context.l10n.groupLifecycleStages,
                   style: TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -405,8 +405,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'If either target is missing at the deadline, the group expires. Seller rejection releases commitments.',
+                Text(
+                  context.l10n.groupDeadlinePolicy,
                   style: TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -457,7 +457,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                             ),
                           ),
                           Text(
-                            '${promotion?.sellerName ?? 'Verdant Market'} ✓',
+                            '${promotion?.sellerName ?? context.l10n.sellerNameFallback} ✓',
                             style: const TextStyle(
                               fontSize: 12,
                               color: BuyingGroupColors.muted,
@@ -467,7 +467,10 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                           Row(
                             children: [
                               Text(
-                                '$unitPrice DZD / unit',
+                                formatPrice(
+                                  unitPrice,
+                                  context.l10n.dzdCurrency,
+                                ),
                                 style: const TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w800,
@@ -486,7 +489,12 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                                     borderRadius: BorderRadius.circular(6),
                                   ),
                                   child: Text(
-                                    'Save $savings DZD/unit',
+                                    context.l10n.saveAmountPerUnit(
+                                      formatPrice(
+                                        savings,
+                                        context.l10n.dzdCurrency,
+                                      ),
+                                    ),
                                     style: const TextStyle(
                                       fontSize: 10,
                                       fontWeight: FontWeight.w700,
@@ -505,8 +513,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 const SizedBox(height: 10),
                 Text(
                   group.deliveryAvailable
-                      ? 'Delivery available · pickup at ${group.location}.'
-                      : 'Pickup only · collect at ${group.location}.',
+                      ? context.l10n.deliveryAtLocation(group.location)
+                      : context.l10n.pickupAtLocation(group.location),
                   style: const TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -529,10 +537,10 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   children: [
                     Text(
                       widget.isSellerView
-                          ? 'Seller group details'
+                          ? context.l10n.sellerGroupDetails
                           : isMember
-                          ? 'Joined group'
-                          : 'Available group',
+                          ? context.l10n.joinedGroup
+                          : context.l10n.availableGroup,
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w700,
@@ -553,7 +561,10 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Created by ${group.creatorName} · ${group.location}',
+                  context.l10n.createdByAtLocation(
+                    group.creatorName,
+                    group.location,
+                  ),
                   style: const TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -568,7 +579,10 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                   textBaseline: TextBaseline.alphabetic,
                   children: [
                     Text(
-                      '${group.committedQuantity} / ${group.targetQuantity} units committed',
+                      context.l10n.committedUnitsOfTarget(
+                        group.committedQuantity,
+                        group.targetQuantity,
+                      ),
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w800,
@@ -577,7 +591,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                     ),
                     if (isMember)
                       Text(
-                        '${groups.currentActor.name} (you)',
+                        context.l10n.currentUserName(groups.currentActor.name),
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
@@ -598,7 +612,11 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 const SizedBox(height: 10),
 
                 Text(
-                  'Current tier: $unitPrice DZD · Target tier: $unitPrice DZD · Total: $groupSubtotal DZD',
+                  context.l10n.groupPriceSummary(
+                    formatPrice(unitPrice, context.l10n.dzdCurrency),
+                    formatPrice(unitPrice, context.l10n.dzdCurrency),
+                    formatPrice(groupSubtotal, context.l10n.dzdCurrency),
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -615,7 +633,13 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
-                      'Capacity full - ${group.activeParticipantCount}/${group.targetParticipants} participants. ${group.committedQuantity}/${group.targetQuantity} units committed. ${group.targetQuantity - group.committedQuantity} units still needed. New joining is closed. Existing members may increase quantities.',
+                      context.l10n.capacityFullJoiningClosed(
+                        group.activeParticipantCount,
+                        group.targetParticipants,
+                        group.committedQuantity,
+                        group.targetQuantity,
+                        group.targetQuantity - group.committedQuantity,
+                      ),
                       style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.greenDark,
@@ -649,7 +673,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                           ),
                         ),
                         child: Text(
-                          'Increase my quantity · add $increaseBy units',
+                          context.l10n.increaseMyQuantityAction(increaseBy),
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -669,8 +693,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                         ),
-                        child: const Text(
-                          'Leave group...',
+                        child: Text(
+                          context.l10n.leaveGroupAction,
                           style: TextStyle(
                             color: BuyingGroupColors.ink,
                             fontWeight: FontWeight.w600,
@@ -699,8 +723,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                     borderRadius: BorderRadius.circular(12),
                   ),
                 ),
-                child: const Text(
-                  'Join Group',
+                child: Text(
+                  context.l10n.joinGroup,
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                 ),
               ),
@@ -725,8 +749,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                         ),
                       ),
                       icon: const Icon(Icons.share, size: 16),
-                      label: const Text(
-                        'Share Group',
+                      label: Text(
+                        context.l10n.shareGroup,
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                       style: ElevatedButton.styleFrom(
@@ -754,8 +778,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                           ),
                         ),
                         icon: const Icon(Icons.chat_bubble_outline, size: 16),
-                        label: const Text(
-                          'Open Chat',
+                        label: Text(
+                          context.l10n.openChatAction,
                           style: TextStyle(fontWeight: FontWeight.w700),
                         ),
                         style: OutlinedButton.styleFrom(
@@ -783,8 +807,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Group members',
+                    Text(
+                      context.l10n.groupMembers,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -792,7 +816,10 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                       ),
                     ),
                     Text(
-                      '${group.activeParticipantCount} participants · capacity ${group.targetParticipants}',
+                      context.l10n.groupParticipantCapacity(
+                        group.activeParticipantCount,
+                        group.targetParticipants,
+                      ),
                       style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,
@@ -837,8 +864,16 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                               ),
                               Text(
                                 p.isCreator
-                                    ? 'Group creator · ${p.quantity} units'
-                                    : '${p.quantity} units · ${p.quantity * unitPrice} DZD',
+                                    ? context.l10n.groupCreatorQuantity(
+                                        p.quantity,
+                                      )
+                                    : context.l10n.quantityPrice(
+                                        p.quantity,
+                                        formatPrice(
+                                          p.quantity * unitPrice,
+                                          context.l10n.dzdCurrency,
+                                        ),
+                                      ),
                                 style: const TextStyle(
                                   fontSize: 11,
                                   color: BuyingGroupColors.muted,
@@ -880,8 +915,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 Expanded(
                   child: Text(
                     widget.isSellerView
-                        ? 'Review buyer commitments and pricing. Accepting the group creates buyer orders; buyers settle outside CoDeal.'
-                        : 'Your committed price is protected. Seller acceptance automatically creates orders. Buyers settle outside CoDeal.',
+                        ? context.l10n.reviewBuyerCommitmentsNote
+                        : context.l10n.protectedPriceAcceptanceNote,
                     style: const TextStyle(
                       fontSize: 11,
                       color: BuyingGroupColors.muted,
@@ -898,8 +933,8 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
             Center(
               child: TextButton(
                 onPressed: () => _showLeaveDialog(group, ownMembership),
-                child: const Text(
-                  'Leave group...',
+                child: Text(
+                  context.l10n.leaveGroupAction,
                   style: TextStyle(
                     color: BuyingGroupColors.muted,
                     fontSize: 12,
@@ -915,7 +950,7 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
               child: OutlinedButton.icon(
                 onPressed: () => _showCancelGroupDialog(group),
                 icon: const Icon(Icons.cancel_outlined),
-                label: const Text('Cancel group'),
+                label: Text(context.l10n.cancelGroupAction),
                 style: OutlinedButton.styleFrom(
                   foregroundColor: BuyingGroupColors.red,
                   side: const BorderSide(color: BuyingGroupColors.red),

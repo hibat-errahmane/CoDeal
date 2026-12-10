@@ -8,6 +8,8 @@ import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
 import 'package:codeal/features/promotions/presentation/screens/seller_create_promotion_screen.dart';
 import 'package:codeal/features/promotions/presentation/screens/seller_manage_promotion_screen.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SellerPromotionsScreen extends StatefulWidget {
   const SellerPromotionsScreen({super.key});
@@ -27,21 +29,21 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       builder: (dialogContext) => AlertDialog(
         title: Text(
           tier.minQuantity == 1
-              ? 'Manage Buy alone tier'
-              : 'Manage ${tier.minQuantity}+ units tier',
+              ? dialogContext.l10n.groupTierBuyAlone
+              : dialogContext.l10n.groupTierQuantityUnits(tier.minQuantity),
         ),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(
-            labelText: 'Unit price (DZD)',
+          decoration: InputDecoration(
+            labelText: dialogContext.l10n.unitPriceCurrencyLabel,
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(dialogContext.l10n.cancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -52,7 +54,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
               Navigator.of(dialogContext)
                   .pop(int.tryParse(controller.text.trim()));
             },
-            child: const Text('Save'),
+            child: Text(dialogContext.l10n.save),
           ),
         ],
       ),
@@ -131,18 +133,18 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
         elevation: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'My Promotions',
-              style: TextStyle(
+              context.l10n.navPromotions,
+              style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
-              style: TextStyle(
+              context.l10n.sellerWorkspaceHeader,
+              style: const TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 9,
                 fontWeight: FontWeight.w800,
@@ -167,9 +169,9 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Your storefront, live.',
-                style: TextStyle(
+              Text(
+                context.l10n.yourStorefrontLive,
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
                   color: BuyingGroupColors.ink,
@@ -185,7 +187,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  '$activeCount active',
+                  context.l10n.activeCountBadge(activeCount),
                   style: const TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -207,9 +209,9 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                 ),
               ),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text(
-                'Create Promotion',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              label: Text(
+                context.l10n.createNewPromotion,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: BuyingGroupColors.green,
@@ -237,7 +239,12 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
                         label: Text(
-                          '${item.$1} · ${item.$2}',
+                          '${switch (item.$1) {
+                            'All' => context.l10n.allPromotionsFilter,
+                            'Active' => context.l10n.active,
+                            'Drafts' => context.l10n.draftStatus,
+                            _ => context.l10n.endedStatus,
+                          }} · ${item.$2}',
                           style: const TextStyle(fontSize: 12),
                         ),
                         selected: selected,
@@ -275,7 +282,12 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 28),
                 child: Center(
                   child: Text(
-                    'No $_filter promotions yet.',
+                    context.l10n.noPromotionsForStatus(switch (_filter) {
+                      'All' => context.l10n.allPromotionsFilter,
+                      'Active' => context.l10n.active,
+                      'Drafts' => context.l10n.draftStatus,
+                      _ => context.l10n.endedStatus,
+                    }),
                     style: const TextStyle(
                       color: BuyingGroupColors.muted,
                       fontSize: 13,
@@ -292,7 +304,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
 
           Center(
             child: Text(
-              'Showing promotions owned by ${profile.storeName} only.',
+              context.l10n.promotionsOwnedByStore(profile.storeName),
               style: const TextStyle(
                 fontSize: 11,
                 color: BuyingGroupColors.muted,
@@ -351,10 +363,10 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                   ),
                   child: Text(
                     promo.status == PromotionStatus.active
-                        ? 'Active'
+                        ? context.l10n.active
                         : promo.status == PromotionStatus.draft
-                        ? 'Draft'
-                        : 'Ended',
+                        ? context.l10n.draftStatus
+                        : context.l10n.endedStatus,
                     style: TextStyle(
                       fontSize: 10,
                       fontWeight: FontWeight.w800,
@@ -397,8 +409,10 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                         children: [
                           Text(
                             promo.tiers[i].minQuantity == 1
-                                ? 'Buy alone'
-                                : '${promo.tiers[i].minQuantity}+ group units',
+                                ? context.l10n.groupTierBuyAlone
+                                : context.l10n.groupTierQuantityUnits(
+                                    promo.tiers[i].minQuantity,
+                                  ),
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -406,7 +420,10 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                             ),
                           ),
                           Text(
-                            '${promo.tiers[i].unitPrice} DZD',
+                            formatPrice(
+                              promo.tiers[i].unitPrice,
+                              context.l10n.dzdCurrency,
+                            ),
                             style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
@@ -420,8 +437,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                         children: [
                           Text(
                             promo.tiers[i].minQuantity == 1
-                                ? '1 unit'
-                                : 'Total group quantity',
+                                ? context.l10n.oneUnitLabel
+                                : context.l10n.totalGroupQuantityLabel,
                             style: const TextStyle(
                               fontSize: 10,
                               color: BuyingGroupColors.muted,
@@ -430,7 +447,12 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                           Text(
                             promo.tiers[i].savings == 0
                                 ? 'No savings'
-                                : 'Save ${promo.tiers[i].savings} DZD',
+                                : context.l10n.saveTierAmount(
+                                    formatPrice(
+                                      promo.tiers[i].savings,
+                                      context.l10n.dzdCurrency,
+                                    ),
+                                  ),
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -446,10 +468,10 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                   const SizedBox(height: 4),
                   InkWell(
                     onTap: () => _editTierDialog(promo, i),
-                    child: const Padding(
+                    child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 2),
                       child: Text(
-                        'Manage tier',
+                        context.l10n.manageTierAction,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -467,7 +489,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${assocGroups.length} associated groups',
+                context.l10n.associatedGroupsCount(assocGroups.length),
                 style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
@@ -475,7 +497,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                 ),
               ),
               Text(
-                '${promo.availableStock} units available',
+                context.l10n.availableStockCount(promo.availableStock),
                 style: const TextStyle(
                   fontSize: 11,
                   color: BuyingGroupColors.muted,
@@ -505,8 +527,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      'Manage',
+                    child: Text(
+                      context.l10n.manage,
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -526,8 +548,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                       ),
                     ),
                     icon: const Icon(Icons.edit_outlined, size: 14),
-                    label: const Text(
-                      'Edit',
+                    label: Text(
+                      context.l10n.editPromotionAction,
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                     style: OutlinedButton.styleFrom(

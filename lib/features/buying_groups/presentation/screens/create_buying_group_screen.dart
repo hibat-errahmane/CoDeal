@@ -6,6 +6,8 @@ import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class CreateBuyingGroupScreen extends StatefulWidget {
   const CreateBuyingGroupScreen({super.key, this.initialPromotionId});
@@ -93,7 +95,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Created "$groupName"!'),
+          content: Text(context.l10n.groupCreatedSuccess(groupName)),
           backgroundColor: BuyingGroupColors.green,
         ),
       );
@@ -123,7 +125,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     if (promotionRepository.isLoading) {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(title: const Text('Create your group')),
+        appBar: AppBar(title: Text(context.l10n.createYourGroup)),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
@@ -131,12 +133,12 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     if (promotions.isEmpty) {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(title: const Text('Create your group')),
+        appBar: AppBar(title: Text(context.l10n.createYourGroup)),
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(24),
             child: Text(
-              'No active promotions available right now.',
+              context.l10n.noActivePromotionsForGroups,
               textAlign: TextAlign.center,
             ),
           ),
@@ -147,12 +149,12 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     if (selectedPromo == null) {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(title: const Text('Create your group')),
-        body: const Center(
+        appBar: AppBar(title: Text(context.l10n.createYourGroup)),
+        body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Text(
-              'This promotion is no longer available for group creation.',
+              context.l10n.promotionUnavailableForGroupCreation,
               textAlign: TextAlign.center,
             ),
           ),
@@ -163,12 +165,12 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
     if (selectedPromo.quantityThresholds.isEmpty) {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(title: const Text('Create your group')),
-        body: const Center(
+        appBar: AppBar(title: Text(context.l10n.createYourGroup)),
+        body: Center(
           child: Padding(
-            padding: EdgeInsets.all(24),
+            padding: const EdgeInsets.all(24),
             child: Text(
-              'This promotion has no group quantity tiers.',
+              context.l10n.promotionHasNoGroupTiers,
               textAlign: TextAlign.center,
             ),
           ),
@@ -193,9 +195,9 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Create your group',
+              context.l10n.createYourGroup,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -203,7 +205,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
               ),
             ),
             Text(
-              'A little teamwork. A much better price.',
+              context.l10n.createGroupTagline,
               style: TextStyle(color: BuyingGroupColors.muted, fontSize: 11),
             ),
           ],
@@ -224,8 +226,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Choose a promotion',
+                  Text(
+                    context.l10n.choosePromotion,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w800,
@@ -236,44 +238,46 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
-                    children: promotions.map((promotion) {
-                      final selected = promotion.id == promo.id;
-                      return ChoiceChip(
-                        key: Key('promotion-choice-${promotion.id}'),
-                        avatar: Icon(
-                          selected
-                              ? Icons.check_circle
-                              : Icons.local_offer_outlined,
-                          size: 16,
-                          color: selected
-                              ? Colors.white
-                              : BuyingGroupColors.green,
-                        ),
-                        label: Text(
-                          '${promotion.productName} · ${promotion.sellerName}',
-                        ),
-                        selected: selected,
-                        selectedColor: BuyingGroupColors.green,
-                        labelStyle: TextStyle(
-                          color: selected
-                              ? Colors.white
-                              : BuyingGroupColors.ink,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        onSelected: (_) {
-                          setState(() {
-                            _promotionId = promotion.id;
-                            _targetQuantity = null;
-                            _initialQuantity = 1;
-                            _hasDeadline = false;
-                          });
-                        },
-                      );
-                    }).toList(growable: false),
+                    children: promotions
+                        .map((promotion) {
+                          final selected = promotion.id == promo.id;
+                          return ChoiceChip(
+                            key: Key('promotion-choice-${promotion.id}'),
+                            avatar: Icon(
+                              selected
+                                  ? Icons.check_circle
+                                  : Icons.local_offer_outlined,
+                              size: 16,
+                              color: selected
+                                  ? Colors.white
+                                  : BuyingGroupColors.green,
+                            ),
+                            label: Text(
+                              '${promotion.productName} · ${promotion.sellerName}',
+                            ),
+                            selected: selected,
+                            selectedColor: BuyingGroupColors.green,
+                            labelStyle: TextStyle(
+                              color: selected
+                                  ? Colors.white
+                                  : BuyingGroupColors.ink,
+                              fontWeight: FontWeight.w700,
+                            ),
+                            onSelected: (_) {
+                              setState(() {
+                                _promotionId = promotion.id;
+                                _targetQuantity = null;
+                                _initialQuantity = 1;
+                                _hasDeadline = false;
+                              });
+                            },
+                          );
+                        })
+                        .toList(growable: false),
                   ),
                   const SizedBox(height: 4),
-                  const Text(
-                    'Only active promotions with group tiers and available stock are listed.',
+                  Text(
+                    context.l10n.activePromotionsWithTiersOnly,
                     style: TextStyle(
                       fontSize: 11,
                       color: BuyingGroupColors.muted,
@@ -327,7 +331,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                           ),
                         ),
                         Text(
-                          '$unitPrice DZD / unit',
+                          formatPrice(unitPrice, context.l10n.dzdCurrency),
                           style: const TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w800,
@@ -354,8 +358,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Group name',
+                        Text(
+                          context.l10n.groupNameLabel,
                           style: TextStyle(
                             fontSize: 11,
                             color: BuyingGroupColors.muted,
@@ -382,8 +386,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Selected group price',
+                  Text(
+                    context.l10n.selectedGroupPrice,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -398,7 +402,13 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Text(
-                            '${tier.minQuantity}+ units · ${tier.unitPrice} DZD / unit',
+                            context.l10n.groupTierPrice(
+                              tier.minQuantity,
+                              formatPrice(
+                                tier.unitPrice,
+                                context.l10n.dzdCurrency,
+                              ),
+                            ),
                             style: const TextStyle(
                               fontSize: 12,
                               color: BuyingGroupColors.ink,
@@ -406,7 +416,12 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                           ),
                           if (tier.savings > 0)
                             Text(
-                              'save ${tier.savings} DZD',
+                              context.l10n.saveAmountPerUnit(
+                                formatPrice(
+                                  tier.savings,
+                                  context.l10n.dzdCurrency,
+                                ),
+                              ),
                               style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
@@ -417,8 +432,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                       ),
                     ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'Target units:',
+                  Text(
+                    context.l10n.targetUnitsLabel,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -432,7 +447,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                       final isSelected = target == qty;
                       return ChoiceChip(
                         label: Text(
-                          '$qty units',
+                          context.l10n.quantityUnits(qty),
                           style: const TextStyle(fontSize: 12),
                         ),
                         selected: isSelected,
@@ -462,8 +477,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'Participant capacity · separate from units',
+                  Text(
+                    context.l10n.participantCapacitySeparate,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -483,15 +498,15 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                       final goal = int.tryParse(value ?? '');
                       return goal != null && goal >= 2
                           ? null
-                          : 'Enter a goal of at least 2 participants.';
+                          : context.l10n.minimumParticipantsValidation;
                     },
                     onChanged: (value) =>
                         _participantGoal = int.tryParse(value) ?? 0,
                   ),
                   const SizedBox(height: 12),
 
-                  const Text(
-                    'Your wilaya for this group',
+                  Text(
+                    context.l10n.yourWilayaForGroup,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -510,8 +525,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 12),
 
-                  const Text(
-                    'Your city for this group',
+                  Text(
+                    context.l10n.yourCityForGroup,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -530,8 +545,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 14),
 
-                  const Text(
-                    'Your personal quantity',
+                  Text(
+                    context.l10n.yourPersonalQuantity,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -559,7 +574,7 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                           border: Border.all(color: BuyingGroupColors.border),
                         ),
                         child: Text(
-                          '$_initialQuantity units',
+                          context.l10n.quantityUnits(_initialQuantity),
                           style: const TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w800,
@@ -578,7 +593,12 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   ),
                   const SizedBox(height: 10),
                   Text(
-                    '1 member · $_initialQuantity/$target units · ${target - _initialQuantity} more units needed\nYour subtotal: $subtotal DZD (Conditional on $target group units.)',
+                    context.l10n.groupInitialCommitmentSummary(
+                      _initialQuantity,
+                      target,
+                      target - _initialQuantity,
+                      formatPrice(subtotal, context.l10n.dzdCurrency),
+                    ),
                     style: const TextStyle(
                       fontSize: 12,
                       color: BuyingGroupColors.muted,
@@ -621,7 +641,14 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
-                      '${promo.deliveryAvailable ? 'Delivery available' : 'Pickup only'} · Your $_initialQuantity units cost $subtotal DZD at $target committed units.',
+                      context.l10n.groupDeliverySubtotalSummary(
+                        promo.deliveryAvailable
+                            ? context.l10n.deliveryAvailable
+                            : context.l10n.pickupOnly,
+                        _initialQuantity,
+                        formatPrice(subtotal, context.l10n.dzdCurrency),
+                        target,
+                      ),
                       style: TextStyle(
                         fontSize: 11,
                         color: promo.deliveryAvailable
@@ -651,8 +678,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
                           strokeWidth: 2,
                         ),
                       )
-                    : const Text(
-                        'Create Group',
+                    : Text(
+                        context.l10n.createGroup,
                         style: TextStyle(fontWeight: FontWeight.w700),
                       ),
                 style: ElevatedButton.styleFrom(
@@ -668,8 +695,8 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             Center(
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text(
-                  'Cancel',
+                child: Text(
+                  context.l10n.cancel,
                   style: TextStyle(color: BuyingGroupColors.muted),
                 ),
               ),

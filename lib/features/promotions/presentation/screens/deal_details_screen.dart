@@ -10,6 +10,7 @@ import 'package:codeal/features/promotions/data/models/promotion_model.dart';
 import 'package:codeal/features/promotions/data/models/price_tier_model.dart';
 import 'package:codeal/features/promotions/data/repositories/promotion_repository.dart';
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image.dart';
 import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
@@ -57,8 +58,9 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   }
 
   String _formatDeadline(DateTime? deadline) {
+    final l10n = context.l10n;
     if (deadline == null) {
-      return 'Not specified';
+      return l10n.notSpecified;
     }
 
     final date = deadline.toLocal();
@@ -68,33 +70,34 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
     final hour = date.hour.toString().padLeft(2, '0');
     final minute = date.minute.toString().padLeft(2, '0');
 
-    return '$day/$month/${date.year} at $hour:$minute';
+    return '$day/$month/${date.year} · $hour:$minute';
   }
 
   String _remainingTime(DateTime? deadline) {
+    final l10n = context.l10n;
     if (deadline == null) {
-      return 'No deadline specified';
+      return l10n.noDeadlineSpecified;
     }
 
     final remaining = deadline.difference(DateTime.now());
 
     if (remaining.isNegative || remaining == Duration.zero) {
-      return 'Promotion expired';
+      return l10n.promotionExpired;
     }
 
     if (remaining.inDays > 0) {
-      return '${remaining.inDays} days left';
+      return l10n.daysLeft(remaining.inDays);
     }
 
     if (remaining.inHours > 0) {
-      return '${remaining.inHours} hours left';
+      return l10n.hoursLeft(remaining.inHours);
     }
 
     if (remaining.inMinutes > 0) {
-      return '${remaining.inMinutes} minutes left';
+      return l10n.minutesLeft(remaining.inMinutes);
     }
 
-    return 'Less than one minute left';
+    return l10n.lessThanOneMinuteLeft;
   }
 
   void _selectTier(PromotionModel promotion, PriceTierModel tier) {
@@ -106,12 +109,13 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   }
 
   Future<void> _savePromotion(PromotionModel promotion) async {
+    final l10n = context.l10n;
     final authState = context.read<AuthCubit>().state;
 
     if (authState is! AuthSuccess) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please sign in to save promotions.')),
-      );
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(l10n.pleaseSignInSavePromotions)));
       return;
     }
 
@@ -124,8 +128,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
     final currentState = cubit.state;
 
     final message = currentState is SavedPromotionsError
-        ? 'Unable to save promotion: ${currentState.message}'
-        : 'Promotion saved successfully!';
+        ? l10n.unableToSavePromotion(currentState.message)
+        : l10n.promotionSavedSuccessfully;
 
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
@@ -133,6 +137,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -147,10 +152,10 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
           icon: const Icon(Icons.arrow_back, color: AppColors.textDark),
         ),
 
-        title: const Text(
-          'Deal details',
+        title: Text(
+          l10n.dealDetailsTitle,
 
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.w700,
             color: AppColors.textDark,
@@ -165,11 +170,11 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
           builder: (context, snapshot) {
             if (snapshot.hasError) {
-              return const Center(
+              return Center(
                 child: Padding(
-                  padding: EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(24),
                   child: Text(
-                    'Unable to load this promotion.',
+                    l10n.unableToLoadPromo,
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -214,7 +219,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
                             _savePromotion(promotion);
                           },
                           icon: const Icon(Icons.bookmark_add_outlined),
-                          label: const Text('Save promotion'),
+                          label: Text(context.l10n.savePromotion),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.primary,
                             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -261,6 +266,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   // PRODUCT INFORMATION
 
   Widget _buildProductInformation(PromotionModel promotion) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
 
@@ -315,9 +321,9 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
         if (promotion.maximumSavings > 0)
           Text(
-            'Save up to '
-            '${promotion.maximumSavingsPercentage.toStringAsFixed(0)}%'
-            ' when you buy together.',
+            l10n.saveUpToPercent(
+              promotion.maximumSavingsPercentage.toStringAsFixed(0),
+            ),
 
             style: const TextStyle(
               color: AppColors.primary,
@@ -328,8 +334,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
         const SizedBox(height: 18),
 
-        const Text(
-          'About this product',
+        Text(
+          l10n.aboutThisProduct,
 
           style: TextStyle(
             fontSize: 17,
@@ -342,7 +348,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
         Text(
           promotion.description.isEmpty
-              ? 'No description available.'
+              ? l10n.noDescriptionAvailable
               : promotion.description,
 
           style: const TextStyle(
@@ -358,13 +364,14 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   // PRODUCT SPECIFICATIONS
 
   Widget _buildProductSpecifications(PromotionModel promotion) {
+    final l10n = context.l10n;
     return Column(
       children: [
         Row(
           children: [
             Expanded(
               child: _informationBox(
-                'Condition',
+                l10n.conditionLabel,
                 promotion.condition,
                 Icons.sell_outlined,
               ),
@@ -374,7 +381,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
             Expanded(
               child: _informationBox(
-                'Location',
+                l10n.location,
                 promotion.city,
                 Icons.location_on_outlined,
               ),
@@ -388,8 +395,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
           children: [
             Expanded(
               child: _informationBox(
-                'Stock',
-                '${promotion.availableStock} units',
+                l10n.stockLabel,
+                l10n.unitCount(promotion.availableStock),
                 Icons.inventory_2_outlined,
               ),
             ),
@@ -398,7 +405,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
             Expanded(
               child: _informationBox(
-                'Delivery',
+                l10n.deliveryLabel,
                 promotion.delivery,
                 Icons.local_shipping_outlined,
               ),
@@ -445,7 +452,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
           const SizedBox(height: 7),
 
           Text(
-            value.isEmpty ? 'Not specified' : value,
+            value.isEmpty ? context.l10n.notSpecified : value,
 
             style: const TextStyle(
               fontSize: 13,
@@ -461,6 +468,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   // PROMOTION DEADLINE
 
   Widget _buildDeadline(PromotionModel promotion) {
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -487,8 +495,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-                const Text(
-                  'Promotion deadline',
+                Text(
+                  l10n.promotionDeadline,
 
                   style: TextStyle(fontSize: 12, color: AppColors.textGrey),
                 ),
@@ -528,12 +536,13 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   // PRICE TIERS
 
   Widget _buildPriceOptions(PromotionModel promotion) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
 
       children: [
-        const Text(
-          'Choose a group-buying option',
+        Text(
+          l10n.chooseGroupBuyingOption,
 
           style: TextStyle(
             fontSize: 19,
@@ -544,9 +553,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
 
         const SizedBox(height: 7),
 
-        const Text(
-          'The more units a group commits to, '
-          'the lower the price may be.',
+        Text(
+          l10n.largerQuantityLowerPrice,
 
           style: TextStyle(
             fontSize: 13,
@@ -570,7 +578,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
               isEnabled:
                   promotion.isAvailable && promotion.canSupportTier(tier),
 
-              buttonLabel: 'Choose this deal',
+              buttonLabel: l10n.chooseThisDeal,
 
               onPressed: () {
                 if (promotion.isAvailable) {
@@ -582,17 +590,16 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
         }),
 
         if (!promotion.isAvailable)
-          const Text(
-            'This promotion is currently unavailable.',
+          Text(
+            l10n.promotionUnavailable,
 
             style: TextStyle(color: Colors.red, fontWeight: FontWeight.w600),
           ),
 
         const SizedBox(height: 6),
 
-        const Text(
-          'Group prices depend on the required '
-          'quantity being reached.',
+        Text(
+          l10n.groupPriceDependsOnQuantity,
 
           style: TextStyle(fontSize: 12, color: AppColors.textGrey),
         ),
@@ -601,6 +608,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   }
 
   Widget _buildGroupActions(PromotionModel promotion) {
+    final l10n = context.l10n;
     final canCreateGroup =
         promotion.isAvailable && promotion.groupTiers.isNotEmpty;
 
@@ -618,7 +626,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
                 )
               : null,
           icon: const Icon(Icons.group_add_outlined),
-          label: const Text('Create a group with this promotion'),
+          label: Text(l10n.createGroupWithPromotion),
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
@@ -630,8 +638,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
           const SizedBox(height: 8),
           Text(
             promotion.isAvailable
-                ? 'This promotion has no group quantity tiers.'
-                : 'This promotion is currently unavailable for group creation.',
+                ? l10n.noGroupQuantityTiers
+                : l10n.promotionUnavailableForGroupCreation,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 12, color: AppColors.textGrey),
           ),
@@ -640,7 +648,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
         OutlinedButton.icon(
           onPressed: () => _openPromotionGroups(promotion),
           icon: const Icon(Icons.groups_outlined),
-          label: const Text('View group activity'),
+          label: Text(l10n.viewGroupActivity),
           style: OutlinedButton.styleFrom(
             foregroundColor: AppColors.primary,
             padding: const EdgeInsets.symmetric(vertical: 14),
@@ -652,6 +660,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
   }
 
   Widget _buildAssociatedGroups(PromotionModel promotion) {
+    final l10n = context.l10n;
     final groupRepository = context.watch<BuyingGroupCubit>();
     final associatedGroups = groupRepository.groups
         .where((group) => group.promotionId == promotion.id)
@@ -663,9 +672,9 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Text(
-                'Buying groups for this promotion',
+                l10n.buyingGroupsForPromotion,
                 style: TextStyle(
                   color: AppColors.textDark,
                   fontSize: 18,
@@ -676,7 +685,7 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
             if (associatedGroups.length > 3)
               TextButton(
                 onPressed: () => _openPromotionGroups(promotion),
-                child: Text('See all (${associatedGroups.length})'),
+                child: Text(l10n.seeAllCount(associatedGroups.length)),
               ),
           ],
         ),
@@ -697,8 +706,8 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: AppColors.border),
             ),
-            child: const Text(
-              'No groups have started for this promotion yet.',
+            child: Text(
+              l10n.noGroupsStartedForPromotion,
               style: TextStyle(color: AppColors.textGrey, fontSize: 13),
             ),
           )

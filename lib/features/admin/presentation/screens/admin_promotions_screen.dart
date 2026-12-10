@@ -1,17 +1,15 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/admin/presentation/widgets/admin_widgets.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class AdminPromotionsScreen extends StatelessWidget {
   final String adminId;
 
-  const AdminPromotionsScreen({
-    super.key,
-    required this.adminId,
-  });
+  const AdminPromotionsScreen({super.key, required this.adminId});
 
   Future<void> _togglePromotion(
     BuildContext context,
@@ -24,11 +22,7 @@ class AdminPromotionsScreen extends StatelessWidget {
     // that the seller has independently paused.
     if (!hidden && data['isActive'] == false) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text(
-            'This promotion was paused by its seller.',
-          ),
-        ),
+        SnackBar(content: Text(context.l10n.adminPromotionPausedBySeller)),
       );
       return;
     }
@@ -39,26 +33,27 @@ class AdminPromotionsScreen extends StatelessWidget {
       context: context,
       builder: (ctx) => AlertDialog(
         title: Text(
-          hide ? 'Hide promotion?' : 'Restore promotion?',
+          hide
+              ? ctx.l10n.adminHidePromotionQuestion
+              : ctx.l10n.adminRestorePromotionQuestion,
         ),
         content: Text(
           hide
-              ? 'This promotion will no longer be available to buyers.'
-              : 'This promotion will become visible again.',
+              ? ctx.l10n.adminPromotionHiddenExplanation
+              : ctx.l10n.adminPromotionRestoredExplanation,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(ctx.l10n.cancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: ElevatedButton.styleFrom(
-              backgroundColor:
-                  hide ? Colors.red : AppColors.primary,
+              backgroundColor: hide ? Colors.red : AppColors.primary,
               foregroundColor: Colors.white,
             ),
-            child: Text(hide ? 'Hide' : 'Restore'),
+            child: Text(hide ? ctx.l10n.adminHide : ctx.l10n.adminRestore),
           ),
         ],
       ),
@@ -67,10 +62,7 @@ class AdminPromotionsScreen extends StatelessWidget {
     if (confirmed != true || !context.mounted) return;
 
     try {
-      await FirebaseFirestore.instance
-          .collection('promotions')
-          .doc(id)
-          .update({
+      await FirebaseFirestore.instance.collection('promotions').doc(id).update({
         'isActive': !hide,
         'moderationStatus': hide ? 'hidden' : 'active',
         'moderatedBy': adminId,
@@ -84,8 +76,8 @@ class AdminPromotionsScreen extends StatelessWidget {
         SnackBar(
           content: Text(
             hide
-                ? 'Promotion hidden successfully.'
-                : 'Promotion restored successfully.',
+                ? context.l10n.adminPromotionHiddenSuccess
+                : context.l10n.adminPromotionRestoredSuccess,
           ),
         ),
       );
@@ -94,7 +86,9 @@ class AdminPromotionsScreen extends StatelessWidget {
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Unable to update promotion: $e'),
+          content: Text(
+            context.l10n.adminUnableToUpdatePromotion(e.toString()),
+          ),
         ),
       );
     }
@@ -102,24 +96,19 @@ class AdminPromotionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return StreamBuilder<QuerySnapshot<Map<String, dynamic>>>(
-      stream: FirebaseFirestore.instance
-          .collection('promotions')
-          .snapshots(),
+      stream: FirebaseFirestore.instance.collection('promotions').snapshots(),
 
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return const AdminEmptyState(
-            message: 'Unable to load promotions. Check Firebase permissions.',
-          );
+          return AdminEmptyState(message: l10n.adminUnableToLoadPromotions);
         }
 
         if (snapshot.connectionState == ConnectionState.waiting &&
             !snapshot.hasData) {
           return const Center(
-            child: CircularProgressIndicator(
-              color: AppColors.primary,
-            ),
+            child: CircularProgressIndicator(color: AppColors.primary),
           );
         }
 
@@ -128,27 +117,21 @@ class AdminPromotionsScreen extends StatelessWidget {
         return ListView(
           padding: const EdgeInsets.all(18),
           children: [
-            const AdminSectionTitle(
-              title: 'Promotions Management',
-              subtitle: 'Review and manage marketplace listings.',
+            AdminSectionTitle(
+              title: l10n.adminPromotionsManagement,
+              subtitle: l10n.adminReviewPromotionsSubtitle,
             ),
 
             const SizedBox(height: 18),
 
             if (promotions.isEmpty)
-              const AdminEmptyState(
-                message: 'No promotions available.',
-              ),
+              AdminEmptyState(message: l10n.adminNoPromotions),
 
             for (final doc in promotions)
               _PromotionCard(
                 id: doc.id,
                 data: doc.data(),
-                onToggle: () => _togglePromotion(
-                  context,
-                  doc.id,
-                  doc.data(),
-                ),
+                onToggle: () => _togglePromotion(context, doc.id, doc.data()),
               ),
           ],
         );
@@ -170,9 +153,12 @@ class _PromotionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = (data['title'] ?? 'Untitled promotion').toString();
-    final seller = (data['seller'] ?? data['sellerId'] ?? 'Unknown seller')
-        .toString();
+    final l10n = context.l10n;
+    final title = (data['title'] ?? l10n.adminUnknownPromotion).toString();
+    final seller =
+        (data['seller'] ?? data['sellerId'] ?? l10n.adminUnknownSeller)
+            .toString();
+    final basePrice = data['basePrice'];
 
     final hidden = data['moderationStatus'] == 'hidden';
     final sellerPaused = data['isActive'] == false && !hidden;
@@ -195,8 +181,7 @@ class _PromotionCard extends StatelessWidget {
                           width: 65,
                           height: 65,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) =>
-                              _imagePlaceholder(),
+                          errorBuilder: (_, __, ___) => _imagePlaceholder(),
                         )
                       : _imagePlaceholder(),
                 ),
@@ -218,7 +203,7 @@ class _PromotionCard extends StatelessWidget {
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        'Seller: $seller',
+                        l10n.adminSellerValue(seller),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -238,7 +223,9 @@ class _PromotionCard extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    'Category: ${data['category'] ?? 'Other'}',
+                    l10n.adminCategoryValue(
+                      (data['category'] ?? l10n.adminOtherCategory).toString(),
+                    ),
                     style: const TextStyle(
                       fontSize: 11,
                       color: AppColors.textGrey,
@@ -247,7 +234,9 @@ class _PromotionCard extends StatelessWidget {
                 ),
 
                 Text(
-                  '${data['basePrice'] ?? 0} DZD',
+                  basePrice is num
+                      ? formatPrice(basePrice, l10n.dzdCurrency)
+                      : '${basePrice ?? 0} ${l10n.dzdCurrency}',
                   style: const TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w800,
@@ -263,10 +252,10 @@ class _PromotionCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     hidden
-                        ? 'Hidden by admin'
+                        ? l10n.adminHiddenByAdmin
                         : sellerPaused
-                            ? 'Paused by seller'
-                            : 'Published',
+                        ? l10n.adminPausedBySeller
+                        : l10n.adminPublished,
                     style: TextStyle(
                       color: hidden || sellerPaused
                           ? Colors.red
@@ -285,10 +274,9 @@ class _PromotionCard extends StatelessWidget {
                           ? Icons.visibility_outlined
                           : Icons.visibility_off_outlined,
                     ),
-                    label: Text(hidden ? 'Restore' : 'Hide'),
+                    label: Text(hidden ? l10n.adminRestore : l10n.adminHide),
                     style: TextButton.styleFrom(
-                      foregroundColor:
-                          hidden ? AppColors.primary : Colors.red,
+                      foregroundColor: hidden ? AppColors.primary : Colors.red,
                     ),
                   ),
               ],
@@ -304,10 +292,7 @@ class _PromotionCard extends StatelessWidget {
       width: 65,
       height: 65,
       color: const Color(0xFFE6F1EB),
-      child: const Icon(
-        Icons.image_outlined,
-        color: AppColors.primary,
-      ),
+      child: const Icon(Icons.image_outlined, color: AppColors.primary),
     );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 /// Lets sellers choose a bundled product image without requiring cloud storage.
 class PromotionAssetPicker extends StatelessWidget {
@@ -39,6 +40,7 @@ class PromotionAssetPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -50,7 +52,7 @@ class PromotionAssetPicker extends StatelessWidget {
             child: selectedAsset == null || selectedAsset!.isEmpty
                 ? DecoratedBox(
                     decoration: const BoxDecoration(color: Color(0xFFE8F2EB)),
-                    child: const Center(
+                    child: Center(
                       child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -60,7 +62,7 @@ class PromotionAssetPicker extends StatelessWidget {
                             color: Color(0xFF146348),
                           ),
                           SizedBox(height: 6),
-                          Text('No product photo selected'),
+                          Text(l10n.noProductPhotoSelected),
                         ],
                       ),
                     ),
@@ -84,7 +86,7 @@ class PromotionAssetPicker extends StatelessWidget {
               Semantics(
                 button: true,
                 selected: selectedAsset == asset,
-                label: 'Choose ${_assetLabel(asset)} photo',
+                label: l10n.chooseAssetPhoto(_assetLabel(asset, l10n)),
                 child: InkWell(
                   onTap: enabled ? () => onSelected(asset) : null,
                   borderRadius: BorderRadius.circular(9),
@@ -115,7 +117,7 @@ class PromotionAssetPicker extends StatelessWidget {
               OutlinedButton.icon(
                 onPressed: enabled ? () => onSelected('') : null,
                 icon: const Icon(Icons.close, size: 16),
-                label: const Text('Clear'),
+                label: Text(l10n.clear),
                 style: OutlinedButton.styleFrom(
                   visualDensity: VisualDensity.compact,
                 ),
@@ -123,23 +125,37 @@ class PromotionAssetPicker extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        const Text(
-          'Optional · choose a bundled image. No upload or Storage setup needed.',
+        Text(
+          l10n.optionalBundledImageHelp,
           style: TextStyle(fontSize: 11, color: Color(0xFF718077)),
         ),
       ],
     );
   }
 
-  static String _assetLabel(String path) {
+  static String _assetLabel(String path, AppLocalizations l10n) {
     final filename = path.split('/').last;
-    if (filename.startsWith("Capture d'écran")) return 'Wooden chair';
-    return filename
-        .replaceFirst('.png', '')
-        .replaceAll('_', ' ')
-        .replaceAllMapped(
-          RegExp(r'([a-z])([A-Z])'),
-          (match) => '${match[1]} ${match[2]}',
-        );
+    return switch (filename) {
+      'AdjustableDumbbell.png' => l10n.assetAdjustableDumbbell,
+      'bag.png' => l10n.assetBag,
+      'bottle.png' => l10n.assetBottle,
+      'CasualBackpack.png' => l10n.assetCasualBackpack,
+      'ceramic_coffee_mug.png' => l10n.assetCoffeeMug,
+      'Classic Sunglasses.png' => l10n.assetSunglasses,
+      'ClassicWristwatch.png' => l10n.assetWristwatch,
+      "Capture d'écran 2026-12-01 090721.png" => l10n.assetWoodenChair,
+      'headphones.png' => l10n.assetHeadphones,
+      'coffee.png' => l10n.assetCoffee,
+      'Elegant_Silver_Ring.png' => l10n.assetSilverRing,
+      'honey_jar.png' => l10n.assetHoneyJar,
+      'iphone_13.png' => l10n.assetPhone,
+      'modern_table_lamp.png' => l10n.assetTableLamp,
+      'sportif_sneakers.png' => l10n.assetSneakers,
+      'tote.png' => l10n.assetToteBag,
+      'serum.png' => l10n.assetSerum,
+      'white_shirt.png' => l10n.assetWhiteShirt,
+      'WirelessGamingController.png' => l10n.assetGamingController,
+      _ => filename,
+    };
   }
 }

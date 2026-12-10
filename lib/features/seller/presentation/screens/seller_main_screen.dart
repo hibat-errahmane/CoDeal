@@ -8,6 +8,7 @@ import 'package:codeal/features/promotions/presentation/screens/seller_buying_gr
 import 'package:codeal/features/seller/presentation/screens/seller_workspace_dashboard_screen.dart';
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SellerMainScreen extends StatefulWidget {
   final UserModel user;
@@ -47,6 +48,7 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BuyingGroupsRepositoryScope(
       user: widget.user,
       child: Builder(
@@ -69,10 +71,7 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
           return Scaffold(
             backgroundColor: AppColors.background,
             body: SafeArea(
-              child: IndexedStack(
-                index: _selectedIndex,
-                children: tabs,
-              ),
+              child: IndexedStack(index: _selectedIndex, children: tabs),
             ),
             bottomNavigationBar: Container(
               decoration: const BoxDecoration(
@@ -89,31 +88,31 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
                 selectedFontSize: 10,
                 unselectedFontSize: 10,
                 elevation: 0,
-                items: const [
+                items: [
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.dashboard_outlined),
-                    activeIcon: Icon(Icons.dashboard),
-                    label: 'Dashboard',
+                    icon: const Icon(Icons.dashboard_outlined),
+                    activeIcon: const Icon(Icons.dashboard),
+                    label: l10n.navDashboard,
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.local_offer_outlined),
-                    activeIcon: Icon(Icons.local_offer),
-                    label: 'Promotions',
+                    icon: const Icon(Icons.local_offer_outlined),
+                    activeIcon: const Icon(Icons.local_offer),
+                    label: l10n.navPromotions,
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.people_outline),
-                    activeIcon: Icon(Icons.people),
-                    label: 'Groups',
+                    icon: const Icon(Icons.people_outline),
+                    activeIcon: const Icon(Icons.people),
+                    label: l10n.navGroups,
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.chat_bubble_outline),
-                    activeIcon: Icon(Icons.chat_bubble),
-                    label: 'Messages',
+                    icon: const Icon(Icons.chat_bubble_outline),
+                    activeIcon: const Icon(Icons.chat_bubble),
+                    label: l10n.navMessages,
                   ),
                   BottomNavigationBarItem(
-                    icon: Icon(Icons.store_outlined),
-                    activeIcon: Icon(Icons.store),
-                    label: 'Business',
+                    icon: const Icon(Icons.store_outlined),
+                    activeIcon: const Icon(Icons.store),
+                    label: l10n.navBusiness,
                   ),
                 ],
               ),

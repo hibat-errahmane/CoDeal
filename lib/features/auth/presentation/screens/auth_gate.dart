@@ -2,20 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/features/admin/presentation/screens/admin_main_screen.dart';
-
 import 'package:codeal/features/promotions/logic/seller_promotion_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
 import 'package:codeal/features/promotions/logic/promotion_cubit.dart';
-
 import 'package:codeal/core/theme/app_colors.dart';
-
 import 'package:codeal/features/buyer/presentation/screens/buyer_main_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_main_screen.dart';
-
 import 'package:codeal/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:codeal/features/auth/presentation/screens/authenticated_screen.dart';
 import 'package:codeal/features/auth/presentation/screens/complete_profile_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -51,10 +48,8 @@ class _AuthGateState extends State<AuthGate> {
 
         return BlocBuilder<AuthCubit, AuthState>(
           builder: (context, state) {
-
             // AUTHENTICATED USER
             if (state is AuthSuccess) {
-
               // ADMIN WORKSPACE
               if (state.user.role.toLowerCase() == 'admin') {
                 return AdminMainScreen(user: state.user);
@@ -122,6 +117,7 @@ class _AuthGateState extends State<AuthGate> {
   // PROFILE RECOVERY
 
   Widget _buildProfileRecovery(AuthProfileRequired state) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Center(
@@ -136,9 +132,9 @@ class _AuthGateState extends State<AuthGate> {
                 color: AppColors.primary,
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Complete your profile',
-                style: TextStyle(
+              Text(
+                l10n.completeProfile,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textDark,
@@ -163,13 +159,13 @@ class _AuthGateState extends State<AuthGate> {
 
                   _retry();
                 },
-                child: const Text('Continue profile setup'),
+                child: Text(l10n.continueProfileSetup),
               ),
               TextButton(
                 onPressed: () {
                   context.read<AuthCubit>().signOut();
                 },
-                child: const Text('Sign out'),
+                child: Text(l10n.signOut),
               ),
             ],
           ),
@@ -181,26 +177,27 @@ class _AuthGateState extends State<AuthGate> {
   // LOADING SCREEN
 
   Widget _buildLoadingScreen() {
-    return const Scaffold(
+    final l10n = context.l10n;
+    return Scaffold(
       backgroundColor: AppColors.background,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              'CoDeal',
-              style: TextStyle(
+              l10n.appTitle,
+              style: const TextStyle(
                 fontSize: 36,
                 fontWeight: FontWeight.w800,
                 color: AppColors.primary,
               ),
             ),
-            SizedBox(height: 30),
-            CircularProgressIndicator(color: AppColors.primary),
-            SizedBox(height: 16),
+            const SizedBox(height: 30),
+            const CircularProgressIndicator(color: AppColors.primary),
+            const SizedBox(height: 16),
             Text(
-              'Loading your account...',
-              style: TextStyle(color: AppColors.textGrey),
+              l10n.loadingAccount,
+              style: const TextStyle(color: AppColors.textGrey),
             ),
           ],
         ),
@@ -211,6 +208,7 @@ class _AuthGateState extends State<AuthGate> {
   // ERROR SCREEN
 
   Widget _buildErrorScreen(String message) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Center(
@@ -221,10 +219,10 @@ class _AuthGateState extends State<AuthGate> {
             children: [
               const Icon(Icons.error_outline, size: 60, color: Colors.red),
               const SizedBox(height: 20),
-              const Text(
-                'Unable to load your account',
+              Text(
+                l10n.unableToLoadAccount,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textDark,
@@ -233,15 +231,12 @@ class _AuthGateState extends State<AuthGate> {
               const SizedBox(height: 12),
               Text(message, textAlign: TextAlign.center),
               const SizedBox(height: 24),
-              ElevatedButton(
-                onPressed: _retry,
-                child: const Text('Try again'),
-              ),
+              ElevatedButton(onPressed: _retry, child: Text(l10n.tryAgain)),
               TextButton(
                 onPressed: () {
                   context.read<AuthCubit>().signOut();
                 },
-                child: const Text('Sign out'),
+                child: Text(l10n.signOut),
               ),
             ],
           ),
