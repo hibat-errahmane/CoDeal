@@ -15,6 +15,7 @@ import 'package:codeal/features/buying_groups/presentation/screens/create_buying
 import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
 
 import 'package:codeal/core/config/firebase_options.dart';
+import 'package:codeal/core/services/notification_service.dart';
 import 'package:codeal/features/auth/presentation/screens/auth_gate.dart';
 import 'package:codeal/features/auth/presentation/screens/onboarding_screen.dart';
 import 'package:codeal/features/auth/presentation/screens/onboarding_screen2.dart';
@@ -22,6 +23,12 @@ import 'package:codeal/features/auth/presentation/screens/onboarding_screen3.dar
 
 Future<void> initMyApp() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  try {
+    await NotificationService.instance.init();
+  } catch (error) {
+    debugPrint('Push notifications are unavailable: $error');
+  }
 }
 
 void main() async {
@@ -48,6 +55,7 @@ class MyApp extends StatelessWidget {
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'CoDeal',
+        scaffoldMessengerKey: NotificationService.instance.messengerKey,
         theme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF145C46)),
