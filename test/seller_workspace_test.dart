@@ -3,23 +3,23 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
-import 'package:codeal/bloc/buying_group/buying_group_cubit.dart';
-import 'package:codeal/models/buying_group.dart';
-import 'package:codeal/models/seller_promotion.dart';
-import 'package:codeal/repositories/buying_groups/buying_group_repository.dart';
+import 'package:codeal/features/buying_groups/logic/buying_group_cubit.dart';
+import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
+import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
+import 'package:codeal/features/buying_groups/data/repositories/buying_group_repository.dart';
 
 import 'support/dummy_buying_group_repository.dart';
 import 'support/dummy_seller_promotion_repository.dart';
 
-import 'package:codeal/repositories/buying_groups/seller_promotion_repository.dart';
-import 'package:codeal/screens/groups/buying_groups_screen.dart';
-import 'package:codeal/screens/seller/seller_business_profile_screen.dart';
-import 'package:codeal/screens/seller/seller_create_promotion_screen.dart';
-import 'package:codeal/screens/seller/seller_groups_screen.dart';
-import 'package:codeal/screens/seller/seller_manage_promotion_screen.dart';
-import 'package:codeal/screens/seller/seller_orders_screens.dart';
-import 'package:codeal/screens/seller/seller_buying_group_promotions_screen.dart';
-import 'package:codeal/screens/seller/seller_workspace_shell.dart';
+import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
+import 'package:codeal/features/buying_groups/presentation/screens/buying_groups_screen.dart';
+import 'package:codeal/features/seller/presentation/screens/seller_business_profile_screen.dart';
+import 'package:codeal/features/promotions/presentation/screens/seller_create_promotion_screen.dart';
+import 'package:codeal/features/seller/presentation/screens/seller_groups_screen.dart';
+import 'package:codeal/features/promotions/presentation/screens/seller_manage_promotion_screen.dart';
+import 'package:codeal/features/seller/presentation/screens/seller_orders_screens.dart';
+import 'package:codeal/features/promotions/presentation/screens/seller_buying_group_promotions_screen.dart';
+import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
 
 void main() {
   late DummySellerPromotionRepository promotions;
