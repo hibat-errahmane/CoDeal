@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -34,6 +35,9 @@ class MyApp extends StatelessWidget {
       providers: [BlocProvider(create: (_) => AuthCubit())],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
+        // Lets long pages scroll by dragging with a mouse or trackpad too
+        // (Chrome, desktop, emulator), not only with touch.
+        scrollBehavior: const AppScrollBehavior(),
         title: 'CoDeal',
         theme: ThemeData(
           useMaterial3: true,
@@ -140,4 +144,19 @@ class LiveBuyingGroupsRoute extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Default Flutter scrolling ignores mouse drags; this adds them.
+class AppScrollBehavior extends MaterialScrollBehavior {
+  const AppScrollBehavior();
+
+  @override
+  Set<PointerDeviceKind> get dragDevices => {
+    PointerDeviceKind.touch,
+    PointerDeviceKind.mouse,
+    PointerDeviceKind.trackpad,
+    PointerDeviceKind.stylus,
+    PointerDeviceKind.invertedStylus,
+    PointerDeviceKind.unknown,
+  };
 }
