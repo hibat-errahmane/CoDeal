@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:codeal/widgets/promotion_asset_picker.dart';
+import 'package:codeal/features/promotions/presentation/widgets/promotion_asset_picker.dart';
 
 void main() {
   testWidgets('new product assets can be selected for a promotion', (

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../logic/saved_promotions_cubit.dart';
-import '../logic/saved_promotions_state.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_cubit.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_state.dart';
 
 class SavedPromotionsScreen extends StatefulWidget {
   final String userId;

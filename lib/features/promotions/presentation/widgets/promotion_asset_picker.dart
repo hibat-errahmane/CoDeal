@@ -1,0 +1,145 @@
+import 'package:flutter/material.dart';
+
+import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+
+/// Lets sellers choose a bundled product image without requiring cloud storage.
+class PromotionAssetPicker extends StatelessWidget {
+  const PromotionAssetPicker({
+    super.key,
+    required this.selectedAsset,
+    required this.onSelected,
+    this.enabled = true,
+  });
+
+  static const assets = <String>[
+    'assets/images/AdjustableDumbbell.png',
+    'assets/images/bag.png',
+    'assets/images/bottle.png',
+    'assets/images/CasualBackpack.png',
+    'assets/images/ceramic_coffee_mug.png',
+    'assets/images/Classic Sunglasses.png',
+    'assets/images/ClassicWristwatch.png',
+    "assets/images/Capture d'écran 2026-12-01 090721.png",
+    'assets/images/headphones.png',
+    'assets/images/coffee.png',
+    'assets/images/Elegant_Silver_Ring.png',
+    'assets/images/honey_jar.png',
+    'assets/images/iphone_13.png',
+    'assets/images/modern_table_lamp.png',
+    'assets/images/sportif_sneakers.png',
+    'assets/images/tote.png',
+    'assets/images/serum.png',
+    'assets/images/white_shirt.png',
+    'assets/images/WirelessGamingController.png',
+  ];
+
+  final String? selectedAsset;
+  final ValueChanged<String> onSelected;
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(12),
+          child: SizedBox(
+            height: 150,
+            width: double.infinity,
+            child: selectedAsset == null || selectedAsset!.isEmpty
+                ? DecoratedBox(
+                    decoration: const BoxDecoration(color: Color(0xFFE8F2EB)),
+                    child: const Center(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.image_outlined,
+                            size: 36,
+                            color: Color(0xFF146348),
+                          ),
+                          SizedBox(height: 6),
+                          Text('No product photo selected'),
+                        ],
+                      ),
+                    ),
+                  )
+                : Image(
+                    image: promotionImageProvider(selectedAsset!),
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, _, _) => const ColoredBox(
+                      color: Color(0xFFE8F2EB),
+                      child: Center(child: Icon(Icons.broken_image_outlined)),
+                    ),
+                  ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final asset in assets)
+              Semantics(
+                button: true,
+                selected: selectedAsset == asset,
+                label: 'Choose ${_assetLabel(asset)} photo',
+                child: InkWell(
+                  onTap: enabled ? () => onSelected(asset) : null,
+                  borderRadius: BorderRadius.circular(9),
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(9),
+                      border: Border.all(
+                        color: selectedAsset == asset
+                            ? const Color(0xFF146348)
+                            : const Color(0xFFE1E8E1),
+                        width: selectedAsset == asset ? 2 : 1,
+                      ),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(6),
+                      child: Image.asset(
+                        asset,
+                        width: 48,
+                        height: 48,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            if (selectedAsset != null && selectedAsset!.isNotEmpty)
+              OutlinedButton.icon(
+                onPressed: enabled ? () => onSelected('') : null,
+                icon: const Icon(Icons.close, size: 16),
+                label: const Text('Clear'),
+                style: OutlinedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 4),
+        const Text(
+          'Optional · choose a bundled image. No upload or Storage setup needed.',
+          style: TextStyle(fontSize: 11, color: Color(0xFF718077)),
+        ),
+      ],
+    );
+  }
+
+  static String _assetLabel(String path) {
+    final filename = path.split('/').last;
+    if (filename.startsWith("Capture d'écran")) return 'Wooden chair';
+    return filename
+        .replaceFirst('.png', '')
+        .replaceAll('_', ' ')
+        .replaceAllMapped(
+          RegExp(r'([a-z])([A-Z])'),
+          (match) => '${match[1]} ${match[2]}',
+        );
+  }
+}

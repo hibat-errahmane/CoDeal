@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../models/promotion_model.dart';
-import '../data/saved_promotion_repository.dart';
-import 'saved_promotions_state.dart';
+import 'package:codeal/features/promotions/data/models/promotion_model.dart';
+import 'package:codeal/features/saved_promotions/data/saved_promotion_repository.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_state.dart';
 
 class SavedPromotionsCubit extends Cubit<SavedPromotionsState> {
   final SavedPromotionRepository repository;

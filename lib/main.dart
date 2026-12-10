@@ -3,22 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import 'bloc/auth/auth_cubit.dart';
-import 'bloc/auth/auth_state.dart';
+import 'package:codeal/features/auth/logic/auth_cubit.dart';
+import 'package:codeal/features/auth/logic/auth_state.dart';
 
-import 'features/saved_promotions/data/saved_promotion_repository.dart';
-import 'features/saved_promotions/logic/saved_promotions_cubit.dart';
+import 'package:codeal/features/saved_promotions/data/saved_promotion_repository.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_cubit.dart';
 
-import 'providers/buying_groups_repository_scope.dart';
-import 'screens/groups/buying_groups_screen.dart';
-import 'screens/groups/create_buying_group_screen.dart';
-import 'screens/seller/seller_workspace_shell.dart';
+import 'package:codeal/features/buying_groups/presentation/providers/buying_groups_repository_scope.dart';
+import 'package:codeal/features/buying_groups/presentation/screens/buying_groups_screen.dart';
+import 'package:codeal/features/buying_groups/presentation/screens/create_buying_group_screen.dart';
+import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
 
-import 'firebase_options.dart';
-import 'screens/auth/auth_gate.dart';
-import 'screens/auth/onboarding_screen.dart';
-import 'screens/auth/onboarding_screen2.dart';
-import 'screens/auth/onboarding_screen3.dart';
+import 'package:codeal/core/config/firebase_options.dart';
+import 'package:codeal/features/auth/presentation/screens/auth_gate.dart';
+import 'package:codeal/features/auth/presentation/screens/onboarding_screen.dart';
+import 'package:codeal/features/auth/presentation/screens/onboarding_screen2.dart';
+import 'package:codeal/features/auth/presentation/screens/onboarding_screen3.dart';
 
 Future<void> initMyApp() async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

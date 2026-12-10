@@ -1,9 +1,9 @@
-import 'package:codeal/bloc/promotion/promotion_cubit.dart';
-import 'package:codeal/bloc/seller_promotion/seller_promotion_cubit.dart';
-import 'package:codeal/models/promotion_model.dart';
-import 'package:codeal/models/user_model.dart';
-import 'package:codeal/repositories/promotion/promotion_repo_abstract.dart';
-import 'package:codeal/screens/seller/seller_main_screen.dart';
+import 'package:codeal/features/promotions/logic/promotion_cubit.dart';
+import 'package:codeal/features/promotions/logic/seller_promotion_cubit.dart';
+import 'package:codeal/features/promotions/data/models/promotion_model.dart';
+import 'package:codeal/features/auth/data/models/user_model.dart';
+import 'package:codeal/features/promotions/data/repositories/promotion_repo_abstract.dart';
+import 'package:codeal/features/seller/presentation/screens/seller_main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
