@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/auth/presentation/screens/role_selection_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class OnboardingScreen3 extends StatelessWidget {
   const OnboardingScreen3({super.key});
@@ -16,6 +17,7 @@ class OnboardingScreen3 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -54,9 +56,9 @@ class OnboardingScreen3 extends StatelessWidget {
                       color: AppColors.primary,
                       size: 22,
                     ),
-                    label: const Text(
-                      'Back',
-                      style: TextStyle(
+                    label: Text(
+                      l10n.back,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -66,9 +68,9 @@ class OnboardingScreen3 extends StatelessWidget {
                   TextButton(
                     onPressed: () => _finish(context),
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    child: const Text(
-                      'Finish',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.finish,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -118,8 +120,8 @@ class OnboardingScreen3 extends StatelessWidget {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text(
-                                'Weekend tote circle',
+                              Text(
+                                l10n.onboardingWeekendToteCircle,
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w800,
@@ -139,8 +141,8 @@ class OnboardingScreen3 extends StatelessWidget {
                                   color: lightGreen,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
-                                child: const Text(
-                                  'On the way',
+                                child: Text(
+                                  l10n.onboardingOnTheWay,
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w700,
@@ -157,28 +159,28 @@ class OnboardingScreen3 extends StatelessWidget {
                     const SizedBox(height: 24),
 
                     // Step 1
-                    const _OrderStep(
+                    _OrderStep(
                       icon: Icons.check_circle_outline,
-                      title: 'Group target reached',
-                      subtitle: '6 of 6 units committed',
+                      title: l10n.onboardingGroupTargetReached,
+                      subtitle: l10n.onboardingCommittedUnits(6, 6),
                     ),
 
                     const SizedBox(height: 22),
 
                     // Step 2
-                    const _OrderStep(
+                    _OrderStep(
                       icon: Icons.check_circle_outline,
-                      title: 'Seller confirmed',
-                      subtitle: 'Your order is being prepared',
+                      title: l10n.onboardingSellerConfirmed,
+                      subtitle: l10n.onboardingOrderBeingPrepared,
                     ),
 
                     const SizedBox(height: 22),
 
                     // Step 3
-                    const _OrderStep(
+                    _OrderStep(
                       icon: Icons.local_shipping_outlined,
-                      title: 'Out for delivery',
-                      subtitle: 'Follow your order in My Groups',
+                      title: l10n.onboardingOutForDelivery,
+                      subtitle: l10n.onboardingFollowOrder,
                     ),
 
                     const SizedBox(height: 10),
@@ -225,9 +227,12 @@ class OnboardingScreen3 extends StatelessWidget {
 
                   const SizedBox(width: 8),
 
-                  const Text(
-                    '3 of 3',
-                    style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                  Text(
+                    l10n.stepOfThree(3),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textGrey,
+                    ),
                   ),
                 ],
               ),
@@ -235,9 +240,9 @@ class OnboardingScreen3 extends StatelessWidget {
               const SizedBox(height: 24),
 
               // Main title
-              const Text(
-                'Track group orders',
-                style: TextStyle(
+              Text(
+                l10n.trackGroupOrdersTitle,
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textDark,
@@ -247,11 +252,9 @@ class OnboardingScreen3 extends StatelessWidget {
               const SizedBox(height: 8),
 
               // Description
-              const Text(
-                'Keep every group order in view, from seller '
-                'confirmation to delivery or pickup. Know where '
-                'things stand, all in one place.',
-                style: TextStyle(
+              Text(
+                l10n.trackGroupOrdersSubtitle,
+                style: const TextStyle(
                   fontSize: 14,
                   height: 1.45,
                   color: AppColors.textGrey,
@@ -274,9 +277,12 @@ class OnboardingScreen3 extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'Finish',
-                    style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                  child: Text(
+                    l10n.finish,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),

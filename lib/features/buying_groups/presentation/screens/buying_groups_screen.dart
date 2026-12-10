@@ -12,6 +12,8 @@ import 'package:codeal/features/promotions/presentation/widgets/promotion_image_
 import 'package:codeal/features/buying_groups/presentation/screens/buying_group_detail_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/create_buying_group_screen.dart';
 import 'package:codeal/features/buyer/presentation/screens/publish_buyer_request_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
 
 class BuyingGroupsScreen extends StatefulWidget {
   const BuyingGroupsScreen({
@@ -68,8 +70,19 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
     super.dispose();
   }
 
+  String _filterLabel(AppLocalizations l10n, String filter) {
+    return switch (filter) {
+      'Completed' => l10n.filterCompleted,
+      'Nearly' => l10n.filterNearly,
+      'Expired' => l10n.filterExpired,
+      'Cancelled' => l10n.filterCancelled,
+      _ => l10n.filterActive,
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final repository = context.watch<BuyingGroupCubit>();
     final promotions = context.watch<SellerPromotionRepository>();
     final allGroups = repository.groups;
@@ -131,9 +144,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                     Navigator.of(context, rootNavigator: true).maybePop(),
               )
             : null,
-        title: const Text(
-          'Buying groups',
-          style: TextStyle(
+        title: Text(
+          l10n.buyingGroupsTitle,
+          style: const TextStyle(
             color: BuyingGroupColors.ink,
             fontSize: 20,
             fontWeight: FontWeight.w800,
@@ -146,9 +159,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               color: BuyingGroupColors.ink,
             ),
             onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No new notifications.')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l10n.noNewNotifications)));
             },
           ),
         ],
@@ -163,9 +176,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
         backgroundColor: BuyingGroupColors.green,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.group_add_outlined),
-        label: const Text(
-          'Create group',
-          style: TextStyle(fontWeight: FontWeight.w700),
+        label: Text(
+          l10n.createGroup,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: ListView(
@@ -176,9 +189,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Better deals, your people.',
-                style: TextStyle(
+              Text(
+                l10n.groupsTagline,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: BuyingGroupColors.ink,
@@ -230,7 +243,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'My Groups (${myGroups.length})',
+                          l10n.myGroupsTabCount(myGroups.length),
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: _scopeTab == 0
@@ -265,7 +278,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'Community Deals ($communityDealsForming forming)',
+                          l10n.communityDealsTabCount(communityDealsForming),
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: _scopeTab == 1
@@ -296,9 +309,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                 ),
               ),
               icon: const Icon(Icons.campaign_outlined, size: 20),
-              label: const Text(
-                'Publish a buyer request',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              label: Text(
+                l10n.publishBuyerRequest,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: BuyingGroupColors.green,
@@ -319,9 +332,12 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               children: _filters.map((filter) {
                 final isSelected = _activeFilter == filter;
                 return Padding(
-                  padding: const EdgeInsets.only(right: 8),
+                  padding: const EdgeInsetsDirectional.only(end: 8),
                   child: ChoiceChip(
-                    label: Text(filter, style: const TextStyle(fontSize: 12)),
+                    label: Text(
+                      _filterLabel(l10n, filter),
+                      style: const TextStyle(fontSize: 12),
+                    ),
                     selected: isSelected,
                     selectedColor: BuyingGroupColors.greenDark,
                     backgroundColor: Colors.white,
@@ -348,8 +364,10 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           if (showEmptyState)
             SurfaceCard(
               child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
+                padding: const EdgeInsets.symmetric(
+                  vertical: 28,
+                  horizontal: 16,
+                ),
                 child: Column(
                   children: [
                     const Icon(
@@ -361,9 +379,15 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                     Text(
                       widget.promotionId == null
                           ? (_scopeTab == 0
-                              ? 'You have not joined any $_activeFilter groups yet'
-                              : 'No $_activeFilter community deals forming right now')
-                          : 'No $_activeFilter groups for this promotion',
+                                ? l10n.noMyGroupsTitle(
+                                    _filterLabel(l10n, _activeFilter),
+                                  )
+                                : l10n.noCommunityGroupsTitle(
+                                    _filterLabel(l10n, _activeFilter),
+                                  ))
+                          : l10n.noPromoGroupsTitle(
+                              _filterLabel(l10n, _activeFilter),
+                            ),
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontWeight: FontWeight.w800,
@@ -374,8 +398,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                     const SizedBox(height: 6),
                     Text(
                       widget.promotionId == null && _scopeTab == 0
-                          ? 'Explore community deals to join forming groups and unlock lower prices.'
-                          : 'Browse seller promotions to find a deal or create a new group.',
+                          ? l10n.noMyGroupsSubtitle
+                          : l10n.noGroupsSubtitle,
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         color: BuyingGroupColors.muted,
@@ -387,7 +411,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                       ElevatedButton.icon(
                         onPressed: () => setState(() => _scopeTab = 1),
                         icon: const Icon(Icons.explore_outlined, size: 18),
-                        label: const Text('Explore Community Deals'),
+                        label: Text(l10n.exploreCommunityDeals),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: BuyingGroupColors.green,
                           foregroundColor: Colors.white,
@@ -429,7 +453,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: const [
+              children: [
                 Icon(
                   Icons.auto_awesome_outlined,
                   color: BuyingGroupColors.green,
@@ -441,7 +465,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Your next deal is out there.',
+                        context.l10n.nextDealHeadline,
                         style: TextStyle(
                           fontSize: 13,
                           fontWeight: FontWeight.w700,
@@ -450,7 +474,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                       ),
                       SizedBox(height: 2),
                       Text(
-                        'Explore promotions and find something worth sharing.',
+                        context.l10n.nextDealSubtitle,
                         style: TextStyle(
                           fontSize: 11,
                           color: BuyingGroupColors.muted,
@@ -606,7 +630,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Group price: $unitPrice DZD/u',
+                      'Group price: ${formatPrice(unitPrice, context.l10n.dzdCurrency)}/u',
                       style: const TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -614,7 +638,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                       ),
                     ),
                     Text(
-                      'Original price: $originalPrice DZD/u',
+                      'Original price: ${formatPrice(originalPrice, context.l10n.dzdCurrency)}/u',
                       style: const TextStyle(
                         fontSize: 10,
                         color: BuyingGroupColors.muted,

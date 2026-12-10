@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/core/constants/algeria_locations.dart';
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class LocationSelector extends StatefulWidget {
   final String? wilaya;
@@ -69,7 +70,7 @@ class _LocationSelectorState extends State<LocationSelector> {
       if (!mounted) return;
 
       setState(() {
-        _errorMessage = 'Unable to load locations. Please try again.';
+        _errorMessage = context.l10n.locationLoadError;
         _isLoading = false;
       });
     }
@@ -152,7 +153,10 @@ class _LocationSelectorState extends State<LocationSelector> {
       return Column(
         children: [
           Text(_errorMessage!, style: const TextStyle(color: Colors.red)),
-          TextButton(onPressed: _loadLocations, child: const Text('Try again')),
+          TextButton(
+            onPressed: _loadLocations,
+            child: Text(context.l10n.tryAgain),
+          ),
         ],
       );
     }
@@ -164,18 +168,18 @@ class _LocationSelectorState extends State<LocationSelector> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildLabel('Wilaya'),
+        _buildLabel(context.l10n.wilayaLabel),
 
         const SizedBox(height: 8),
 
         InputDecorator(
-          decoration: _decoration('Select your wilaya'),
+          decoration: _decoration(context.l10n.selectWilaya),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _selectedWilaya,
               isExpanded: true,
               isDense: true,
-              hint: const Text('Select your wilaya'),
+              hint: Text(context.l10n.selectWilaya),
               icon: const Icon(
                 Icons.keyboard_arrow_down,
                 color: AppColors.textGrey,
@@ -193,12 +197,12 @@ class _LocationSelectorState extends State<LocationSelector> {
 
         const SizedBox(height: 16),
 
-        _buildLabel('City / commune'),
+        _buildLabel(context.l10n.cityCommuneLabel),
 
         const SizedBox(height: 8),
 
         InputDecorator(
-          decoration: _decoration('Select your commune'),
+          decoration: _decoration(context.l10n.selectCommune),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: _selectedCommune,
@@ -206,8 +210,8 @@ class _LocationSelectorState extends State<LocationSelector> {
               isDense: true,
               hint: Text(
                 _selectedWilaya == null
-                    ? 'Select a wilaya first'
-                    : 'Select your commune',
+                    ? context.l10n.selectWilayaFirst
+                    : context.l10n.selectCommune,
               ),
               icon: const Icon(
                 Icons.keyboard_arrow_down,

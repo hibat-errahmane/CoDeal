@@ -5,14 +5,14 @@ import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/buying_groups/presentation/providers/buying_groups_repository_scope.dart';
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
-
 import 'package:codeal/features/buying_groups/presentation/screens/buying_groups_screen.dart';
 import 'package:codeal/features/profile/presentation/screens/edit_profile_screen.dart';
-
 import 'package:codeal/features/buyer/presentation/screens/buyer_home_screen.dart';
 import 'package:codeal/features/promotions/presentation/screens/explore_screen.dart';
-
 import 'package:codeal/features/saved_promotions/presentation/saved_promotions_screen.dart';
+import 'package:codeal/bloc/locale/locale_cubit.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/widgets/language_selector.dart';
 
 class BuyerMainScreen extends StatefulWidget {
   final UserModel user;
@@ -37,6 +37,7 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final pages = <Widget>[
       // 0 - Home
       BuyerHomeScreen(user: widget.user, onOpenExplore: _openExplore),
@@ -66,32 +67,30 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
         backgroundColor: Colors.white,
         indicatorColor: const Color(0xFFE6F1EB),
         elevation: 0,
-
-        destinations: const [
+        destinations: [
           NavigationDestination(
-            icon: Icon(Icons.home_outlined),
-            selectedIcon: Icon(Icons.home),
-            label: 'Home',
+            icon: const Icon(Icons.home_outlined),
+            selectedIcon: const Icon(Icons.home),
+            label: l10n.navHome,
           ),
-
-          NavigationDestination(icon: Icon(Icons.search), label: 'Explore'),
-
           NavigationDestination(
-            icon: Icon(Icons.bookmark_border),
-            selectedIcon: Icon(Icons.bookmark),
-            label: 'Saved',
+            icon: const Icon(Icons.search),
+            label: l10n.navExplore,
           ),
-
           NavigationDestination(
-            icon: Icon(Icons.groups_outlined),
-            selectedIcon: Icon(Icons.groups),
-            label: 'My Groups',
+            icon: const Icon(Icons.bookmark_border),
+            selectedIcon: const Icon(Icons.bookmark),
+            label: l10n.navSaved,
           ),
-
           NavigationDestination(
-            icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
-            label: 'Profile',
+            icon: const Icon(Icons.groups_outlined),
+            selectedIcon: const Icon(Icons.groups),
+            label: l10n.navMyGroups,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.person_outline),
+            selectedIcon: const Icon(Icons.person),
+            label: l10n.navProfile,
           ),
         ],
       ),
@@ -106,6 +105,8 @@ class _BuyerProfileTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final currentLocale = context.watch<LocaleCubit>().state.languageCode;
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -114,10 +115,9 @@ class _BuyerProfileTab extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         automaticallyImplyLeading: false,
-
-        title: const Text(
-          'My Profile',
-          style: TextStyle(
+        title: Text(
+          l10n.myProfile,
+          style: const TextStyle(
             color: AppColors.textDark,
             fontWeight: FontWeight.w800,
             fontSize: 20,
@@ -126,20 +126,19 @@ class _BuyerProfileTab extends StatelessWidget {
 
         actions: [
           IconButton(
-            tooltip: 'Sign out',
+            tooltip: l10n.signOut,
             icon: const Icon(Icons.logout_rounded, color: AppColors.primary),
 
             onPressed: () async {
               final confirmed = await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: const Text('Sign out'),
-                  content: const Text('Are you sure you want to sign out?'),
-
+                  title: Text(l10n.signOutConfirmTitle),
+                  content: Text(l10n.signOutConfirmMessage),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(ctx).pop(false),
-                      child: const Text('Cancel'),
+                      child: Text(l10n.cancel),
                     ),
 
                     ElevatedButton(
@@ -148,7 +147,7 @@ class _BuyerProfileTab extends StatelessWidget {
                         foregroundColor: Colors.white,
                       ),
                       onPressed: () => Navigator.of(ctx).pop(true),
-                      child: const Text('Sign out'),
+                      child: Text(l10n.signOut),
                     ),
                   ],
                 ),
@@ -240,8 +239,9 @@ class _BuyerProfileTab extends StatelessWidget {
                         ),
 
                         child: Text(
-                          user.isSeller ? 'Seller Account' : 'Buyer Account',
-
+                          user.isSeller
+                              ? l10n.sellerAccount
+                              : l10n.buyerAccount,
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -272,10 +272,9 @@ class _BuyerProfileTab extends StatelessWidget {
                     Icons.person_outline,
                     color: AppColors.primary,
                   ),
-
-                  title: const Text(
-                    'Edit profile',
-                    style: TextStyle(fontWeight: FontWeight.w600),
+                  title: Text(
+                    l10n.editProfile,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
                   ),
 
                   trailing: const Icon(
@@ -295,15 +294,29 @@ class _BuyerProfileTab extends StatelessWidget {
                 const Divider(height: 1, indent: 16, endIndent: 16),
 
                 ListTile(
+                  leading: const Icon(Icons.language, color: AppColors.primary),
+                  title: Text(
+                    l10n.language,
+                    style: const TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                  subtitle: Text(
+                    currentLocale == 'ar' ? l10n.arabic : l10n.english,
+                  ),
+                  trailing: const Icon(
+                    Icons.chevron_right,
+                    color: AppColors.textGrey,
+                  ),
+                  onTap: () => showLanguagePickerSheet(context),
+                ),
+                const Divider(height: 1, indent: 16, endIndent: 16),
+                ListTile(
                   leading: const Icon(
                     Icons.phone_outlined,
                     color: AppColors.primary,
                   ),
-
-                  title: const Text('Phone Number'),
-
+                  title: Text(l10n.phoneNumber),
                   subtitle: Text(
-                    user.phoneNumber.isEmpty ? 'Not set' : user.phoneNumber,
+                    user.phoneNumber.isEmpty ? l10n.notSet : user.phoneNumber,
                   ),
                 ),
 
@@ -315,9 +328,7 @@ class _BuyerProfileTab extends StatelessWidget {
                       Icons.location_on_outlined,
                       color: AppColors.primary,
                     ),
-
-                    title: const Text('Location'),
-
+                    title: Text(l10n.location),
                     subtitle: Text('${user.commune ?? ''}, ${user.wilaya}'),
                   ),
                 ],
@@ -333,10 +344,9 @@ class _BuyerProfileTab extends StatelessWidget {
 
             child: OutlinedButton.icon(
               icon: const Icon(Icons.logout, color: Colors.red),
-
-              label: const Text(
-                'Sign out',
-                style: TextStyle(
+              label: Text(
+                l10n.signOut,
+                style: const TextStyle(
                   color: Colors.red,
                   fontWeight: FontWeight.w700,
                 ),
@@ -354,14 +364,12 @@ class _BuyerProfileTab extends StatelessWidget {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('Sign out'),
-
-                    content: const Text('Are you sure you want to sign out?'),
-
+                    title: Text(l10n.signOutConfirmTitle),
+                    content: Text(l10n.signOutConfirmMessage),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.of(ctx).pop(false),
-                        child: const Text('Cancel'),
+                        child: Text(l10n.cancel),
                       ),
 
                       ElevatedButton(
@@ -371,7 +379,7 @@ class _BuyerProfileTab extends StatelessWidget {
                         ),
 
                         onPressed: () => Navigator.of(ctx).pop(true),
-                        child: const Text('Sign out'),
+                        child: Text(l10n.signOut),
                       ),
                     ],
                   ),

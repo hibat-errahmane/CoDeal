@@ -5,6 +5,8 @@ import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
 import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class InviteGroupScreen extends StatelessWidget {
   const InviteGroupScreen({super.key, required this.group, this.promotion});
@@ -14,6 +16,7 @@ class InviteGroupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final remainingUnits = (group.targetQuantity - group.committedQuantity)
         .clamp(0, group.targetQuantity);
     final link = 'codeal.example/g/${group.id}';
@@ -27,8 +30,8 @@ class InviteGroupScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: BuyingGroupColors.ink),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
-          'Invite your people',
+        title: Text(
+          l10n.inviteYourPeople,
           style: TextStyle(
             color: BuyingGroupColors.ink,
             fontSize: 17,
@@ -61,9 +64,9 @@ class InviteGroupScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Center(
+          Center(
             child: Text(
-              'Great sound is\nbetter shared.',
+              l10n.greatSoundShared,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 24,
@@ -76,7 +79,11 @@ class InviteGroupScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              '$remainingUnits more committed units reach the ${group.targetQuantity}-unit tier at ${group.unitPrice} DZD per unit.',
+              l10n.moreUnitsReachTier(
+                remainingUnits,
+                group.targetQuantity,
+                formatPrice(group.unitPrice, l10n.dzdCurrency),
+              ),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 13,
@@ -126,14 +133,17 @@ class InviteGroupScreen extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            '${promotion?.sellerName ?? 'Verdant Market'} ✓',
+                            '${promotion?.sellerName ?? l10n.defaultSellerName} ✓',
                             style: const TextStyle(
                               fontSize: 11,
                               color: BuyingGroupColors.muted,
                             ),
                           ),
                           Text(
-                            '${group.targetQuantity}+ group units · ${group.unitPrice} DZD / u',
+                            l10n.groupTierPrice(
+                              group.targetQuantity,
+                              formatPrice(group.unitPrice, l10n.dzdCurrency),
+                            ),
                             style: const TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -156,7 +166,12 @@ class InviteGroupScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${group.activeParticipantCount} people · goal ${group.targetParticipants} · ${group.committedQuantity}/${group.targetQuantity} units',
+                  l10n.groupPeopleGoalUnits(
+                    group.activeParticipantCount,
+                    group.targetParticipants,
+                    group.committedQuantity,
+                    group.targetQuantity,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -175,8 +190,8 @@ class InviteGroupScreen extends StatelessWidget {
           const SizedBox(height: 20),
 
           // Invite link
-          const Text(
-            'Your group invite link',
+          Text(
+            l10n.groupInviteLink,
             style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w700,
@@ -218,15 +233,13 @@ class InviteGroupScreen extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: link));
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Invite link copied to clipboard!'),
-                  ),
-                );
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(l10n.inviteLinkCopied)));
               },
               icon: const Icon(Icons.copy, size: 18),
-              label: const Text(
-                'Copy Link',
+              label: Text(
+                l10n.copyLink,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
@@ -241,9 +254,9 @@ class InviteGroupScreen extends StatelessWidget {
           const SizedBox(height: 24),
 
           // Share options
-          const Center(
+          Center(
             child: Text(
-              'Or invite with',
+              l10n.orInviteWith,
               style: TextStyle(fontSize: 12, color: BuyingGroupColors.muted),
             ),
           ),
@@ -253,37 +266,36 @@ class InviteGroupScreen extends StatelessWidget {
             children: [
               _ShareChannel(
                 icon: Icons.chat_bubble_outline,
-                label: 'Messages',
+                label: l10n.messages,
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening Messages...')),
-                  );
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text(l10n.openingMessages)));
                 },
               ),
               _ShareChannel(
                 icon: Icons.email_outlined,
-                label: 'Email',
+                label: l10n.email,
                 onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening Email...')),
-                  );
+                  ScaffoldMessenger.of(context)
+                      .showSnackBar(SnackBar(content: Text(l10n.openingEmail)));
                 },
               ),
               _ShareChannel(
                 icon: Icons.share_outlined,
-                label: 'More',
+                label: l10n.more,
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening share options...')),
+                    SnackBar(content: Text(l10n.openingShareOptions)),
                   );
                 },
               ),
             ],
           ),
           const SizedBox(height: 24),
-          const Center(
+          Center(
             child: Text(
-              'Both targets are required. Buyers settle directly with sellers outside CoDeal.',
+              l10n.groupInvitePolicy,
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 11, color: BuyingGroupColors.muted),
             ),

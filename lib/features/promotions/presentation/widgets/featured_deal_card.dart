@@ -6,6 +6,7 @@ import 'package:codeal/core/theme/app_colors.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image.dart';
 import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class FeaturedDealCard extends StatelessWidget {
   final PromotionModel promotion;
@@ -23,6 +24,7 @@ class FeaturedDealCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Material(
       color: Colors.white,
 
@@ -119,8 +121,7 @@ class FeaturedDealCard extends StatelessWidget {
                     child: Text(
                       [
                         promotion.condition,
-                        '${promotion.availableStock} '
-                            'available',
+                        l10n.unitsAvailableCount(promotion.availableStock),
                         promotion.delivery,
                       ].where((value) => value.isNotEmpty).join(' · '),
 
@@ -136,8 +137,8 @@ class FeaturedDealCard extends StatelessWidget {
               if (promotion.isExpired) ...[
                 const SizedBox(height: 8),
 
-                const Text(
-                  'This promotion has expired.',
+                Text(
+                  l10n.promotionExpiredMessage,
 
                   style: TextStyle(
                     fontSize: 12,
@@ -148,8 +149,8 @@ class FeaturedDealCard extends StatelessWidget {
               ] else if (promotion.isOutOfStock) ...[
                 const SizedBox(height: 8),
 
-                const Text(
-                  'Currently out of stock.',
+                Text(
+                  l10n.outOfStockMessage,
 
                   style: TextStyle(
                     fontSize: 12,

@@ -7,6 +7,7 @@ import 'package:codeal/features/promotions/data/models/promotion_model.dart';
 import 'package:codeal/features/promotions/logic/promotion_cubit.dart';
 import 'package:codeal/features/promotions/logic/promotion_state.dart';
 import 'package:codeal/features/buying_groups/presentation/providers/buying_groups_repository_scope.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 
@@ -51,26 +52,26 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // USER GREETING
   // ==========================================
 
-  String get _firstName {
+  String _firstName(AppLocalizations l10n) {
     final name = widget.user.fullName.trim();
 
-    if (name.isEmpty) return 'there';
+    if (name.isEmpty) return l10n.thereFallback;
 
     return name.split(RegExp(r'\s+')).first;
   }
 
-  String get _greeting {
+  String _greeting(AppLocalizations l10n) {
     final hour = DateTime.now().hour;
 
     if (hour < 12) {
-      return 'Good morning';
+      return l10n.goodMorning;
     }
 
     if (hour < 18) {
-      return 'Good afternoon';
+      return l10n.goodAfternoon;
     }
 
-    return 'Good evening';
+    return l10n.goodEvening;
   }
 
   // ==========================================
@@ -207,11 +208,12 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // ==========================================
 
   Widget _buildGreeting() {
+    final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '$_greeting, $_firstName 👋',
+          '${_greeting(l10n)}, ${_firstName(l10n)} 👋',
           style: const TextStyle(
             fontSize: 14,
             color: AppColors.textGrey,
@@ -221,9 +223,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
         const SizedBox(height: 10),
 
-        const Text(
-          'Good things.\nBetter together.',
-          style: TextStyle(
+        Text(
+          l10n.homeHeadline,
+          style: const TextStyle(
             fontSize: 27,
             height: 1.15,
             letterSpacing: -0.6,
@@ -242,6 +244,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // ==========================================
 
   Widget _buildSearchBar() {
+    final l10n = context.l10n;
     return SizedBox(
       height: 52,
       child: TextField(
@@ -249,7 +252,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
         readOnly: true,
         onTap: widget.onOpenExplore,
         decoration: InputDecoration(
-          hintText: 'Search for your next great deal',
+          hintText: l10n.searchDealsHint,
           hintStyle: const TextStyle(fontSize: 14, color: AppColors.textGrey),
           prefixIcon: const Icon(
             Icons.search,
@@ -323,7 +326,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                 const SizedBox(height: 7),
 
                 Text(
-                  name,
+                  context.l10n.localizeCategory(name),
 
                   textAlign: TextAlign.center,
 
@@ -353,6 +356,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // ==========================================
 
   Widget _buildCommunityBanner() {
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -360,26 +364,30 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
         color: const Color(0xFFE6F1EB),
         borderRadius: BorderRadius.circular(16),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          Icon(Icons.handshake_outlined, color: AppColors.primary, size: 28),
-          SizedBox(width: 12),
+          const Icon(
+            Icons.handshake_outlined,
+            color: AppColors.primary,
+            size: 28,
+          ),
+          const SizedBox(width: 12),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'More people. Less to pay.',
-                  style: TextStyle(
+                  l10n.bannerTitle,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                     color: AppColors.primary,
                   ),
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 Text(
-                  'Join a group. Unlock the price. Save together.',
-                  style: TextStyle(
+                  l10n.bannerSubtitle,
+                  style: const TextStyle(
                     fontSize: 11,
                     height: 1.4,
                     color: AppColors.primary,
@@ -402,16 +410,17 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
       return const SizedBox.shrink();
     }
 
+    final l10n = context.l10n;
     final promotion = state.featuredPromotions.first;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
 
       children: [
-        const Text(
-          'The deal to get together for',
+        Text(
+          l10n.featuredSectionTitle,
 
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 19,
             color: AppColors.textDark,
             fontWeight: FontWeight.w800,
@@ -420,10 +429,10 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
         const SizedBox(height: 5),
 
-        const Text(
-          'Better prices when we buy together.',
+        Text(
+          l10n.featuredSectionSubtitle,
 
-          style: TextStyle(fontSize: 12, color: AppColors.textGrey),
+          style: const TextStyle(fontSize: 12, color: AppColors.textGrey),
         ),
 
         const SizedBox(height: 13),
@@ -465,59 +474,71 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      builder: (bottomSheetContext) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                child: Text(
-                  'Select Location',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+      builder: (bottomSheetContext) {
+        final l10n = bottomSheetContext.l10n;
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 8,
+                  ),
+                  child: Text(
+                    l10n.selectLocation,
+                    style: const TextStyle(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
                 ),
-              ),
-              ListTile(
-                title: const Text('All locations'),
-                trailing:
-                    (state.selectedCity == null && state.selectedWilaya == null)
-                        ? const Icon(Icons.check, color: AppColors.primary)
-                        : null,
-                onTap: () {
-                  cubit.selectLocation(wilaya: null, city: null);
-                  Navigator.pop(bottomSheetContext);
-                },
-              ),
-              ...sortedLocations.map(
-                (loc) => ListTile(
-                  title: Text(loc),
+                ListTile(
+                  title: Text(l10n.allLocations),
                   trailing:
-                      (state.selectedCity == loc || state.selectedWilaya == loc)
-                          ? const Icon(Icons.check, color: AppColors.primary)
-                          : null,
+                      (state.selectedCity == null &&
+                          state.selectedWilaya == null)
+                      ? const Icon(Icons.check, color: AppColors.primary)
+                      : null,
                   onTap: () {
-                    cubit.selectLocation(wilaya: loc, city: loc);
+                    cubit.selectLocation(wilaya: null, city: null);
                     Navigator.pop(bottomSheetContext);
                   },
                 ),
-              ),
-            ],
+                ...sortedLocations.map(
+                  (loc) => ListTile(
+                    title: Text(loc),
+                    trailing:
+                        (state.selectedCity == loc ||
+                            state.selectedWilaya == loc)
+                        ? const Icon(Icons.check, color: AppColors.primary)
+                        : null,
+                    onTap: () {
+                      cubit.selectLocation(wilaya: loc, city: loc);
+                      Navigator.pop(bottomSheetContext);
+                    },
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
   void _showPriceFilter(PromotionLoaded state) {
     final cubit = context.read<PromotionCubit>();
+    final l10n = context.l10n;
     final options = [
-      {'label': 'Any price', 'min': null, 'max': null},
-      {'label': 'Under 5,000 DZD', 'min': null, 'max': 5000.0},
-      {'label': '5,000 - 15,000 DZD', 'min': 5000.0, 'max': 15000.0},
-      {'label': '15,000 - 30,000 DZD', 'min': 15000.0, 'max': 30000.0},
-      {'label': 'Over 30,000 DZD', 'min': 30000.0, 'max': null},
+      {'label': l10n.anyPrice, 'min': null, 'max': null},
+      {'label': l10n.under5000, 'min': null, 'max': 5000.0},
+      {'label': l10n.price5kTo15k, 'min': 5000.0, 'max': 15000.0},
+      {'label': l10n.price15kTo30k, 'min': 15000.0, 'max': 30000.0},
+      {'label': l10n.over30k, 'min': 30000.0, 'max': null},
     ];
 
     showModalBottomSheet<void>(
@@ -532,35 +553,39 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 child: Text(
-                  'Select Price Range',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  l10n.selectPriceRange,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-              ...options.map(
-                (opt) {
-                  final min = opt['min'] as double?;
-                  final max = opt['max'] as double?;
-                  final isSelected =
-                      state.minPrice == min && state.maxPrice == max;
-                  return ListTile(
-                    title: Text(opt['label'] as String),
-                    trailing: isSelected
-                        ? const Icon(Icons.check, color: AppColors.primary)
-                        : null,
-                    onTap: () {
-                      if (min == null && max == null) {
-                        cubit.clearPriceRange();
-                      } else {
-                        cubit.setPriceRange(minPrice: min, maxPrice: max);
-                      }
-                      Navigator.pop(bottomSheetContext);
-                    },
-                  );
-                },
-              ),
+              ...options.map((opt) {
+                final min = opt['min'] as double?;
+                final max = opt['max'] as double?;
+                final isSelected =
+                    state.minPrice == min && state.maxPrice == max;
+                return ListTile(
+                  title: Text(opt['label'] as String),
+                  trailing: isSelected
+                      ? const Icon(Icons.check, color: AppColors.primary)
+                      : null,
+                  onTap: () {
+                    if (min == null && max == null) {
+                      cubit.clearPriceRange();
+                    } else {
+                      cubit.setPriceRange(minPrice: min, maxPrice: max);
+                    }
+                    Navigator.pop(bottomSheetContext);
+                  },
+                );
+              }),
             ],
           ),
         ),
@@ -570,6 +595,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
   void _showConditionFilter(PromotionLoaded state) {
     final cubit = context.read<PromotionCubit>();
+    final l10n = context.l10n;
     final conditions = ['All conditions', 'New', 'Used', 'Refurbished'];
 
     showModalBottomSheet<void>(
@@ -584,32 +610,36 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 child: Text(
-                  'Select Condition',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  l10n.selectCondition,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
-              ...conditions.map(
-                (cond) {
-                  final isAll = cond == 'All conditions';
-                  final isSelected = isAll
-                      ? state.selectedCondition == null
-                      : state.selectedCondition?.toLowerCase() ==
+              ...conditions.map((cond) {
+                final isAll = cond == 'All conditions';
+                final isSelected = isAll
+                    ? state.selectedCondition == null
+                    : state.selectedCondition?.toLowerCase() ==
                           cond.toLowerCase();
-                  return ListTile(
-                    title: Text(cond),
-                    trailing: isSelected
-                        ? const Icon(Icons.check, color: AppColors.primary)
-                        : null,
-                    onTap: () {
-                      cubit.selectCondition(isAll ? null : cond);
-                      Navigator.pop(bottomSheetContext);
-                    },
-                  );
-                },
-              ),
+                return ListTile(
+                  title: Text(l10n.localizeCondition(cond)),
+                  trailing: isSelected
+                      ? const Icon(Icons.check, color: AppColors.primary)
+                      : null,
+                  onTap: () {
+                    cubit.selectCondition(isAll ? null : cond);
+                    Navigator.pop(bottomSheetContext);
+                  },
+                );
+              }),
             ],
           ),
         ),
@@ -618,19 +648,26 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   Widget _buildFilterBar(PromotionLoaded state) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
           _buildFilterButton(
-            label: state.selectedCity ?? state.selectedWilaya ?? 'Location',
+            label:
+                state.selectedCity ??
+                state.selectedWilaya ??
+                l10n.filterLocation,
             icon: Icons.location_on_outlined,
-            selected: state.selectedCity != null || state.selectedWilaya != null,
+            selected:
+                state.selectedCity != null || state.selectedWilaya != null,
             onTap: () => _showLocationFilter(state),
           ),
           const SizedBox(width: 7),
           _buildFilterButton(
-            label: state.selectedCategory ?? 'Category',
+            label: state.selectedCategory != null
+                ? l10n.localizeCategory(state.selectedCategory!)
+                : l10n.filterCategory,
             icon: Icons.grid_view_outlined,
             selected: state.selectedCategory != null,
             onTap: widget.onOpenExplore,
@@ -638,15 +675,17 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           const SizedBox(width: 7),
           _buildFilterButton(
             label: state.minPrice != null || state.maxPrice != null
-                ? 'Price: ${state.minPrice?.toInt() ?? 0} - ${state.maxPrice?.toInt() ?? '...'}'
-                : 'Price',
+                ? '${l10n.filterPrice}: ${state.minPrice?.toInt() ?? 0} - ${state.maxPrice?.toInt() ?? '...'}'
+                : l10n.filterPrice,
             icon: Icons.sell_outlined,
             selected: state.minPrice != null || state.maxPrice != null,
             onTap: () => _showPriceFilter(state),
           ),
           const SizedBox(width: 7),
           _buildFilterButton(
-            label: state.selectedCondition ?? 'Condition',
+            label: state.selectedCondition != null
+                ? l10n.localizeCondition(state.selectedCondition!)
+                : l10n.filterCondition,
             icon: Icons.check_circle_outline,
             selected: state.selectedCondition != null,
             onTap: () => _showConditionFilter(state),
@@ -654,7 +693,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           if (state.hasActiveFilters) ...[
             const SizedBox(width: 7),
             _buildFilterButton(
-              label: 'Reset',
+              label: l10n.reset,
               icon: Icons.close,
               selected: false,
               onTap: () => context.read<PromotionCubit>().clearFilters(),
@@ -723,6 +762,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   // ==========================================
 
   Widget _buildPopularSection(PromotionLoaded state) {
+    final l10n = context.l10n;
     final isSearching = state.hasSearchQuery || state.hasActiveFilters;
 
     final promotions = isSearching
@@ -737,7 +777,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           children: [
             Expanded(
               child: Text(
-                isSearching ? 'Search results' : 'Popular right now',
+                isSearching ? l10n.searchResults : l10n.popularRightNow,
 
                 style: const TextStyle(
                   fontSize: 20,
@@ -755,9 +795,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                   context.read<PromotionCubit>().resetSearchAndFilters();
                 },
 
-                child: const Text(
-                  'Clear',
-                  style: TextStyle(color: AppColors.primary),
+                child: Text(
+                  l10n.clear,
+                  style: const TextStyle(color: AppColors.primary),
                 ),
               )
             else
@@ -768,10 +808,10 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                   widget.onOpenExplore();
                 },
 
-                child: const Text(
-                  'View all',
+                child: Text(
+                  l10n.viewAll,
 
-                  style: TextStyle(
+                  style: const TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -782,7 +822,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
         if (isSearching) ...[
           Text(
-            '${promotions.length} deals found',
+            l10n.dealsFoundCount(promotions.length),
 
             style: const TextStyle(fontSize: 12, color: AppColors.textGrey),
           ),
@@ -849,8 +889,8 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
             const SizedBox(height: 15),
 
-            const Text(
-              'No deals found',
+            Text(
+              context.l10n.buyerNoDealsFound,
 
               style: TextStyle(
                 fontSize: 19,
@@ -861,8 +901,8 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
             const SizedBox(height: 8),
 
-            const Text(
-              'Try changing your search or filters.',
+            Text(
+              context.l10n.buyerChangeSearchOrFilters,
 
               textAlign: TextAlign.center,
 
@@ -878,7 +918,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                 context.read<PromotionCubit>().resetSearchAndFilters();
               },
 
-              child: const Text('Clear filters'),
+              child: Text(context.l10n.clearFilters),
             ),
           ],
         ),
@@ -903,8 +943,8 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
             const SizedBox(height: 15),
 
-            const Text(
-              'Unable to load deals',
+            Text(
+              context.l10n.buyerUnableToLoadDeals,
 
               style: TextStyle(
                 fontSize: 20,
@@ -934,7 +974,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                 foregroundColor: Colors.white,
               ),
 
-              child: const Text('Try again'),
+              child: Text(context.l10n.tryAgain),
             ),
           ],
         ),

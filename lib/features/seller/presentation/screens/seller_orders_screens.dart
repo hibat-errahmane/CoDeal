@@ -7,7 +7,9 @@ import 'package:codeal/features/promotions/data/repositories/seller_promotion_re
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/group_chat_screen.dart';
 import 'package:codeal/features/promotions/presentation/screens/seller_manage_promotion_screen.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SellerOrderManagementScreen extends StatefulWidget {
   const SellerOrderManagementScreen({super.key});
@@ -77,18 +79,18 @@ class _SellerOrderManagementScreenState
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Order management',
-              style: TextStyle(
+              context.l10n.orderManagementTitle,
+              style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
-              style: TextStyle(
+              context.l10n.sellerWorkspaceHeader,
+              style: const TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
@@ -104,9 +106,9 @@ class _SellerOrderManagementScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Your orders, without checkout',
-                  style: TextStyle(
+                Text(
+                  context.l10n.ordersWithoutCheckout,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
                     color: BuyingGroupColors.greenDark,
@@ -114,7 +116,10 @@ class _SellerOrderManagementScreenState
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${awaiting.length} group awaiting acceptance · $buyerOrdersCount buyer orders\nFilter by fulfilment status below.',
+                  context.l10n.sellerOrdersSummary(
+                    awaiting.length,
+                    buyerOrdersCount,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -128,8 +133,14 @@ class _SellerOrderManagementScreenState
 
           _OrderStatusButton(
             label: awaiting.isNotEmpty
-                ? 'Awaiting Seller · ${awaiting.first.name}'
-                : 'Awaiting Seller · ${awaiting.length} groups',
+                ? context.l10n.sellerStatusGroupLabel(
+                    context.l10n.sellerStatusAwaitingAcceptance,
+                    awaiting.first.name,
+                  )
+                : context.l10n.sellerStatusCountLabel(
+                    context.l10n.sellerStatusAwaitingAcceptance,
+                    awaiting.length,
+                  ),
             isPrimary: true,
             onTap: awaiting.isNotEmpty
                 ? () => Navigator.of(context).push(
@@ -139,16 +150,22 @@ class _SellerOrderManagementScreenState
                     ),
                   )
                 : () => ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('No groups awaiting seller approval.'),
+                    SnackBar(
+                      content: Text(context.l10n.noGroupsAwaitingApproval),
                     ),
                   ),
           ),
           const SizedBox(height: 10),
           _OrderStatusButton(
             label: confirmed.isNotEmpty
-                ? 'Order Confirmed · ${confirmed.first.name}'
-                : 'Order Confirmed · ${confirmed.length}',
+                ? context.l10n.sellerStatusGroupLabel(
+                    context.l10n.sellerStatusOrderConfirmed,
+                    confirmed.first.name,
+                  )
+                : context.l10n.sellerStatusCountLabel(
+                    context.l10n.sellerStatusOrderConfirmed,
+                    confirmed.length,
+                  ),
             onTap: confirmed.isNotEmpty
                 ? () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -161,8 +178,14 @@ class _SellerOrderManagementScreenState
           const SizedBox(height: 10),
           _OrderStatusButton(
             label: preparing.isNotEmpty
-                ? 'Preparing · ${preparing.first.name}'
-                : 'Preparing · ${preparing.length}',
+                ? context.l10n.sellerStatusGroupLabel(
+                    context.l10n.sellerStatusPreparing,
+                    preparing.first.name,
+                  )
+                : context.l10n.sellerStatusCountLabel(
+                    context.l10n.sellerStatusPreparing,
+                    preparing.length,
+                  ),
             onTap: preparing.isNotEmpty
                 ? () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -175,8 +198,14 @@ class _SellerOrderManagementScreenState
           const SizedBox(height: 10),
           _OrderStatusButton(
             label: delivered.isNotEmpty
-                ? 'Delivered / Collected · ${delivered.first.name}'
-                : 'Delivered / Collected · ${delivered.length}',
+                ? context.l10n.sellerStatusGroupLabel(
+                    context.l10n.sellerStatusDeliveredCollected,
+                    delivered.first.name,
+                  )
+                : context.l10n.sellerStatusCountLabel(
+                    context.l10n.sellerStatusDeliveredCollected,
+                    delivered.length,
+                  ),
             onTap: delivered.isNotEmpty
                 ? () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -189,8 +218,14 @@ class _SellerOrderManagementScreenState
           const SizedBox(height: 10),
           _OrderStatusButton(
             label: completed.isNotEmpty
-                ? 'Completed · ${completed.first.name}'
-                : 'Completed · ${completed.length}',
+                ? context.l10n.sellerStatusGroupLabel(
+                    context.l10n.sellerStatusCompleted,
+                    completed.first.name,
+                  )
+                : context.l10n.sellerStatusCountLabel(
+                    context.l10n.sellerStatusCompleted,
+                    completed.length,
+                  ),
             onTap: completed.isNotEmpty
                 ? () => Navigator.of(context).push(
                     MaterialPageRoute<void>(
@@ -202,12 +237,12 @@ class _SellerOrderManagementScreenState
           ),
           const SizedBox(height: 10),
           _OrderStatusButton(
-            label: 'Cancelled / rejected groups (${closed.length})',
+            label: context.l10n.cancelledRejectedGroupsCount(closed.length),
             onTap: closed.isNotEmpty
                 ? () => ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        '${closed.length} closed groups in history.',
+                        context.l10n.closedGroupsHistoryCount(closed.length),
                       ),
                     ),
                   )
@@ -215,12 +250,12 @@ class _SellerOrderManagementScreenState
           ),
           const SizedBox(height: 16),
 
-          const SurfaceCard(
+          SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Committed stock stays reserved',
+                  context.l10n.committedStockReservedTitle,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -229,7 +264,7 @@ class _SellerOrderManagementScreenState
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Acceptance requires stock for the entire group. Stock cannot fall below reserved units. Price edits affect only future groups.',
+                  context.l10n.committedStockReservedDescription,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -253,8 +288,8 @@ class _SellerOrderManagementScreenState
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Back to dashboard',
+              child: Text(
+                context.l10n.backToDashboard,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w700,
@@ -269,8 +304,8 @@ class _SellerOrderManagementScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'You\'re up to date',
+                Text(
+                  context.l10n.sellerUpToDateTitle,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -278,8 +313,8 @@ class _SellerOrderManagementScreenState
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Refresh to check current availability. Saved commitments stay protected.',
+                Text(
+                  context.l10n.refreshAvailabilityDescription,
                   style: TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -297,8 +332,8 @@ class _SellerOrderManagementScreenState
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      'Refresh latest updates',
+                    child: Text(
+                      context.l10n.refreshLatestUpdates,
                       style: TextStyle(
                         fontSize: 12,
                         color: BuyingGroupColors.ink,
@@ -337,9 +372,7 @@ class _OrderStatusButton extends StatelessWidget {
             onTap ??
             () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('No orders in this status right now.'),
-                ),
+                SnackBar(content: Text(context.l10n.noOrdersInStatus)),
               );
             },
         style: ElevatedButton.styleFrom(
@@ -385,7 +418,10 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            'Accepted ${group.name} and created ${group.activeParticipantCount} buyer orders.',
+            context.l10n.acceptedGroupOrders(
+              group.name,
+              group.activeParticipantCount,
+            ),
           ),
           backgroundColor: BuyingGroupColors.green,
         ),
@@ -414,8 +450,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
       await context.read<BuyingGroupCubit>().rejectGroup(groupId: group.id);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Group rejected and all commitments released.'),
+        SnackBar(
+          content: Text(context.l10n.groupRejectedCommitmentsReleased),
           backgroundColor: BuyingGroupColors.red,
         ),
       );
@@ -433,8 +469,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
 
     if (group == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Approve group')),
-        body: const Center(child: Text('Group not found.')),
+        appBar: AppBar(title: Text(context.l10n.approveGroupTitle)),
+        body: Center(child: Text(context.l10n.groupNotFound)),
       );
     }
 
@@ -453,9 +489,9 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Approve group',
+              context.l10n.approveGroupTitle,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -463,7 +499,7 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              context.l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -480,8 +516,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Awaiting Seller · Review group',
+                Text(
+                  context.l10n.awaitingSellerReviewGroup,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -491,8 +527,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                 const SizedBox(height: 6),
                 Text(
                   '${group.name} · CD-G1048\n'
-                  'Exact participants ${group.activeParticipantCount}/${group.targetParticipants} · Quantity ${group.committedQuantity}/${group.targetQuantity}\n'
-                  'Both targets reached · Joining locked',
+                  '${context.l10n.exactParticipantsProgress(group.activeParticipantCount, group.targetParticipants, group.committedQuantity, group.targetQuantity)}\n'
+                  '${context.l10n.bothTargetsReachedJoiningLocked}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -512,8 +548,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Stock and protected pricing',
+                Text(
+                  context.l10n.stockAndProtectedPricing,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -522,10 +558,10 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${promo?.productName ?? group.name} · ${group.committedQuantity} × ${group.unitPrice} DZD\n'
-                  'Group order value: $groupValue DZD\n'
-                  '${group.committedQuantity} units reserved from ${promo?.totalStock ?? 34}-unit stock\n'
-                  'Committed prices cannot be raised.',
+                  '${context.l10n.groupProductQuantityPrice(promo?.productName ?? group.name, group.committedQuantity, formatPrice(group.unitPrice, context.l10n.dzdCurrency))}\n'
+                  '${context.l10n.groupOrderValueAmount(formatPrice(groupValue, context.l10n.dzdCurrency))}\n'
+                  '${context.l10n.unitsReservedFromStock(group.committedQuantity, promo?.totalStock ?? 34)}\n'
+                  '${context.l10n.committedPricesCannotBeRaised}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -541,8 +577,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Buyer commitments',
+                Text(
+                  context.l10n.buyerCommitmentsTitle,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -554,7 +590,14 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2),
                     child: Text(
-                      '${p.userName} · ${p.quantity} units · ${p.quantity * group.unitPrice} DZD',
+                      context.l10n.buyerQuantityPrice(
+                        p.userName,
+                        p.quantity,
+                        formatPrice(
+                          p.quantity * group.unitPrice,
+                          context.l10n.dzdCurrency,
+                        ),
+                      ),
                       style: const TextStyle(
                         fontSize: 12,
                         color: BuyingGroupColors.ink,
@@ -570,8 +613,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Confirm fulfilment',
+                Text(
+                  context.l10n.confirmFulfilmentTitle,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -580,10 +623,10 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${group.deliveryAvailable ? "Free delivery or pickup" : "Pickup only"} · ${group.location}\n'
-                  'Acceptance automatically creates ${group.activeParticipantCount} buyer orders.\n'
-                  'CoDeal never processes payments.\n'
-                  'Theoretical 5% commission: $commission DZD. Not collected revenue.',
+                  '${group.deliveryAvailable ? context.l10n.deliveryOrPickupAvailable : context.l10n.pickupOnly} · ${group.location}\n'
+                  '${context.l10n.acceptanceCreatesBuyerOrders(group.activeParticipantCount)}\n'
+                  '${context.l10n.coDealDoesNotProcessPayments}\n'
+                  '${context.l10n.theoreticalCommissionNotCollected(formatPrice(commission, context.l10n.dzdCurrency))}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -607,8 +650,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Accept and create buyer orders',
+              child: Text(
+                context.l10n.acceptCreateBuyerOrders,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -626,8 +669,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Reject · stock unavailable',
+              child: Text(
+                context.l10n.rejectStockUnavailable,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w700,
@@ -655,8 +698,8 @@ class _SellerApproveGroupScreenState extends State<SellerApproveGroupScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Review stock conflict',
+              child: Text(
+                context.l10n.reviewStockConflict,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w700,
@@ -690,8 +733,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Handover confirmed! Order marked Completed.'),
+      SnackBar(
+        content: Text(context.l10n.handoverConfirmedOrderCompleted),
         backgroundColor: BuyingGroupColors.green,
       ),
     );
@@ -701,8 +744,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
     await context.read<BuyingGroupCubit>().rejectGroup(groupId: group.id);
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Order cancelled and reserved units released.'),
+      SnackBar(
+        content: Text(context.l10n.orderCancelledReservedUnitsReleased),
         backgroundColor: BuyingGroupColors.red,
       ),
     );
@@ -717,8 +760,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
 
     if (group == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Prepare order')),
-        body: const Center(child: Text('Order not found.')),
+        appBar: AppBar(title: Text(context.l10n.prepareOrderTitle)),
+        body: Center(child: Text(context.l10n.orderNotFound)),
       );
     }
 
@@ -740,9 +783,9 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
         ),
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: const [
+          children: [
             Text(
-              'Prepare order',
+              context.l10n.prepareOrderTitle,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -750,7 +793,7 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
               ),
             ),
             Text(
-              'SELLER WORKSPACE',
+              context.l10n.sellerWorkspaceHeader,
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -768,7 +811,9 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  isCompleted ? 'Completed · CD-1048' : 'Preparing · CD-1048',
+                  isCompleted
+                      ? context.l10n.sellerCompletedOrderRef('CD-1048')
+                      : context.l10n.sellerPreparingOrderRef('CD-1048'),
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w800,
@@ -777,9 +822,9 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  '${leadBuyer?.userName ?? group.creatorName} · ${group.committedQuantity} × ${group.unitPrice} DZD\n'
-                  'Protected order total ${group.committedQuantity * group.unitPrice} DZD\n'
-                  'Seller Confirmed → Order Confirmed → Preparing${isCompleted ? " → Completed" : ""}',
+                  '${context.l10n.protectedOrderQuantityPrice(leadBuyer?.userName ?? group.creatorName, group.committedQuantity, formatPrice(group.unitPrice, context.l10n.dzdCurrency))}\n'
+                  '${context.l10n.protectedOrderTotal(formatPrice(group.committedQuantity * group.unitPrice, context.l10n.dzdCurrency))}\n'
+                  '${context.l10n.orderPhaseProgression(isCompleted ? ' → ${context.l10n.sellerStatusCompleted}' : '')}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -795,8 +840,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Fulfilment choice',
+                Text(
+                  context.l10n.fulfilmentChoiceTitle,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -805,10 +850,10 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Pickup · ${promo?.sellerName ?? 'Verdant Market'}, ${group.location}\n'
-                  'Opening hours · 09:00–18:00\n'
-                  'Verify code 4826 at handover.\n'
-                  'Delivery is optional; agree it with the buyer.',
+                  '${context.l10n.pickupAtSellerLocation(promo?.sellerName ?? 'Verdant Market', group.location)}\n'
+                  '${context.l10n.openingHoursValue('09:00–18:00')}\n'
+                  '${context.l10n.verifyHandoverCode('4826')}\n'
+                  '${context.l10n.deliveryOptionalAgreeWithBuyer}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -832,8 +877,10 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                 if (!mounted) return;
                 setState(() => _readyNotified = true);
                 ScaffoldMessenger.of(this.context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Buyer notified: order is ready for pickup!'),
+                  SnackBar(
+                    content: Text(
+                      this.context.l10n.buyerPickupReadyNotification,
+                    ),
                     backgroundColor: BuyingGroupColors.green,
                   ),
                 );
@@ -847,8 +894,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
               ),
               child: Text(
                 _readyNotified
-                    ? 'Pickup notification sent ✓'
-                    : 'Ready for pickup · notify buyer',
+                    ? context.l10n.pickupNotificationSent
+                    : context.l10n.readyForPickupNotifyBuyer,
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ),
@@ -868,8 +915,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
               ),
               child: Text(
                 isCompleted
-                    ? 'Handover completed ✓'
-                    : 'Confirm handover and complete',
+                    ? context.l10n.handoverCompletedCheck
+                    : context.l10n.confirmHandoverAndComplete,
                 style: const TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w700,
@@ -895,8 +942,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Contact buyer',
+              child: Text(
+                context.l10n.contactBuyerAction,
                 style: TextStyle(
                   color: BuyingGroupColors.ink,
                   fontWeight: FontWeight.w700,
@@ -906,12 +953,12 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
           ),
           const SizedBox(height: 14),
 
-          const SurfaceCard(
+          SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Cancellation and stock issues',
+                  context.l10n.cancellationAndStockIssues,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w800,
@@ -920,7 +967,7 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                 ),
                 SizedBox(height: 6),
                 Text(
-                  'Record a reason before fulfilment. Notify the buyer and release reserved units once. Settlement arrangements are outside CoDeal.',
+                  context.l10n.cancellationBeforeFulfilmentDescription,
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -943,8 +990,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text(
-                'Cancel · unable to fulfil',
+              child: Text(
+                context.l10n.cancelUnableToFulfil,
                 style: TextStyle(
                   color: BuyingGroupColors.red,
                   fontWeight: FontWeight.w700,
@@ -961,8 +1008,8 @@ class _SellerPrepareOrderScreenState extends State<SellerPrepareOrderScreen> {
                 ),
                 (route) => false,
               ),
-              child: const Text(
-                'Back to dashboard',
+              child: Text(
+                context.l10n.backToDashboard,
                 style: TextStyle(color: BuyingGroupColors.muted),
               ),
             ),

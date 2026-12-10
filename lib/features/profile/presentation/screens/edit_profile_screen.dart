@@ -7,6 +7,7 @@ import 'package:codeal/features/profile/logic/profile_state.dart';
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/core/widgets/location_selector.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -153,8 +154,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
       listener: (context, state) {
         if (state is ProfileUpdated) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Your profile has been saved.'),
+            SnackBar(
+              content: Text(context.l10n.profileSavedSuccess),
               backgroundColor: AppColors.primary,
             ),
           );
@@ -186,8 +187,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
               backgroundColor: AppColors.background,
               surfaceTintColor: Colors.transparent,
 
-              title: const Text(
-                'Edit profile',
+              title: Text(
+                context.l10n.editProfile,
 
                 style: TextStyle(
                   color: AppColors.textDark,
@@ -218,7 +219,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            const Text('Unable to load profile.'),
+            Text(context.l10n.profileLoadError),
 
             const SizedBox(height: 12),
 
@@ -227,7 +228,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                 context.read<ProfileCubit>().loadProfile();
               },
 
-              child: const Text('Try again'),
+              child: Text(context.l10n.tryAgain),
             ),
           ],
         ),
@@ -373,8 +374,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
                     const SizedBox(height: 16),
 
                     // LOCATION
-                    const Text(
-                      'Your location',
+                    Text(
+                      context.l10n.yourLocation,
 
                       style: TextStyle(
                         fontSize: 19,
@@ -430,8 +431,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text(
-                                'Save changes',
+                            : Text(
+                                context.l10n.saveChanges,
 
                                 style: TextStyle(fontWeight: FontWeight.w600),
                               ),
@@ -462,7 +463,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                           ),
                         ),
 
-                        child: const Text('Cancel'),
+                        child: Text(context.l10n.cancel),
                       ),
                     ),
                   ],

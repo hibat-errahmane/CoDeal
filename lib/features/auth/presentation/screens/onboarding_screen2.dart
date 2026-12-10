@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class OnboardingScreen2 extends StatefulWidget {
   const OnboardingScreen2({super.key});
@@ -12,15 +13,31 @@ class OnboardingScreen2 extends StatefulWidget {
 class _OnboardingScreen2State extends State<OnboardingScreen2> {
   int selectedTier = 2;
 
-  final List<_Tier> tiers = [
-    _Tier('1 unit', 'Total group 1 · Unit \$40.00 · Save \$0', 'Buy now'),
-    _Tier('4 units', 'Total group 4 · Unit \$32.00 · Save \$8', 'Join'),
-    _Tier('6+ units', 'Total group 6 · Unit \$28.00 · Save \$12', 'Join'),
-    _Tier('10+ units', 'Total group 10 · Unit \$24.00 · Save \$16', 'Join'),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tiers = [
+      _Tier(
+        l10n.onboardingOneUnit,
+        l10n.onboardingTierSummary(1, r'$40.00', r'$0'),
+        l10n.onboardingBuyNow,
+      ),
+      _Tier(
+        l10n.onboardingTierUnits(4),
+        l10n.onboardingTierSummary(4, r'$32.00', r'$8'),
+        l10n.onboardingJoin,
+      ),
+      _Tier(
+        l10n.onboardingTierUnits(6),
+        l10n.onboardingTierSummary(6, r'$28.00', r'$12'),
+        l10n.onboardingJoin,
+      ),
+      _Tier(
+        l10n.onboardingTierUnits(10),
+        l10n.onboardingTierSummary(10, r'$24.00', r'$16'),
+        l10n.onboardingJoin,
+      ),
+    ];
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -52,9 +69,9 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                       size: 18,
                       color: AppColors.primary,
                     ),
-                    label: const Text(
-                      'Back',
-                      style: TextStyle(
+                    label: Text(
+                      l10n.back,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -64,9 +81,9 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     onPressed: () {
                       Navigator.pushNamed(context, '/onboarding3');
                     },
-                    child: const Text(
-                      'Skip',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.skip,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -99,12 +116,12 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                           ),
                         ),
                         const SizedBox(width: 10),
-                        const Expanded(
+                        Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Everyday Canvas Tote',
+                                l10n.onboardingEverydayTote,
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w800,
@@ -113,7 +130,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                               ),
                               SizedBox(height: 4),
                               Text(
-                                '6+ group units · \$28 / unit',
+                                l10n.onboardingToteTier(r'$28'),
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
@@ -126,10 +143,10 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    const Align(
+                    Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        '4 members · 6/6 units',
+                        l10n.onboardingMembersUnits(4, 6, 6),
                         style: TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
@@ -138,8 +155,8 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'You buy 1 unit. Together, 6 units unlock \$28 per unit for everyone.',
+                    Text(
+                      l10n.onboardingGroupPriceExplanation(6, r'$28'),
                       style: TextStyle(
                         fontSize: 10,
                         color: AppColors.textGrey,
@@ -163,7 +180,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                   color: const Color(0xFFE6F1EB),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
                     Icon(
                       Icons.people_outline,
@@ -172,7 +189,7 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     ),
                     SizedBox(width: 8),
                     Text(
-                      'More people. Less to pay.',
+                      l10n.onboardingMorePeople,
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -232,8 +249,8 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const Text(
-                    '2 of 3',
+                  Text(
+                    l10n.stepOfThree(2),
                     style: TextStyle(fontSize: 11, color: AppColors.textGrey),
                   ),
                 ],
@@ -242,8 +259,8 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
               const SizedBox(height: 18),
 
               // Heading
-              const Text(
-                'Buy together to save more',
+              Text(
+                l10n.onboardingBuyTogether,
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
@@ -253,9 +270,9 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
 
               const SizedBox(height: 6),
 
-              const Text(
-                'Choose a seller’s group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.',
-                style: TextStyle(
+              Text(
+                l10n.onboarding2Subtitle,
+                style: const TextStyle(
                   fontSize: 12,
                   color: AppColors.textGrey,
                   height: 1.45,
@@ -280,9 +297,9 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'Next',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  child: Text(
+                    l10n.next,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),

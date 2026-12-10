@@ -6,6 +6,7 @@ import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SellerWorkspaceDashboardScreen extends StatelessWidget {
   const SellerWorkspaceDashboardScreen({
@@ -19,6 +20,7 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final promotionRepository = context.watch<SellerPromotionRepository>();
     final groups = context.watch<BuyingGroupCubit>();
     final profile = promotionRepository.businessProfile;
@@ -57,9 +59,9 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            const Text(
-              'SELLER DASHBOARD',
-              style: TextStyle(
+            Text(
+              l10n.sellerDashboardHeader,
+              style: const TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 9,
                 fontWeight: FontWeight.w800,
@@ -69,14 +71,13 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
         ),
         actions: [
           IconButton(
-            tooltip: 'Notifications',
+            tooltip: l10n.notifications,
             icon: const Icon(
               Icons.notifications_none,
               color: BuyingGroupColors.ink,
             ),
-            onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('No new notifications.')),
-            ),
+            onPressed: () => ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(l10n.noNewNotifications))),
           ),
         ],
       ),
@@ -92,9 +93,9 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'YOUR BUSINESS, GROWING TOGETHER',
-                  style: TextStyle(
+                Text(
+                  l10n.sellerBannerTag,
+                  style: const TextStyle(
                     color: Color(0xFFD6E9DE),
                     fontSize: 9,
                     fontWeight: FontWeight.w800,
@@ -103,7 +104,7 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 9),
                 Text(
-                  'Welcome back, ${_firstName(profile.ownerName)}',
+                  l10n.welcomeBackUser(_firstName(profile.ownerName, l10n)),
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 21,
@@ -111,9 +112,9 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 5),
-                const Text(
-                  'Track your promotions and buying groups in one place.',
-                  style: TextStyle(
+                Text(
+                  l10n.sellerDashboardSubtitle,
+                  style: const TextStyle(
                     color: Color(0xFFD6E9DE),
                     fontSize: 12,
                     height: 1.4,
@@ -126,14 +127,22 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: _statCard('$activePromotions', 'Active promotions'),
+                child: _statCard(
+                  '$activePromotions',
+                  l10n.activePromotionsStat,
+                ),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: _statCard('${sellerGroups.length}', 'Buying groups'),
+                child: _statCard(
+                  '${sellerGroups.length}',
+                  l10n.buyingGroupsStat,
+                ),
               ),
               const SizedBox(width: 8),
-              Expanded(child: _statCard('$activeBuyers', 'Active buyers')),
+              Expanded(
+                child: _statCard('$activeBuyers', l10n.participatingBuyersStat),
+              ),
             ],
           ),
           const SizedBox(height: 14),
@@ -142,9 +151,9 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
             child: ElevatedButton.icon(
               onPressed: onCreatePromotion ?? () => onSwitchTab(1),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text(
-                'Create Promotion',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              label: Text(
+                l10n.createNewPromotion,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: BuyingGroupColors.green,
@@ -159,9 +168,9 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Your promotions',
-                style: TextStyle(
+              Text(
+                l10n.yourPromotionsHeading,
+                style: const TextStyle(
                   color: BuyingGroupColors.ink,
                   fontSize: 16,
                   fontWeight: FontWeight.w800,
@@ -169,7 +178,7 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
               ),
               TextButton(
                 onPressed: () => onSwitchTab(1),
-                child: const Text('View all'),
+                child: Text(l10n.viewAll),
               ),
             ],
           ),
@@ -188,19 +197,19 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
                     size: 30,
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    'No promotions found for this seller account.',
+                  Text(
+                    l10n.noSellerPromotions,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: BuyingGroupColors.ink,
                       fontWeight: FontWeight.w700,
                     ),
                   ),
                   const SizedBox(height: 5),
-                  const Text(
-                    'Published promotions linked to this account will appear here.',
+                  Text(
+                    l10n.noSellerPromotionsSubtitle,
                     textAlign: TextAlign.center,
-                    style: TextStyle(
+                    style: const TextStyle(
                       color: BuyingGroupColors.muted,
                       fontSize: 12,
                     ),
@@ -210,25 +219,25 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
             )
           else
             for (final promotion in promotions.take(3))
-              _promotionRow(promotion),
+              _promotionRow(context, promotion),
           const SizedBox(height: 12),
           SurfaceCard(
             onTap: () => onSwitchTab(2),
-            child: const Row(
+            child: Row(
               children: [
-                Icon(Icons.groups_2_outlined, color: BuyingGroupColors.green),
-                SizedBox(width: 12),
+                const Icon(Icons.groups_2_outlined, color: BuyingGroupColors.green),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    'Review your buying groups and participant activity',
-                    style: TextStyle(
+                    l10n.reviewBuyingGroupsPrompt,
+                    style: const TextStyle(
                       color: BuyingGroupColors.ink,
                       fontWeight: FontWeight.w700,
                       fontSize: 12,
                     ),
                   ),
                 ),
-                Icon(Icons.chevron_right, color: BuyingGroupColors.muted),
+                const Icon(Icons.chevron_right, color: BuyingGroupColors.muted),
               ],
             ),
           ),
@@ -237,9 +246,11 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
     );
   }
 
-  static String _firstName(String name) {
+  static String _firstName(String name, AppLocalizations l10n) {
     final trimmed = name.trim();
-    return trimmed.isEmpty ? 'there' : trimmed.split(RegExp(r'\s+')).first;
+    return trimmed.isEmpty
+        ? l10n.thereFallback
+        : trimmed.split(RegExp(r'\s+')).first;
   }
 
   Widget _statCard(String value, String label) => Container(
@@ -276,7 +287,7 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
     ),
   );
 
-  Widget _promotionRow(SellerPromotion promotion) => Padding(
+  Widget _promotionRow(BuildContext context, SellerPromotion promotion) => Padding(
     padding: const EdgeInsets.only(bottom: 9),
     child: SurfaceCard(
       padding: const EdgeInsets.all(10),
@@ -317,7 +328,10 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  '${promotion.availableStock} available · ${promotion.status.name}',
+                  context.l10n.availableStatusLabel(
+                    promotion.availableStock,
+                    promotion.status.name,
+                  ),
                   style: const TextStyle(
                     color: BuyingGroupColors.muted,
                     fontSize: 11,

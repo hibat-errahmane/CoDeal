@@ -6,6 +6,7 @@ import 'package:codeal/core/widgets/my_confirmation_dialog.dart';
 import 'package:codeal/core/widgets/my_snack_bar.dart';
 import 'package:codeal/features/saved_promotions/logic/saved_promotions_cubit.dart';
 import 'package:codeal/features/saved_promotions/logic/saved_promotions_state.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SavedPromotionsScreen extends StatefulWidget {
   final String userId;
@@ -26,9 +27,10 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Saved Promotions'),
+        title: Text(l10n.savedPromotionsTitle),
         backgroundColor: const Color(0xFFF4F6F3),
       ),
 
@@ -44,7 +46,7 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
           if (state is SavedPromotionsError) {
             return Center(
               child: Text(
-                'Error: ${state.message}',
+                l10n.errorWithDetails(state.message),
                 textAlign: TextAlign.center,
               ),
             );
@@ -56,15 +58,15 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
 
             // Empty list
             if (promotions.isEmpty) {
-              return const Center(
+              return Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.bookmark_border, size: 70, color: Colors.grey),
-                    SizedBox(height: 12),
+                    const Icon(Icons.bookmark_border, size: 70, color: Colors.grey),
+                    const SizedBox(height: 12),
                     Text(
-                      'No saved promotions yet.',
-                      style: TextStyle(fontSize: 16, color: Colors.grey),
+                      l10n.noSavedPromotions,
+                      style: const TextStyle(fontSize: 16, color: Colors.grey),
                     ),
                   ],
                 ),
@@ -100,7 +102,7 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
                       child: Text(
                         '${promotion['seller'] ?? ''}\n'
                         '${promotion['city'] ?? ''}\n'
-                        '${promotion['base_price'] ?? 0} DZD',
+                        '${promotion['base_price'] ?? 0} ${l10n.dzdCurrency}',
                       ),
                     ),
 
@@ -126,16 +128,17 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
     BuildContext context,
     Map<String, dynamic> promotion,
   ) async {
+    final l10n = context.l10n;
     final cubit = context.read<SavedPromotionsCubit>();
-    final title = promotion['title']?.toString() ?? 'This promotion';
+    final title = promotion['title']?.toString() ?? l10n.thisPromotionFallback;
 
     await showDialog<ReturnResult>(
       context: context,
       builder: (dialogContext) => MyConfirmationDialog(
         dialogType: 'delete',
-        title: 'Remove saved promotion?',
-        message: '$title will be removed from your saved list.',
-        confirmLabel: 'Remove',
+        title: l10n.removeSavedPromotionTitle,
+        message: l10n.removeSavedPromotionMessage(title),
+        confirmLabel: l10n.removeAction,
         onConfirm: () async {
           final result = await cubit.removePromotion(
             promotion['promotion_id'].toString(),

@@ -4,6 +4,8 @@ import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
 import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
 
 class GroupChatScreen extends StatefulWidget {
   const GroupChatScreen({super.key, required this.group, this.promotion});
@@ -75,6 +77,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final group = widget.group;
     const currentUserId = 'local_user';
     final messages = _localMessages;
@@ -100,7 +103,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
               ),
             ),
             Text(
-              '${group.activeParticipantCount} participant · Back to group details',
+              l10n.backToGroupDetails(group.activeParticipantCount),
               style: const TextStyle(
                 color: BuyingGroupColors.muted,
                 fontSize: 11,
@@ -170,7 +173,7 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                           ),
                         ),
                         Text(
-                          '${group.targetQuantity}+ group units · ${group.unitPrice} DZD / unit',
+                          '${group.targetQuantity}+ group units · ${formatPrice(group.unitPrice, context.l10n.dzdCurrency)} / unit',
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -193,12 +196,14 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                 ),
                 children: [
                   if (messages.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 24),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 24),
                       child: Center(
                         child: Text(
-                          'No messages yet. Start the conversation.',
-                          style: TextStyle(color: BuyingGroupColors.muted),
+                          l10n.noMessagesYet,
+                          style: const TextStyle(
+                            color: BuyingGroupColors.muted,
+                          ),
                         ),
                       ),
                     )
@@ -210,10 +215,10 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                       ),
 
                   const SizedBox(height: 12),
-                  const Center(
+                  Center(
                     child: Text(
-                      'Group members can participate in this chat.',
-                      style: TextStyle(
+                      l10n.groupChatNotice,
+                      style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,
                       ),
@@ -243,15 +248,17 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
                       ),
                       child: TextField(
                         controller: _controller,
-                        decoration: const InputDecoration(
-                          hintText: 'Message your group...',
-                          hintStyle: TextStyle(
+                        decoration: InputDecoration(
+                          hintText: l10n.messageYourGroupHint,
+                          hintStyle: const TextStyle(
                             fontSize: 13,
                             color: BuyingGroupColors.muted,
                           ),
                           border: InputBorder.none,
                           isDense: true,
-                          contentPadding: EdgeInsets.symmetric(vertical: 10),
+                          contentPadding: const EdgeInsets.symmetric(
+                            vertical: 10,
+                          ),
                         ),
                         onSubmitted: (_) => _sendMessage(),
                       ),
@@ -276,7 +283,9 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
 
   Widget _buildMessageBubble(GroupChatMessage msg, {required bool isMine}) {
     return Align(
-      alignment: isMine ? Alignment.centerRight : Alignment.centerLeft,
+      alignment: isMine
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 4),
         constraints: const BoxConstraints(maxWidth: 280),

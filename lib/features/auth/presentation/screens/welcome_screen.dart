@@ -3,12 +3,15 @@ import 'package:codeal/features/auth/presentation/screens/sign_in_screen.dart';
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/widgets/language_selector.dart';
 
 class WelcomeScreen extends StatelessWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -20,8 +23,9 @@ class WelcomeScreen extends StatelessWidget {
         title: Image.asset(
           'assets/images/logo.png',
           height: 28,
-          errorBuilder: (_, __, ___) => const Text('CoDeal'),
+          errorBuilder: (_, __, ___) => Text(l10n.appTitle),
         ),
+        actions: const [LanguageToggleButton()],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -44,10 +48,10 @@ class WelcomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Center(
+              Center(
                 child: Text(
-                  'Buy Together. Save More.',
-                  style: TextStyle(
+                  l10n.welcomeTagline,
+                  style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textDark,
@@ -82,9 +86,9 @@ class WelcomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Good things. Better together.',
-                style: TextStyle(
+              Text(
+                l10n.welcomeHeadline,
+                style: const TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   height: 1.2,
@@ -92,9 +96,9 @@ class WelcomeScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Discover local deals, join your people and unlock better prices as a group.',
-                style: TextStyle(
+              Text(
+                l10n.welcomeSubtitle,
+                style: const TextStyle(
                   fontSize: 14,
                   color: AppColors.textGrey,
                   height: 1.4,
@@ -116,9 +120,9 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'Get started',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  child: Text(
+                    l10n.getStarted,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
@@ -143,26 +147,29 @@ class WelcomeScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'Sign in',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  child: Text(
+                    l10n.signIn,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
               const SizedBox(height: 16),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Icon(
+                children: [
+                  const Icon(
                     Icons.verified_user_outlined,
                     size: 16,
                     color: AppColors.primary,
                   ),
-                  SizedBox(width: 6),
+                  const SizedBox(width: 6),
                   Flexible(
                     child: Text(
-                      'Verified sellers. Real savings. Buyers pay sellers outside CoDeal.',
-                      style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                      l10n.welcomeFooter,
+                      style: const TextStyle(
+                        fontSize: 11,
+                        color: AppColors.textGrey,
+                      ),
                     ),
                   ),
                 ],

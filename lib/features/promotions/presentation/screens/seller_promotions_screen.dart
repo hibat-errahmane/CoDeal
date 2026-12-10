@@ -5,6 +5,8 @@ import 'package:codeal/features/promotions/logic/seller_promotion_cubit.dart';
 import 'package:codeal/features/promotions/logic/seller_promotion_state.dart';
 import 'package:codeal/features/promotions/data/models/promotion_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
 
 enum SellerPromotionFilter { all, active, paused, expired, outOfStock }
 
@@ -68,7 +70,9 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
         if (state.errorMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.errorMessage!),
+              content: Text(
+                context.l10n.sellerPromotionMessage(state.errorMessage!),
+              ),
               backgroundColor: Colors.red.shade700,
             ),
           );
@@ -77,7 +81,9 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
         if (state.successMessage != null) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(state.successMessage!),
+              content: Text(
+                context.l10n.sellerPromotionMessage(state.successMessage!),
+              ),
               backgroundColor: AppColors.primary,
             ),
           );
@@ -102,8 +108,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
             backgroundColor: AppColors.primary,
             foregroundColor: Colors.white,
             icon: const Icon(Icons.add),
-            label: const Text(
-              'Create promotion',
+            label: Text(
+              context.l10n.createPromotion,
               style: TextStyle(fontWeight: FontWeight.w600),
             ),
           ),
@@ -117,13 +123,14 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   // ==========================================
 
   Widget _buildHeader(SellerPromotionState state) {
+    final l10n = context.l10n;
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'My Promotions',
+          Text(
+            l10n.myPromotions,
             style: TextStyle(
               fontSize: 25,
               fontWeight: FontWeight.bold,
@@ -131,27 +138,27 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
             ),
           ),
           const SizedBox(height: 6),
-          const Text(
-            'Manage your products and group offers',
+          Text(
+            l10n.manageProductsGroupOffers,
             style: TextStyle(fontSize: 13, color: AppColors.textGrey),
           ),
           const SizedBox(height: 18),
           Row(
             children: [
               _buildStat(
-                'Total',
+                l10n.total,
                 state.totalPromotions.toString(),
                 Icons.inventory_2_outlined,
               ),
               const SizedBox(width: 10),
               _buildStat(
-                'Active',
+                l10n.active,
                 state.activePromotions.toString(),
                 Icons.check_circle_outline,
               ),
               const SizedBox(width: 10),
               _buildStat(
-                'Paused',
+                l10n.paused,
                 state.pausedPromotions.toString(),
                 Icons.pause_circle_outline,
               ),
@@ -209,7 +216,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
           });
         },
         decoration: InputDecoration(
-          hintText: 'Search your promotions...',
+          hintText: context.l10n.searchYourPromotionsHint,
           hintStyle: const TextStyle(color: AppColors.textGrey, fontSize: 13),
           prefixIcon: const Icon(Icons.search, color: AppColors.textGrey),
           suffixIcon: _searchQuery.isEmpty
@@ -248,12 +255,13 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   // ==========================================
 
   Widget _buildFilters() {
+    final l10n = context.l10n;
     final filters = [
-      (SellerPromotionFilter.all, 'All'),
-      (SellerPromotionFilter.active, 'Active'),
-      (SellerPromotionFilter.paused, 'Paused'),
-      (SellerPromotionFilter.expired, 'Expired'),
-      (SellerPromotionFilter.outOfStock, 'Out of stock'),
+      (SellerPromotionFilter.all, l10n.all),
+      (SellerPromotionFilter.active, l10n.active),
+      (SellerPromotionFilter.paused, l10n.paused),
+      (SellerPromotionFilter.expired, l10n.expired),
+      (SellerPromotionFilter.outOfStock, l10n.outOfStock),
     ];
 
     return SizedBox(
@@ -310,8 +318,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     if (state.errorMessage != null && state.promotions.isEmpty) {
       return _buildEmptyState(
         Icons.cloud_off_outlined,
-        'Unable to load promotions',
-        'Check your connection and try again.',
+        context.l10n.unableToLoadPromotions,
+        context.l10n.checkConnectionTryAgain,
       );
     }
 
@@ -319,11 +327,11 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       return _buildEmptyState(
         Icons.inventory_2_outlined,
         _searchQuery.isNotEmpty || _selectedFilter != SellerPromotionFilter.all
-            ? 'No matching promotions'
-            : 'No promotions yet',
+            ? context.l10n.noMatchingPromotions
+            : context.l10n.noPromotionsYet,
         _searchQuery.isNotEmpty
-            ? 'Try another search or filter.'
-            : 'Create your first promotion to get started.',
+            ? context.l10n.tryAnotherSearchOrFilter
+            : context.l10n.createFirstPromotion,
       );
     }
 
@@ -347,6 +355,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   // ==========================================
 
   Widget _buildPromotionCard(PromotionModel promotion) {
+    final l10n = context.l10n;
     final status = _status(promotion);
 
     return Container(
@@ -406,7 +415,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        '${_formatPrice(promotion.basePrice)} DA',
+                        formatPrice(promotion.basePrice, l10n.dzdCurrency),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -414,7 +423,9 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                         ),
                       ),
                       Text(
-                        'From ${_formatPrice(promotion.lowestPrice)} DA / unit',
+                        l10n.fromPricePerUnit(
+                          formatPrice(promotion.lowestPrice, l10n.dzdCurrency),
+                        ),
                         style: const TextStyle(
                           fontSize: 10,
                           color: AppColors.textGrey,
@@ -440,7 +451,10 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  '${promotion.availableStock} / ${promotion.stock} available',
+                  l10n.stockAvailabilitySummary(
+                    promotion.availableStock,
+                    promotion.stock,
+                  ),
                   style: const TextStyle(
                     fontSize: 11,
                     color: AppColors.textGrey,
@@ -451,8 +465,8 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
                   onPressed: widget.onEditPromotion == null
                       ? null
                       : () => widget.onEditPromotion!(promotion),
-                  child: const Text(
-                    'Manage',
+                  child: Text(
+                    l10n.manage,
                     style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.bold,
@@ -508,6 +522,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   }
 
   Widget _buildStatus(String status) {
+    final l10n = context.l10n;
     Color color;
 
     switch (status) {
@@ -531,7 +546,13 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        status,
+        switch (status) {
+          'Active' => l10n.active,
+          'Paused' => l10n.paused,
+          'Expired' => l10n.expired,
+          'Out of stock' => l10n.outOfStock,
+          _ => status,
+        },
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.bold,
@@ -546,6 +567,7 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
   // ==========================================
 
   Widget _buildMoreMenu(PromotionModel promotion) {
+    final l10n = context.l10n;
     return PopupMenuButton<String>(
       icon: const Icon(Icons.more_vert, color: AppColors.textGrey, size: 20),
       onSelected: (value) async {
@@ -562,45 +584,45 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
         }
       },
       itemBuilder: (context) => [
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'edit',
           child: Row(
             children: [
               Icon(Icons.edit_outlined, size: 18),
               SizedBox(width: 10),
-              Text('Edit promotion'),
+              Text(l10n.editPromotion),
             ],
           ),
         ),
         if (promotion.isActive && !promotion.isExpired)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'pause',
             child: Row(
               children: [
                 Icon(Icons.pause_circle_outline, size: 18),
                 SizedBox(width: 10),
-                Text('Pause promotion'),
+                Text(l10n.pausePromotion),
               ],
             ),
           ),
         if (!promotion.isActive && !promotion.isExpired)
-          const PopupMenuItem(
+          PopupMenuItem(
             value: 'activate',
             child: Row(
               children: [
                 Icon(Icons.play_circle_outline, size: 18),
                 SizedBox(width: 10),
-                Text('Reactivate promotion'),
+                Text(l10n.reactivatePromotion),
               ],
             ),
           ),
-        const PopupMenuItem(
+        PopupMenuItem(
           value: 'delete',
           child: Row(
             children: [
               Icon(Icons.delete_outline, color: Colors.red, size: 18),
               SizedBox(width: 10),
-              Text('Delete promotion', style: TextStyle(color: Colors.red)),
+              Text(l10n.deletePromotion, style: TextStyle(color: Colors.red)),
             ],
           ),
         ),
@@ -612,16 +634,21 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Delete promotion?'),
-        content: Text('Are you sure you want to delete "${promotion.title}"?'),
+        title: Text(dialogContext.l10n.deletePromotionQuestion),
+        content: Text(
+          dialogContext.l10n.confirmDeletePromotion(promotion.title),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('Cancel'),
+            child: Text(dialogContext.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+            child: Text(
+              dialogContext.l10n.delete,
+              style: const TextStyle(color: Colors.red),
+            ),
           ),
         ],
       ),
@@ -668,11 +695,5 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
         ),
       ),
     );
-  }
-
-  String _formatPrice(double price) {
-    return price
-        .toStringAsFixed(0)
-        .replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (match) => ' ');
   }
 }

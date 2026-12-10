@@ -1,6 +1,6 @@
-
 import 'package:flutter/material.dart';
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class AdminCard extends StatelessWidget {
   final Widget child;
@@ -30,11 +30,7 @@ class AdminSectionTitle extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  const AdminSectionTitle({
-    super.key,
-    required this.title,
-    this.subtitle,
-  });
+  const AdminSectionTitle({super.key, required this.title, this.subtitle});
 
   @override
   Widget build(BuildContext context) {
@@ -53,10 +49,7 @@ class AdminSectionTitle extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             subtitle!,
-            style: const TextStyle(
-              color: AppColors.textGrey,
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: AppColors.textGrey, fontSize: 12),
           ),
         ],
       ],
@@ -96,10 +89,7 @@ class AdminStatCard extends StatelessWidget {
           const SizedBox(height: 4),
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 11,
-              color: AppColors.textGrey,
-            ),
+            style: const TextStyle(fontSize: 11, color: AppColors.textGrey),
           ),
         ],
       ),
@@ -110,28 +100,20 @@ class AdminStatCard extends StatelessWidget {
 class AdminStatusBadge extends StatelessWidget {
   final bool active;
 
-  const AdminStatusBadge({
-    super.key,
-    required this.active,
-  });
+  const AdminStatusBadge({super.key, required this.active});
 
   @override
   Widget build(BuildContext context) {
     final color = active ? AppColors.primary : Colors.red;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 5,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: active
-            ? const Color(0xFFE6F1EB)
-            : const Color(0xFFFDE8E8),
+        color: active ? const Color(0xFFE6F1EB) : const Color(0xFFFDE8E8),
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        active ? 'Active' : 'Suspended',
+        active ? context.l10n.active : context.l10n.adminSuspended,
         style: TextStyle(
           color: color,
           fontSize: 10,
@@ -145,10 +127,7 @@ class AdminStatusBadge extends StatelessWidget {
 class AdminEmptyState extends StatelessWidget {
   final String message;
 
-  const AdminEmptyState({
-    super.key,
-    required this.message,
-  });
+  const AdminEmptyState({super.key, required this.message});
 
   @override
   Widget build(BuildContext context) {
@@ -158,9 +137,7 @@ class AdminEmptyState extends StatelessWidget {
         child: Text(
           message,
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: AppColors.textGrey,
-          ),
+          style: const TextStyle(color: AppColors.textGrey),
         ),
       ),
     );

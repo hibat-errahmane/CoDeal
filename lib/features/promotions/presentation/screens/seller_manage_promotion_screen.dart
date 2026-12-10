@@ -7,10 +7,12 @@ import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
+import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/buying_group_detail_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_groups_screen.dart';
 import 'package:codeal/features/promotions/presentation/screens/seller_create_promotion_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_orders_screens.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SellerManagePromotionScreen extends StatefulWidget {
   const SellerManagePromotionScreen({super.key, required this.promotionId});
@@ -49,9 +51,8 @@ class _SellerManagePromotionScreenState
   Future<void> _saveStock(SellerPromotion promo, int committedUnits) async {
     final parsed = int.tryParse(_stockController.text.trim());
     if (parsed == null) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid stock number.')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(context.l10n.validStockNumber)));
       return;
     }
     try {
@@ -62,8 +63,8 @@ class _SellerManagePromotionScreenState
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Inventory stock saved!'),
+        SnackBar(
+          content: Text(context.l10n.inventoryStockSaved),
           backgroundColor: BuyingGroupColors.green,
         ),
       );
@@ -86,21 +87,21 @@ class _SellerManagePromotionScreenState
       builder: (dialogContext) => AlertDialog(
         title: Text(
           tier.minQuantity == 1
-              ? 'Edit Buy alone price'
-              : 'Edit ${tier.minQuantity}+ units price',
+              ? dialogContext.l10n.editBuyAlonePrice
+              : dialogContext.l10n.editQuantityTierPrice(tier.minQuantity),
         ),
         content: TextField(
           controller: controller,
           keyboardType: TextInputType.number,
-          decoration: const InputDecoration(
-            labelText: 'Unit price (DZD)',
+          decoration: InputDecoration(
+            labelText: dialogContext.l10n.unitPriceCurrencyLabel,
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Cancel'),
+            child: Text(dialogContext.l10n.cancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -111,7 +112,7 @@ class _SellerManagePromotionScreenState
               final val = int.tryParse(controller.text.trim());
               Navigator.of(dialogContext).pop(val);
             },
-            child: const Text('Update tier'),
+            child: Text(dialogContext.l10n.updateTier),
           ),
         ],
       ),
@@ -138,8 +139,8 @@ class _SellerManagePromotionScreenState
     );
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Price tier updated for future groups.'),
+      SnackBar(
+        content: Text(context.l10n.priceTierUpdatedForFutureGroups),
         backgroundColor: BuyingGroupColors.green,
       ),
     );
@@ -163,8 +164,8 @@ class _SellerManagePromotionScreenState
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Promotion settings',
+              Text(
+                context.l10n.promotionSettings,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -174,8 +175,8 @@ class _SellerManagePromotionScreenState
               const SizedBox(height: 12),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text(
-                  'Free delivery available',
+                title: Text(
+                  context.l10n.freeDeliveryAvailable,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
                 value: delivery,
@@ -184,8 +185,8 @@ class _SellerManagePromotionScreenState
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text(
-                  'Allow buyer-created groups',
+                title: Text(
+                  context.l10n.allowBuyerCreatedGroups,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
                 value: allowBuyerGroups,
@@ -195,22 +196,22 @@ class _SellerManagePromotionScreenState
               const SizedBox(height: 8),
               DropdownButtonFormField<PromotionStatus>(
                 initialValue: status,
-                decoration: const InputDecoration(
-                  labelText: 'Promotion status',
+                decoration: InputDecoration(
+                  labelText: context.l10n.promotionStatusLabel,
                   border: OutlineInputBorder(),
                 ),
-                items: const [
+                items: [
                   DropdownMenuItem(
                     value: PromotionStatus.active,
-                    child: Text('Active'),
+                    child: Text(context.l10n.active),
                   ),
                   DropdownMenuItem(
                     value: PromotionStatus.draft,
-                    child: Text('Draft'),
+                    child: Text(context.l10n.draftStatus),
                   ),
                   DropdownMenuItem(
                     value: PromotionStatus.ended,
-                    child: Text('Ended'),
+                    child: Text(context.l10n.endedStatus),
                   ),
                 ],
                 onChanged: (v) {
@@ -242,8 +243,8 @@ class _SellerManagePromotionScreenState
                         );
                     if (sheetContext.mounted) Navigator.of(sheetContext).pop();
                   },
-                  child: const Text(
-                    'Save settings',
+                  child: Text(
+                    context.l10n.saveSettings,
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
@@ -265,18 +266,18 @@ class _SellerManagePromotionScreenState
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Create Group for This Promotion'),
+        title: Text(dialogContext.l10n.createGroupForPromotionTitle),
         content: TextField(
           controller: nameController,
-          decoration: const InputDecoration(
-            labelText: 'Group name',
+          decoration: InputDecoration(
+            labelText: dialogContext.l10n.groupNameLabel,
             border: OutlineInputBorder(),
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Cancel'),
+            child: Text(dialogContext.l10n.cancel),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
@@ -284,7 +285,7 @@ class _SellerManagePromotionScreenState
               foregroundColor: Colors.white,
             ),
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Create group'),
+            child: Text(dialogContext.l10n.createGroup),
           ),
         ],
       ),
@@ -305,8 +306,8 @@ class _SellerManagePromotionScreenState
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Created group for this promotion!'),
+        SnackBar(
+          content: Text(context.l10n.createdGroupForPromotion),
           backgroundColor: BuyingGroupColors.green,
         ),
       );
@@ -330,8 +331,8 @@ class _SellerManagePromotionScreenState
     if (promo == null) {
       return Scaffold(
         backgroundColor: BuyingGroupColors.canvas,
-        appBar: AppBar(title: const Text('Manage Promotion')),
-        body: const Center(child: Text('Promotion not found.')),
+        appBar: AppBar(title: Text(context.l10n.managePromotionTitle)),
+        body: Center(child: Text(context.l10n.promotionNotFound)),
       );
     }
 
@@ -372,8 +373,8 @@ class _SellerManagePromotionScreenState
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Manage Promotion',
+            Text(
+              context.l10n.managePromotionTitle,
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -381,7 +382,7 @@ class _SellerManagePromotionScreenState
               ),
             ),
             Text(
-              '${promo.sellerName.toUpperCase()} · SELLER',
+              context.l10n.sellerPromotionTag(promo.sellerName.toUpperCase()),
               style: const TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -406,7 +407,7 @@ class _SellerManagePromotionScreenState
               color: BuyingGroupColors.greenTint,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Row(
+            child: Row(
               children: [
                 Icon(
                   Icons.verified_user_outlined,
@@ -415,7 +416,7 @@ class _SellerManagePromotionScreenState
                 ),
                 SizedBox(width: 8),
                 Text(
-                  'You\'re managing your business promotion.',
+                  context.l10n.managingBusinessPromotion,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -459,10 +460,10 @@ class _SellerManagePromotionScreenState
                 ),
                 child: Text(
                   promo.status == PromotionStatus.active
-                      ? 'Active'
+                      ? context.l10n.active
                       : promo.status == PromotionStatus.draft
-                      ? 'Draft'
-                      : 'Ended',
+                      ? context.l10n.draftStatus
+                      : context.l10n.endedStatus,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w700,
@@ -475,7 +476,7 @@ class _SellerManagePromotionScreenState
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '${promo.category} · ${formatGroupDeadline(promo.deadline)} · Multi-unit purchasing',
+                  '${context.l10n.localizeCategory(promo.category)} · ${formatGroupDeadline(promo.deadline, noDeadlineLabel: context.l10n.noDeadline)} · ${context.l10n.multiUnitPurchasing}',
                   style: const TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -518,8 +519,10 @@ class _SellerManagePromotionScreenState
                         children: [
                           Text(
                             promo.tiers[i].minQuantity == 1
-                                ? 'Buy alone'
-                                : '${promo.tiers[i].minQuantity}+ group units',
+                                ? context.l10n.groupTierBuyAlone
+                                : context.l10n.groupTierQuantityUnits(
+                                    promo.tiers[i].minQuantity,
+                                  ),
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -527,15 +530,18 @@ class _SellerManagePromotionScreenState
                             ),
                           ),
                           Text(
-                            '${promo.tiers[i].unitPrice} DZD',
+                            formatPrice(
+                              promo.tiers[i].unitPrice,
+                              context.l10n.dzdCurrency,
+                            ),
                             style: const TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.w800,
                               color: BuyingGroupColors.ink,
                             ),
                           ),
-                          const Text(
-                            'Unit price',
+                          Text(
+                            context.l10n.unitPriceLabel,
                             style: TextStyle(
                               fontSize: 10,
                               color: BuyingGroupColors.muted,
@@ -548,8 +554,8 @@ class _SellerManagePromotionScreenState
                         children: [
                           Text(
                             promo.tiers[i].minQuantity == 1
-                                ? '1 unit'
-                                : 'Total group quantity',
+                                ? context.l10n.oneUnitLabel
+                                : context.l10n.totalGroupQuantityLabel,
                             style: const TextStyle(
                               fontSize: 10,
                               color: BuyingGroupColors.muted,
@@ -557,8 +563,13 @@ class _SellerManagePromotionScreenState
                           ),
                           Text(
                             promo.tiers[i].savings == 0
-                                ? 'No savings'
-                                : 'Save ${promo.tiers[i].savings} DZD',
+                                ? context.l10n.noSavings
+                                : context.l10n.saveTierAmount(
+                                    formatPrice(
+                                      promo.tiers[i].savings,
+                                      context.l10n.dzdCurrency,
+                                    ),
+                                  ),
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w700,
@@ -568,7 +579,10 @@ class _SellerManagePromotionScreenState
                             ),
                           ),
                           Text(
-                            '${promo.tiers[i].unitPrice} DZD',
+                            formatPrice(
+                              promo.tiers[i].unitPrice,
+                              context.l10n.dzdCurrency,
+                            ),
                             style: const TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
@@ -587,8 +601,8 @@ class _SellerManagePromotionScreenState
                         minimumSize: const Size(0, 28),
                         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                       ),
-                      child: const Text(
-                        'Edit tier',
+                      child: Text(
+                        context.l10n.editTierAction,
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
@@ -618,8 +632,8 @@ class _SellerManagePromotionScreenState
                       ),
                     ),
                     icon: const Icon(Icons.edit_outlined, size: 16),
-                    label: const Text(
-                      'Edit Promotion',
+                    label: Text(
+                      context.l10n.editPromotionAction,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -642,8 +656,8 @@ class _SellerManagePromotionScreenState
                   child: OutlinedButton.icon(
                     onPressed: () => _showSettingsSheet(promo),
                     icon: const Icon(Icons.settings_outlined, size: 16),
-                    label: const Text(
-                      'Manage Settings',
+                    label: Text(
+                      context.l10n.manageSettingsAction,
                       style: TextStyle(
                         fontSize: 12,
                         fontWeight: FontWeight.w700,
@@ -679,8 +693,8 @@ class _SellerManagePromotionScreenState
                           color: BuyingGroupColors.ink,
                         ),
                       ),
-                      const Text(
-                        'Associated groups',
+                      Text(
+                        context.l10n.associatedGroupsTitle,
                         style: TextStyle(
                           fontSize: 11,
                           color: BuyingGroupColors.muted,
@@ -705,8 +719,8 @@ class _SellerManagePromotionScreenState
                           color: BuyingGroupColors.ink,
                         ),
                       ),
-                      const Text(
-                        'Participating buyers',
+                      Text(
+                        context.l10n.sellerParticipatingBuyers,
                         style: TextStyle(
                           fontSize: 11,
                           color: BuyingGroupColors.muted,
@@ -728,8 +742,8 @@ class _SellerManagePromotionScreenState
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Inventory & stock',
+                    Text(
+                      context.l10n.inventoryStockTitle,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -737,7 +751,14 @@ class _SellerManagePromotionScreenState
                       ),
                     ),
                     Text(
-                      promo.condition,
+                      switch (promo.condition) {
+                        'New' => context.l10n.conditionNew,
+                        'Like New' => context.l10n.conditionLikeNew,
+                        'Good' => context.l10n.conditionGood,
+                        'Refurbished' => context.l10n.conditionRefurbished,
+                        'Used' => context.l10n.conditionUsed,
+                        _ => promo.condition,
+                      },
                       style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.green,
@@ -753,8 +774,8 @@ class _SellerManagePromotionScreenState
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Condition',
+                          Text(
+                            context.l10n.conditionTitle,
                             style: TextStyle(
                               fontSize: 10,
                               color: BuyingGroupColors.muted,
@@ -777,14 +798,22 @@ class _SellerManagePromotionScreenState
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  promo.condition,
+                                  switch (promo.condition) {
+                                    'New' => context.l10n.conditionNew,
+                                    'Like New' => context.l10n.conditionLikeNew,
+                                    'Good' => context.l10n.conditionGood,
+                                    'Refurbished' =>
+                                      context.l10n.conditionRefurbished,
+                                    'Used' => context.l10n.conditionUsed,
+                                    _ => promo.condition,
+                                  },
                                   style: const TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
-                                const Text(
-                                  'Fixed',
+                                Text(
+                                  context.l10n.fixedStatus,
                                   style: TextStyle(
                                     fontSize: 10,
                                     color: BuyingGroupColors.muted,
@@ -801,8 +830,8 @@ class _SellerManagePromotionScreenState
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Total stock',
+                          Text(
+                            context.l10n.totalStockLabel,
                             style: TextStyle(
                               fontSize: 10,
                               color: BuyingGroupColors.muted,
@@ -814,7 +843,7 @@ class _SellerManagePromotionScreenState
                             keyboardType: TextInputType.number,
                             decoration: InputDecoration(
                               isDense: true,
-                              suffixText: 'units',
+                              suffixText: context.l10n.unitPlural,
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 10,
                                 vertical: 10,
@@ -844,14 +873,14 @@ class _SellerManagePromotionScreenState
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Committed units: $committedUnits units',
+                        context.l10n.committedUnitsCount(committedUnits),
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const Text(
-                        'Reserved',
+                      Text(
+                        context.l10n.reservedStatus,
                         style: TextStyle(
                           fontSize: 11,
                           color: BuyingGroupColors.muted,
@@ -875,14 +904,14 @@ class _SellerManagePromotionScreenState
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Available units: $availableUnits units',
+                        context.l10n.availableUnitsCount(availableUnits),
                         style: const TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w700,
                         ),
                       ),
-                      const Text(
-                        'Live',
+                      Text(
+                        context.l10n.liveStatus,
                         style: TextStyle(
                           fontSize: 11,
                           color: BuyingGroupColors.green,
@@ -894,7 +923,9 @@ class _SellerManagePromotionScreenState
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Stock cannot be reduced below $committedUnits committed units.',
+                  context.l10n.stockCannotBeReducedBelowCommitted(
+                    committedUnits,
+                  ),
                   style: const TextStyle(
                     fontSize: 10,
                     color: BuyingGroupColors.muted,
@@ -913,8 +944,8 @@ class _SellerManagePromotionScreenState
                         borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    child: const Text(
-                      'Save stock',
+                    child: Text(
+                      context.l10n.saveStock,
                       style: TextStyle(fontWeight: FontWeight.w700),
                     ),
                   ),
@@ -928,8 +959,8 @@ class _SellerManagePromotionScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Location & fulfilment',
+                Text(
+                  context.l10n.locationAndFulfilment,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -965,8 +996,8 @@ class _SellerManagePromotionScreenState
                     const SizedBox(width: 6),
                     Text(
                       promo.deliveryAvailable
-                          ? 'Free delivery or pickup'
-                          : 'Pickup only',
+                          ? context.l10n.deliveryOrPickupAvailable
+                          : context.l10n.pickupOnly,
                       style: const TextStyle(
                         fontSize: 12,
                         color: BuyingGroupColors.ink,
@@ -983,8 +1014,8 @@ class _SellerManagePromotionScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Product description',
+                Text(
+                  context.l10n.sellerDescription,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -1009,8 +1040,8 @@ class _SellerManagePromotionScreenState
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Conditions & group settings',
+                Text(
+                  context.l10n.conditionsAndGroupSettings,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
@@ -1019,25 +1050,32 @@ class _SellerManagePromotionScreenState
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  '• ${promo.minGroupTarget}–${promo.maxGroupTarget} units per group',
+                  context.l10n.groupQuantityBounds(
+                    promo.minGroupTarget,
+                    promo.maxGroupTarget,
+                  ),
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
                   ),
                 ),
                 Text(
-                  '• ${promo.deliveryAvailable ? "Free delivery included" : "Pickup only"}',
+                  promo.deliveryAvailable
+                      ? context.l10n.freeDeliveryIncluded
+                      : context.l10n.pickupOnly,
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
                   ),
                 ),
-                const Text(
-                  '• Both exact participant and quantity targets must be reached',
+                Text(
+                  context.l10n.bothTargetsRequiredBullet,
                   style: TextStyle(fontSize: 12, color: BuyingGroupColors.ink),
                 ),
                 Text(
-                  '• ${promo.allowBuyerCreatedGroups ? "Buyers can create unit groups" : "Seller creates groups"}',
+                  promo.allowBuyerCreatedGroups
+                      ? context.l10n.buyersCanCreateUnitGroups
+                      : context.l10n.sellerCreatesGroups,
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.ink,
@@ -1051,8 +1089,8 @@ class _SellerManagePromotionScreenState
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                'Associated groups',
+              Text(
+                context.l10n.associatedGroupsTitle,
                 style: TextStyle(
                   fontSize: 15,
                   fontWeight: FontWeight.w800,
@@ -1070,8 +1108,8 @@ class _SellerManagePromotionScreenState
                 ),
                 child: Text(
                   associatedGroups.length > 3
-                      ? 'See all (${associatedGroups.length})'
-                      : 'View all',
+                      ? context.l10n.seeAllCount(associatedGroups.length)
+                      : context.l10n.viewAll,
                   style: TextStyle(
                     color: BuyingGroupColors.green,
                     fontWeight: FontWeight.w700,
@@ -1081,9 +1119,9 @@ class _SellerManagePromotionScreenState
             ],
           ),
           if (associatedGroups.isEmpty)
-            const SurfaceCard(
+            SurfaceCard(
               child: Text(
-                'No groups created for this promotion yet.',
+                context.l10n.noGroupsStartedForPromotion,
                 style: TextStyle(color: BuyingGroupColors.muted, fontSize: 12),
               ),
             )
@@ -1128,7 +1166,7 @@ class _SellerManagePromotionScreenState
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Created by ${group.creatorName}',
+                      context.l10n.createdByUser(group.creatorName),
                       style: const TextStyle(
                         fontSize: 11,
                         color: BuyingGroupColors.muted,
@@ -1142,11 +1180,11 @@ class _SellerManagePromotionScreenState
                       unitsTarget: group.targetQuantity,
                     ),
                     const SizedBox(height: 8),
-                    const Row(
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          'Manage group',
+                          context.l10n.manageGroupAction,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
@@ -1173,8 +1211,8 @@ class _SellerManagePromotionScreenState
             child: ElevatedButton.icon(
               onPressed: () => _createGroupForPromotion(promo),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text(
-                'Create Group for This Promotion',
+              label: Text(
+                context.l10n.createGroupForPromotionTitle,
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(

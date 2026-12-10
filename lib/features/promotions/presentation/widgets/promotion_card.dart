@@ -6,6 +6,7 @@ import 'package:codeal/core/theme/app_colors.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image.dart';
 import 'package:codeal/features/promotions/presentation/widgets/price_tier_card.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class PromotionCard extends StatelessWidget {
   final PromotionModel promotion;
@@ -34,6 +35,7 @@ class PromotionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final bestTier = _bestGroupTier;
 
     final canBuy = promotion.isAvailable;
@@ -138,8 +140,7 @@ class PromotionCard extends StatelessWidget {
 
                   Expanded(
                     child: Text(
-                      '${promotion.availableStock} '
-                      'units available',
+                      l10n.unitsAvailableCount(promotion.availableStock),
 
                       style: const TextStyle(
                         fontSize: 10,

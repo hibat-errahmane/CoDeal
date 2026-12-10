@@ -1,39 +1,40 @@
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
 
-  static const _tiers = [
-    _Tier(
-      '1 unit',
-      'Total group 1 · Unit \$149.99 · Save \$0',
-      'Buy now',
-      false,
-    ),
-    _Tier(
-      '5+ units',
-      'Total group 5 · Unit \$129.99 · Save \$20',
-      'Join',
-      false,
-    ),
-    _Tier(
-      '8+ units',
-      'Total group 8 · Unit \$114.99 · Save \$35',
-      'Join',
-      true,
-    ),
-    _Tier(
-      '10+ units',
-      'Total group 10 · Unit \$99.99 · Save \$50',
-      'Join',
-      false,
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tiers = [
+      _Tier(
+        l10n.onboardingOneUnit,
+        l10n.onboardingTierSummary(1, r'$149.99', r'$0'),
+        l10n.onboardingBuyNow,
+        false,
+      ),
+      _Tier(
+        l10n.onboardingTierUnits(5),
+        l10n.onboardingTierSummary(5, r'$129.99', r'$20'),
+        l10n.onboardingJoin,
+        false,
+      ),
+      _Tier(
+        l10n.onboardingTierUnits(8),
+        l10n.onboardingTierSummary(8, r'$114.99', r'$35'),
+        l10n.onboardingJoin,
+        true,
+      ),
+      _Tier(
+        l10n.onboardingTierUnits(10),
+        l10n.onboardingTierSummary(10, r'$99.99', r'$50'),
+        l10n.onboardingJoin,
+        false,
+      ),
+    ];
     return Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
@@ -64,9 +65,9 @@ class OnboardingScreen extends StatelessWidget {
                       size: 18,
                       color: AppColors.primary,
                     ),
-                    label: const Text(
-                      'Back',
-                      style: TextStyle(
+                    label: Text(
+                      l10n.back,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -76,9 +77,9 @@ class OnboardingScreen extends StatelessWidget {
                     onPressed: () {
                       // TODO: go to Login/Register
                     },
-                    child: const Text(
-                      'Skip',
-                      style: TextStyle(
+                    child: Text(
+                      l10n.skip,
+                      style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
                       ),
@@ -96,12 +97,12 @@ class OnboardingScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: AppColors.border),
                 ),
-                child: const Row(
+                child: Row(
                   children: [
                     Icon(Icons.search, color: AppColors.textGrey),
                     SizedBox(width: 10),
                     Text(
-                      'Find your next great deal',
+                      l10n.onboardingFindDeal,
                       style: TextStyle(color: AppColors.textGrey),
                     ),
                   ],
@@ -132,8 +133,8 @@ class OnboardingScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
-                            'Soundcore Q45 Headphones',
+                          Text(
+                            l10n.onboardingHeadphonesName,
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
@@ -141,15 +142,15 @@ class OnboardingScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          const Text(
-                            'Verdant Market · Alger Centre, Alger',
+                          Text(
+                            l10n.onboardingExampleSeller,
                             style: TextStyle(
                               fontSize: 11,
                               color: AppColors.textGrey,
                             ),
                           ),
                           const SizedBox(height: 12),
-                          ..._tiers.map((t) => _TierRow(tier: t)),
+                          ...tiers.map((t) => _TierRow(tier: t)),
                         ],
                       ),
                     ),
@@ -181,25 +182,28 @@ class OnboardingScreen extends StatelessWidget {
                     ),
                     const SizedBox(width: 6),
                   ],
-                  const Text(
-                    '1 of 3',
-                    style: TextStyle(fontSize: 11, color: AppColors.textGrey),
+                  Text(
+                    l10n.stepOfThree(1),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textGrey,
+                    ),
                   ),
                 ],
               ),
               const SizedBox(height: 20),
-              const Text(
-                'Discover deals',
-                style: TextStyle(
+              Text(
+                l10n.discoverDealsTitle,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textDark,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Find everyday favourites from local sellers. Explore by location, category and the things you love.',
-                style: TextStyle(
+              Text(
+                l10n.discoverDealsSubtitle,
+                style: const TextStyle(
                   fontSize: 14,
                   color: AppColors.textGrey,
                   height: 1.4,
@@ -221,9 +225,9 @@ class OnboardingScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                   ),
-                  child: const Text(
-                    'Next',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+                  child: Text(
+                    l10n.next,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
                   ),
                 ),
               ),
