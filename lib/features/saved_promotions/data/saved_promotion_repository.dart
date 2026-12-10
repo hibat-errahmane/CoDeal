@@ -1,7 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 
-import '../../../core/database/database_helper.dart';
-import '../../../models/promotion_model.dart';
+import 'package:codeal/core/database/database_helper.dart';
+import 'package:codeal/features/promotions/data/models/promotion_model.dart';
 
 class SavedPromotionRepository {
   final DatabaseHelper _databaseHelper = DatabaseHelper.instance;

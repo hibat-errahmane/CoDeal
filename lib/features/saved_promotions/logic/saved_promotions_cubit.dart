@@ -1,8 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../models/promotion_model.dart';
-import '../data/saved_promotion_repository.dart';
-import 'saved_promotions_state.dart';
+import 'package:codeal/core/models/return_result.dart';
+import 'package:codeal/features/promotions/data/models/promotion_model.dart';
+import 'package:codeal/features/saved_promotions/data/saved_promotion_repository.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_state.dart';
 
 class SavedPromotionsCubit extends Cubit<SavedPromotionsState> {
   final SavedPromotionRepository repository;
@@ -34,13 +35,19 @@ class SavedPromotionsCubit extends Cubit<SavedPromotionsState> {
   }
 
   // Remove a promotion
-  Future<void> removePromotion(String promotionId, String userId) async {
+  Future<ReturnResult> removePromotion(
+    String promotionId,
+    String userId,
+  ) async {
     try {
       await repository.removePromotion(promotionId, userId);
 
       await loadSavedPromotions(userId);
+
+      return const ReturnResult.success('Removed from saved promotions.');
     } catch (e) {
       emit(SavedPromotionsError(e.toString()));
+      return ReturnResult.failure('Could not remove promotion: $e');
     }
   }
 }

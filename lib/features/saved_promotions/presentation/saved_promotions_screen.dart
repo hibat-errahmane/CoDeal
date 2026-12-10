@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../logic/saved_promotions_cubit.dart';
-import '../logic/saved_promotions_state.dart';
+import 'package:codeal/core/models/return_result.dart';
+import 'package:codeal/core/widgets/my_confirmation_dialog.dart';
+import 'package:codeal/core/widgets/my_snack_bar.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_cubit.dart';
+import 'package:codeal/features/saved_promotions/logic/saved_promotions_state.dart';
 
 class SavedPromotionsScreen extends StatefulWidget {
   final String userId;
@@ -105,15 +108,7 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
 
                     trailing: IconButton(
                       icon: const Icon(Icons.delete_outline, color: Colors.red),
-
-                      onPressed: () async {
-                        await context
-                            .read<SavedPromotionsCubit>()
-                            .removePromotion(
-                              promotion['promotion_id'].toString(),
-                              widget.userId,
-                            );
-                      },
+                      onPressed: () => _confirmRemove(context, promotion),
                     ),
                   ),
                 );
@@ -122,6 +117,40 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
           }
 
           return const SizedBox.shrink();
+        },
+      ),
+    );
+  }
+
+  Future<void> _confirmRemove(
+    BuildContext context,
+    Map<String, dynamic> promotion,
+  ) async {
+    final cubit = context.read<SavedPromotionsCubit>();
+    final title = promotion['title']?.toString() ?? 'This promotion';
+
+    await showDialog<ReturnResult>(
+      context: context,
+      builder: (dialogContext) => MyConfirmationDialog(
+        dialogType: 'delete',
+        title: 'Remove saved promotion?',
+        message: '$title will be removed from your saved list.',
+        confirmLabel: 'Remove',
+        onConfirm: () async {
+          final result = await cubit.removePromotion(
+            promotion['promotion_id'].toString(),
+            widget.userId,
+          );
+
+          if (dialogContext.mounted) {
+            if (result.state) {
+              MySnackBar.success(dialogContext, result.message);
+            } else {
+              MySnackBar.error(dialogContext, result.message);
+            }
+          }
+
+          return result;
         },
       ),
     );
