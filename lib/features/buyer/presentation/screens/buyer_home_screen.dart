@@ -9,6 +9,7 @@ import 'package:codeal/features/promotions/logic/promotion_state.dart';
 import 'package:codeal/features/buying_groups/presentation/providers/buying_groups_repository_scope.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/featured_deal_card.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_card.dart';
@@ -429,15 +430,15 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
                 child: Text(
-                  'Select Location',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  context.l10n.selectLocation,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                 ),
               ),
               ListTile(
-                title: const Text('All locations'),
+                title: Text(context.l10n.allLocations),
                 trailing:
                     (state.selectedCity == null && state.selectedWilaya == null)
                     ? const Icon(Icons.check, color: AppColors.primary)
@@ -824,7 +825,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                 context.read<PromotionCubit>().resetSearchAndFilters();
               },
 
-              child: const Text('Clear filters'),
+              child: Text(context.l10n.clearFilters),
             ),
           ],
         ),
@@ -876,7 +877,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                 foregroundColor: Colors.white,
               ),
 
-              child: const Text('Try again'),
+              child: Text(context.l10n.tryAgain),
             ),
           ],
         ),

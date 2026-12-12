@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:codeal/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
 import 'package:codeal/features/buying_groups/logic/buying_group_cubit.dart';
@@ -147,7 +148,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
             ),
             onPressed: () {
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('No new notifications.')),
+                SnackBar(content: Text(context.l10n.noNewNotifications)),
               );
             },
           ),
@@ -386,7 +387,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                       ElevatedButton.icon(
                         onPressed: () => setState(() => _scopeTab = 1),
                         icon: const Icon(Icons.explore_outlined, size: 18),
-                        label: const Text('Explore Community Deals'),
+                        label: Text(context.l10n.exploreCommunityDeals),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: BuyingGroupColors.green,
                           foregroundColor: Colors.white,

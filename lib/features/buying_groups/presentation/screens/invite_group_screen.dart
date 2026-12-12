@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:codeal/l10n/l10n.dart';
 import 'package:flutter/services.dart';
 
 import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
@@ -217,15 +218,15 @@ class InviteGroupScreen extends StatelessWidget {
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: link));
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Invite link copied to clipboard!'),
+                  SnackBar(
+                    content: Text(context.l10n.inviteLinkCopied),
                   ),
                 );
               },
               icon: const Icon(Icons.copy, size: 18),
-              label: const Text(
-                'Copy Link',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              label: Text(
+                context.l10n.copyLink,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: BuyingGroupColors.green,
@@ -253,7 +254,7 @@ class InviteGroupScreen extends StatelessWidget {
                 label: 'Messages',
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening Messages...')),
+                    SnackBar(content: Text(context.l10n.openingMessages)),
                   );
                 },
               ),
@@ -262,7 +263,7 @@ class InviteGroupScreen extends StatelessWidget {
                 label: 'Email',
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening Email...')),
+                    SnackBar(content: Text(context.l10n.openingEmail)),
                   );
                 },
               ),
@@ -271,7 +272,7 @@ class InviteGroupScreen extends StatelessWidget {
                 label: 'More',
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Opening share options...')),
+                    SnackBar(content: Text(context.l10n.openingShareOptions)),
                   );
                 },
               ),
