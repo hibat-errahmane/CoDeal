@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/features/buying_groups/logic/buying_group_cubit.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_asset_picker.dart';
@@ -330,9 +331,17 @@ class _SellerCreatePromotionScreenState
     final minTarget = _minGroupTarget(totalStock);
     final maxTarget = _maxGroupTarget(totalStock);
 
+    final promoRepo = context.read<SellerPromotionRepository>();
+    final groupCubit = context.read<BuyingGroupCubit>();
+
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => SellerReviewPromotionScreen(
+        builder: (_) => MultiProvider(
+          providers: [
+            Provider<SellerPromotionRepository>.value(value: promoRepo),
+            BlocProvider<BuyingGroupCubit>.value(value: groupCubit),
+          ],
+          child: SellerReviewPromotionScreen(
           editingPromotion: widget.editingPromotion,
           productName: _nameController.text.trim(),
           description: _descController.text.trim(),
@@ -350,6 +359,7 @@ class _SellerCreatePromotionScreenState
           createInitialGroup: _createInitialGroup,
           initialGroupName: _initialGroupNameController.text.trim(),
           initialGroupUnits: _initialGroupUnits,
+        ),
         ),
       ),
     );
