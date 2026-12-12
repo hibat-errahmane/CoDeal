@@ -336,12 +336,9 @@ class _SellerCreatePromotionScreenState
 
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (_) => MultiProvider(
-          providers: [
-            Provider<SellerPromotionRepository>.value(value: promoRepo),
-            BlocProvider<BuyingGroupCubit>.value(value: groupCubit),
-          ],
-          child: SellerReviewPromotionScreen(
+        builder: (_) => SellerReviewPromotionScreen(
+          promotionRepository: promoRepo,
+          buyingGroupCubit: groupCubit,
           editingPromotion: widget.editingPromotion,
           productName: _nameController.text.trim(),
           description: _descController.text.trim(),
@@ -359,7 +356,6 @@ class _SellerCreatePromotionScreenState
           createInitialGroup: _createInitialGroup,
           initialGroupName: _initialGroupNameController.text.trim(),
           initialGroupUnits: _initialGroupUnits,
-        ),
         ),
       ),
     );
@@ -380,11 +376,8 @@ class _SellerCreatePromotionScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final storeName = context
-        .watch<SellerPromotionRepository>()
-        .businessProfile
-        .storeName;
     final isEditing = widget.editingPromotion != null;
+    final storeName = context.read<SellerPromotionRepository>().businessProfile.storeName;
 
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
@@ -1075,6 +1068,8 @@ class SellerReviewPromotionScreen extends StatefulWidget {
     required this.createInitialGroup,
     required this.initialGroupName,
     required this.initialGroupUnits,
+    this.promotionRepository,
+    this.buyingGroupCubit,
   });
 
   final SellerPromotion? editingPromotion;
@@ -1094,6 +1089,8 @@ class SellerReviewPromotionScreen extends StatefulWidget {
   final bool createInitialGroup;
   final String initialGroupName;
   final int initialGroupUnits;
+  final SellerPromotionRepository? promotionRepository;
+  final BuyingGroupCubit? buyingGroupCubit;
 
   @override
   State<SellerReviewPromotionScreen> createState() =>
@@ -1106,8 +1103,8 @@ class _SellerReviewPromotionScreenState
 
   Future<void> _publish() async {
     setState(() => _publishing = true);
-    final promoRepo = context.read<SellerPromotionRepository>();
-    final groupRepo = context.read<BuyingGroupCubit>();
+    final promoRepo = widget.promotionRepository ?? context.read<SellerPromotionRepository>();
+    final groupRepo = widget.buyingGroupCubit ?? context.read<BuyingGroupCubit>();
     final profile = promoRepo.businessProfile;
 
     try {
@@ -1207,10 +1204,8 @@ class _SellerReviewPromotionScreenState
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final storeName = context
-        .watch<SellerPromotionRepository>()
-        .businessProfile
-        .storeName;
+    final promoRepoForName = widget.promotionRepository ?? context.read<SellerPromotionRepository>();
+    final storeName = promoRepoForName.businessProfile.storeName;
     final basePrice = widget.tiers.isNotEmpty
         ? widget.tiers.first.unitPrice
         : 22500;
