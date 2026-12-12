@@ -4197,4 +4197,69 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get signInError => 'تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get forgotPasswordPageTitle => 'نسيت كلمة المرور';
+
+  @override
+  String get forgotPasswordHeading => 'لنُعيدك إلى حسابك.';
+
+  @override
+  String get forgotPasswordBody =>
+      'أدخل البريد الإلكتروني الذي تستخدمه في CoDeal. سنساعدك على إعادة تعيين كلمة المرور.';
+
+  @override
+  String get sendResetLinkAction => 'إرسال رابط إعادة التعيين';
+
+  @override
+  String get rememberedPassword => 'تذكرت كلمة المرور؟ سجّل الدخول';
+
+  @override
+  String get resetPasswordPageTitle => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get resetPasswordHeading => 'أنشئ كلمة مرور جديدة';
+
+  @override
+  String get resetPasswordBody => 'اختر كلمة مرور قوية لحسابك.';
+
+  @override
+  String get confirmNewPassword => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get resetPasswordAction => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get completeProfilePageTitle => 'أكمل ملفك الشخصي';
+
+  @override
+  String get completeProfileHeading => 'أكمل إعداد حسابك';
+
+  @override
+  String get completeProfileBody => 'أخبرنا قليلاً لنخصص تجربة CoDeal لك.';
+
+  @override
+  String get continueAction => 'متابعة';
+
+  @override
+  String get completeProfileAction => 'إكمال الملف الشخصي';
+
+  @override
+  String get signedInTitle => 'تم تسجيل الدخول';
+
+  @override
+  String get signedInBody => 'حسابك جاهز.';
+
+  @override
+  String get goToHome => 'الذهاب إلى الرئيسية';
+
+  @override
+  String get welcomeBody =>
+      'انضم إلى صفقات جماعية من بائعين محليين واحصل على أسعار أفضل.';
+
+  @override
+  String get getStartedAction => 'ابدأ الآن';
+
+  @override
+  String get alreadyHaveAccountAction => 'لدي حساب بالفعل';
 }

@@ -5,6 +5,7 @@ import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/l10n/l10n.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
@@ -78,8 +79,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             children: [
               const SizedBox(height: 16),
 
-              const Text(
-                'Choose your account type',
+              Text(
+                context.l10n.chooseAccountType,
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -159,8 +160,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
               ),
 
-              title: const Text(
-                'Reset password',
+              title: Text(
+                context.l10n.resetPasswordPageTitle,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -222,8 +223,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 24),
 
-                    const Text(
-                      'Check your email',
+                    Text(
+                      context.l10n.checkYourDetails,
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
@@ -334,9 +335,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                   color: AppColors.primary,
                                 ),
                               )
-                            : const Text(
-                                'Resend reset link',
-                                style: TextStyle(
+                            : Text(
+                                context.l10n.sendResetLinkAction,
+                                style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -363,8 +364,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           ),
                         ),
 
-                        child: const Text(
-                          'Back to sign in',
+                        child: Text(
+                          context.l10n.backToSignIn,
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -379,8 +380,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       child: TextButton(
                         onPressed: isLoading ? null : _useDifferentEmail,
 
-                        child: const Text(
-                          'Use a different email',
+                        child: Text(
+                          context.l10n.change,
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -400,6 +401,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   }
 
   Widget _buildRoleBanner(bool isLoading) {
+    final l10n = context.l10n;
     return Container(
       width: double.infinity,
 
@@ -425,7 +427,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
           Expanded(
             child: Text(
-              '$selectedRole account',
+              selectedRole == 'Customer' ? l10n.customerAccount : l10n.sellerAccount,
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -437,8 +439,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           TextButton(
             onPressed: isLoading ? null : _changeRole,
 
-            child: const Text(
-              'Change',
+            child: Text(
+              l10n.change,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,

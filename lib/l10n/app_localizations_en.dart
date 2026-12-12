@@ -4236,4 +4236,70 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInError => 'Could not sign in. Please try again.';
+
+  @override
+  String get forgotPasswordPageTitle => 'Forgot password';
+
+  @override
+  String get forgotPasswordHeading => 'Let\'s get you back in.';
+
+  @override
+  String get forgotPasswordBody =>
+      'Enter the email you use for CoDeal. We\'ll help you reset your password.';
+
+  @override
+  String get sendResetLinkAction => 'Send reset link';
+
+  @override
+  String get rememberedPassword => 'Remembered your password? Sign in';
+
+  @override
+  String get resetPasswordPageTitle => 'Reset password';
+
+  @override
+  String get resetPasswordHeading => 'Create a new password';
+
+  @override
+  String get resetPasswordBody => 'Choose a strong password for your account.';
+
+  @override
+  String get confirmNewPassword => 'Confirm new password';
+
+  @override
+  String get resetPasswordAction => 'Reset password';
+
+  @override
+  String get completeProfilePageTitle => 'Complete your profile';
+
+  @override
+  String get completeProfileHeading => 'Finish setting up your account';
+
+  @override
+  String get completeProfileBody =>
+      'Tell us a bit more so we can personalize your CoDeal experience.';
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get completeProfileAction => 'Complete profile';
+
+  @override
+  String get signedInTitle => 'You\'re signed in';
+
+  @override
+  String get signedInBody => 'Your account is ready.';
+
+  @override
+  String get goToHome => 'Go to home';
+
+  @override
+  String get welcomeBody =>
+      'Join group deals from local sellers and unlock better prices.';
+
+  @override
+  String get getStartedAction => 'Get started';
+
+  @override
+  String get alreadyHaveAccountAction => 'I already have an account';
 }

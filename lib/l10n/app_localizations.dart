@@ -7351,6 +7351,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not sign in. Please try again.'**
   String get signInError;
+
+  /// No description provided for @forgotPasswordPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get forgotPasswordPageTitle;
+
+  /// No description provided for @forgotPasswordHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s get you back in.'**
+  String get forgotPasswordHeading;
+
+  /// No description provided for @forgotPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email you use for CoDeal. We\'ll help you reset your password.'**
+  String get forgotPasswordBody;
+
+  /// No description provided for @sendResetLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLinkAction;
+
+  /// No description provided for @rememberedPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Remembered your password? Sign in'**
+  String get rememberedPassword;
+
+  /// No description provided for @resetPasswordPageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordPageTitle;
+
+  /// No description provided for @resetPasswordHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password'**
+  String get resetPasswordHeading;
+
+  /// No description provided for @resetPasswordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a strong password for your account.'**
+  String get resetPasswordBody;
+
+  /// No description provided for @confirmNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get confirmNewPassword;
+
+  /// No description provided for @resetPasswordAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordAction;
+
+  /// No description provided for @completeProfilePageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get completeProfilePageTitle;
+
+  /// No description provided for @completeProfileHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up your account'**
+  String get completeProfileHeading;
+
+  /// No description provided for @completeProfileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us a bit more so we can personalize your CoDeal experience.'**
+  String get completeProfileBody;
+
+  /// No description provided for @continueAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// No description provided for @completeProfileAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete profile'**
+  String get completeProfileAction;
+
+  /// No description provided for @signedInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re signed in'**
+  String get signedInTitle;
+
+  /// No description provided for @signedInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is ready.'**
+  String get signedInBody;
+
+  /// No description provided for @goToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to home'**
+  String get goToHome;
+
+  /// No description provided for @welcomeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Join group deals from local sellers and unlock better prices.'**
+  String get welcomeBody;
+
+  /// No description provided for @getStartedAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get getStartedAction;
+
+  /// No description provided for @alreadyHaveAccountAction.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get alreadyHaveAccountAction;
 }
 
 class _AppLocalizationsDelegate
