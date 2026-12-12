@@ -7477,6 +7477,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I already have an account'**
   String get alreadyHaveAccountAction;
+
+  /// No description provided for @enterNineDigitsPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 9 digits starting with 5, 6 or 7.'**
+  String get enterNineDigitsPhone;
+
+  /// No description provided for @finishSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get finishSetup;
+
+  /// No description provided for @createPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Create password'**
+  String get createPassword;
 }
 
 class _AppLocalizationsDelegate

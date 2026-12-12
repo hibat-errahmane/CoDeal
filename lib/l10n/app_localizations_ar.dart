@@ -4262,4 +4262,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get alreadyHaveAccountAction => 'لدي حساب بالفعل';
+
+  @override
+  String get enterNineDigitsPhone => 'أدخل 9 أرقام تبدأ بـ 5 أو 6 أو 7.';
+
+  @override
+  String get finishSetup => 'إنهاء الإعداد';
+
+  @override
+  String get createPassword => 'إنشاء كلمة المرور';
 }

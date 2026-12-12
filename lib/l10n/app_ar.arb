@@ -2840,5 +2840,8 @@
   "goToHome": "الذهاب إلى الرئيسية",
   "welcomeBody": "انضم إلى صفقات جماعية من بائعين محليين واحصل على أسعار أفضل.",
   "getStartedAction": "ابدأ الآن",
-  "alreadyHaveAccountAction": "لدي حساب بالفعل"
+  "alreadyHaveAccountAction": "لدي حساب بالفعل",
+  "enterNineDigitsPhone": "أدخل 9 أرقام تبدأ بـ 5 أو 6 أو 7.",
+  "finishSetup": "إنهاء الإعداد",
+  "createPassword": "إنشاء كلمة المرور"
 }

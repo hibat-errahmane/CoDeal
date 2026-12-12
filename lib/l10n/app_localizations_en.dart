@@ -4302,4 +4302,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alreadyHaveAccountAction => 'I already have an account';
+
+  @override
+  String get enterNineDigitsPhone => 'Enter 9 digits starting with 5, 6 or 7.';
+
+  @override
+  String get finishSetup => 'Finish setup';
+
+  @override
+  String get createPassword => 'Create password';
 }

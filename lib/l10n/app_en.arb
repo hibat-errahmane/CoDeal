@@ -2840,5 +2840,8 @@
   "goToHome": "Go to home",
   "welcomeBody": "Join group deals from local sellers and unlock better prices.",
   "getStartedAction": "Get started",
-  "alreadyHaveAccountAction": "I already have an account"
+  "alreadyHaveAccountAction": "I already have an account",
+  "enterNineDigitsPhone": "Enter 9 digits starting with 5, 6 or 7.",
+  "finishSetup": "Finish setup",
+  "createPassword": "Create password"
 }

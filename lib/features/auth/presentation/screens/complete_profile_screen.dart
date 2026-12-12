@@ -272,7 +272,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         const SizedBox(height: 18),
                       ],
 
-                      _buildLabel('Full name'),
+                      _buildLabel(context.l10n.fullNameLabel),
 
                       const SizedBox(height: 8),
 
@@ -283,14 +283,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         keyboardType: TextInputType.name,
 
                         decoration: _inputDecoration(
-                          hint: 'Enter your full name',
+                          hint: context.l10n.enterFullNameHint,
                           icon: Icons.person_outline,
                         ),
                       ),
 
                       const SizedBox(height: 20),
 
-                      _buildLabel('Email'),
+                      _buildLabel(context.l10n.emailLabel),
 
                       const SizedBox(height: 8),
 
@@ -317,7 +317,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
                       const SizedBox(height: 20),
 
-                      _buildLabel('Phone number'),
+                      _buildLabel(context.l10n.phoneNumber),
 
                       const SizedBox(height: 8),
 
@@ -326,10 +326,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       if (_phoneController.text.isNotEmpty && !_validPhone) ...[
                         const SizedBox(height: 8),
 
-                        const Text(
-                          'Enter 9 digits starting '
-                          'with 5, 6 or 7.',
-                          style: TextStyle(fontSize: 12, color: errorColor),
+                        Text(
+                          context.l10n.enterNineDigitsPhone,
+                          style: const TextStyle(fontSize: 12, color: errorColor),
                         ),
                       ],
 
@@ -510,7 +509,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
           Expanded(
             child: Text(
-              '$selectedRole account',
+              selectedRole == 'Customer' ? context.l10n.customerAccount : context.l10n.sellerAccount,
 
               style: const TextStyle(
                 color: AppColors.primary,
@@ -523,8 +522,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           TextButton(
             onPressed: _changeRole,
 
-            child: const Text(
-              'Change',
+            child: Text(
+              context.l10n.change,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -597,7 +596,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         LengthLimitingTextInputFormatter(9),
       ],
 
-      decoration: _inputDecoration(hint: '555 123 456').copyWith(
+      decoration: _inputDecoration(hint: context.l10n.phoneHint).copyWith(
         prefixIcon: const Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
 
@@ -650,38 +649,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           },
         ),
 
-        const Expanded(
+        Expanded(
           child: Padding(
-            padding: EdgeInsets.only(top: 12),
-
-            child: Text.rich(
-              TextSpan(
-                text: 'I agree to the ',
-
-                style: TextStyle(color: AppColors.textGrey, fontSize: 13),
-
-                children: [
-                  TextSpan(
-                    text: 'Terms of Service',
-
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-
-                  TextSpan(text: ' and '),
-
-                  TextSpan(
-                    text: 'Privacy Policy.',
-
-                    style: TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ),
+            padding: const EdgeInsets.only(top: 12),
+            child: Text(
+              context.l10n.agreeTermsText,
+              style: const TextStyle(color: AppColors.textGrey, fontSize: 13),
             ),
           ),
         ),
