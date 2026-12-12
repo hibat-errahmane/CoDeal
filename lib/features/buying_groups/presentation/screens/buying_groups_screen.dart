@@ -132,9 +132,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                     Navigator.of(context, rootNavigator: true).maybePop(),
               )
             : null,
-        title: const Text(
-          'Buying groups',
-          style: TextStyle(
+        title: Text(
+          context.l10n.buyingGroupsTitle,
+          style: const TextStyle(
             color: BuyingGroupColors.ink,
             fontSize: 20,
             fontWeight: FontWeight.w800,
@@ -164,9 +164,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
         backgroundColor: BuyingGroupColors.green,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.group_add_outlined),
-        label: const Text(
-          'Create group',
-          style: TextStyle(fontWeight: FontWeight.w700),
+        label: Text(
+          context.l10n.createGroup,
+          style: const TextStyle(fontWeight: FontWeight.w700),
         ),
       ),
       body: ListView(
@@ -177,9 +177,9 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Better deals, your people.',
-                style: TextStyle(
+              Text(
+                context.l10n.betterDealsYourPeople,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,
                   color: BuyingGroupColors.ink,
@@ -189,8 +189,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               const SizedBox(height: 4),
               Text(
                 widget.promotionId == null
-                    ? '${myGroups.length} groups joined by ${repository.currentActor.name} · $communityDealsForming community deals forming'
-                    : '${promotionGroups.length} groups for this promotion · $communityDealsForming forming',
+                    ? context.l10n.groupsJoinedSummary(myGroups.length, repository.currentActor.name, communityDealsForming)
+                    : context.l10n.promotionGroupsSummary(promotionGroups.length, communityDealsForming),
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -231,7 +231,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
                         ),
                         alignment: Alignment.center,
                         child: Text(
-                          'My Groups (${myGroups.length})',
+                          context.l10n.myGroupsCount(myGroups.length),
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: _scopeTab == 0

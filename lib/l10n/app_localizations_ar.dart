@@ -4271,4 +4271,27 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get createPassword => 'إنشاء كلمة المرور';
+
+  @override
+  String get betterDealsYourPeople => 'صفقات أفضل، مع أشخاصك.';
+
+  @override
+  String myGroupsCount(int count) {
+    return 'مجموعاتي ($count)';
+  }
+
+  @override
+  String discoverCount(int count) {
+    return 'اكتشف ($count)';
+  }
+
+  @override
+  String groupsJoinedSummary(int count, String name, int forming) {
+    return '$count مجموعات انضممت إليها باسم $name · $forming صفقات مجتمعية قيد التكوين';
+  }
+
+  @override
+  String promotionGroupsSummary(int count, int forming) {
+    return '$count مجموعات لهذا العرض · $forming قيد التكوين';
+  }
 }

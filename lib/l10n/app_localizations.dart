@@ -7495,6 +7495,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create password'**
   String get createPassword;
+
+  /// No description provided for @betterDealsYourPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Better deals, your people.'**
+  String get betterDealsYourPeople;
+
+  /// No description provided for @myGroupsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'My Groups ({count})'**
+  String myGroupsCount(int count);
+
+  /// No description provided for @discoverCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover ({count})'**
+  String discoverCount(int count);
+
+  /// No description provided for @groupsJoinedSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} groups joined by {name} · {forming} community deals forming'**
+  String groupsJoinedSummary(int count, String name, int forming);
+
+  /// No description provided for @promotionGroupsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} groups for this promotion · {forming} forming'**
+  String promotionGroupsSummary(int count, int forming);
 }
 
 class _AppLocalizationsDelegate

@@ -2843,5 +2843,47 @@
   "alreadyHaveAccountAction": "I already have an account",
   "enterNineDigitsPhone": "Enter 9 digits starting with 5, 6 or 7.",
   "finishSetup": "Finish setup",
-  "createPassword": "Create password"
+  "createPassword": "Create password",
+  "betterDealsYourPeople": "Better deals, your people.",
+  "myGroupsCount": "My Groups ({count})",
+  "@myGroupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverCount": "Discover ({count})",
+  "@discoverCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupsJoinedSummary": "{count} groups joined by {name} · {forming} community deals forming",
+  "@groupsJoinedSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "forming": {
+        "type": "int"
+      }
+    }
+  },
+  "promotionGroupsSummary": "{count} groups for this promotion · {forming} forming",
+  "@promotionGroupsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "forming": {
+        "type": "int"
+      }
+    }
+  }
 }

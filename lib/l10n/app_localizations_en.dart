@@ -4311,4 +4311,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get createPassword => 'Create password';
+
+  @override
+  String get betterDealsYourPeople => 'Better deals, your people.';
+
+  @override
+  String myGroupsCount(int count) {
+    return 'My Groups ($count)';
+  }
+
+  @override
+  String discoverCount(int count) {
+    return 'Discover ($count)';
+  }
+
+  @override
+  String groupsJoinedSummary(int count, String name, int forming) {
+    return '$count groups joined by $name · $forming community deals forming';
+  }
+
+  @override
+  String promotionGroupsSummary(int count, int forming) {
+    return '$count groups for this promotion · $forming forming';
+  }
 }

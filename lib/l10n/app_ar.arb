@@ -2843,5 +2843,47 @@
   "alreadyHaveAccountAction": "لدي حساب بالفعل",
   "enterNineDigitsPhone": "أدخل 9 أرقام تبدأ بـ 5 أو 6 أو 7.",
   "finishSetup": "إنهاء الإعداد",
-  "createPassword": "إنشاء كلمة المرور"
+  "createPassword": "إنشاء كلمة المرور",
+  "betterDealsYourPeople": "صفقات أفضل، مع أشخاصك.",
+  "myGroupsCount": "مجموعاتي ({count})",
+  "@myGroupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discoverCount": "اكتشف ({count})",
+  "@discoverCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupsJoinedSummary": "{count} مجموعات انضممت إليها باسم {name} · {forming} صفقات مجتمعية قيد التكوين",
+  "@groupsJoinedSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      },
+      "forming": {
+        "type": "int"
+      }
+    }
+  },
+  "promotionGroupsSummary": "{count} مجموعات لهذا العرض · {forming} قيد التكوين",
+  "@promotionGroupsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "forming": {
+        "type": "int"
+      }
+    }
+  }
 }
