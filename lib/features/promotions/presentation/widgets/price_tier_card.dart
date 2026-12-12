@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:codeal/features/promotions/data/models/price_tier_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 
-String formatPrice(double price) {
+String formatPrice(num price, [String currency = 'DA']) {
   final parts = price.toStringAsFixed(2).split('.');
 
   final integer = parts.first.replaceAllMapped(
@@ -11,11 +11,8 @@ String formatPrice(double price) {
     (match) => ' ',
   );
 
-  if (parts.last == '00') {
-    return '$integer DA';
-  }
-
-  return '$integer.${parts.last} DA';
+  final value = parts.last == '00' ? integer : '$integer.${parts.last}';
+  return '\u2066$value $currency\u2069';
 }
 
 class PriceTierCard extends StatelessWidget {

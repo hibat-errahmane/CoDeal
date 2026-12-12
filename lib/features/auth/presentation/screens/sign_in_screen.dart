@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import 'package:codeal/features/auth/presentation/screens/auth_gate.dart';
@@ -11,6 +12,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class SignInScreen extends StatefulWidget {
   final String role;
@@ -57,13 +59,14 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   void _validateFields() {
+    final l10n = context.l10n;
     setState(() {
       _emailError = _isValidEmail(_emailController.text)
           ? null
-          : 'Enter a valid email, such as name@example.com.';
+          : l10n.enterValidEmailExample;
 
       _passwordError = _passwordController.text.isEmpty
-          ? 'Password is required.'
+          ? l10n.passwordRequired
           : null;
     });
   }
@@ -88,6 +91,7 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   Future<void> _changeRole() async {
+    final l10n = context.l10n;
     final String? result = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: Colors.white,
@@ -102,9 +106,9 @@ class _SignInScreenState extends State<SignInScreen> {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Choose your account type',
-                  style: TextStyle(
+                Text(
+                  l10n.chooseAccountType,
+                  style: const TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
                     color: AppColors.textDark,
@@ -116,7 +120,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     Icons.people_outline,
                     color: AppColors.primary,
                   ),
-                  title: const Text('Customer'),
+                  title: Text(l10n.customerRole),
                   trailing: selectedRole == 'Customer'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)
                       : null,
@@ -129,7 +133,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     Icons.storefront_outlined,
                     color: AppColors.primary,
                   ),
-                  title: const Text('Seller'),
+                  title: Text(l10n.sellerRole),
                   trailing: selectedRole == 'Seller'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)
                       : null,
@@ -181,6 +185,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return BlocConsumer<AuthCubit, AuthState>(
       listenWhen: (previous, current) {
         return ModalRoute.of(context)?.isCurrent ?? false;
@@ -193,7 +198,6 @@ class _SignInScreenState extends State<SignInScreen> {
           canPop: !isLoading,
           child: Scaffold(
             backgroundColor: AppColors.background,
-
             appBar: AppBar(
               backgroundColor: Colors.white,
               elevation: 0,
@@ -207,57 +211,47 @@ class _SignInScreenState extends State<SignInScreen> {
                   color: AppColors.textDark,
                 ),
               ),
-              title: const Text(
-                'Sign in',
-                style: TextStyle(
+              title: Text(
+                l10n.signIn,
+                style: const TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textDark,
                 ),
               ),
             ),
-
             body: SafeArea(
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 20, 20, 30),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Welcome back.',
-                      style: TextStyle(
+                    Text(
+                      l10n.welcomeBack,
+                      style: const TextStyle(
                         fontSize: 27,
                         fontWeight: FontWeight.w800,
                         color: AppColors.textDark,
                       ),
                     ),
-
                     const SizedBox(height: 8),
-
-                    const Text(
-                      'Sign in to keep the good deals going.',
-                      style: TextStyle(
+                    Text(
+                      l10n.signInToKeepDealsGoing,
+                      style: const TextStyle(
                         fontSize: 14,
                         color: AppColors.textGrey,
                         height: 1.4,
                       ),
                     ),
-
                     const SizedBox(height: 22),
-
-                    _buildRoleBanner(),
-
+                    _buildRoleBanner(l10n),
                     if (_hasErrors) ...[
                       const SizedBox(height: 22),
-                      _buildErrorBanner(),
+                      _buildErrorBanner(l10n),
                     ],
-
                     const SizedBox(height: 22),
-
-                    _buildLabel('Email'),
-
+                    _buildLabel(l10n.email),
                     const SizedBox(height: 7),
-
                     TextField(
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
@@ -278,15 +272,10 @@ class _SignInScreenState extends State<SignInScreen> {
                         hasError: _emailError != null,
                       ),
                     ),
-
                     if (_emailError != null) _buildFieldError(_emailError!),
-
                     const SizedBox(height: 20),
-
-                    _buildLabel('Password'),
-
+                    _buildLabel(l10n.passwordLabel),
                     const SizedBox(height: 7),
-
                     TextField(
                       controller: _passwordController,
                       obscureText: _obscurePassword,
@@ -305,12 +294,12 @@ class _SignInScreenState extends State<SignInScreen> {
                         }
                       },
                       decoration: _inputDecoration(
-                        hint: 'Enter your password',
+                        hint: l10n.enterYourPassword,
                         hasError: _passwordError != null,
                         suffixIcon: IconButton(
                           tooltip: _obscurePassword
-                              ? 'Show password'
-                              : 'Hide password',
+                              ? l10n.showPassword
+                              : l10n.hidePassword,
                           onPressed: () {
                             setState(() {
                               _obscurePassword = !_obscurePassword;
@@ -326,12 +315,9 @@ class _SignInScreenState extends State<SignInScreen> {
                         ),
                       ),
                     ),
-
                     if (_passwordError != null)
                       _buildFieldError(_passwordError!),
-
                     const SizedBox(height: 18),
-
                     Center(
                       child: TextButton(
                         onPressed: () {
@@ -342,9 +328,9 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                           );
                         },
-                        child: const Text(
-                          'Forgot password?',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.forgotPassword,
+                          style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.primary,
@@ -352,9 +338,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         ),
                       ),
                     ),
-
                     const SizedBox(height: 15),
-
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -377,43 +361,37 @@ class _SignInScreenState extends State<SignInScreen> {
                                   color: AppColors.primary,
                                 ),
                               )
-                            : const Text(
-                                'Sign in',
-                                style: TextStyle(
+                            : Text(
+                                l10n.signIn,
+                                style: const TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                 ),
                               ),
                       ),
                     ),
-
                     if (!_hasErrors) ...[
                       const SizedBox(height: 18),
-
-                      const Row(
+                      Row(
                         children: [
-                          Expanded(child: Divider(color: AppColors.border)),
+                          const Expanded(child: Divider(color: AppColors.border)),
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 12),
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: Text(
-                              'or',
-                              style: TextStyle(
+                              l10n.orDivider,
+                              style: const TextStyle(
                                 color: AppColors.textGrey,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                           ),
-                          Expanded(child: Divider(color: AppColors.border)),
+                          const Expanded(child: Divider(color: AppColors.border)),
                         ],
                       ),
-
                       const SizedBox(height: 18),
-
-                      _buildGoogleButton(isLoading),
+                      _buildGoogleButton(isLoading, l10n),
                     ],
-
                     const SizedBox(height: 22),
-
                     Center(
                       child: TextButton(
                         onPressed: () {
@@ -424,10 +402,9 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                           );
                         },
-
-                        child: const Text(
-                          'New to CoDeal? Sign up',
-                          style: TextStyle(
+                        child: Text(
+                          l10n.newToCoDealSignUp,
+                          style: const TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
                             color: AppColors.primary,
@@ -435,10 +412,9 @@ class _SignInScreenState extends State<SignInScreen> {
                         ),
                       ),
                     ),
-
                     if (!_hasErrors) ...[
                       const SizedBox(height: 24),
-                      _buildCommunityBanner(),
+                      _buildCommunityBanner(l10n),
                     ],
                   ],
                 ),
@@ -450,7 +426,8 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  Widget _buildRoleBanner() {
+  Widget _buildRoleBanner(AppLocalizations l10n) {
+    final roleLabel = selectedRole == 'Customer' ? l10n.customerAccount : l10n.sellerAccount;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -470,7 +447,7 @@ class _SignInScreenState extends State<SignInScreen> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '$selectedRole account',
+              roleLabel,
               style: const TextStyle(
                 color: AppColors.primary,
                 fontSize: 13,
@@ -485,9 +462,9 @@ class _SignInScreenState extends State<SignInScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 4),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text(
-              'Change',
-              style: TextStyle(
+            child: Text(
+              l10n.change,
+              style: const TextStyle(
                 color: AppColors.primary,
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -499,7 +476,7 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  Widget _buildErrorBanner() {
+  Widget _buildErrorBanner(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -507,28 +484,27 @@ class _SignInScreenState extends State<SignInScreen> {
         color: errorBackground,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.error_outline, size: 23, color: errorColor),
-          SizedBox(width: 10),
+          const Icon(Icons.error_outline, size: 23, color: errorColor),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Check your details',
-                  style: TextStyle(
+                  l10n.checkYourDetails,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: errorColor,
                   ),
                 ),
-                SizedBox(height: 5),
+                const SizedBox(height: 5),
                 Text(
-                  'Enter a valid email address and your '
-                  'password to continue.',
-                  style: TextStyle(
+                  l10n.signInDetailsError,
+                  style: const TextStyle(
                     fontSize: 12,
                     height: 1.5,
                     color: errorColor,
@@ -583,13 +559,13 @@ class _SignInScreenState extends State<SignInScreen> {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Text(
-        'Error: $message',
+        message,
         style: const TextStyle(fontSize: 12, color: errorColor, height: 1.4),
       ),
     );
   }
 
-  Widget _buildGoogleButton(bool isLoading) {
+  Widget _buildGoogleButton(bool isLoading, AppLocalizations l10n) {
     return SizedBox(
       width: double.infinity,
       height: 50,
@@ -616,11 +592,11 @@ class _SignInScreenState extends State<SignInScreen> {
               height: 20,
               fit: BoxFit.contain,
             ),
-            const Expanded(
+            Expanded(
               child: Text(
-                'Continue with Google',
+                l10n.continueWithGoogle,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
             ),
             const SizedBox(width: 20),
@@ -630,7 +606,7 @@ class _SignInScreenState extends State<SignInScreen> {
     );
   }
 
-  Widget _buildCommunityBanner() {
+  Widget _buildCommunityBanner(AppLocalizations l10n) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -638,33 +614,31 @@ class _SignInScreenState extends State<SignInScreen> {
         color: lightGreen,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: const Row(
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
+          const Icon(
             Icons.verified_user_outlined,
             color: AppColors.primary,
             size: 25,
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Your account, your community.',
-                  style: TextStyle(
+                  l10n.yourAccountYourCommunity,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
                     color: AppColors.primary,
                   ),
                 ),
-                SizedBox(height: 6),
+                const SizedBox(height: 6),
                 Text(
-                  'Customers and sellers sign in here. '
-                  'Your selected role keeps your '
-                  'workspace in context.',
-                  style: TextStyle(
+                  l10n.signInCommunityBanner,
+                  style: const TextStyle(
                     fontSize: 12,
                     height: 1.5,
                     color: AppColors.primary,

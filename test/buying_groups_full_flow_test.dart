@@ -11,6 +11,7 @@ import 'support/dummy_buying_group_repository.dart';
 import 'support/dummy_seller_promotion_repository.dart';
 
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
+import 'package:codeal/features/buyer/data/repositories/firestore_buyer_request_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/buying_groups_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/create_buying_group_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/screens/group_chat_screen.dart';
@@ -19,6 +20,27 @@ import 'package:codeal/features/buying_groups/presentation/screens/invite_group_
 import 'package:codeal/features/buying_groups/presentation/screens/join_group_screen.dart';
 import 'package:codeal/features/buyer/presentation/screens/publish_buyer_request_screen.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_dialogs.dart';
+
+class _FakeBuyerRequestRepository extends FirestoreBuyerRequestRepository {
+  _FakeBuyerRequestRepository() : super();
+
+  @override
+  Future<String> publishRequest({
+    required String productName,
+    required String description,
+    required String category,
+    required String condition,
+    required int participantGoal,
+    required int initialQuantity,
+    required int targetQuantity,
+    required String wilaya,
+    required String city,
+    required bool deliveryAvailable,
+    required DateTime? deadline,
+  }) async {
+    return 'req_test_1';
+  }
+}
 
 class _LoadingEmptyBuyingGroupRepository extends DummyBuyingGroupRepository {
   _LoadingEmptyBuyingGroupRepository({required super.promotions});
@@ -125,6 +147,11 @@ void main() {
         buildApp(const BuyingGroupsScreen(promotionId: 'promo_soundcore_q45')),
       );
 
+      await tester.scrollUntilVisible(
+        find.text('Bejaia Headphone Group'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Bejaia Headphone Group'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text("Maya's audio circle"),
@@ -136,7 +163,15 @@ void main() {
       await tester.tap(find.text('Create group'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Soundcore Q45 Headphones'), findsOneWidget);
+      expect(find.byType(CreateBuyingGroupScreen), findsOneWidget);
+      final selectedPromotionChip = tester.widget<ChoiceChip>(
+        find.byKey(const Key('promotion-choice-promo_soundcore_q45')),
+      );
+      expect(selectedPromotionChip.selected, isTrue);
+      expect(
+        find.text('Soundcore Q45 Headphones · Verdant Market'),
+        findsOneWidget,
+      );
     },
   );
 
@@ -182,7 +217,15 @@ void main() {
       ),
     );
 
-    expect(find.text(selectedPromotion.productName), findsOneWidget);
+    expect(find.byType(CreateBuyingGroupScreen), findsOneWidget);
+    final selectedPromotionChip = tester.widget<ChoiceChip>(
+      find.byKey(Key('promotion-choice-${selectedPromotion.id}')),
+    );
+    expect(selectedPromotionChip.selected, isTrue);
+    expect(
+      find.text('${selectedPromotion.productName} · ${selectedPromotion.sellerName}'),
+      findsOneWidget,
+    );
   });
 
   testWidgets(
@@ -218,8 +261,20 @@ void main() {
       await tester.enterText(city, 'Bir El Djir');
       tester.testTextInput.hide();
       await tester.pumpAndSettle();
-      final createButton = find.widgetWithText(ElevatedButton, 'Create Group');
-      await tester.ensureVisible(createButton);
+      final createButton = find.widgetWithText(ElevatedButton, 'Create group');
+      if (createButton.evaluate().isEmpty) {
+        await tester.scrollUntilVisible(
+          createButton,
+          250,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+      }
+      expect(createButton, findsOneWidget);
+      expect(
+        tester.widget<ElevatedButton>(createButton).onPressed,
+        isNotNull,
+      );
       await tester.tap(createButton);
       await tester.pumpAndSettle();
 
@@ -493,16 +548,13 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: CancelledGroupScreen(group: sellerCancelled)),
     );
-    expect(find.textContaining('Cancelled by the seller.'), findsOneWidget);
+    expect(find.textContaining('Cancelled by Seller.'), findsOneWidget);
 
     final creatorCancelled = groups.findById('group_annaba_tote_cancelled')!;
     await tester.pumpWidget(
       MaterialApp(home: CancelledGroupScreen(group: creatorCancelled)),
     );
-    expect(
-      find.textContaining('Cancelled by the group creator.'),
-      findsOneWidget,
-    );
+    expect(find.textContaining('Cancelled by group creator.'), findsOneWidget);
   });
 
   testWidgets('Publish buyer request multi-step form completes successfully', (
@@ -512,11 +564,18 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
 
-    await tester.pumpWidget(buildApp(const PublishBuyerRequestScreen()));
+    await tester.pumpWidget(
+      buildApp(
+        PublishBuyerRequestScreen(
+          requestRepository: _FakeBuyerRequestRepository(),
+        ),
+      ),
+    );
 
     expect(find.text('Publish a request'), findsOneWidget);
     expect(find.text('Bring buyers together.'), findsOneWidget);
 
+    await tester.enterText(find.byType(TextField).first, 'USB-C Charger');
     await tester.tap(find.text('Continue to group setup'));
     await tester.pumpAndSettle();
 
@@ -531,9 +590,16 @@ void main() {
     expect(find.text('Review request'), findsOneWidget);
     expect(find.text('Ready to coordinate?'), findsOneWidget);
 
-    await tester.tap(find.text('Publish buyer request'));
+    final publishButton = find.text('Publish buyer request');
+    await tester.scrollUntilVisible(
+      publishButton,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(publishButton);
     await tester.pumpAndSettle();
 
-    expect(find.text('Your group is published.'), findsOneWidget);
+    expect(find.text('Your request is published!'), findsOneWidget);
   });
 }

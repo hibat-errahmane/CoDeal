@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 import 'package:codeal/features/auth/data/models/google_profile_model.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
@@ -139,7 +140,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     color: AppColors.primary,
                   ),
 
-                  title: const Text('Customer'),
+                  title: Text(context.l10n.customerRole),
 
                   trailing: selectedRole == 'Customer'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)
@@ -156,7 +157,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     color: AppColors.primary,
                   ),
 
-                  title: const Text('Seller'),
+                  title: Text(context.l10n.sellerRole),
 
                   trailing: selectedRole == 'Seller'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)

@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/features/buyer/data/repositories/firestore_buyer_request_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class PublishBuyerRequestScreen extends StatefulWidget {
-  const PublishBuyerRequestScreen({super.key});
+  const PublishBuyerRequestScreen({super.key, this.requestRepository});
+
+  final FirestoreBuyerRequestRepository? requestRepository;
 
   @override
   State<PublishBuyerRequestScreen> createState() =>
@@ -14,8 +17,8 @@ class PublishBuyerRequestScreen extends StatefulWidget {
 class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
   int _step = 1;
 
-  final FirestoreBuyerRequestRepository _requestRepository =
-      FirestoreBuyerRequestRepository();
+  late final FirestoreBuyerRequestRepository _requestRepository =
+      widget.requestRepository ?? FirestoreBuyerRequestRepository();
 
   String? _createdRequestId;
 
@@ -763,7 +766,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 4),
 
               Text(
-                'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null)}',
+                'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null, noDeadlineLabel: context.l10n.noDeadline)}',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -911,7 +914,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 const SizedBox(height: 12),
 
                 Text(
-                  'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null)}',
+                  'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null, noDeadlineLabel: context.l10n.noDeadline)}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,

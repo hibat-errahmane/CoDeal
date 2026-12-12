@@ -176,7 +176,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(SellerBusinessProfileScreen), findsOneWidget);
       expect(find.text('Business details'), findsOneWidget);
-      expect(find.text('Business verification · Verified'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Text &&
+              (w.data ?? '').contains('Business verification') &&
+              (w.data ?? '').contains('VERIFIED'),
+        ),
+        findsOneWidget,
+      );
     },
   );
 
@@ -194,12 +202,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Edit profile & store'), findsOneWidget);
-    await tester.enterText(find.byType(TextField).at(8), 'Tizi Ouzou');
+    final wilayaDropdown = find.byType(DropdownButtonFormField<String>).first;
+    await tester.scrollUntilVisible(
+      wilayaDropdown,
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(wilayaDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Oran').last);
+    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Save changes'));
     await tester.tap(find.text('Save changes'));
     await tester.pumpAndSettle();
 
-    expect(promotions.businessProfile.wilaya, 'Tizi Ouzou');
+    expect(promotions.businessProfile.wilaya, 'Oran');
   });
 
   testWidgets(
@@ -261,16 +278,87 @@ void main() {
         find.byType(TextFormField).first,
         'Studio Monitor Pro',
       );
-      await tester.ensureVisible(find.text('Review seller promotion'));
-      await tester.tap(find.text('Review seller promotion'));
+
+      final stockField = find.byType(TextFormField).at(2);
+      await tester.scrollUntilVisible(
+        stockField,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(stockField, '20');
+
+      final baseTierEditButton = find.text('Edit tier');
+      await tester.scrollUntilVisible(
+        baseTierEditButton,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(baseTierEditButton.first);
+      await tester.pumpAndSettle();
+      final baseTierDialogFields = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(baseTierDialogFields.last, '12000');
+      await tester.tap(find.text('Save tier'));
+      await tester.pumpAndSettle();
+
+      final addTierButton = find.text('Add price tier');
+      await tester.scrollUntilVisible(
+        addTierButton,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(addTierButton);
+      await tester.pumpAndSettle();
+
+      final groupTierEditButton = find.text('Edit tier').last;
+      await tester.scrollUntilVisible(
+        groupTierEditButton,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(groupTierEditButton);
+      await tester.pumpAndSettle();
+      final groupTierDialogFields = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      );
+      await tester.enterText(groupTierDialogFields.at(0), '5');
+      await tester.enterText(groupTierDialogFields.at(1), '10000');
+      await tester.tap(find.text('Save tier'));
+      await tester.pumpAndSettle();
+
+      final reviewButton = find.text('Review seller promotion');
+      await tester.scrollUntilVisible(
+        reviewButton,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(reviewButton);
       await tester.pumpAndSettle();
 
       expect(find.byType(SellerReviewPromotionScreen), findsOneWidget);
       expect(find.text('Review your product offer'), findsOneWidget);
       expect(find.text('Studio Monitor Pro'), findsOneWidget);
 
-      await tester.ensureVisible(find.text('Publish seller promotion'));
-      await tester.tap(find.text('Publish seller promotion'));
+      final publishButton = find.widgetWithText(
+        ElevatedButton,
+        'Publish seller promotion',
+      );
+      await tester.scrollUntilVisible(
+        publishButton,
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(publishButton, findsOneWidget);
+      await tester.tap(publishButton);
       await tester.pumpAndSettle();
 
       expect(find.byType(SellerPromotionPublishedScreen), findsOneWidget);

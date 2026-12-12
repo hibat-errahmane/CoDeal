@@ -16,6 +16,7 @@ import 'package:codeal/features/seller/presentation/screens/seller_main_screen.d
 import 'package:codeal/features/auth/presentation/screens/welcome_screen.dart';
 import 'package:codeal/features/auth/presentation/screens/authenticated_screen.dart';
 import 'package:codeal/features/auth/presentation/screens/complete_profile_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class AuthGate extends StatefulWidget {
   const AuthGate({super.key});
@@ -123,9 +124,9 @@ class _AuthGateState extends State<AuthGate> {
                 color: AppColors.primary,
               ),
               const SizedBox(height: 24),
-              const Text(
-                'Complete your profile',
-                style: TextStyle(
+              Text(
+                context.l10n.completeYourProfile,
+                style: const TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textDark,
@@ -150,13 +151,13 @@ class _AuthGateState extends State<AuthGate> {
 
                   _retry();
                 },
-                child: const Text('Continue profile setup'),
+                child: Text(context.l10n.continueProfileSetup),
               ),
               TextButton(
                 onPressed: () {
                   context.read<AuthCubit>().signOut();
                 },
-                child: const Text('Sign out'),
+                child: Text(context.l10n.signOut),
               ),
             ],
           ),
@@ -166,13 +167,13 @@ class _AuthGateState extends State<AuthGate> {
   }
 
   Widget _buildLoadingScreen() {
-    return const Scaffold(
+    return Scaffold(
       backgroundColor: AppColors.background,
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            const Text(
               'CoDeal',
               style: TextStyle(
                 fontSize: 36,
@@ -180,12 +181,12 @@ class _AuthGateState extends State<AuthGate> {
                 color: AppColors.primary,
               ),
             ),
-            SizedBox(height: 30),
-            CircularProgressIndicator(color: AppColors.primary),
-            SizedBox(height: 16),
+            const SizedBox(height: 30),
+            const CircularProgressIndicator(color: AppColors.primary),
+            const SizedBox(height: 16),
             Text(
-              'Loading your account...',
-              style: TextStyle(color: AppColors.textGrey),
+              context.l10n.loadingYourAccount,
+              style: const TextStyle(color: AppColors.textGrey),
             ),
           ],
         ),
@@ -204,10 +205,10 @@ class _AuthGateState extends State<AuthGate> {
             children: [
               const Icon(Icons.error_outline, size: 60, color: Colors.red),
               const SizedBox(height: 20),
-              const Text(
-                'Unable to load your account',
+              Text(
+                context.l10n.unableToLoadYourAccount,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
                   color: AppColors.textDark,
@@ -216,12 +217,15 @@ class _AuthGateState extends State<AuthGate> {
               const SizedBox(height: 12),
               Text(message, textAlign: TextAlign.center),
               const SizedBox(height: 24),
-              ElevatedButton(onPressed: _retry, child: const Text('Try again')),
+              ElevatedButton(
+                onPressed: _retry,
+                child: Text(context.l10n.tryAgain),
+              ),
               TextButton(
                 onPressed: () {
                   context.read<AuthCubit>().signOut();
                 },
-                child: const Text('Sign out'),
+                child: Text(context.l10n.signOut),
               ),
             ],
           ),

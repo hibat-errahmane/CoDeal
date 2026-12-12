@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
+import 'package:codeal/l10n/l10n.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
 
@@ -93,7 +94,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   Icons.person_outline,
                   color: AppColors.primary,
                 ),
-                title: const Text('Customer'),
+                title: Text(context.l10n.customerRole),
                 trailing: selectedRole == 'Customer'
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
@@ -105,7 +106,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   Icons.storefront_outlined,
                   color: AppColors.primary,
                 ),
-                title: const Text('Seller'),
+                title: Text(context.l10n.sellerRole),
                 trailing: selectedRole == 'Seller'
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,

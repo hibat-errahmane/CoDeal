@@ -170,7 +170,7 @@ class TargetReachedScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  context.l10n.groupTargetReachedHeader,
+                  context.l10n.targetReachedBothGoalsMet,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w800,

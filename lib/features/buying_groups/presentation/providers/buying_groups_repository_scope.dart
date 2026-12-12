@@ -16,10 +16,14 @@ class BuyingGroupsRepositoryScope extends StatelessWidget {
     super.key,
     required this.user,
     required this.child,
+    this.promotionRepository,
+    this.buyingGroupRepository,
   });
 
   final UserModel user;
   final Widget child;
+  final SellerPromotionRepository? promotionRepository;
+  final BuyingGroupRepository? buyingGroupRepository;
 
   @override
   Widget build(BuildContext context) {
@@ -41,18 +45,31 @@ class BuyingGroupsRepositoryScope extends StatelessWidget {
       verificationState: BusinessVerificationState.unverified,
     );
 
+    final injectedPromotions = promotionRepository;
+    final injectedGroups = buyingGroupRepository;
+
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider<SellerPromotionRepository>(
-          create: (_) =>
-              FirestoreSellerPromotionRepository(businessProfile: profile),
-        ),
-        ChangeNotifierProvider<BuyingGroupRepository>(
-          create: (context) => FirestoreBuyingGroupRepository(
-            actor: actor,
-            promotions: context.read<SellerPromotionRepository>(),
+        if (injectedPromotions != null)
+          ChangeNotifierProvider<SellerPromotionRepository>.value(
+            value: injectedPromotions,
+          )
+        else
+          ChangeNotifierProvider<SellerPromotionRepository>(
+            create: (_) =>
+                FirestoreSellerPromotionRepository(businessProfile: profile),
           ),
-        ),
+        if (injectedGroups != null)
+          ChangeNotifierProvider<BuyingGroupRepository>.value(
+            value: injectedGroups,
+          )
+        else
+          ChangeNotifierProvider<BuyingGroupRepository>(
+            create: (context) => FirestoreBuyingGroupRepository(
+              actor: actor,
+              promotions: context.read<SellerPromotionRepository>(),
+            ),
+          ),
       ],
       child: Builder(
         builder: (context) => BlocProvider<BuyingGroupCubit>(

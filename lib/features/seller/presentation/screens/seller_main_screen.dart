@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import 'package:codeal/features/buying_groups/presentation/providers/buying_groups_repository_scope.dart';
+import 'package:codeal/features/buying_groups/data/repositories/buying_group_repository.dart';
+import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_business_profile_screen.dart';
 import 'package:codeal/features/promotions/presentation/screens/seller_create_promotion_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_groups_screen.dart';
@@ -12,8 +14,15 @@ import 'package:codeal/l10n/l10n.dart';
 
 class SellerMainScreen extends StatefulWidget {
   final UserModel user;
+  final SellerPromotionRepository? promotionRepository;
+  final BuyingGroupRepository? buyingGroupRepository;
 
-  const SellerMainScreen({super.key, required this.user});
+  const SellerMainScreen({
+    super.key,
+    required this.user,
+    this.promotionRepository,
+    this.buyingGroupRepository,
+  });
 
   @override
   State<SellerMainScreen> createState() => _SellerMainScreenState();
@@ -33,6 +42,8 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
       MaterialPageRoute<void>(
         builder: (_) => BuyingGroupsRepositoryScope(
           user: widget.user,
+          promotionRepository: widget.promotionRepository,
+          buyingGroupRepository: widget.buyingGroupRepository,
           child: const SellerCreatePromotionScreen(),
         ),
       ),
@@ -51,6 +62,8 @@ class _SellerMainScreenState extends State<SellerMainScreen> {
     final l10n = context.l10n;
     return BuyingGroupsRepositoryScope(
       user: widget.user,
+      promotionRepository: widget.promotionRepository,
+      buyingGroupRepository: widget.buyingGroupRepository,
       child: Builder(
         builder: (context) {
           final tabs = [

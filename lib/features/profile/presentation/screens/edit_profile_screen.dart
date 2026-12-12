@@ -7,6 +7,7 @@ import 'package:codeal/features/profile/logic/profile_state.dart';
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/core/widgets/location_selector.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -76,7 +77,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
     final hasCommune = _selectedCommune?.isNotEmpty ?? false;
 
     if (hasWilaya != hasCommune) {
-      _showMessage('Please select both wilaya and commune.');
+      _showMessage(context.l10n.selectBothWilayaAndCommune);
       return;
     }
 
@@ -151,15 +152,15 @@ class _EditProfileViewState extends State<_EditProfileView> {
       listener: (context, state) {
         if (state is ProfileUpdated) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Your profile has been saved.'),
+            SnackBar(
+              content: Text(context.l10n.profileSavedMessage),
               backgroundColor: AppColors.primary,
             ),
           );
 
           Navigator.pop(context, state.user);
         } else if (state is ProfileError) {
-          _showMessage(state.message);
+          _showMessage(context.l10n.profileError(state.message));
         }
       },
 
@@ -184,10 +185,10 @@ class _EditProfileViewState extends State<_EditProfileView> {
               backgroundColor: AppColors.background,
               surfaceTintColor: Colors.transparent,
 
-              title: const Text(
-                'Edit profile',
+              title: Text(
+                context.l10n.editProfile,
 
-                style: TextStyle(
+                style: const TextStyle(
                   color: AppColors.textDark,
                   fontWeight: FontWeight.w700,
                 ),
@@ -216,7 +217,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            const Text('Unable to load profile.'),
+            Text(context.l10n.unableToLoadProfile),
 
             const SizedBox(height: 12),
 
@@ -225,7 +226,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                 context.read<ProfileCubit>().loadProfile();
               },
 
-              child: const Text('Try again'),
+              child: Text(context.l10n.tryAgain),
             ),
           ],
         ),
@@ -251,7 +252,9 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                   children: [
                     Text(
-                      user.isSeller ? 'SELLER ACCOUNT' : 'CUSTOMER ACCOUNT',
+                      user.isSeller
+                          ? context.l10n.sellerAccountUpper
+                          : context.l10n.customerAccountUpper,
 
                       style: const TextStyle(
                         color: AppColors.primary,
@@ -278,18 +281,20 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 24),
 
-                    _label('Full name'),
+                    _label(context.l10n.fullNameLabel),
 
                     TextFormField(
                       controller: _nameController,
 
                       textCapitalization: TextCapitalization.words,
 
-                      decoration: _decoration(hint: 'Enter your full name'),
+                      decoration: _decoration(
+                        hint: context.l10n.enterFullNameHint,
+                      ),
 
                       validator: (value) {
                         if (value == null || value.trim().isEmpty) {
-                          return 'Full name is required.';
+                          return context.l10n.fullNameRequired;
                         }
 
                         return null;
@@ -298,14 +303,14 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 18),
 
-                    _label('Email address'),
+                    _label(context.l10n.emailAddressLabel),
 
                     TextFormField(
                       initialValue: user.email,
                       readOnly: true,
 
                       decoration: _decoration(
-                        hint: 'Email address',
+                        hint: context.l10n.emailAddressLabel,
 
                         suffix: const Icon(
                           Icons.lock_outline,
@@ -319,8 +324,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     _label(
                       user.isCustomer
-                          ? 'Phone number (optional)'
-                          : 'Phone number',
+                          ? context.l10n.phoneNumberOptionalLabel
+                          : context.l10n.phoneNumber,
                     ),
 
                     TextFormField(
@@ -353,8 +358,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                         }
 
                         if (!RegExp(r'^[567]\d{8}$').hasMatch(phone)) {
-                          return 'Enter a valid '
-                              'Algerian phone number.';
+                          return context.l10n.enterValidAlgerianPhone;
                         }
 
                         return null;
@@ -367,10 +371,10 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 16),
 
-                    const Text(
-                      'Your location',
+                    Text(
+                      context.l10n.yourLocation,
 
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontSize: 19,
                         fontWeight: FontWeight.w700,
                         color: AppColors.textDark,
@@ -423,10 +427,10 @@ class _EditProfileViewState extends State<_EditProfileView> {
                                   color: Colors.white,
                                 ),
                               )
-                            : const Text(
-                                'Save changes',
+                            : Text(
+                                context.l10n.saveChanges,
 
-                                style: TextStyle(fontWeight: FontWeight.w600),
+                                style: const TextStyle(fontWeight: FontWeight.w600),
                               ),
                       ),
                     ),
@@ -454,7 +458,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                           ),
                         ),
 
-                        child: const Text('Cancel'),
+                        child: Text(context.l10n.cancel),
                       ),
                     ),
                   ],

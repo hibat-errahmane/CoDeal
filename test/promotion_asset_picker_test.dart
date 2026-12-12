@@ -23,7 +23,7 @@ void main() {
 
     final chairOption = find.bySemanticsLabel('Choose Wooden chair photo');
     final watchOption = find.bySemanticsLabel(
-      'Choose Classic Wristwatch photo',
+      'Choose Classic wristwatch photo',
     );
     expect(chairOption, findsOneWidget);
     expect(watchOption, findsOneWidget);

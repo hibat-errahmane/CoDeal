@@ -21,7 +21,6 @@
   "notSet": "غير محدد",
   "notSpecified": "غير محدد",
   "dzdCurrency": "دج",
-
   "welcomeTagline": "اشتروا معاً. وفّروا أكثر.",
   "welcomeHeadline": "أشياء رائعة. أفضل معاً.",
   "welcomeSubtitle": "اكتشف العروض المحلية، وانضم إلى مجموعات الشراء واحصل على أسعار أفضل معاً.",
@@ -29,7 +28,6 @@
   "alreadyHaveAccountSignIn": "لديك حساب بالفعل؟ تسجيل الدخول",
   "welcomeFooter": "بائعون موثوقون. توفير حقيقي. يتم الدفع للبائعين خارج CoDeal.",
   "selectedLabel": "محدد",
-
   "joinCoDeal": "انضم إلى CoDeal",
   "howWillYouUseCoDeal": "كيف ستستخدم CoDeal؟",
   "chooseRoleSubtitle": "اختر دورك للبدء. يستخدم كلا الدورين نفس نظام تسجيل الدخول الآمن.",
@@ -39,7 +37,6 @@
   "sellerRoleDesc": "أنشئ عروضاً ترويجية، وأدر متجرك ونفّذ طلبات المجموعات.",
   "continueAsCustomer": "المتابعة كمشتري",
   "continueAsSeller": "المتابعة كبائع",
-
   "chooseAccountType": "اختر نوع حسابك",
   "signIn": "تسجيل الدخول",
   "signInTitle": "مرحباً بعودتك",
@@ -55,7 +52,6 @@
   "createAccount": "إنشاء حساب",
   "invalidEmailError": "أدخل بريداً إلكترونياً صالحاً مثل name@example.com.",
   "passwordRequiredError": "كلمة المرور مطلوبة.",
-
   "completeProfile": "أكمل ملفك الشخصي",
   "continueProfileSetup": "متابعة إعداد الملف الشخصي",
   "loadingAccount": "جارٍ تحميل حسابك...",
@@ -65,7 +61,6 @@
   "signOutConfirmMessage": "هل أنت متأكد من رغبتك في تسجيل الخروج؟",
   "logOut": "تسجيل الخروج",
   "logOutSellerConfirm": "هل أنت متأكد من رغبتك في تسجيل الخروج من حساب البائع؟",
-
   "navHome": "الرئيسية",
   "navExplore": "استكشاف",
   "navMyGroups": "مجموعاتي",
@@ -75,7 +70,6 @@
   "navGroups": "المجموعات",
   "navMessages": "الرسائل",
   "navBusiness": "المتجر",
-
   "myProfile": "ملفي الشخصي",
   "editProfile": "تعديل الملف الشخصي",
   "groupDetails": "تفاصيل المجموعة",
@@ -83,30 +77,54 @@
   "backToMyGroups": "العودة إلى مجموعاتي",
   "cancelledGroupHeader": "أُلغيت",
   "cancelledGroupReason": "ألغى {actor} المجموعة. تم تحرير جميع الحجوزات. لم تُنشأ طلبات للمشترين. أُغلقت المجموعة.",
-  "@cancelledGroupReason": { "placeholders": { "actor": { "type": "String" } } },
+  "@cancelledGroupReason": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
   "cancellationSourceNotRecorded": "غير مسجل",
   "orderConfirmedHeader": "تم تأكيد الطلب",
   "orderCreatedAfterAcceptance": "{orderId} · أُنشئ تلقائيًا بعد قبول البائع. لا توجد خطوة للدفع أو إتمام الشراء.",
-  "@orderCreatedAfterAcceptance": { "placeholders": { "orderId": { "type": "String" } } },
+  "@orderCreatedAfterAcceptance": {
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
   "productQuantitySummary": "{product} · {quantity} وحدات",
   "@productQuantitySummary": {
     "placeholders": {
-      "product": { "type": "String" },
-      "quantity": { "type": "int" }
+      "product": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      }
     }
   },
   "protectedPriceOrderTotals": "سعر الوحدة المحمي {unitPrice} · إجمالي الطلب {total} · توصيل مجاني",
   "@protectedPriceOrderTotals": {
     "placeholders": {
-      "unitPrice": { "type": "String" },
-      "total": { "type": "String" }
+      "unitPrice": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "sellerLocationSummary": "البائع: {seller} · {location}",
   "@sellerLocationSummary": {
     "placeholders": {
-      "seller": { "type": "String" },
-      "location": { "type": "String" }
+      "seller": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
     }
   },
   "nextPreparing": "التالي: التجهيز",
@@ -119,20 +137,36 @@
   "orderIdProductQuantity": "{orderId} · {product} · {quantity} وحدات",
   "@orderIdProductQuantity": {
     "placeholders": {
-      "orderId": { "type": "String" },
-      "product": { "type": "String" },
-      "quantity": { "type": "int" }
+      "orderId": {
+        "type": "String"
+      },
+      "product": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      }
     }
   },
   "protectedTotalAtLocation": "الإجمالي المحمي {total} · {location}",
   "@protectedTotalAtLocation": {
     "placeholders": {
-      "total": { "type": "String" },
-      "location": { "type": "String" }
+      "total": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
     }
   },
   "pickupCodeLabel": "رمز الاستلام · {code}",
-  "@pickupCodeLabel": { "placeholders": { "code": { "type": "String" } } },
+  "@pickupCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
   "pickupCodeInstructions": "شارك هذا الرمز عند التسليم فقط. استلم طلبك خلال ساعات عمل البائع المتفق عليها.",
   "orderTimeline": "مراحل الطلب",
   "targetReachedTimeline": "✓ تم بلوغ الهدف · تحقق الهدفان",
@@ -146,21 +180,37 @@
   "orderCompleted": "اكتمل الطلب",
   "deliveredCollectedCompleted": "تم التوصيل / الاستلام ← مكتمل",
   "orderReceiptConfirmed": "{orderId} · تم تأكيد الاستلام. اكتمل طلبك.",
-  "@orderReceiptConfirmed": { "placeholders": { "orderId": { "type": "String" } } },
+  "@orderReceiptConfirmed": {
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
   "yourOrderSummary": "ملخص طلبك",
   "productUnitPriceSummary": "{product} · {quantity} × {unitPrice}",
   "@productUnitPriceSummary": {
     "placeholders": {
-      "product": { "type": "String" },
-      "quantity": { "type": "int" },
-      "unitPrice": { "type": "String" }
+      "product": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "unitPrice": {
+        "type": "String"
+      }
     }
   },
   "totalAndSavings": "الإجمالي {total} · التوفير {savings}",
   "@totalAndSavings": {
     "placeholders": {
-      "total": { "type": "String" },
-      "savings": { "type": "String" }
+      "total": {
+        "type": "String"
+      },
+      "savings": {
+        "type": "String"
+      }
     }
   },
   "orderRecordNotReceipt": "هذا سجل طلب وليس إيصال دفع.",
@@ -171,33 +221,59 @@
   "backToMyOrders": "العودة إلى طلباتي",
   "orderSummaryTitle": "ملخص الطلب",
   "orderIdLabel": "الطلب {orderId}",
-  "@orderIdLabel": { "placeholders": { "orderId": { "type": "String" } } },
+  "@orderIdLabel": {
+    "placeholders": {
+      "orderId": {
+        "type": "String"
+      }
+    }
+  },
   "protectedOrderPrice": "سعر طلبك المحمي",
   "unitPriceCalculation": "{quantity} وحدات × {unitPrice} = {total}",
   "@unitPriceCalculation": {
     "placeholders": {
-      "quantity": { "type": "int" },
-      "unitPrice": { "type": "String" },
-      "total": { "type": "String" }
+      "quantity": {
+        "type": "int"
+      },
+      "unitPrice": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "originalAndSavings": "السعر الأصلي: {original} · التوفير: {savings}",
   "@originalAndSavings": {
     "placeholders": {
-      "original": { "type": "String" },
-      "savings": { "type": "String" }
+      "original": {
+        "type": "String"
+      },
+      "savings": {
+        "type": "String"
+      }
     }
   },
   "deliveryFreeOrPickup": "التوصيل مجاني أو الاستلام من {location}",
-  "@deliveryFreeOrPickup": { "placeholders": { "location": { "type": "String" } } },
+  "@deliveryFreeOrPickup": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
   "orderCreatedAutomatically": "أُنشئ الطلب تلقائيًا",
   "orderCreatedPolicy": "ينشئ قبول البائع طلبًا لكل مشترٍ. لا تعالج CoDeal المدفوعات أبدًا. يدفع المشترون للبائعين خارج CoDeal.",
   "viewConfirmedOrder": "عرض الطلب المؤكد",
   "sellerGroupNameSummary": "{seller} · {group}",
   "@sellerGroupNameSummary": {
     "placeholders": {
-      "seller": { "type": "String" },
-      "group": { "type": "String" }
+      "seller": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
     }
   },
   "sellerGroupDetails": "تفاصيل مجموعة البائع",
@@ -205,7 +281,13 @@
   "availableGroup": "مجموعة متاحة",
   "createYourGroup": "أنشئ مجموعتك",
   "groupCreatedSuccess": "تم إنشاء \"{group}\"!",
-  "@groupCreatedSuccess": { "placeholders": { "group": { "type": "String" } } },
+  "@groupCreatedSuccess": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "nextDealHeadline": "عرضك القادم بانتظارك.",
   "nextDealSubtitle": "استكشف العروض واعثر على ما يستحق المشاركة.",
   "inviteYourPeople": "ادعُ أصدقاءك",
@@ -214,22 +296,43 @@
   "moreUnitsReachTier": "تبقّى {remaining} وحدة ملتزم بها للوصول إلى فئة {target} وحدة بسعر {price} للوحدة.",
   "@moreUnitsReachTier": {
     "placeholders": {
-      "remaining": { "type": "int" },
-      "target": { "type": "int" },
-      "price": { "type": "String" }
+      "remaining": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
     }
   },
   "groupTierPrice": "{target}+ وحدة للمجموعة · {price} للوحدة",
   "@groupTierPrice": {
-    "placeholders": { "target": { "type": "int" }, "price": { "type": "String" } }
+    "placeholders": {
+      "target": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "groupPeopleGoalUnits": "{people} أشخاص · الهدف {targetPeople} · {committed}/{targetUnits} وحدة",
   "@groupPeopleGoalUnits": {
     "placeholders": {
-      "people": { "type": "int" },
-      "targetPeople": { "type": "int" },
-      "committed": { "type": "int" },
-      "targetUnits": { "type": "int" }
+      "people": {
+        "type": "int"
+      },
+      "targetPeople": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "targetUnits": {
+        "type": "int"
+      }
     }
   },
   "groupInviteLink": "رابط دعوة مجموعتك",
@@ -244,13 +347,25 @@
   "openingShareOptions": "جارٍ فتح خيارات المشاركة...",
   "groupInvitePolicy": "يجب تحقيق كلا الهدفين. يتفق المشترون مع البائعين مباشرةً خارج CoDeal.",
   "saveAmountPerUnit": "وفّر {price} لكل وحدة",
-  "@saveAmountPerUnit": { "placeholders": { "price": { "type": "String" } } },
+  "@saveAmountPerUnit": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "groupPriceSummary": "السعر الحالي: {currentPrice} · السعر المستهدف: {targetPrice} · الإجمالي: {total}",
   "@groupPriceSummary": {
     "placeholders": {
-      "currentPrice": { "type": "String" },
-      "targetPrice": { "type": "String" },
-      "total": { "type": "String" }
+      "currentPrice": {
+        "type": "String"
+      },
+      "targetPrice": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
     }
   },
   "sellerBusinessDetails": "تفاصيل النشاط التجاري",
@@ -258,12 +373,24 @@
   "sellerGroups": "المجموعات",
   "sellerParticipatingBuyers": "المشترون\nالمشاركون",
   "businessVerificationState": "التحقق من النشاط التجاري · {state}",
-  "@businessVerificationState": { "placeholders": { "state": { "type": "String" } } },
+  "@businessVerificationState": {
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
   "sellerStartVerification": "ابدأ",
   "sellerCategory": "الفئة",
   "sellerContactSupportEmail": "تواصل مع الدعم support@codeal.example",
   "sellerBusinessWorkspaceSummary": "مساحة عمل النشاط التجاري · {storeName}\nتظهر عروض نشاطك التجاري فقط هنا.",
-  "@sellerBusinessWorkspaceSummary": { "placeholders": { "storeName": { "type": "String" } } },
+  "@sellerBusinessWorkspaceSummary": {
+    "placeholders": {
+      "storeName": {
+        "type": "String"
+      }
+    }
+  },
   "sellerProfileStoreSaved": "تم حفظ بيانات المتجر والملف الشخصي.",
   "sellerEditProfileAndStore": "تعديل الملف الشخصي والمتجر",
   "sellerPersonalDetails": "البيانات الشخصية",
@@ -281,13 +408,25 @@
   "sellerBusinessIsVerified": "تم التحقق من نشاطك التجاري",
   "sellerApprovalDate": "٢٢ أكتوبر، ٠٩:٠٠",
   "sellerApprovedDescription": "تمت الموافقة في {date}. تظهر الآن شارة النشاط التجاري الموثّق في متجرك.",
-  "@sellerApprovedDescription": { "placeholders": { "date": { "type": "String" } } },
+  "@sellerApprovedDescription": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "sellerApplicationDetails": "الطلب رقم {applicationId}\n{address}\n{email}",
   "@sellerApplicationDetails": {
     "placeholders": {
-      "applicationId": { "type": "String" },
-      "address": { "type": "String" },
-      "email": { "type": "String" }
+      "applicationId": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "email": {
+        "type": "String"
+      }
     }
   },
   "sellerDocumentsVerified": "السجل التجاري · موثّق\nهوية الممثل · موثّقة\nإثبات العنوان · موثّق",
@@ -328,7 +467,14 @@
   "sellerBusinessRegistrationDocument": "السجل التجاري *",
   "sellerUploadedFileSummary": "✓ تم الرفع · {format} · {size}",
   "@sellerUploadedFileSummary": {
-    "placeholders": { "format": { "type": "String" }, "size": { "type": "String" } }
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
   },
   "sellerCommercialRegisterHelp": "السجل التجاري · جميع الصفحات واضحة",
   "sellerReplaceDocument": "استبدال المستند",
@@ -355,7 +501,13 @@
   "adminDashboardLabel": "لوحة تحكم المسؤول",
   "adminMarketManagement": "إدارة السوق",
   "adminWelcome": "مرحبًا، {name}",
-  "@adminWelcome": { "placeholders": { "name": { "type": "String" } } },
+  "@adminWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "adminHomeDescription": "إدارة المشترين والبائعين وعروض السوق.",
   "adminNameFallback": "المسؤول",
   "adminOverview": "نظرة عامة على السوق",
@@ -376,23 +528,53 @@
   "adminLoadDashboardError": "تعذر تحميل إحصاءات لوحة التحكم.",
   "adminLoadAccountsError": "تعذر تحميل الحسابات. تحقق من صلاحيات Firebase.",
   "adminAccountsSubtitle": "عرض حسابات {accountType} وإدارتها.",
-  "@adminAccountsSubtitle": { "placeholders": { "accountType": { "type": "String" } } },
+  "@adminAccountsSubtitle": {
+    "placeholders": {
+      "accountType": {
+        "type": "String"
+      }
+    }
+  },
   "adminSearchAccounts": "ابحث في الحسابات...",
   "adminAccountsFound": "تم العثور على {count} حسابات",
-  "@adminAccountsFound": { "placeholders": { "count": { "type": "int" } } },
+  "@adminAccountsFound": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adminNoAccountsFound": "لم يتم العثور على حسابات.",
   "adminSuspendAccountQuestion": "تعليق الحساب؟",
   "adminReactivateAccountQuestion": "إعادة تفعيل الحساب؟",
   "adminConfirmSuspendAccount": "هل أنت متأكد من تعليق حساب {name}؟",
-  "@adminConfirmSuspendAccount": { "placeholders": { "name": { "type": "String" } } },
+  "@adminConfirmSuspendAccount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "adminConfirmRestoreAccount": "هل تريد استعادة إمكانية وصول {name}؟",
-  "@adminConfirmRestoreAccount": { "placeholders": { "name": { "type": "String" } } },
+  "@adminConfirmRestoreAccount": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "adminSuspend": "تعليق",
   "adminReactivate": "إعادة تفعيل",
   "adminAccountSuspendedSuccess": "تم تعليق الحساب بنجاح.",
   "adminAccountReactivatedSuccess": "تمت إعادة تفعيل الحساب بنجاح.",
   "adminUnableToUpdateAccount": "تعذر تحديث الحساب: {error}",
-  "@adminUnableToUpdateAccount": { "placeholders": { "error": { "type": "String" } } },
+  "@adminUnableToUpdateAccount": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "adminAccountDetails": "تفاصيل الحساب",
   "adminPhone": "الهاتف",
   "adminRole": "الدور",
@@ -413,16 +595,34 @@
   "adminPromotionHiddenSuccess": "تم إخفاء العرض بنجاح.",
   "adminPromotionRestoredSuccess": "تمت استعادة العرض بنجاح.",
   "adminUnableToUpdatePromotion": "تعذر تحديث العرض: {error}",
-  "@adminUnableToUpdatePromotion": { "placeholders": { "error": { "type": "String" } } },
+  "@adminUnableToUpdatePromotion": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "adminPromotionsManagement": "إدارة العروض",
   "adminReviewPromotionsSubtitle": "مراجعة إعلانات السوق وإدارتها.",
   "adminNoPromotions": "لا توجد عروض متاحة.",
   "adminUnknownPromotion": "عرض بلا عنوان",
   "adminUnknownSeller": "بائع غير معروف",
   "adminSellerValue": "البائع: {seller}",
-  "@adminSellerValue": { "placeholders": { "seller": { "type": "String" } } },
+  "@adminSellerValue": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
   "adminCategoryValue": "الفئة: {category}",
-  "@adminCategoryValue": { "placeholders": { "category": { "type": "String" } } },
+  "@adminCategoryValue": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
   "adminHiddenByAdmin": "أخفاه المسؤول",
   "adminPausedBySeller": "أوقفه البائع مؤقتًا",
   "adminPublished": "منشور",
@@ -438,13 +638,25 @@
   "onboardingHeadphonesName": "سماعات ساوندكور Q45",
   "onboardingExampleSeller": "سوق فيردانت · وسط الجزائر، الجزائر",
   "onboardingTierUnits": "{count}+ وحدات",
-  "@onboardingTierUnits": { "placeholders": { "count": { "type": "int" } } },
+  "@onboardingTierUnits": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "onboardingTierSummary": "إجمالي المجموعة {total} · سعر الوحدة {price} · التوفير {saving}",
   "@onboardingTierSummary": {
     "placeholders": {
-      "total": { "type": "int" },
-      "price": { "type": "String" },
-      "saving": { "type": "String" }
+      "total": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      },
+      "saving": {
+        "type": "String"
+      }
     }
   },
   "onboardingOneUnit": "وحدة واحدة",
@@ -452,20 +664,36 @@
   "onboardingJoin": "انضم",
   "onboardingEverydayTote": "حقيبة قماشية يومية",
   "onboardingToteTier": "٦ وحدات أو أكثر · {price} للوحدة",
-  "@onboardingToteTier": { "placeholders": { "price": { "type": "String" } } },
+  "@onboardingToteTier": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "onboardingMembersUnits": "{members} أعضاء · {units}/{target} وحدات",
   "@onboardingMembersUnits": {
     "placeholders": {
-      "members": { "type": "int" },
-      "units": { "type": "int" },
-      "target": { "type": "int" }
+      "members": {
+        "type": "int"
+      },
+      "units": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "onboardingGroupPriceExplanation": "تشتري وحدة واحدة. معًا، تتيح {units} وحدات للجميع سعر {price} للوحدة.",
   "@onboardingGroupPriceExplanation": {
     "placeholders": {
-      "units": { "type": "int" },
-      "price": { "type": "String" }
+      "units": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
     }
   },
   "onboardingMorePeople": "كلما زاد العدد، قلّ السعر.",
@@ -476,8 +704,12 @@
   "onboardingCommittedUnits": "تم الالتزام بـ {committed} من أصل {target} وحدات",
   "@onboardingCommittedUnits": {
     "placeholders": {
-      "committed": { "type": "int" },
-      "target": { "type": "int" }
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "onboardingSellerConfirmed": "أكد البائع الطلب",
@@ -512,7 +744,13 @@
   "buyerRequestCommittedQuantityHint": "كميتك الملتزم بها · وحدات",
   "buyerRequestTargetQuantityHint": "إجمالي كمية المجموعة المستهدفة · وحدات",
   "quantityUnits": "{quantity} وحدات",
-  "@quantityUnits": { "placeholders": { "quantity": { "type": "int" } } },
+  "@quantityUnits": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "buyerRequestWilayaLabel": "الولاية لهذا الطلب",
   "enterWilayaHint": "أدخل الولاية",
   "buyerRequestCityLabel": "المدينة / البلدية لهذا الطلب",
@@ -522,31 +760,57 @@
   "buyerRequestReviewStep": "تحقق قبل النشر",
   "buyerRequestReadyToCoordinate": "هل أنت مستعد للتنسيق؟",
   "buyerRequestGoalSummary": "الهدف: {participants} مشارك · شخص واحد ملتزم",
-  "@buyerRequestGoalSummary": { "placeholders": { "participants": { "type": "int" } } },
+  "@buyerRequestGoalSummary": {
+    "placeholders": {
+      "participants": {
+        "type": "int"
+      }
+    }
+  },
   "buyerRequestCommitmentSummary": "التزامك: {quantity} وحدات · المستهدف: {target} وحدات",
   "@buyerRequestCommitmentSummary": {
     "placeholders": {
-      "quantity": { "type": "int" },
-      "target": { "type": "int" }
+      "quantity": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "buyerRequestLocationSummary": "الموقع: {city}، {wilaya}",
   "@buyerRequestLocationSummary": {
     "placeholders": {
-      "city": { "type": "String" },
-      "wilaya": { "type": "String" }
+      "city": {
+        "type": "String"
+      },
+      "wilaya": {
+        "type": "String"
+      }
     }
   },
   "buyerRequestDeadlineSummary": "الموعد النهائي: {deadline}",
-  "@buyerRequestDeadlineSummary": { "placeholders": { "deadline": { "type": "String" } } },
+  "@buyerRequestDeadlineSummary": {
+    "placeholders": {
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
   "buyerRequestWorkspaceLive": "مساحة المشتري · مباشر",
   "buyerRequestPublishedHeadline": "تم نشر طلبك!",
   "buyerRequestPublishedParticipants": "مشارك واحد · الهدف {goal} · تم الالتزام بـ {quantity}/{target} وحدات",
   "@buyerRequestPublishedParticipants": {
     "placeholders": {
-      "goal": { "type": "int" },
-      "quantity": { "type": "int" },
-      "target": { "type": "int" }
+      "goal": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "buyerRequestPublishedExplanation": "تم حفظ طلبك في CoDeal. يمكن للمشترين الآخرين العثور عليه والتنسيق بشأن كمياتهم.",
@@ -558,12 +822,24 @@
   "keepGroup": "الإبقاء على المجموعة",
   "cancelGroupAction": "إلغاء المجموعة",
   "groupCancelledBy": "ألغى {actor} المجموعة.",
-  "@groupCancelledBy": { "placeholders": { "actor": { "type": "String" } } },
+  "@groupCancelledBy": {
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
   "commitmentIncreaseSuccess": "تمت زيادة التزامك.",
   "groupCreatorActor": "منشئ المجموعة",
   "sellerNameFallback": "بائع غير معروف",
   "promotionEndsDate": "ينتهي في {date}",
-  "@promotionEndsDate": { "placeholders": { "date": { "type": "String" } } },
+  "@promotionEndsDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noActivePromotionsForGroups": "لا توجد عروض نشطة متاحة حاليًا.",
   "promotionHasNoGroupTiers": "لا يحتوي هذا العرض على شرائح كميات للمجموعة.",
   "createGroupTagline": "تعاون بسيط، وسعر أفضل بكثير.",
@@ -580,19 +856,35 @@
   "groupInitialCommitmentSummary": "عضو واحد · {quantity}/{target} وحدات · ما زالت {remaining} وحدات مطلوبة\nالمجموع الفرعي: {subtotal} (مشروط ببلوغ {target} وحدات للمجموعة.)",
   "@groupInitialCommitmentSummary": {
     "placeholders": {
-      "quantity": { "type": "int" },
-      "target": { "type": "int" },
-      "remaining": { "type": "int" },
-      "subtotal": { "type": "String" }
+      "quantity": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      },
+      "subtotal": {
+        "type": "String"
+      }
     }
   },
   "groupDeliverySubtotalSummary": "{delivery} · تكلفة {quantity} من وحداتك {subtotal} عند الالتزام بـ {target} وحدة.",
   "@groupDeliverySubtotalSummary": {
     "placeholders": {
-      "delivery": { "type": "String" },
-      "quantity": { "type": "int" },
-      "subtotal": { "type": "String" },
-      "target": { "type": "int" }
+      "delivery": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "subtotal": {
+        "type": "String"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "inviteFriends": "دعوة الأصدقاء",
@@ -603,8 +895,12 @@
   "joinedGroupWelcome": "لقد انضممت! مرحبًا بك في {group}. تم إدراج {actor} ضمن الإجماليات أدناه.",
   "@joinedGroupWelcome": {
     "placeholders": {
-      "group": { "type": "String" },
-      "actor": { "type": "String" }
+      "group": {
+        "type": "String"
+      },
+      "actor": {
+        "type": "String"
+      }
     }
   },
   "targetReachedBothGoalsMet": "تم بلوغ الهدف · تحقق الهدفان",
@@ -614,54 +910,110 @@
   "groupLifecycleStages": "تم بلوغ الهدف ← بانتظار البائع ← أكد البائع ← تأكد الطلب ← قيد التجهيز ← تم التوصيل/الاستلام ← مكتمل",
   "groupDeadlinePolicy": "إذا لم يتحقق أي من الهدفين قبل الموعد النهائي، تنتهي المجموعة. يؤدي رفض البائع إلى تحرير الالتزامات.",
   "deliveryAtLocation": "التوصيل متاح · الاستلام من {location}.",
-  "@deliveryAtLocation": { "placeholders": { "location": { "type": "String" } } },
+  "@deliveryAtLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
   "pickupAtLocation": "الاستلام فقط · استلم من {location}.",
-  "@pickupAtLocation": { "placeholders": { "location": { "type": "String" } } },
+  "@pickupAtLocation": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
   "createdByAtLocation": "أنشأها {creator} · {location}",
   "@createdByAtLocation": {
     "placeholders": {
-      "creator": { "type": "String" },
-      "location": { "type": "String" }
+      "creator": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
     }
   },
   "committedUnitsOfTarget": "تم الالتزام بـ {committed} من أصل {target} وحدات",
   "@committedUnitsOfTarget": {
     "placeholders": {
-      "committed": { "type": "int" },
-      "target": { "type": "int" }
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "currentUserName": "{name} (أنت)",
-  "@currentUserName": { "placeholders": { "name": { "type": "String" } } },
+  "@currentUserName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "capacityFullJoiningClosed": "اكتملت السعة - {participants}/{participantTarget} مشاركًا. تم الالتزام بـ {committed}/{unitTarget} وحدات. ما زالت {remaining} وحدات مطلوبة. أُغلق الانضمام الجديد. يمكن للأعضاء الحاليين زيادة كمياتهم.",
   "@capacityFullJoiningClosed": {
     "placeholders": {
-      "participants": { "type": "int" },
-      "participantTarget": { "type": "int" },
-      "committed": { "type": "int" },
-      "unitTarget": { "type": "int" },
-      "remaining": { "type": "int" }
+      "participants": {
+        "type": "int"
+      },
+      "participantTarget": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "unitTarget": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
     }
   },
   "increaseMyQuantityAction": "زيادة كميتي · إضافة {quantity} وحدات",
-  "@increaseMyQuantityAction": { "placeholders": { "quantity": { "type": "int" } } },
+  "@increaseMyQuantityAction": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "leaveGroupAction": "مغادرة المجموعة...",
   "openChatAction": "فتح الدردشة",
   "groupMembers": "أعضاء المجموعة",
   "groupParticipantCapacity": "{participants} مشارك · السعة {capacity}",
   "@groupParticipantCapacity": {
     "placeholders": {
-      "participants": { "type": "int" },
-      "capacity": { "type": "int" }
+      "participants": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      }
     }
   },
   "groupCreatorQuantity": "منشئ المجموعة · {quantity} وحدات",
-  "@groupCreatorQuantity": { "placeholders": { "quantity": { "type": "int" } } },
+  "@groupCreatorQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "quantityPrice": "{quantity} وحدات · {price}",
   "@quantityPrice": {
     "placeholders": {
-      "quantity": { "type": "int" },
-      "price": { "type": "String" }
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
     }
   },
   "reviewBuyerCommitmentsNote": "راجع التزامات المشترين والأسعار. يؤدي قبول المجموعة إلى إنشاء طلبات للمشترين، ويُسدّد المشترون للبائع خارج CoDeal.",
@@ -671,31 +1023,73 @@
   "groupNeedsTargets": "لا تزال مجموعة {group} قيد التكوين. تحتاج إلى {units} وحدات و{participants} مشاركًا لبلوغ أهدافها.",
   "@groupNeedsTargets": {
     "placeholders": {
-      "group": { "type": "String" },
-      "units": { "type": "int" },
-      "participants": { "type": "int" }
+      "group": {
+        "type": "String"
+      },
+      "units": {
+        "type": "int"
+      },
+      "participants": {
+        "type": "int"
+      }
     }
   },
   "dealProductName": "العرض: {product}",
-  "@dealProductName": { "placeholders": { "product": { "type": "String" } } },
+  "@dealProductName": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
   "groupTargetReachedHeader": "تم بلوغ الهدف",
   "bothTargetsSatisfiedSummary": "{group} · تحقق الهدفان. اكتمل العدد المحدد وهو {participants} مشاركًا، وتم الالتزام بـ {units} وحدة.",
   "@bothTargetsSatisfiedSummary": {
     "placeholders": {
-      "group": { "type": "String" },
-      "participants": { "type": "int" },
-      "units": { "type": "int" }
+      "group": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "int"
+      },
+      "units": {
+        "type": "int"
+      }
     }
   },
   "bothTargetsJoiningLocked": "تم بلوغ الهدفين · أُغلق الانضمام",
   "unitPriceLocked": "{price} / وحدة · السعر ثابت",
-  "@unitPriceLocked": { "placeholders": { "price": { "type": "String" } } },
+  "@unitPriceLocked": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "currentAndTargetUnitPrice": "السعر الحالي والمستهدف: {price}/وحدة",
-  "@currentAndTargetUnitPrice": { "placeholders": { "price": { "type": "String" } } },
+  "@currentAndTargetUnitPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "finalTierUnitsRemaining": "شريحة السعر النهائية · الوحدات المتبقية: {units}",
-  "@finalTierUnitsRemaining": { "placeholders": { "units": { "type": "int" } } },
+  "@finalTierUnitsRemaining": {
+    "placeholders": {
+      "units": {
+        "type": "int"
+      }
+    }
+  },
   "yourGroupTotal": "إجمالي مجموعتك: {total}",
-  "@yourGroupTotal": { "placeholders": { "total": { "type": "String" } } },
+  "@yourGroupTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "noChangesAfterGroupSuccess": "لا يمكن إضافة أعضاء أو تغيير الكميات بعد النجاح.",
   "viewSellerResponseStatus": "عرض حالة رد البائع",
   "groupDetailsBackAction": "العودة إلى تفاصيل المجموعة",
@@ -703,12 +1097,30 @@
   "groupRulesTitle": "قواعد المجموعة",
   "awaitingSellerTitle": "بانتظار البائع",
   "sellerCheckingStock": "تم بلوغ الهدفين وأُغلق الانضمام. يتحقق {seller} من المخزون والتجهيز.",
-  "@sellerCheckingStock": { "placeholders": { "seller": { "type": "String" } } },
+  "@sellerCheckingStock": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
   "yourCommitmentProtected": "التزامك محمي",
   "committedAtUnitPrice": "تم الالتزام بسعر {price} / وحدة",
-  "@committedAtUnitPrice": { "placeholders": { "price": { "type": "String" } } },
+  "@committedAtUnitPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "sellerResponseWithinHours": "على البائع الرد خلال {hours} ساعة. يؤدي عدم الرد في الوقت المحدد إلى تحرير الالتزامات تلقائيًا.",
-  "@sellerResponseWithinHours": { "placeholders": { "hours": { "type": "int" } } },
+  "@sellerResponseWithinHours": {
+    "placeholders": {
+      "hours": {
+        "type": "int"
+      }
+    }
+  },
   "whatHappensNext": "ماذا يحدث بعد ذلك",
   "sellerResponseOutcomes": "القبول ← تأكيد البائع ← إنشاء طلبات المشترين تلقائيًا. يؤدي الرفض أو عدم الرد إلى إغلاق المجموعة وتحرير الالتزامات.",
   "checkingLatestSellerStatus": "جارٍ التحقق من أحدث حالة للبائع...",
@@ -730,8 +1142,12 @@
   "sellerAcceptedAllUnits": "وافق {seller} على جميع الوحدات البالغ عددها {units} بالسعر المتفق عليه.",
   "@sellerAcceptedAllUnits": {
     "placeholders": {
-      "seller": { "type": "String" },
-      "units": { "type": "int" }
+      "seller": {
+        "type": "String"
+      },
+      "units": {
+        "type": "int"
+      }
     }
   },
   "buyerOrdersCreatedAutomatically": "تم إنشاء طلبات المشترين تلقائيًا",
@@ -741,77 +1157,175 @@
   "sellerRejectedHeader": "رفض البائع",
   "closedNoJoining": "مغلقة · الانضمام غير متاح",
   "sellerRejectedReason": "تعذّر على البائع توفير المخزون المطلوب. السبب: {reason}. تم تحرير الالتزامات ولم تُنشأ طلبات. أُغلقت المجموعة.",
-  "@sellerRejectedReason": { "placeholders": { "reason": { "type": "String" } } },
+  "@sellerRejectedReason": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
   "supplierShortage": "نقص لدى المورّد",
   "plannedTargetPrice": "السعر المستهدف المخطط: {price}/وحدة.",
-  "@plannedTargetPrice": { "placeholders": { "price": { "type": "String" } } },
+  "@plannedTargetPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "newGroupFromAvailableDeal": "ابدأ مجموعة جديدة من عرض متاح؛ لا تُعِد تشغيل هذه المجموعة المغلقة.",
   "findAnotherGroup": "العثور على مجموعة أخرى",
   "expiredGroupHeader": "انتهت المهلة",
   "expiredGroupSummary": "{group} · انتهى الموعد قبل بلوغ الهدفين. تم تحرير جميع الالتزامات. لا يمكن الانضمام إلى المجموعات المغلقة.",
-  "@expiredGroupSummary": { "placeholders": { "group": { "type": "String" } } },
+  "@expiredGroupSummary": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "leaveGroupQuestion": "مغادرة هذه المجموعة؟",
   "leaveGroupExplanation": "سيتم تحرير {quantity} من الوحدات التي التزمت بها. لن يتم حجز مكانك أو السعر المتفق عليه. يمكنك المغادرة فقط أثناء تكوّن المجموعة.",
-  "@leaveGroupExplanation": { "placeholders": { "quantity": { "type": "int" } } },
+  "@leaveGroupExplanation": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "afterLeavingGroup": "بعد مغادرة {group}",
-  "@afterLeavingGroup": { "placeholders": { "group": { "type": "String" } } },
+  "@afterLeavingGroup": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      }
+    }
+  },
   "participantCountChange": "المشاركون {before}/{target} ← {after}/{target}",
   "@participantCountChange": {
     "placeholders": {
-      "before": { "type": "int" },
-      "target": { "type": "int" },
-      "after": { "type": "int" }
+      "before": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
     }
   },
   "committedUnitsChange": "الوحدات الملتزم بها {before}/{target} ← {after}/{target}",
   "@committedUnitsChange": {
     "placeholders": {
-      "before": { "type": "int" },
-      "target": { "type": "int" },
-      "after": { "type": "int" }
+      "before": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
     }
   },
   "bothTargetsStillRequired": "لا يزال بلوغ كلا الهدفين مطلوبًا.",
   "stayInGroup": "البقاء في المجموعة",
   "leaveAndReleaseUnits": "غادر وحرّر {quantity} وحدات",
-  "@leaveAndReleaseUnits": { "placeholders": { "quantity": { "type": "int" } } },
+  "@leaveAndReleaseUnits": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "increaseQuantityQuestion": "زيادة الكمية؟",
   "fullGroupSummary": "{group} · اكتمل عدد المشاركين\nالمشاركون {participants}/{participantTarget} · الوحدات {units}/{unitTarget}",
   "@fullGroupSummary": {
     "placeholders": {
-      "group": { "type": "String" },
-      "participants": { "type": "int" },
-      "participantTarget": { "type": "int" },
-      "units": { "type": "int" },
-      "unitTarget": { "type": "int" }
+      "group": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "int"
+      },
+      "participantTarget": {
+        "type": "int"
+      },
+      "units": {
+        "type": "int"
+      },
+      "unitTarget": {
+        "type": "int"
+      }
     }
   },
   "quantityChangeSummary": "كميتك: {before} ← {after} وحدات",
   "@quantityChangeSummary": {
     "placeholders": {
-      "before": { "type": "int" },
-      "after": { "type": "int" }
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      }
     }
   },
   "groupUnitsChangeSummary": "وحدات المجموعة: {before} ← {after}/{target}",
   "@groupUnitsChangeSummary": {
     "placeholders": {
-      "before": { "type": "int" },
-      "after": { "type": "int" },
-      "target": { "type": "int" }
+      "before": {
+        "type": "int"
+      },
+      "after": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "targetTierPriceSummary": "سعر الشريحة المستهدفة: {price}/وحدة",
-  "@targetTierPriceSummary": { "placeholders": { "price": { "type": "String" } } },
+  "@targetTierPriceSummary": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "newCommittedTotal": "إجمالي الالتزام الجديد: {total}",
-  "@newCommittedTotal": { "placeholders": { "total": { "type": "String" } } },
+  "@newCommittedTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
   "participantCapacityRemainsExact": "تبقى سعة المشاركين محددة عند {capacity} بالضبط.",
-  "@participantCapacityRemainsExact": { "placeholders": { "capacity": { "type": "int" } } },
+  "@participantCapacityRemainsExact": {
+    "placeholders": {
+      "capacity": {
+        "type": "int"
+      }
+    }
+  },
   "wholeQuantitiesOnlyNotice": "يُسمح بالأعداد الصحيحة فقط. احجز الوحدات الإضافية إذا كان المخزون متاحًا. إذا تغير المخزون، احتفظ بالتزامك الأصلي وحاول مجددًا.",
   "confirmQuantityBothTargets": "تأكيد {quantity} وحدات · تم بلوغ الهدفين",
-  "@confirmQuantityBothTargets": { "placeholders": { "quantity": { "type": "int" } } },
+  "@confirmQuantityBothTargets": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "keepCurrentQuantity": "الاحتفاظ بـ {quantity} وحدات",
-  "@keepCurrentQuantity": { "placeholders": { "quantity": { "type": "int" } } },
+  "@keepCurrentQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "connectionLost": "انقطع الاتصال",
   "groupRefreshError": "تعذر تحديث المجموعة. لم يتغير آخر التزام محفوظ. تحقق من اتصالك وحاول مجددًا.",
   "noDuplicateRequests": "لا توجد طلبات مكررة",
@@ -819,7 +1333,13 @@
   "retryGroupRefresh": "إعادة محاولة تحديث المجموعة",
   "keepLastSavedView": "الاحتفاظ بآخر عرض محفوظ",
   "authenticatedWelcome": "مرحبًا، {name}!",
-  "@authenticatedWelcome": { "placeholders": { "name": { "type": "String" } } },
+  "@authenticatedWelcome": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "authenticatedSuccessMessage": "تم تسجيل دخولك بنجاح.",
   "sellerBusinessTypeRetailer": "تاجر تجزئة مسجّل",
   "sellerBusinessTypeWholesaler": "تاجر جملة",
@@ -828,14 +1348,12 @@
   "location": "الموقع",
   "buyerAccount": "حساب مشتري",
   "sellerAccount": "حساب بائع",
-
   "goodMorning": "صباح الخير",
   "goodAfternoon": "مساء الخير",
   "goodEvening": "مساء الخير",
   "thereFallback": "بك",
   "homeHeadline": "أشياء رائعة.\nأفضل معاً.",
   "searchDealsHint": "ابحث عن عرضك الرائع القادم",
-
   "catElectronics": "إلكترونيات",
   "catFashion": "أزياء",
   "catBeauty": "تجميل",
@@ -843,12 +1361,10 @@
   "catHome": "المنزل",
   "catOutdoor": "خارجي",
   "catOther": "أخرى",
-
   "bannerTitle": "مشاركون أكثر. تكلفة أقل.",
   "bannerSubtitle": "انضم إلى مجموعة. افتح السعر المخفّض. وفّروا معاً.",
   "featuredSectionTitle": "العرض المميز للشراء الجماعي",
   "featuredSectionSubtitle": "أسعار أفضل عندما نشتري معاً.",
-
   "filterLocation": "الموقع",
   "filterCategory": "الفئة",
   "filterPrice": "السعر",
@@ -866,17 +1382,17 @@
   "conditionNew": "جديد",
   "conditionUsed": "مستعمل",
   "conditionRefurbished": "مجدّد",
-
   "searchResults": "نتائج البحث",
   "popularRightNow": "الأكثر رواجاً الآن",
   "viewAll": "عرض الكل",
   "dealsFoundCount": "تم العثور على {count} عروض",
   "@dealsFoundCount": {
     "placeholders": {
-      "count": { "type": "int" }
+      "count": {
+        "type": "int"
+      }
     }
   },
-
   "exploreTitle": "استكشاف",
   "exploreSubtitle": "اعثر على عرضك الرائع القادم.",
   "searchPromotionsHint": "ابحث في العروض...",
@@ -884,17 +1400,34 @@
   "clearSearch": "مسح البحث",
   "noDealsFound": "لا توجد عروض تطابق عوامل التصفية",
   "noDealsFoundSubtitle": "جرّب مسح التصفية أو البحث عن منتج آخر.",
-
   "dealDetailsTitle": "تفاصيل العرض",
   "unableToLoadPromo": "تعذّر تحميل هذا العرض.",
   "noDeadlineSpecified": "لم يُحدد موعد نهائي",
   "promotionExpired": "انتهت صلاحية العرض",
   "daysLeft": "متبقي {count} يوم",
-  "@daysLeft": { "placeholders": { "count": { "type": "int" } } },
+  "@daysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "hoursLeft": "متبقي {count} ساعة",
-  "@hoursLeft": { "placeholders": { "count": { "type": "int" } } },
+  "@hoursLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "minutesLeft": "متبقي {count} دقيقة",
-  "@minutesLeft": { "placeholders": { "count": { "type": "int" } } },
+  "@minutesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "lessThanOneMinuteLeft": "متبقي أقل من دقيقة",
   "deliveryAvailable": "التوصيل متاح",
   "pickupOnly": "الاستلام من المتجر فقط",
@@ -902,19 +1435,42 @@
   "groupBuyTiers": "فئات أسعار الشراء الجماعي",
   "buyAlone": "الشراء منفرداً",
   "unitsPlus": "{count}+ وحدة",
-  "@unitsPlus": { "placeholders": { "count": { "type": "int" } } },
+  "@unitsPlus": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "availableStockCount": "متبقي {count} وحدة",
-  "@availableStockCount": { "placeholders": { "count": { "type": "int" } } },
+  "@availableStockCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "joinGroup": "انضم إلى مجموعة",
   "createGroup": "إنشاء مجموعة",
   "viewGroups": "عرض المجموعات",
-
   "buyingGroupsTitle": "مجموعات الشراء",
   "groupsTagline": "عروض أفضل، مع مجموعتك.",
   "myGroupsTabCount": "مجموعاتي ({count})",
-  "@myGroupsTabCount": { "placeholders": { "count": { "type": "int" } } },
+  "@myGroupsTabCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "communityDealsTabCount": "عروض المجتمع ({count} قيد التشكيل)",
-  "@communityDealsTabCount": { "placeholders": { "count": { "type": "int" } } },
+  "@communityDealsTabCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "publishBuyerRequest": "نشر طلب شراء",
   "filterActive": "نشطة",
   "filterCompleted": "مكتملة",
@@ -922,33 +1478,67 @@
   "filterExpired": "منتهية",
   "filterCancelled": "ملغاة",
   "noMyGroupsTitle": "لم تنضم إلى أي مجموعات {filter} بعد",
-  "@noMyGroupsTitle": { "placeholders": { "filter": { "type": "String" } } },
+  "@noMyGroupsTitle": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
   "noCommunityGroupsTitle": "لا توجد عروض مجتمع {filter} قيد التشكيل حالياً",
-  "@noCommunityGroupsTitle": { "placeholders": { "filter": { "type": "String" } } },
+  "@noCommunityGroupsTitle": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
   "noPromoGroupsTitle": "لا توجد مجموعات {filter} لهذا العرض",
-  "@noPromoGroupsTitle": { "placeholders": { "filter": { "type": "String" } } },
+  "@noPromoGroupsTitle": {
+    "placeholders": {
+      "filter": {
+        "type": "String"
+      }
+    }
+  },
   "noMyGroupsSubtitle": "استكشف عروض المجتمع للانضمام إلى المجموعات وتخفيض السعر.",
   "noGroupsSubtitle": "تصفّح عروض البائعين للعثور على صفقة أو أنشئ مجموعة جديدة.",
   "exploreCommunityDeals": "استكشاف عروض المجتمع",
   "noNewNotifications": "لا توجد إشعارات جديدة.",
-
   "groupNotFound": "المجموعة غير موجودة",
   "messageYourGroupHint": "راسل مجموعتك...",
   "noMessagesYet": "لا توجد رسائل بعد. ابدأ المحادثة.",
   "groupChatNotice": "يمكن لأعضاء المجموعة المشاركة في هذه المحادثة.",
   "backToGroupDetails": "{count} مشاركين · العودة إلى تفاصيل المجموعة",
-  "@backToGroupDetails": { "placeholders": { "count": { "type": "int" } } },
-
+  "@backToGroupDetails": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "sellerDashboardHeader": "لوحة تحكم البائع",
   "sellerWorkspaceHeader": "مساحة عمل البائع",
   "yourStorefrontLive": "واجهة متجرك، مباشرة.",
   "activeCountBadge": "{count} نشط",
-  "@activeCountBadge": { "placeholders": { "count": { "type": "int" } } },
+  "@activeCountBadge": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "createNewPromotion": "إنشاء عرض جديد",
   "businessProfileTitle": "ملف النشاط التجاري",
   "managePromotions": "إدارة العروض",
   "yourActivePromosCount": "{count} عروض نشطة لديك",
-  "@yourActivePromosCount": { "placeholders": { "count": { "type": "int" } } },
+  "@yourActivePromosCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "notifications": "الإشعارات",
   "notificationsEnabled": "الإشعارات مفعّلة.",
   "settings": "الإعدادات",
@@ -962,18 +1552,29 @@
   "participatingBuyersStat": "المشترون المشاركون",
   "viewPromotions": "عرض العروض",
   "viewGroupsAction": "عرض المجموعات",
-
   "navSaved": "المحفوظة",
   "changeRole": "تغيير",
   "accountRoleLabel": "حساب {role}",
-  "@accountRoleLabel": { "placeholders": { "role": { "type": "String" } } },
+  "@accountRoleLabel": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "signInHeading": "مرحباً بعودتك.",
   "signInSupportingText": "سجّل الدخول لمواصلة اكتشاف العروض الرائعة.",
   "newToCodealSignUp": "جديد في CoDeal؟ أنشئ حساباً",
   "signInErrorTitle": "تحقق من بياناتك",
   "signInErrorDescription": "أدخل بريداً إلكترونياً صالحاً وكلمة المرور للمتابعة.",
   "fieldErrorPrefix": "خطأ: {message}",
-  "@fieldErrorPrefix": { "placeholders": { "message": { "type": "String" } } },
+  "@fieldErrorPrefix": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "showPassword": "إظهار كلمة المرور",
   "hidePassword": "إخفاء كلمة المرور",
   "communitySecurityTitle": "حسابك ومجتمعك.",
@@ -1049,24 +1650,40 @@
   "joinedGroupSuccess": "انضممت بنجاح إلى {group} لشراء {quantity} وحدات!",
   "@joinedGroupSuccess": {
     "placeholders": {
-      "group": { "type": "String" },
-      "quantity": { "type": "int" }
+      "group": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      }
     }
   },
   "targetQuantityPrice": "الهدف: {quantity} وحدات · {price} دج للوحدة",
   "@targetQuantityPrice": {
     "placeholders": {
-      "quantity": { "type": "int" },
-      "price": { "type": "String" }
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
     }
   },
   "groupParticipationSummary": "{participants} مشاركين · السعة {capacity} · تم الالتزام بـ {committed}/{target} وحدة",
   "@groupParticipationSummary": {
     "placeholders": {
-      "participants": { "type": "int" },
-      "capacity": { "type": "int" },
-      "committed": { "type": "int" },
-      "target": { "type": "int" }
+      "participants": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "deliveryAndPickupAvailable": "التوصيل متاح · الاستلام متاح أيضاً",
@@ -1077,17 +1694,37 @@
   "groupCityLabel": "المدينة / البلدية لهذه المجموعة",
   "yourQuantityUnits": "الكمية المطلوبة · وحدات",
   "unitCount": "{count} وحدات",
-  "@unitCount": { "placeholders": { "count": { "type": "int" } } },
+  "@unitCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "joinCommitmentSummary": "{quantity} × {unitPrice} دج = {subtotal} دج. بعد الانضمام: {participants}/{participantTarget} مشاركين و{committed}/{unitTarget} وحدة. سعة المشاركين حد أقصى؛ وهدف الوحدات هو ما يحدد اكتمال المجموعة.",
   "@joinCommitmentSummary": {
     "placeholders": {
-      "quantity": { "type": "int" },
-      "unitPrice": { "type": "String" },
-      "subtotal": { "type": "String" },
-      "participants": { "type": "int" },
-      "participantTarget": { "type": "int" },
-      "committed": { "type": "int" },
-      "unitTarget": { "type": "int" }
+      "quantity": {
+        "type": "int"
+      },
+      "unitPrice": {
+        "type": "String"
+      },
+      "subtotal": {
+        "type": "String"
+      },
+      "participants": {
+        "type": "int"
+      },
+      "participantTarget": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "unitTarget": {
+        "type": "int"
+      }
     }
   },
   "noUnitsAvailableToJoin": "لا توجد وحدات متاحة للانضمام",
@@ -1096,46 +1733,96 @@
   "groupCapacitySummary": "{group} · السعة: {capacity} مشاركين",
   "@groupCapacitySummary": {
     "placeholders": {
-      "group": { "type": "String" },
-      "capacity": { "type": "int" }
+      "group": {
+        "type": "String"
+      },
+      "capacity": {
+        "type": "int"
+      }
     }
   },
   "yourLocationSummary": "موقعك: {city}، {wilaya}",
   "@yourLocationSummary": {
     "placeholders": {
-      "city": { "type": "String" },
-      "wilaya": { "type": "String" }
+      "city": {
+        "type": "String"
+      },
+      "wilaya": {
+        "type": "String"
+      }
     }
   },
   "yourCommitmentSummary": "التزامك: {quantity} وحدات",
-  "@yourCommitmentSummary": { "placeholders": { "quantity": { "type": "int" } } },
+  "@yourCommitmentSummary": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
   "targetUnitPriceSummary": "سعر الوحدة المستهدف: {price} دج",
-  "@targetUnitPriceSummary": { "placeholders": { "price": { "type": "String" } } },
+  "@targetUnitPriceSummary": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
   "targetSubtotalSummary": "المجموع المستهدف: {subtotal} دج",
-  "@targetSubtotalSummary": { "placeholders": { "subtotal": { "type": "String" } } },
+  "@targetSubtotalSummary": {
+    "placeholders": {
+      "subtotal": {
+        "type": "String"
+      }
+    }
+  },
   "deliveryToCityOrPickup": "التوصيل إلى {city} أو الاستلام من {seller}.",
   "@deliveryToCityOrPickup": {
     "placeholders": {
-      "city": { "type": "String" },
-      "seller": { "type": "String" }
+      "city": {
+        "type": "String"
+      },
+      "seller": {
+        "type": "String"
+      }
     }
   },
   "noDeliveryCoordinatePickup": "التوصيل غير متاح. نسّق الاستلام في {location}.",
-  "@noDeliveryCoordinatePickup": { "placeholders": { "location": { "type": "String" } } },
+  "@noDeliveryCoordinatePickup": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
   "afterJoiningSummary": "بعد الانضمام: {participants} مشاركين · السعة {capacity} · {committed}/{target} وحدة",
   "@afterJoiningSummary": {
     "placeholders": {
-      "participants": { "type": "int" },
-      "capacity": { "type": "int" },
-      "committed": { "type": "int" },
-      "target": { "type": "int" }
+      "participants": {
+        "type": "int"
+      },
+      "capacity": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
     }
   },
   "joinPolicyNote": "يمكنك الانضمام مرة واحدة لكل حساب. سيتم حجز الكمية والسعر المتفق عليه. يؤدي قبول البائع إلى إنشاء الطلب تلقائياً، دون دفع داخل التطبيق.",
   "confirmAndJoinGroup": "تأكيد والانضمام إلى المجموعة",
   "editLocationOrQuantity": "تعديل الموقع أو الكمية",
   "unitsAvailableCount": "{count} وحدات متاحة",
-  "@unitsAvailableCount": { "placeholders": { "count": { "type": "int" } } },
+  "@unitsAvailableCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "totalGroupQuantity": "إجمالي كمية المجموعة",
   "unitSingular": "وحدة",
   "unitPlural": "وحدات",
@@ -1148,7 +1835,13 @@
   "outOfStockMessage": "نفد المخزون حالياً.",
   "noProductPhotoSelected": "لم يتم اختيار صورة للمنتج",
   "chooseAssetPhoto": "اختر صورة {asset}",
-  "@chooseAssetPhoto": { "placeholders": { "asset": { "type": "String" } } },
+  "@chooseAssetPhoto": {
+    "placeholders": {
+      "asset": {
+        "type": "String"
+      }
+    }
+  },
   "optionalBundledImageHelp": "اختياري · اختر صورة مضمّنة. لا حاجة إلى رفع الملفات أو إعداد التخزين.",
   "assetAdjustableDumbbell": "دمبل قابل للتعديل",
   "assetBag": "حقيبة",
@@ -1170,7 +1863,13 @@
   "assetWhiteShirt": "قميص أبيض",
   "assetGamingController": "وحدة تحكم لاسلكية للألعاب",
   "groupUnitsLabel": "{count}+ وحدات للمجموعة",
-  "@groupUnitsLabel": { "placeholders": { "count": { "type": "int" } } },
+  "@groupUnitsLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "chooseGroupBuyingOption": "اختر خيار الشراء الجماعي",
   "largerQuantityLowerPrice": "كلما زادت كمية المجموعة، انخفض السعر المحتمل.",
   "promotionUnavailable": "هذا العرض غير متاح حاليًا.",
@@ -1181,15 +1880,33 @@
   "viewGroupActivity": "عرض نشاط المجموعة",
   "buyingGroupsForPromotion": "مجموعات الشراء لهذا العرض",
   "seeAllCount": "عرض الكل ({count})",
-  "@seeAllCount": { "placeholders": { "count": { "type": "int" } } },
+  "@seeAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noGroupsStartedForPromotion": "لم تبدأ أي مجموعات لهذا العرض بعد.",
   "pleaseSignInSavePromotions": "يرجى تسجيل الدخول لحفظ العروض.",
   "unableToSavePromotion": "تعذر حفظ العرض: {error}",
-  "@unableToSavePromotion": { "placeholders": { "error": { "type": "String" } } },
+  "@unableToSavePromotion": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
   "promotionSavedSuccessfully": "تم حفظ العرض بنجاح!",
   "savePromotion": "حفظ العرض",
   "saveUpToPercent": "وفّر حتى {percent}% عند الشراء معًا.",
-  "@saveUpToPercent": { "placeholders": { "percent": { "type": "String" } } },
+  "@saveUpToPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
   "aboutThisProduct": "حول هذا المنتج",
   "noDescriptionAvailable": "لا يوجد وصف متاح.",
   "conditionLabel": "الحالة",
@@ -1215,11 +1932,22 @@
   "createFirstPromotion": "أنشئ عرضك الأول للبدء.",
   "fromPricePerUnit": "ابتداءً من {price} / الوحدة",
   "@fromPricePerUnit": {
-    "placeholders": { "price": { "type": "String" } }
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
   },
   "stockAvailabilitySummary": "{available} / {total} متاح",
   "@stockAvailabilitySummary": {
-    "placeholders": { "available": { "type": "int" }, "total": { "type": "int" } }
+    "placeholders": {
+      "available": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   },
   "manage": "إدارة",
   "editPromotion": "تعديل العرض",
@@ -1228,7 +1956,13 @@
   "deletePromotion": "حذف العرض",
   "deletePromotionQuestion": "حذف العرض؟",
   "confirmDeletePromotion": "هل أنت متأكد من حذف \"{title}\"؟",
-  "@confirmDeletePromotion": { "placeholders": { "title": { "type": "String" } } },
+  "@confirmDeletePromotion": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "delete": "حذف",
   "promotionPublishedSuccessfully": "تم نشر العرض بنجاح.",
   "promotionUpdatedSuccessfully": "تم تحديث العرض بنجاح.",
@@ -1239,22 +1973,31 @@
   "invalidPromotionOwnership": "ملكية العرض غير صالحة.",
   "clearFilters": "مسح عوامل التصفية",
   "allLocationsTitle": "جميع المواقع",
-
   "savedPromotionsTitle": "العروض المحفوظة",
   "errorWithDetails": "خطأ: {message}",
-  "@errorWithDetails": { "placeholders": { "message": { "type": "String" } } },
+  "@errorWithDetails": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
   "noSavedPromotions": "لا توجد عروض محفوظة بعد.",
   "thisPromotionFallback": "هذا العرض",
   "removeSavedPromotionTitle": "إزالة العرض المحفوظ؟",
   "removeSavedPromotionMessage": "سيتم إزالة {title} من قائمتك المحفوظة.",
-  "@removeSavedPromotionMessage": { "placeholders": { "title": { "type": "String" } } },
+  "@removeSavedPromotionMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
   "removeAction": "إزالة",
-
   "chooseDeadlineInFuture": "اختر موعداً نهائياً في المستقبل.",
   "deadlineOptional": "الموعد النهائي (اختياري)",
   "pickDateTime": "اختر التاريخ والوقت",
   "noDeadline": "بدون موعد نهائي",
-
   "enterProductNameError": "يرجى إدخال اسم المنتج.",
   "publishBuyerRequestTitle": "نشر طلب شراء",
   "buyerRequestSubtitle": "أخبر البائعين بما تريد مجموعتك شراءه.",
@@ -1272,42 +2015,82 @@
   "publishRequestAction": "نشر طلب الشراء",
   "requestPublishedTitle": "تم نشر طلب الشراء",
   "requestPublishedSubtitle": "طلبك متاح الآن للبائعين والمشترين في المجتمع.",
-
   "signedInAs": "تم تسجيل الدخول باسم",
   "roleLabel": "الدور",
   "accountPendingSetup": "تم تسجيل دخولك، ولكن لم يتم التعرف على نوع الحساب بعد.",
-
   "setGroupDeadline": "تحديد موعد نهائي للمجموعة",
   "optionalOffNoDeadline": "اختياري · الإيقاف يعني بدون موعد نهائي",
   "deadlineDateTime": "تاريخ ووقت الموعد النهائي",
   "deadlineWithDate": "الموعد النهائي · {date}",
-  "@deadlineWithDate": { "placeholders": { "date": { "type": "String" } } },
+  "@deadlineWithDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "statusFormingLabel": "قيد التشكيل",
   "statusTargetReachedLabel": "تم بلوغ الهدف",
   "participantsProgress": "المشاركون · {current}/{target}",
-  "@participantsProgress": { "placeholders": { "current": { "type": "int" }, "target": { "type": "int" } } },
+  "@participantsProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "committedUnitsProgress": "الوحدات المحجوزة · {current}/{target}",
-  "@committedUnitsProgress": { "placeholders": { "current": { "type": "int" }, "target": { "type": "int" } } },
-
+  "@committedUnitsProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
   "stepOfThree": "{step} من 3",
-  "@stepOfThree": { "placeholders": { "step": { "type": "int" } } },
+  "@stepOfThree": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
   "discoverDealsTitle": "اكتشف العروض",
   "discoverDealsSubtitle": "اعثر على منتجاتك المفضلة من البائعين المحليين. استكشف حسب الموقع والفئة وما تحب.",
   "onboarding2Subtitle": "اختر هدف مجموعة البائع وكميتك الخاصة بشكل منفصل. مجموع الوحدات المحجوزة من الأعضاء يفتح نفس السعر المخفّض للجميع.",
   "trackGroupOrdersTitle": "تتبع طلبات المجموعة",
   "trackGroupOrdersSubtitle": "تابع كل طلب جماعي، من تأكيد البائع إلى التوصيل أو الاستلام. اعرف حالة طلبك في مكان واحد.",
-
   "sellerBannerTag": "نشاطك التجاري ينمو معاً",
   "welcomeBackUser": "مرحباً بعودتك، {name}",
-  "@welcomeBackUser": { "placeholders": { "name": { "type": "String" } } },
+  "@welcomeBackUser": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "sellerDashboardSubtitle": "تابع عروضك ومجموعات الشراء في مكان واحد.",
   "yourPromotionsHeading": "عروضك",
   "noSellerPromotions": "لم يتم العثور على عروض لحساب البائع هذا.",
   "noSellerPromotionsSubtitle": "ستظهر العروض المنشورة المرتبطة بهذا الحساب هنا.",
   "reviewBuyingGroupsPrompt": "راجع مجموعات الشراء ونشاط المشاركين",
   "availableStatusLabel": "{count} متاح · {status}",
-  "@availableStatusLabel": { "placeholders": { "count": { "type": "int" }, "status": { "type": "String" } } },
-
+  "@availableStatusLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
   "buyerWorkspaceHeader": "مساحة عمل المشتري",
   "publishRequestHeader": "نشر طلب",
   "groupSetupHeader": "إعداد المجموعة",
@@ -1317,7 +2100,6 @@
   "buyerRequestDesc": "انشر طلب شراء، وليس عرض بائع. نسّق الطلب؛ والبائع يحدد الأسعار حسب الكمية.",
   "enterProductNameHint": "أدخل اسم المنتج",
   "describeLookingForHint": "صف ما تبحث عنه...",
-
   "orderManagementTitle": "إدارة الطلبات",
   "ordersWithoutCheckout": "طلباتك، بدون دفع إلكتروني",
   "noGroupsAwaitingApproval": "لا توجد مجموعات بانتظار موافقة البائع.",
@@ -1328,231 +2110,714 @@
   "orderNotFound": "الطلب غير موجود.",
   "handoverConfirmed": "تم تأكيد التسليم! تم وضع علامة مكتمل على الطلب.",
   "orderCancelledReleased": "تم إلغاء الطلب وتحرير الوحدات المحجوزة.",
-  "buyerNotifiedPickup": "تم إشعار المشتري: الطلب جاهز للاستلام!"
-  ,"validStockNumber": "أدخل رقمًا صالحًا للمخزون."
-  ,"inventoryStockSaved": "تم حفظ مخزون المنتج!"
-  ,"editBuyAlonePrice": "تعديل سعر الشراء المنفرد"
-  ,"editQuantityTierPrice": "تعديل سعر {quantity}+ وحدات"
-  ,"@editQuantityTierPrice": { "placeholders": { "quantity": { "type": "int" } } }
-  ,"updateTier": "تحديث الشريحة"
-  ,"priceTierUpdatedForFutureGroups": "تم تحديث شريحة السعر للمجموعات المستقبلية."
-  ,"promotionSettings": "إعدادات العرض"
-  ,"freeDeliveryAvailable": "التوصيل المجاني متاح"
-  ,"promotionStatusLabel": "حالة العرض"
-  ,"draftStatus": "مسودة"
-  ,"endedStatus": "منتهٍ"
-  ,"saveSettings": "حفظ الإعدادات"
-  ,"createGroupForPromotionTitle": "إنشاء مجموعة لهذا العرض"
-  ,"createdGroupForPromotion": "تم إنشاء مجموعة لهذا العرض!"
-  ,"promotionNotFound": "لم يتم العثور على العرض."
-  ,"managePromotionTitle": "إدارة العرض"
-  ,"sellerPromotionTag": "{seller} · بائع"
-  ,"@sellerPromotionTag": { "placeholders": { "seller": { "type": "String" } } }
-  ,"managingBusinessPromotion": "أنت تدير عرض نشاطك التجاري."
-  ,"groupTierBuyAlone": "شراء منفرد"
-  ,"groupTierQuantityUnits": "{quantity}+ وحدات للمجموعة"
-  ,"@groupTierQuantityUnits": { "placeholders": { "quantity": { "type": "int" } } }
-  ,"unitPriceLabel": "سعر الوحدة"
-  ,"oneUnitLabel": "وحدة واحدة"
-  ,"totalGroupQuantityLabel": "إجمالي كمية المجموعة"
-  ,"saveTierAmount": "وفّر {amount}"
-  ,"@saveTierAmount": { "placeholders": { "amount": { "type": "String" } } }
-  ,"manageSettingsAction": "إدارة الإعدادات"
-  ,"associatedGroupsTitle": "المجموعات المرتبطة"
-  ,"inventoryStockTitle": "المخزون والكميات"
-  ,"conditionTitle": "الحالة"
-  ,"fixedStatus": "ثابت"
-  ,"committedUnitsCount": "الوحدات الملتزم بها: {quantity} وحدة"
-  ,"@committedUnitsCount": { "placeholders": { "quantity": { "type": "int" } } }
-  ,"reservedStatus": "محجوز"
-  ,"availableUnitsCount": "الوحدات المتاحة: {quantity} وحدة"
-  ,"@availableUnitsCount": { "placeholders": { "quantity": { "type": "int" } } }
-  ,"liveStatus": "مباشر"
-  ,"stockCannotBeReducedBelowCommitted": "لا يمكن خفض المخزون عن {quantity} وحدة ملتزم بها."
-  ,"@stockCannotBeReducedBelowCommitted": { "placeholders": { "quantity": { "type": "int" } } }
-  ,"saveStock": "حفظ المخزون"
-  ,"locationAndFulfilment": "الموقع والتنفيذ"
-  ,"conditionsAndGroupSettings": "الشروط وإعدادات المجموعة"
-  ,"groupQuantityBounds": "• من {minimum} إلى {maximum} وحدة لكل مجموعة"
-  ,"@groupQuantityBounds": { "placeholders": { "minimum": { "type": "int" }, "maximum": { "type": "int" } } }
-  ,"freeDeliveryIncluded": "• التوصيل المجاني مشمول"
-  ,"bothTargetsRequiredBullet": "• يجب بلوغ هدفي المشاركين والكمية المحددين بدقة"
-  ,"buyersCanCreateUnitGroups": "• يمكن للمشترين إنشاء مجموعات حسب الكمية"
-  ,"sellerCreatesGroups": "• ينشئ البائع المجموعات"
-  ,"createdByUser": "أنشأها {creator}"
-  ,"@createdByUser": { "placeholders": { "creator": { "type": "String" } } }
-  ,"manageGroupAction": "إدارة المجموعة"
-  ,"multiUnitPurchasing": "الشراء بكميات متعددة"
-  ,"sellerStatusAwaitingAcceptance": "بانتظار البائع"
-  ,"sellerStatusOrderConfirmed": "تم تأكيد الطلب"
-  ,"sellerStatusPreparing": "قيد التجهيز"
-  ,"sellerStatusDeliveredCollected": "تم التوصيل / الاستلام"
-  ,"sellerStatusCompleted": "مكتمل"
-  ,"sellerStatusGroupLabel": "{status} · {group}"
-  ,"@sellerStatusGroupLabel": { "placeholders": { "status": { "type": "String" }, "group": { "type": "String" } } }
-  ,"sellerStatusCountLabel": "{status} · {count}"
-  ,"@sellerStatusCountLabel": { "placeholders": { "status": { "type": "String" }, "count": { "type": "int" } } }
-  ,"cancelledRejectedGroupsCount": "المجموعات الملغاة / المرفوضة ({count})"
-  ,"@cancelledRejectedGroupsCount": { "placeholders": { "count": { "type": "int" } } }
-  ,"closedGroupsHistoryCount": "{count} مجموعة مغلقة في السجل."
-  ,"@closedGroupsHistoryCount": { "placeholders": { "count": { "type": "int" } } }
-  ,"committedStockReservedTitle": "المخزون الملتزم به يبقى محجوزًا"
-  ,"committedStockReservedDescription": "يتطلب قبول المجموعة توفر مخزون لجميع أعضائها. لا يمكن أن يقل المخزون عن الكمية المحجوزة. تؤثر تعديلات الأسعار على المجموعات المستقبلية فقط."
-  ,"backToDashboard": "العودة إلى لوحة التحكم"
-  ,"sellerUpToDateTitle": "أنت على اطلاع"
-  ,"refreshAvailabilityDescription": "حدّث للتحقق من التوفر الحالي. تبقى الالتزامات المحفوظة محمية."
-  ,"refreshLatestUpdates": "تحديث آخر المستجدات"
-  ,"acceptedGroupOrders": "تم قبول {group} وإنشاء {count} طلبات للمشترين."
-  ,"@acceptedGroupOrders": { "placeholders": { "group": { "type": "String" }, "count": { "type": "int" } } }
-  ,"groupRejectedCommitmentsReleased": "تم رفض المجموعة وتحرير جميع الالتزامات."
-  ,"awaitingSellerReviewGroup": "بانتظار البائع · مراجعة المجموعة"
-  ,"exactParticipantsProgress": "المشاركون المحددون {current}/{target} · الكمية {quantity}/{quantityTarget}"
-  ,"@exactParticipantsProgress": { "placeholders": { "current": { "type": "int" }, "target": { "type": "int" }, "quantity": { "type": "int" }, "quantityTarget": { "type": "int" } } }
-  ,"bothTargetsReachedJoiningLocked": "تم بلوغ الهدفين · تم إيقاف الانضمام"
-  ,"stockAndProtectedPricing": "المخزون والأسعار المحمية"
-  ,"groupProductQuantityPrice": "{product} · {quantity} × {price}"
-  ,"@groupProductQuantityPrice": { "placeholders": { "product": { "type": "String" }, "quantity": { "type": "int" }, "price": { "type": "String" } } }
-  ,"groupOrderValueAmount": "قيمة طلب المجموعة: {amount}"
-  ,"@groupOrderValueAmount": { "placeholders": { "amount": { "type": "String" } } }
-  ,"unitsReservedFromStock": "تم حجز {quantity} وحدة من مخزون قدره {stock} وحدة"
-  ,"@unitsReservedFromStock": { "placeholders": { "quantity": { "type": "int" }, "stock": { "type": "int" } } }
-  ,"committedPricesCannotBeRaised": "لا يمكن رفع الأسعار الملتزم بها."
-  ,"buyerCommitmentsTitle": "التزامات المشترين"
-  ,"buyerQuantityPrice": "{buyer} · {quantity} وحدة · {amount}"
-  ,"@buyerQuantityPrice": { "placeholders": { "buyer": { "type": "String" }, "quantity": { "type": "int" }, "amount": { "type": "String" } } }
-  ,"confirmFulfilmentTitle": "تأكيد تنفيذ الطلب"
-  ,"acceptanceCreatesBuyerOrders": "ينشئ القبول تلقائيًا {count} طلبات للمشترين."
-  ,"@acceptanceCreatesBuyerOrders": { "placeholders": { "count": { "type": "int" } } }
-  ,"coDealDoesNotProcessPayments": "لا تعالج CoDeal المدفوعات مطلقًا."
-  ,"theoreticalCommissionNotCollected": "العمولة النظرية 5٪: {amount}. ليست إيرادًا محصلًا."
-  ,"@theoreticalCommissionNotCollected": { "placeholders": { "amount": { "type": "String" } } }
-  ,"acceptCreateBuyerOrders": "قبول وإنشاء طلبات المشترين"
-  ,"rejectStockUnavailable": "رفض · المخزون غير متاح"
-  ,"reviewStockConflict": "مراجعة تعارض المخزون"
-  ,"handoverConfirmedOrderCompleted": "تم تأكيد التسليم! تم وضع علامة مكتمل على الطلب."
-  ,"orderCancelledReservedUnitsReleased": "تم إلغاء الطلب وتحرير الوحدات المحجوزة."
-  ,"sellerCompletedOrderRef": "مكتمل · {order}"
-  ,"@sellerCompletedOrderRef": { "placeholders": { "order": { "type": "String" } } }
-  ,"sellerPreparingOrderRef": "قيد التجهيز · {order}"
-  ,"@sellerPreparingOrderRef": { "placeholders": { "order": { "type": "String" } } }
-  ,"protectedOrderQuantityPrice": "{buyer} · {quantity} × {price}"
-  ,"@protectedOrderQuantityPrice": { "placeholders": { "buyer": { "type": "String" }, "quantity": { "type": "int" }, "price": { "type": "String" } } }
-  ,"protectedOrderTotal": "إجمالي الطلب المحمي {amount}"
-  ,"@protectedOrderTotal": { "placeholders": { "amount": { "type": "String" } } }
-  ,"orderPhaseProgression": "تم تأكيد البائع ← تم تأكيد الطلب ← قيد التجهيز{completed}"
-  ,"@orderPhaseProgression": { "placeholders": { "completed": { "type": "String" } } }
-  ,"fulfilmentChoiceTitle": "طريقة الاستلام"
-  ,"pickupAtSellerLocation": "الاستلام · {seller}، {location}"
-  ,"@pickupAtSellerLocation": { "placeholders": { "seller": { "type": "String" }, "location": { "type": "String" } } }
-  ,"openingHoursValue": "ساعات العمل · {hours}"
-  ,"@openingHoursValue": { "placeholders": { "hours": { "type": "String" } } }
-  ,"verifyHandoverCode": "تحقق من الرمز {code} عند التسليم."
-  ,"@verifyHandoverCode": { "placeholders": { "code": { "type": "String" } } }
-  ,"deliveryOptionalAgreeWithBuyer": "التوصيل اختياري؛ اتفق عليه مع المشتري."
-  ,"buyerPickupReadyNotification": "تم إشعار المشتري: الطلب جاهز للاستلام!"
-  ,"pickupNotificationSent": "تم إرسال إشعار الاستلام ✓"
-  ,"readyForPickupNotifyBuyer": "جاهز للاستلام · إشعار المشتري"
-  ,"handoverCompletedCheck": "اكتمل التسليم ✓"
-  ,"confirmHandoverAndComplete": "تأكيد التسليم والإكمال"
-  ,"contactBuyerAction": "التواصل مع المشتري"
-  ,"cancellationAndStockIssues": "الإلغاء ومشكلات المخزون"
-  ,"cancellationBeforeFulfilmentDescription": "سجّل سببًا قبل تنفيذ الطلب. أبلغ المشتري وحرر الوحدات المحجوزة مرة واحدة. ترتيبات التسوية خارج CoDeal."
-  ,"cancelUnableToFulfil": "إلغاء · تعذر التنفيذ"
-  ,"sellerOrdersSummary": "{groups} مجموعة بانتظار القبول · {orders} طلبات للمشترين\nصفِّ حسب حالة التنفيذ أدناه."
-  ,"@sellerOrdersSummary": { "placeholders": { "groups": { "type": "int" }, "orders": { "type": "int" } } }
-  ,"allPromotionsFilter": "الكل"
-  ,"noPromotionsForStatus": "لا توجد عروض بحالة {status} بعد."
-  ,"@noPromotionsForStatus": { "placeholders": { "status": { "type": "String" } } }
-  ,"promotionsOwnedByStore": "تُعرض فقط العروض المملوكة لـ {store}."
-  ,"@promotionsOwnedByStore": { "placeholders": { "store": { "type": "String" } } }
-  ,"associatedGroupsCount": "{count} مجموعة مرتبطة"
-  ,"@associatedGroupsCount": { "placeholders": { "count": { "type": "int" } } }
-  ,"manageTierAction": "إدارة الشريحة"
-  ,"tierEditorFirstTitle": "تعديل الشريحة ١ · اشترِ منفردًا"
-  ,"tierEditorTitle": "تعديل الشريحة {tier}"
-  ,"@tierEditorTitle": { "placeholders": { "tier": { "type": "int" } } }
-  ,"minimumGroupUnits": "الحد الأدنى لوحدات المجموعة"
-  ,"unitPriceCurrencyLabel": "سعر الوحدة (دج)"
-  ,"saveTier": "حفظ الشريحة"
-  ,"positiveTierPriceError": "حدّد سعرًا موجبًا لكل شريحة سعرية."
-  ,"baseAndGroupTierError": "حدّد سعرًا أساسيًا وشريحة مجموعة واحدة على الأقل بسعر أقل."
-  ,"promotionDraftSaved": "تم حفظ العرض كمسودة."
-  ,"sellerPromotionEditTitle": "تعديل العرض"
-  ,"sellerPromotionCreateTitle": "إنشاء عرض"
-  ,"saveDraft": "حفظ كمسودة"
-  ,"goodDealStartsHere": "الصفقة الجيدة تبدأ من هنا."
-  ,"sellerPromotionSetupDescription": "أضف منتجك واضبط أسعار المجموعة حسب الكمية والمخزون والحالة وخيارات التوصيل."
-  ,"totalStockLabel": "إجمالي المخزون"
-  ,"positiveStockValidation": "أدخل وحدة واحدة على الأقل"
-  ,"stockIntegerInstructions": "أدخل عددًا صحيحًا غير سالب. يجب ألا تتجاوز أهداف المجموعة المخزون المتاح."
-  ,"productPhotoOptional": "صورة المنتج (اختيارية)"
-  ,"makeItWorthSharing": "اجعل العرض جديرًا بالمشاركة"
-  ,"groupTierInstructions": "شرائح أسعار الشراء الجماعي · يختار المشترون كميتهم الشخصية بشكل منفصل. حدّد إجمالي كمية المجموعة المطلوبة لكل شريحة."
-  ,"tierOneBuyAlone": "الشريحة ١ · شراء منفرد"
-  ,"tierNumberGroupUnits": "الشريحة {tier} · إجمالي {quantity}+ وحدة للمجموعة"
-  ,"@tierNumberGroupUnits": { "placeholders": { "tier": { "type": "int" }, "quantity": { "type": "int" } } }
-  ,"noGroupRequired": "لا حاجة إلى مجموعة"
-  ,"tierSavingsPerUnit": "وفّر {savings} لكل وحدة"
-  ,"@tierSavingsPerUnit": { "placeholders": { "savings": { "type": "String" } } }
-  ,"removeTierTooltip": "إزالة الشريحة"
-  ,"editTierAction": "تعديل الشريحة"
-  ,"addPriceTier": "إضافة شريحة سعرية"
-  ,"groundRulesHeading": "حدّد القواعد الأساسية"
-  ,"promotionConditionsHeading": "شروط العرض"
-  ,"promotionConditionsDescription": "حدّد سعة المشاركين والكمية المستهدفة بدقة. يجب بلوغ الهدفين. تنطبق تعديلات السعر على المجموعات المستقبلية فقط؛ الأسعار الملتزم بها محمية."
-  ,"allowBuyerCreatedGroups": "السماح للمشترين بإنشاء مجموعات"
-  ,"eligibleBuyersChooseTarget": "يمكن للمشترين المؤهلين اختيار هدف ضمن الحدود التي تحددها."
-  ,"setPromotionDeadline": "تحديد موعد نهائي للعرض"
-  ,"optionalPromotionEndDate": "اختياري · إيقافه يعني عدم تحديد موعد لانتهاء العرض"
-  ,"sellerLocationLabel": "موقع البائع"
-  ,"optionalDeliveryPerPublication": "التوصيل · اختياري لكل إعلان"
-  ,"deliveryPickupAvailable": "متاح · توصيل مجاني أو استلام"
-  ,"deliveryNotAvailablePickupOnly": "غير متاح · الاستلام فقط"
-  ,"createInitialGroup": "إنشاء مجموعة أولية"
-  ,"publishWithoutSellerGroup": "اختياري · عند الإيقاف يُنشر العرض دون مجموعة خاصة بالبائع."
-  ,"initialGroupNameLabel": "اسم المجموعة الأولية"
-  ,"initialGroupNameHint": "مثال: فريق إطلاق المتجر"
-  ,"initialUnitsLabel": "الوحدات الأولية:"
-  ,"promotionOwnedByBusiness": "هذا العرض تابع لـ {store}. لا يمكن تعديله أو إدارته إلا من نشاطك التجاري."
-  ,"@promotionOwnedByBusiness": { "placeholders": { "store": { "type": "String" } } }
-  ,"reviewPromotionChanges": "مراجعة تعديلات العرض"
-  ,"reviewSellerPromotion": "مراجعة عرض البائع"
-  ,"savePromotionAsDraft": "حفظ كمسودة"
-  ,"reviewPromotionTitle": "مراجعة العرض"
-  ,"sellerPromotionStoreLabel": "عرض البائع · {store}"
-  ,"@sellerPromotionStoreLabel": { "placeholders": { "store": { "type": "String" } } }
-  ,"reviewProductOffer": "راجع عرض المنتج"
-  ,"basePricePerUnit": "السعر الأساسي: {price} / وحدة"
-  ,"@basePricePerUnit": { "placeholders": { "price": { "type": "String" } } }
-  ,"conditionCategoryStockSummary": "{condition} · {category} · {stock} وحدات في المخزون"
-  ,"@conditionCategoryStockSummary": { "placeholders": { "condition": { "type": "String" }, "category": { "type": "String" }, "stock": { "type": "int" } } }
-  ,"quantityBasedPriceTiers": "شرائح الأسعار حسب الكمية"
-  ,"buyAloneUnitPrice": "وحدة واحدة: {price} لكل منها"
-  ,"@buyAloneUnitPrice": { "placeholders": { "price": { "type": "String" } } }
-  ,"groupTierUnitPrice": "{quantity}+ وحدات: {price} لكل وحدة (توفير {savings})"
-  ,"@groupTierUnitPrice": { "placeholders": { "quantity": { "type": "int" }, "price": { "type": "String" }, "savings": { "type": "String" } } }
-  ,"sellerLocationValue": "موقع البائع: {location}"
-  ,"@sellerLocationValue": { "placeholders": { "location": { "type": "String" } } }
-  ,"deliveryOrPickupAvailable": "التوصيل متاح · توصيل مجاني أو استلام"
-  ,"buyerCreatedGroupsAllowed": "يُسمح بمجموعات ينشئها المشترون"
-  ,"sellerManagedGroupsOnly": "المجموعات التي يديرها البائع فقط"
-  ,"initialSellerGroupIncluded": "تتضمن مجموعة أولية للبائع"
-  ,"noInitialSellerGroup": "لا تتضمن مجموعة أولية للبائع"
-  ,"initialGroupAndDeadline": "{groupStatus} · {deadline}"
-  ,"@initialGroupAndDeadline": { "placeholders": { "groupStatus": { "type": "String" }, "deadline": { "type": "String" } } }
-  ,"sellerPromotionPolicy": "أنت تنشر عرض منتج من بائع وليس طلب مشتري. ينسق المشترون المشاركين والكميات؛ وأنت تحدد المخزون والتوصيل وشرائح الأسعار."
-  ,"savePromotionChanges": "حفظ تعديلات العرض"
-  ,"publishSellerPromotion": "نشر عرض البائع"
-  ,"editPromotionAction": "تعديل العرض"
-  ,"promotionPublishedTitle": "تم نشر العرض"
-  ,"sellerPromotionLiveLabel": "عرض البائع · مباشر"
-  ,"yourPromotionIsLive": "عرضك متاح الآن."
-  ,"promotionUnitsAndLowestPrice": "{quantity}+ وحدة إجمالًا · {price} / وحدة"
-  ,"@promotionUnitsAndLowestPrice": { "placeholders": { "quantity": { "type": "int" }, "price": { "type": "String" } } }
-  ,"publishedPromotionDetails": "سيظهر مخزونك وشرائح الكمية وخيار التوصيل للمشترين. {initialGroupStatus}"
-  ,"@publishedPromotionDetails": { "placeholders": { "initialGroupStatus": { "type": "String" } } }
-  ,"initialGroupCreated": "تم إنشاء مجموعة أولية."
-  ,"initialGroupNotCreated": "لم يتم إنشاء مجموعة أولية."
-  ,"manageThisPromotion": "إدارة هذا العرض"
-  ,"doneReturnWorkspace": "إنهاء والعودة إلى مساحة العمل"
+  "buyerNotifiedPickup": "تم إشعار المشتري: الطلب جاهز للاستلام!",
+  "validStockNumber": "أدخل رقمًا صالحًا للمخزون.",
+  "inventoryStockSaved": "تم حفظ مخزون المنتج!",
+  "editBuyAlonePrice": "تعديل سعر الشراء المنفرد",
+  "editQuantityTierPrice": "تعديل سعر {quantity}+ وحدات",
+  "@editQuantityTierPrice": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "updateTier": "تحديث الشريحة",
+  "priceTierUpdatedForFutureGroups": "تم تحديث شريحة السعر للمجموعات المستقبلية.",
+  "promotionSettings": "إعدادات العرض",
+  "freeDeliveryAvailable": "التوصيل المجاني متاح",
+  "promotionStatusLabel": "حالة العرض",
+  "draftStatus": "مسودة",
+  "endedStatus": "منتهٍ",
+  "saveSettings": "حفظ الإعدادات",
+  "createGroupForPromotionTitle": "إنشاء مجموعة لهذا العرض",
+  "createdGroupForPromotion": "تم إنشاء مجموعة لهذا العرض!",
+  "promotionNotFound": "لم يتم العثور على العرض.",
+  "managePromotionTitle": "إدارة العرض",
+  "sellerPromotionTag": "{seller} · بائع",
+  "@sellerPromotionTag": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      }
+    }
+  },
+  "managingBusinessPromotion": "أنت تدير عرض نشاطك التجاري.",
+  "groupTierBuyAlone": "شراء منفرد",
+  "groupTierQuantityUnits": "{quantity}+ وحدات للمجموعة",
+  "@groupTierQuantityUnits": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "unitPriceLabel": "سعر الوحدة",
+  "oneUnitLabel": "وحدة واحدة",
+  "totalGroupQuantityLabel": "إجمالي كمية المجموعة",
+  "saveTierAmount": "وفّر {amount}",
+  "@saveTierAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "manageSettingsAction": "إدارة الإعدادات",
+  "associatedGroupsTitle": "المجموعات المرتبطة",
+  "inventoryStockTitle": "المخزون والكميات",
+  "conditionTitle": "الحالة",
+  "fixedStatus": "ثابت",
+  "committedUnitsCount": "الوحدات الملتزم بها: {quantity} وحدة",
+  "@committedUnitsCount": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "reservedStatus": "محجوز",
+  "availableUnitsCount": "الوحدات المتاحة: {quantity} وحدة",
+  "@availableUnitsCount": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "liveStatus": "مباشر",
+  "stockCannotBeReducedBelowCommitted": "لا يمكن خفض المخزون عن {quantity} وحدة ملتزم بها.",
+  "@stockCannotBeReducedBelowCommitted": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "saveStock": "حفظ المخزون",
+  "locationAndFulfilment": "الموقع والتنفيذ",
+  "conditionsAndGroupSettings": "الشروط وإعدادات المجموعة",
+  "groupQuantityBounds": "• من {minimum} إلى {maximum} وحدة لكل مجموعة",
+  "@groupQuantityBounds": {
+    "placeholders": {
+      "minimum": {
+        "type": "int"
+      },
+      "maximum": {
+        "type": "int"
+      }
+    }
+  },
+  "freeDeliveryIncluded": "• التوصيل المجاني مشمول",
+  "bothTargetsRequiredBullet": "• يجب بلوغ هدفي المشاركين والكمية المحددين بدقة",
+  "buyersCanCreateUnitGroups": "• يمكن للمشترين إنشاء مجموعات حسب الكمية",
+  "sellerCreatesGroups": "• ينشئ البائع المجموعات",
+  "createdByUser": "أنشأها {creator}",
+  "@createdByUser": {
+    "placeholders": {
+      "creator": {
+        "type": "String"
+      }
+    }
+  },
+  "manageGroupAction": "إدارة المجموعة",
+  "multiUnitPurchasing": "الشراء بكميات متعددة",
+  "sellerStatusAwaitingAcceptance": "بانتظار البائع",
+  "sellerStatusOrderConfirmed": "تم تأكيد الطلب",
+  "sellerStatusPreparing": "قيد التجهيز",
+  "sellerStatusDeliveredCollected": "تم التوصيل / الاستلام",
+  "sellerStatusCompleted": "مكتمل",
+  "sellerStatusGroupLabel": "{status} · {group}",
+  "@sellerStatusGroupLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerStatusCountLabel": "{status} · {count}",
+  "@sellerStatusCountLabel": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cancelledRejectedGroupsCount": "المجموعات الملغاة / المرفوضة ({count})",
+  "@cancelledRejectedGroupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "closedGroupsHistoryCount": "{count} مجموعة مغلقة في السجل.",
+  "@closedGroupsHistoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "committedStockReservedTitle": "المخزون الملتزم به يبقى محجوزًا",
+  "committedStockReservedDescription": "يتطلب قبول المجموعة توفر مخزون لجميع أعضائها. لا يمكن أن يقل المخزون عن الكمية المحجوزة. تؤثر تعديلات الأسعار على المجموعات المستقبلية فقط.",
+  "backToDashboard": "العودة إلى لوحة التحكم",
+  "sellerUpToDateTitle": "أنت على اطلاع",
+  "refreshAvailabilityDescription": "حدّث للتحقق من التوفر الحالي. تبقى الالتزامات المحفوظة محمية.",
+  "refreshLatestUpdates": "تحديث آخر المستجدات",
+  "acceptedGroupOrders": "تم قبول {group} وإنشاء {count} طلبات للمشترين.",
+  "@acceptedGroupOrders": {
+    "placeholders": {
+      "group": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "groupRejectedCommitmentsReleased": "تم رفض المجموعة وتحرير جميع الالتزامات.",
+  "awaitingSellerReviewGroup": "بانتظار البائع · مراجعة المجموعة",
+  "exactParticipantsProgress": "المشاركون المحددون {current}/{target} · الكمية {quantity}/{quantityTarget}",
+  "@exactParticipantsProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "quantityTarget": {
+        "type": "int"
+      }
+    }
+  },
+  "bothTargetsReachedJoiningLocked": "تم بلوغ الهدفين · تم إيقاف الانضمام",
+  "stockAndProtectedPricing": "المخزون والأسعار المحمية",
+  "groupProductQuantityPrice": "{product} · {quantity} × {price}",
+  "@groupProductQuantityPrice": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "groupOrderValueAmount": "قيمة طلب المجموعة: {amount}",
+  "@groupOrderValueAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsReservedFromStock": "تم حجز {quantity} وحدة من مخزون قدره {stock} وحدة",
+  "@unitsReservedFromStock": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "stock": {
+        "type": "int"
+      }
+    }
+  },
+  "committedPricesCannotBeRaised": "لا يمكن رفع الأسعار الملتزم بها.",
+  "buyerCommitmentsTitle": "التزامات المشترين",
+  "buyerQuantityPrice": "{buyer} · {quantity} وحدة · {amount}",
+  "@buyerQuantityPrice": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmFulfilmentTitle": "تأكيد تنفيذ الطلب",
+  "acceptanceCreatesBuyerOrders": "ينشئ القبول تلقائيًا {count} طلبات للمشترين.",
+  "@acceptanceCreatesBuyerOrders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coDealDoesNotProcessPayments": "لا تعالج CoDeal المدفوعات مطلقًا.",
+  "theoreticalCommissionNotCollected": "العمولة النظرية 5٪: {amount}. ليست إيرادًا محصلًا.",
+  "@theoreticalCommissionNotCollected": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptCreateBuyerOrders": "قبول وإنشاء طلبات المشترين",
+  "rejectStockUnavailable": "رفض · المخزون غير متاح",
+  "reviewStockConflict": "مراجعة تعارض المخزون",
+  "handoverConfirmedOrderCompleted": "تم تأكيد التسليم! تم وضع علامة مكتمل على الطلب.",
+  "orderCancelledReservedUnitsReleased": "تم إلغاء الطلب وتحرير الوحدات المحجوزة.",
+  "sellerCompletedOrderRef": "مكتمل · {order}",
+  "@sellerCompletedOrderRef": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerPreparingOrderRef": "قيد التجهيز · {order}",
+  "@sellerPreparingOrderRef": {
+    "placeholders": {
+      "order": {
+        "type": "String"
+      }
+    }
+  },
+  "protectedOrderQuantityPrice": "{buyer} · {quantity} × {price}",
+  "@protectedOrderQuantityPrice": {
+    "placeholders": {
+      "buyer": {
+        "type": "String"
+      },
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "protectedOrderTotal": "إجمالي الطلب المحمي {amount}",
+  "@protectedOrderTotal": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPhaseProgression": "تم تأكيد البائع ← تم تأكيد الطلب ← قيد التجهيز{completed}",
+  "@orderPhaseProgression": {
+    "placeholders": {
+      "completed": {
+        "type": "String"
+      }
+    }
+  },
+  "fulfilmentChoiceTitle": "طريقة الاستلام",
+  "pickupAtSellerLocation": "الاستلام · {seller}، {location}",
+  "@pickupAtSellerLocation": {
+    "placeholders": {
+      "seller": {
+        "type": "String"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "openingHoursValue": "ساعات العمل · {hours}",
+  "@openingHoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "verifyHandoverCode": "تحقق من الرمز {code} عند التسليم.",
+  "@verifyHandoverCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryOptionalAgreeWithBuyer": "التوصيل اختياري؛ اتفق عليه مع المشتري.",
+  "buyerPickupReadyNotification": "تم إشعار المشتري: الطلب جاهز للاستلام!",
+  "pickupNotificationSent": "تم إرسال إشعار الاستلام ✓",
+  "readyForPickupNotifyBuyer": "جاهز للاستلام · إشعار المشتري",
+  "handoverCompletedCheck": "اكتمل التسليم ✓",
+  "confirmHandoverAndComplete": "تأكيد التسليم والإكمال",
+  "contactBuyerAction": "التواصل مع المشتري",
+  "cancellationAndStockIssues": "الإلغاء ومشكلات المخزون",
+  "cancellationBeforeFulfilmentDescription": "سجّل سببًا قبل تنفيذ الطلب. أبلغ المشتري وحرر الوحدات المحجوزة مرة واحدة. ترتيبات التسوية خارج CoDeal.",
+  "cancelUnableToFulfil": "إلغاء · تعذر التنفيذ",
+  "sellerOrdersSummary": "{groups} مجموعة بانتظار القبول · {orders} طلبات للمشترين\nصفِّ حسب حالة التنفيذ أدناه.",
+  "@sellerOrdersSummary": {
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "orders": {
+        "type": "int"
+      }
+    }
+  },
+  "allPromotionsFilter": "الكل",
+  "noPromotionsForStatus": "لا توجد عروض بحالة {status} بعد.",
+  "@noPromotionsForStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "promotionsOwnedByStore": "تُعرض فقط العروض المملوكة لـ {store}.",
+  "@promotionsOwnedByStore": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "associatedGroupsCount": "{count} مجموعة مرتبطة",
+  "@associatedGroupsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "manageTierAction": "إدارة الشريحة",
+  "tierEditorFirstTitle": "تعديل الشريحة ١ · اشترِ منفردًا",
+  "tierEditorTitle": "تعديل الشريحة {tier}",
+  "@tierEditorTitle": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      }
+    }
+  },
+  "minimumGroupUnits": "الحد الأدنى لوحدات المجموعة",
+  "unitPriceCurrencyLabel": "سعر الوحدة (دج)",
+  "saveTier": "حفظ الشريحة",
+  "positiveTierPriceError": "حدّد سعرًا موجبًا لكل شريحة سعرية.",
+  "baseAndGroupTierError": "حدّد سعرًا أساسيًا وشريحة مجموعة واحدة على الأقل بسعر أقل.",
+  "promotionDraftSaved": "تم حفظ العرض كمسودة.",
+  "sellerPromotionEditTitle": "تعديل العرض",
+  "sellerPromotionCreateTitle": "إنشاء عرض",
+  "saveDraft": "حفظ كمسودة",
+  "goodDealStartsHere": "الصفقة الجيدة تبدأ من هنا.",
+  "sellerPromotionSetupDescription": "أضف منتجك واضبط أسعار المجموعة حسب الكمية والمخزون والحالة وخيارات التوصيل.",
+  "totalStockLabel": "إجمالي المخزون",
+  "positiveStockValidation": "أدخل وحدة واحدة على الأقل",
+  "stockIntegerInstructions": "أدخل عددًا صحيحًا غير سالب. يجب ألا تتجاوز أهداف المجموعة المخزون المتاح.",
+  "productPhotoOptional": "صورة المنتج (اختيارية)",
+  "makeItWorthSharing": "اجعل العرض جديرًا بالمشاركة",
+  "groupTierInstructions": "شرائح أسعار الشراء الجماعي · يختار المشترون كميتهم الشخصية بشكل منفصل. حدّد إجمالي كمية المجموعة المطلوبة لكل شريحة.",
+  "tierOneBuyAlone": "الشريحة ١ · شراء منفرد",
+  "tierNumberGroupUnits": "الشريحة {tier} · إجمالي {quantity}+ وحدة للمجموعة",
+  "@tierNumberGroupUnits": {
+    "placeholders": {
+      "tier": {
+        "type": "int"
+      },
+      "quantity": {
+        "type": "int"
+      }
+    }
+  },
+  "noGroupRequired": "لا حاجة إلى مجموعة",
+  "tierSavingsPerUnit": "وفّر {savings} لكل وحدة",
+  "@tierSavingsPerUnit": {
+    "placeholders": {
+      "savings": {
+        "type": "String"
+      }
+    }
+  },
+  "removeTierTooltip": "إزالة الشريحة",
+  "editTierAction": "تعديل الشريحة",
+  "addPriceTier": "إضافة شريحة سعرية",
+  "groundRulesHeading": "حدّد القواعد الأساسية",
+  "promotionConditionsHeading": "شروط العرض",
+  "promotionConditionsDescription": "حدّد سعة المشاركين والكمية المستهدفة بدقة. يجب بلوغ الهدفين. تنطبق تعديلات السعر على المجموعات المستقبلية فقط؛ الأسعار الملتزم بها محمية.",
+  "allowBuyerCreatedGroups": "السماح للمشترين بإنشاء مجموعات",
+  "eligibleBuyersChooseTarget": "يمكن للمشترين المؤهلين اختيار هدف ضمن الحدود التي تحددها.",
+  "setPromotionDeadline": "تحديد موعد نهائي للعرض",
+  "optionalPromotionEndDate": "اختياري · إيقافه يعني عدم تحديد موعد لانتهاء العرض",
+  "sellerLocationLabel": "موقع البائع",
+  "optionalDeliveryPerPublication": "التوصيل · اختياري لكل إعلان",
+  "deliveryPickupAvailable": "متاح · توصيل مجاني أو استلام",
+  "deliveryNotAvailablePickupOnly": "غير متاح · الاستلام فقط",
+  "createInitialGroup": "إنشاء مجموعة أولية",
+  "publishWithoutSellerGroup": "اختياري · عند الإيقاف يُنشر العرض دون مجموعة خاصة بالبائع.",
+  "initialGroupNameLabel": "اسم المجموعة الأولية",
+  "initialGroupNameHint": "مثال: فريق إطلاق المتجر",
+  "initialUnitsLabel": "الوحدات الأولية:",
+  "promotionOwnedByBusiness": "هذا العرض تابع لـ {store}. لا يمكن تعديله أو إدارته إلا من نشاطك التجاري.",
+  "@promotionOwnedByBusiness": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPromotionChanges": "مراجعة تعديلات العرض",
+  "reviewSellerPromotion": "مراجعة عرض البائع",
+  "savePromotionAsDraft": "حفظ كمسودة",
+  "reviewPromotionTitle": "مراجعة العرض",
+  "sellerPromotionStoreLabel": "عرض البائع · {store}",
+  "@sellerPromotionStoreLabel": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewProductOffer": "راجع عرض المنتج",
+  "basePricePerUnit": "السعر الأساسي: {price} / وحدة",
+  "@basePricePerUnit": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "conditionCategoryStockSummary": "{condition} · {category} · {stock} وحدات في المخزون",
+  "@conditionCategoryStockSummary": {
+    "placeholders": {
+      "condition": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "int"
+      }
+    }
+  },
+  "quantityBasedPriceTiers": "شرائح الأسعار حسب الكمية",
+  "buyAloneUnitPrice": "وحدة واحدة: {price} لكل منها",
+  "@buyAloneUnitPrice": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "groupTierUnitPrice": "{quantity}+ وحدات: {price} لكل وحدة (توفير {savings})",
+  "@groupTierUnitPrice": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      },
+      "savings": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerLocationValue": "موقع البائع: {location}",
+  "@sellerLocationValue": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "deliveryOrPickupAvailable": "التوصيل متاح · توصيل مجاني أو استلام",
+  "buyerCreatedGroupsAllowed": "يُسمح بمجموعات ينشئها المشترون",
+  "sellerManagedGroupsOnly": "المجموعات التي يديرها البائع فقط",
+  "initialSellerGroupIncluded": "تتضمن مجموعة أولية للبائع",
+  "noInitialSellerGroup": "لا تتضمن مجموعة أولية للبائع",
+  "initialGroupAndDeadline": "{groupStatus} · {deadline}",
+  "@initialGroupAndDeadline": {
+    "placeholders": {
+      "groupStatus": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "sellerPromotionPolicy": "أنت تنشر عرض منتج من بائع وليس طلب مشتري. ينسق المشترون المشاركين والكميات؛ وأنت تحدد المخزون والتوصيل وشرائح الأسعار.",
+  "savePromotionChanges": "حفظ تعديلات العرض",
+  "publishSellerPromotion": "نشر عرض البائع",
+  "editPromotionAction": "تعديل العرض",
+  "promotionPublishedTitle": "تم نشر العرض",
+  "sellerPromotionLiveLabel": "عرض البائع · مباشر",
+  "yourPromotionIsLive": "عرضك متاح الآن.",
+  "promotionUnitsAndLowestPrice": "{quantity}+ وحدة إجمالًا · {price} / وحدة",
+  "@promotionUnitsAndLowestPrice": {
+    "placeholders": {
+      "quantity": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "publishedPromotionDetails": "سيظهر مخزونك وشرائح الكمية وخيار التوصيل للمشترين. {initialGroupStatus}",
+  "@publishedPromotionDetails": {
+    "placeholders": {
+      "initialGroupStatus": {
+        "type": "String"
+      }
+    }
+  },
+  "initialGroupCreated": "تم إنشاء مجموعة أولية.",
+  "initialGroupNotCreated": "لم يتم إنشاء مجموعة أولية.",
+  "manageThisPromotion": "إدارة هذا العرض",
+  "doneReturnWorkspace": "إنهاء والعودة إلى مساحة العمل",
+  "profileSavedMessage": "تم حفظ ملفك الشخصي.",
+  "unableToLoadProfile": "تعذر تحميل الملف الشخصي.",
+  "customerAccountUpper": "حساب زبون",
+  "sellerAccountUpper": "حساب بائع",
+  "enterFullNameHint": "أدخل اسمك الكامل",
+  "fullNameRequired": "الاسم الكامل مطلوب.",
+  "emailAddressLabel": "البريد الإلكتروني",
+  "phoneNumberOptionalLabel": "رقم الهاتف (اختياري)",
+  "enterValidAlgerianPhone": "أدخل رقم هاتف جزائري صالحًا.",
+  "selectBothWilayaAndCommune": "يرجى اختيار الولاية والبلدية معًا.",
+  "pleaseLoadProfileFirst": "يرجى تحميل ملفك الشخصي أولًا.",
+  "sellerActionOnly": "هذا الإجراء متاح للبائعين فقط.",
+  "storeNameRequiredMsg": "اسم المتجر مطلوب.",
+  "storeCategoryRequiredMsg": "يرجى اختيار فئة المتجر.",
+  "storeLocationRequiredMsg": "يرجى اختيار موقع المتجر.",
+  "passwordAuthNotAvailable": "حسابك لا يستخدم مصادقة كلمة المرور.",
+  "currentPasswordRequired": "أدخل كلمة المرور الحالية.",
+  "passwordRequirementsMsg": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل، وحرف كبير، وحرف صغير، ورقم.",
+  "passwordsDoNotMatchMsg": "كلمتا المرور غير متطابقتين.",
+  "chooseDifferentPassword": "اختر كلمة مرور مختلفة.",
+  "currentPasswordIncorrect": "كلمة المرور الحالية غير صحيحة.",
+  "chooseStrongerPassword": "يرجى اختيار كلمة مرور أقوى.",
+  "checkInternetConnectionMsg": "تحقق من اتصالك بالإنترنت.",
+  "tooManyRequestsMsg": "طلبات كثيرة جدًا. يرجى المحاولة لاحقًا.",
+  "userAccountNotFound": "لم يتم العثور على حساب المستخدم.",
+  "accountDisabledMsg": "تم تعطيل هذا الحساب.",
+  "signInAgainToContinue": "يرجى تسجيل الدخول مرة أخرى للمتابعة.",
+  "sessionChangedMsg": "لقد تغيرت جلسة حسابك.",
+  "noPermissionAction": "ليس لديك إذن لتنفيذ هذا الإجراء.",
+  "serviceUnavailableMsg": "الخدمة غير متاحة. يرجى المحاولة مرة أخرى.",
+  "profileNotFoundMsg": "تعذر العثور على ملفك الشخصي.",
+  "unableToAccessProfile": "تعذر الوصول إلى ملفك الشخصي.",
+  "completeYourProfile": "أكمل ملفك الشخصي",
+  "loadingYourAccount": "جارٍ تحميل حسابك...",
+  "unableToLoadYourAccount": "تعذر تحميل حسابك",
+  "onboardingSearchHint": "ابحث عن صفقتك الرائعة القادمة",
+  "onboardingDiscoverDealsTitle": "اكتشف الصفقات",
+  "onboardingDiscoverDealsSubtitle": "اعثر على منتجاتك المفضلة من بائعين محليين. تصفح حسب الموقع والفئة وما تحبه.",
+  "onboardingBuyTogetherTitle": "اشتروا معًا لتوفير أكثر",
+  "onboardingBuyTogetherSubtitle": "اختر هدف مجموعة البائع وكميتك الخاصة بشكل منفصل. الوحدات المجمعة التي يلتزم بها جميع الأعضاء تفتح نفس سعر الوحدة للجميع.",
+  "onboardingTrackOrdersTitle": "تتبع طلبات المجموعة",
+  "onboardingTrackOrdersSubtitle": "تابع كل طلب مجموعة في مكان واحد، من تأكيد البائع إلى التوصيل أو الاستلام. اعرف أين وصل طلبك دائمًا.",
+  "onboardingOneOfThree": "1 من 3",
+  "onboardingTwoOfThree": "2 من 3",
+  "onboardingThreeOfThree": "3 من 3",
+  "onboardingDemoProductHeadphones": "سماعات Soundcore Q45",
+  "onboardingDemoSellerLocation": "Verdant Market · الجزائر الوسطى، الجزائر",
+  "onboardingDemoTier1Unit": "وحدة واحدة",
+  "onboardingDemoTier5Units": "5+ وحدات",
+  "onboardingDemoTier8Units": "8+ وحدات",
+  "onboardingDemoTier10Units": "10+ وحدات",
+  "onboardingDemoTier4Units": "4 وحدات",
+  "onboardingDemoTier6Units": "6+ وحدات",
+  "onboardingDemoDetails1": "إجمالي المجموعة 1 · الوحدة $149.99 · توفير $0",
+  "onboardingDemoDetails5": "إجمالي المجموعة 5 · الوحدة $129.99 · توفير $20",
+  "onboardingDemoDetails8": "إجمالي المجموعة 8 · الوحدة $114.99 · توفير $35",
+  "onboardingDemoDetails10": "إجمالي المجموعة 10 · الوحدة $99.99 · توفير $50",
+  "onboardingDemoDetailsBag1": "إجمالي المجموعة 1 · الوحدة $40.00 · توفير $0",
+  "onboardingDemoDetailsBag4": "إجمالي المجموعة 4 · الوحدة $32.00 · توفير $8",
+  "onboardingDemoDetailsBag6": "إجمالي المجموعة 6 · الوحدة $28.00 · توفير $12",
+  "onboardingDemoDetailsBag10": "إجمالي المجموعة 10 · الوحدة $24.00 · توفير $16",
+  "onboardingDemoToteName": "حقيبة قماش يومية",
+  "onboardingDemoToteOffer": "6+ وحدات للمجموعة · $28 / وحدة",
+  "onboardingDemoToteMembers": "4 أعضاء · 6/6 وحدات",
+  "onboardingDemoToteHint": "تشتري وحدة واحدة. معًا، 6 وحدات تفتح سعر $28 للوحدة للجميع.",
+  "onboardingMorePeopleLessPay": "كلما زاد العدد، قلّ السعر.",
+  "onboardingDemoWeekendToteCircle": "مجموعة حقيبة عطلة نهاية الأسبوع",
+  "onboardingGroupTargetReachedSubtitle": "تم الالتزام بـ 6 من 6 وحدات",
+  "onboardingSellerConfirmedSubtitle": "طلبك قيد التحضير",
+  "onboardingOutForDeliverySubtitle": "تابع طلبك في مجموعاتي",
+  "roleJoinCoDeal": "انضم إلى CoDeal",
+  "roleHowWillYouUse": "كيف ستستخدم CoDeal؟",
+  "roleChooseRoleSubtitle": "اختر دورك للبدء. كلا الدورين يستخدمان نفس تسجيل الدخول الآمن.",
+  "roleCustomer": "زبون",
+  "roleSeller": "بائع",
+  "roleCustomerDescription": "اكتشف الصفقات، واشترِ عدة وحدات ووفر مع مجموعات الشراء.",
+  "roleSellerDescription": "أنشئ العروض، وأدر متجرك، ونفّذ طلبات المجموعات.",
+  "continueAsRole": "المتابعة كـ {role}",
+  "@continueAsRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeBack": "مرحبًا بعودتك.",
+  "signInToKeepDealsGoing": "سجّل الدخول لمتابعة أفضل الصفقات.",
+  "customerAccount": "حساب زبون",
+  "change": "تغيير",
+  "checkYourDetails": "تحقق من بياناتك",
+  "signInDetailsError": "أدخل بريدًا إلكترونيًا صالحًا وكلمة المرور للمتابعة.",
+  "enterValidEmailExample": "أدخل بريدًا إلكترونيًا صالحًا، مثل name@example.com.",
+  "passwordRequired": "كلمة المرور مطلوبة.",
+  "enterYourPassword": "أدخل كلمة المرور",
+  "newToCoDealSignUp": "جديد في CoDeal؟ أنشئ حسابًا",
+  "yourAccountYourCommunity": "حسابك، مجتمعك.",
+  "signInCommunityBanner": "تسجيل دخولك يحافظ على مجموعاتك وصفقاتك المحفوظة وطلباتك في مكان واحد موثوق.",
+  "createYourAccount": "أنشئ حسابك",
+  "joinCoDealFindDeals": "انضم إلى CoDeal واعثر على صفقات أفضل معًا.",
+  "signUpAsRole": "التسجيل كـ {role}",
+  "@signUpAsRole": {
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "fullName": "الاسم الكامل",
+  "enterYourFullName": "أدخل اسمك الكامل",
+  "phoneHint": "555 123 456",
+  "passwordMinChars": "8 أحرف على الأقل",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "reenterPassword": "أعد إدخال كلمة المرور",
+  "agreeTermsText": "أوافق على الشروط وسياسة الخصوصية",
+  "termsRequired": "يجب قبول الشروط للمتابعة.",
+  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
+  "enterValidPhoneNumber": "أدخل رقم هاتف صالحًا.",
+  "forgotPasswordTitle": "نسيت كلمة المرور",
+  "forgotPasswordSubtitle": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.",
+  "emailAddress": "البريد الإلكتروني",
+  "sendResetLinkBtn": "إرسال رابط إعادة التعيين",
+  "resetLinkSent": "إذا كان هناك حساب لهذا البريد الإلكتروني، فقد تم إرسال رابط إعادة التعيين.",
+  "resetPasswordSubtitle": "أنشئ كلمة مرور جديدة لحسابك.",
+  "newPassword": "كلمة المرور الجديدة",
+  "resetPasswordBtn": "إعادة تعيين كلمة المرور",
+  "passwordResetSuccess": "تمت إعادة تعيين كلمة المرور بنجاح.",
+  "completeYourProfileTitle": "أكمل ملفك الشخصي",
+  "completeProfileSubtitle": "أضف بعض التفاصيل لإنهاء إعداد حسابك.",
+  "continueBtn": "متابعة",
+  "profileCompleted": "تم إكمال الملف الشخصي.",
+  "welcomeToCoDeal": "مرحبًا بك في CoDeal",
+  "iAlreadyHaveAccount": "لدي حساب بالفعل",
+  "somethingWentWrong": "حدث خطأ ما.",
+  "googleSignInCancelled": "تم إلغاء تسجيل الدخول عبر Google.",
+  "googleSignInFailed": "فشل تسجيل الدخول عبر Google. يرجى المحاولة مرة أخرى.",
+  "checkInputs": "يرجى التحقق من المدخلات.",
+  "createAccountError": "تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.",
+  "signInError": "تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى."
 }

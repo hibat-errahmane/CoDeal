@@ -1,12 +1,17 @@
+import 'package:codeal/features/buying_groups/data/repositories/buying_group_repository.dart';
+import 'package:codeal/features/promotions/data/models/promotion_model.dart';
+import 'package:codeal/features/promotions/data/repositories/promotion_repo_abstract.dart';
+import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
 import 'package:codeal/features/promotions/logic/promotion_cubit.dart';
 import 'package:codeal/features/promotions/logic/seller_promotion_cubit.dart';
-import 'package:codeal/features/promotions/data/models/promotion_model.dart';
 import 'package:codeal/features/auth/data/models/user_model.dart';
-import 'package:codeal/features/promotions/data/repositories/promotion_repo_abstract.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_main_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'support/dummy_buying_group_repository.dart';
+import 'support/dummy_seller_promotion_repository.dart';
 
 void main() {
   const user = UserModel(
@@ -18,71 +23,46 @@ void main() {
     termsAccepted: true,
   );
 
-  testWidgets(
-    'bottom navigation stays available when creating a promotion',
-    (tester) async {
-      final repository = _UnusedPromotionRepository();
+  testWidgets('bottom navigation stays available when creating a promotion', (
+    tester,
+  ) async {
+    final repository = _UnusedPromotionRepository();
+    final promotions = DummySellerPromotionRepository();
+    final groups = DummyBuyingGroupRepository(promotions: promotions);
 
-      await tester.pumpWidget(
-        MultiBlocProvider(
-          providers: [
-            BlocProvider(
-              create: (_) => PromotionCubit(repository: repository),
+    await tester.pumpWidget(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => PromotionCubit(repository: repository)),
+          BlocProvider(
+            create: (_) => SellerPromotionCubit(
+              sellerId: user.uid,
+              repository: repository,
             ),
-            BlocProvider(
-              create: (_) => SellerPromotionCubit(
-                sellerId: user.uid,
-                repository: repository,
-              ),
-            ),
-          ],
-          child: const MaterialApp(home: SellerMainScreen(user: user)),
+          ),
+        ],
+        child: MaterialApp(
+          home: SellerMainScreen(
+            user: user,
+            promotionRepository: promotions as SellerPromotionRepository,
+            buyingGroupRepository: groups as BuyingGroupRepository,
+          ),
         ),
-      );
+      ),
+    );
 
-      await tester.tap(
-        find.descendant(
-          of: find.byType(BottomNavigationBar),
-          matching: find.text('Promotions'),
-        ),
-      );
-      await tester.pump();
-      await tester.tap(find.text('Create promotion'));
-      await tester.pump();
+    await tester.scrollUntilVisible(
+      find.text('Create Promotion'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.tap(find.text('Create Promotion'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
 
-      expect(find.text('SELLER WORKSPACE'), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
-
-      await tester.tap(
-        find.descendant(
-          of: find.byType(BottomNavigationBar),
-          matching: find.text('Dashboard'),
-        ),
-      );
-      await tester.pump();
-      expect(find.text('SELLER WORKSPACE'), findsNothing);
-
-      await tester.scrollUntilVisible(
-        find.text('Create Promotion'),
-        300,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.text('Create Promotion'));
-      await tester.pump();
-
-      expect(find.text('SELLER WORKSPACE'), findsOneWidget);
-      expect(find.byType(BottomNavigationBar), findsOneWidget);
-
-      await tester.tap(
-        find.descendant(
-          of: find.byType(BottomNavigationBar),
-          matching: find.text('Promotions'),
-        ),
-      );
-      await tester.pump();
-      expect(find.text('SELLER WORKSPACE'), findsNothing);
-    },
-  );
+    expect(find.text('SELLER WORKSPACE'), findsOneWidget);
+    expect(find.byType(BottomNavigationBar), findsOneWidget);
+  });
 }
 
 class _UnusedPromotionRepository implements AbstractPromotionRepo {

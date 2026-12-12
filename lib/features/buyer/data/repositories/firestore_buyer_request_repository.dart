@@ -7,11 +7,14 @@ class FirestoreBuyerRequestRepository {
   FirestoreBuyerRequestRepository({
     FirebaseFirestore? firestore,
     FirebaseAuth? auth,
-  }) : _db = firestore ?? FirebaseFirestore.instance,
-       _auth = auth ?? FirebaseAuth.instance;
+  }) : _firestore = firestore,
+       _firebaseAuth = auth;
 
-  final FirebaseFirestore _db;
-  final FirebaseAuth _auth;
+  final FirebaseFirestore? _firestore;
+  final FirebaseAuth? _firebaseAuth;
+
+  FirebaseFirestore get _db => _firestore ?? FirebaseFirestore.instance;
+  FirebaseAuth get _auth => _firebaseAuth ?? FirebaseAuth.instance;
 
   CollectionReference<Map<String, dynamic>> get _requests =>
       _db.collection('buyer_requests');

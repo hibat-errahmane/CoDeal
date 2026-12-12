@@ -6607,6 +6607,750 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done & Return to Workspace'**
   String get doneReturnWorkspace;
+
+  /// No description provided for @profileSavedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile has been saved.'**
+  String get profileSavedMessage;
+
+  /// No description provided for @unableToLoadProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load profile.'**
+  String get unableToLoadProfile;
+
+  /// No description provided for @customerAccountUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'CUSTOMER ACCOUNT'**
+  String get customerAccountUpper;
+
+  /// No description provided for @sellerAccountUpper.
+  ///
+  /// In en, this message translates to:
+  /// **'SELLER ACCOUNT'**
+  String get sellerAccountUpper;
+
+  /// No description provided for @enterFullNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get enterFullNameHint;
+
+  /// No description provided for @fullNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name is required.'**
+  String get fullNameRequired;
+
+  /// No description provided for @emailAddressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailAddressLabel;
+
+  /// No description provided for @phoneNumberOptionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone number (optional)'**
+  String get phoneNumberOptionalLabel;
+
+  /// No description provided for @enterValidAlgerianPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Algerian phone number.'**
+  String get enterValidAlgerianPhone;
+
+  /// No description provided for @selectBothWilayaAndCommune.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select both wilaya and commune.'**
+  String get selectBothWilayaAndCommune;
+
+  /// No description provided for @pleaseLoadProfileFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please load your profile first.'**
+  String get pleaseLoadProfileFirst;
+
+  /// No description provided for @sellerActionOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This action is only available for sellers.'**
+  String get sellerActionOnly;
+
+  /// No description provided for @storeNameRequiredMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Store name is required.'**
+  String get storeNameRequiredMsg;
+
+  /// No description provided for @storeCategoryRequiredMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a store category.'**
+  String get storeCategoryRequiredMsg;
+
+  /// No description provided for @storeLocationRequiredMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select your store location.'**
+  String get storeLocationRequiredMsg;
+
+  /// No description provided for @passwordAuthNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account does not use password authentication.'**
+  String get passwordAuthNotAvailable;
+
+  /// No description provided for @currentPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your current password.'**
+  String get currentPasswordRequired;
+
+  /// No description provided for @passwordRequirementsMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password must contain at least 8 characters, an uppercase letter, a lowercase letter and a number.'**
+  String get passwordRequirementsMsg;
+
+  /// No description provided for @passwordsDoNotMatchMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordsDoNotMatchMsg;
+
+  /// No description provided for @chooseDifferentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a different password.'**
+  String get chooseDifferentPassword;
+
+  /// No description provided for @currentPasswordIncorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current password is incorrect.'**
+  String get currentPasswordIncorrect;
+
+  /// No description provided for @chooseStrongerPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a stronger password.'**
+  String get chooseStrongerPassword;
+
+  /// No description provided for @checkInternetConnectionMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your internet connection.'**
+  String get checkInternetConnectionMsg;
+
+  /// No description provided for @tooManyRequestsMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please try again later.'**
+  String get tooManyRequestsMsg;
+
+  /// No description provided for @userAccountNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'User account not found.'**
+  String get userAccountNotFound;
+
+  /// No description provided for @accountDisabledMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been disabled.'**
+  String get accountDisabledMsg;
+
+  /// No description provided for @signInAgainToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again to continue.'**
+  String get signInAgainToContinue;
+
+  /// No description provided for @sessionChangedMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account session has changed.'**
+  String get sessionChangedMsg;
+
+  /// No description provided for @noPermissionAction.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get noPermissionAction;
+
+  /// No description provided for @serviceUnavailableMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Service unavailable. Please try again.'**
+  String get serviceUnavailableMsg;
+
+  /// No description provided for @profileNotFoundMsg.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile could not be found.'**
+  String get profileNotFoundMsg;
+
+  /// No description provided for @unableToAccessProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to access your profile.'**
+  String get unableToAccessProfile;
+
+  /// No description provided for @completeYourProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get completeYourProfile;
+
+  /// No description provided for @loadingYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your account...'**
+  String get loadingYourAccount;
+
+  /// No description provided for @unableToLoadYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load your account'**
+  String get unableToLoadYourAccount;
+
+  /// No description provided for @onboardingSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find your next great deal'**
+  String get onboardingSearchHint;
+
+  /// No description provided for @onboardingDiscoverDealsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover deals'**
+  String get onboardingDiscoverDealsTitle;
+
+  /// No description provided for @onboardingDiscoverDealsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Find everyday favourites from local sellers. Explore by location, category and the things you love.'**
+  String get onboardingDiscoverDealsSubtitle;
+
+  /// No description provided for @onboardingBuyTogetherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy together to save more'**
+  String get onboardingBuyTogetherTitle;
+
+  /// No description provided for @onboardingBuyTogetherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a seller’s group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.'**
+  String get onboardingBuyTogetherSubtitle;
+
+  /// No description provided for @onboardingTrackOrdersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track group orders'**
+  String get onboardingTrackOrdersTitle;
+
+  /// No description provided for @onboardingTrackOrdersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep every group order in view, from seller confirmation to delivery or pickup. Know where things stand, all in one place.'**
+  String get onboardingTrackOrdersSubtitle;
+
+  /// No description provided for @onboardingOneOfThree.
+  ///
+  /// In en, this message translates to:
+  /// **'1 of 3'**
+  String get onboardingOneOfThree;
+
+  /// No description provided for @onboardingTwoOfThree.
+  ///
+  /// In en, this message translates to:
+  /// **'2 of 3'**
+  String get onboardingTwoOfThree;
+
+  /// No description provided for @onboardingThreeOfThree.
+  ///
+  /// In en, this message translates to:
+  /// **'3 of 3'**
+  String get onboardingThreeOfThree;
+
+  /// No description provided for @onboardingDemoProductHeadphones.
+  ///
+  /// In en, this message translates to:
+  /// **'Soundcore Q45 Headphones'**
+  String get onboardingDemoProductHeadphones;
+
+  /// No description provided for @onboardingDemoSellerLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Verdant Market · Alger Centre, Alger'**
+  String get onboardingDemoSellerLocation;
+
+  /// No description provided for @onboardingDemoTier1Unit.
+  ///
+  /// In en, this message translates to:
+  /// **'1 unit'**
+  String get onboardingDemoTier1Unit;
+
+  /// No description provided for @onboardingDemoTier5Units.
+  ///
+  /// In en, this message translates to:
+  /// **'5+ units'**
+  String get onboardingDemoTier5Units;
+
+  /// No description provided for @onboardingDemoTier8Units.
+  ///
+  /// In en, this message translates to:
+  /// **'8+ units'**
+  String get onboardingDemoTier8Units;
+
+  /// No description provided for @onboardingDemoTier10Units.
+  ///
+  /// In en, this message translates to:
+  /// **'10+ units'**
+  String get onboardingDemoTier10Units;
+
+  /// No description provided for @onboardingDemoTier4Units.
+  ///
+  /// In en, this message translates to:
+  /// **'4 units'**
+  String get onboardingDemoTier4Units;
+
+  /// No description provided for @onboardingDemoTier6Units.
+  ///
+  /// In en, this message translates to:
+  /// **'6+ units'**
+  String get onboardingDemoTier6Units;
+
+  /// No description provided for @onboardingDemoDetails1.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 1 · Unit \$149.99 · Save \$0'**
+  String get onboardingDemoDetails1;
+
+  /// No description provided for @onboardingDemoDetails5.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 5 · Unit \$129.99 · Save \$20'**
+  String get onboardingDemoDetails5;
+
+  /// No description provided for @onboardingDemoDetails8.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 8 · Unit \$114.99 · Save \$35'**
+  String get onboardingDemoDetails8;
+
+  /// No description provided for @onboardingDemoDetails10.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 10 · Unit \$99.99 · Save \$50'**
+  String get onboardingDemoDetails10;
+
+  /// No description provided for @onboardingDemoDetailsBag1.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 1 · Unit \$40.00 · Save \$0'**
+  String get onboardingDemoDetailsBag1;
+
+  /// No description provided for @onboardingDemoDetailsBag4.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 4 · Unit \$32.00 · Save \$8'**
+  String get onboardingDemoDetailsBag4;
+
+  /// No description provided for @onboardingDemoDetailsBag6.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 6 · Unit \$28.00 · Save \$12'**
+  String get onboardingDemoDetailsBag6;
+
+  /// No description provided for @onboardingDemoDetailsBag10.
+  ///
+  /// In en, this message translates to:
+  /// **'Total group 10 · Unit \$24.00 · Save \$16'**
+  String get onboardingDemoDetailsBag10;
+
+  /// No description provided for @onboardingDemoToteName.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday Canvas Tote'**
+  String get onboardingDemoToteName;
+
+  /// No description provided for @onboardingDemoToteOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'6+ group units · \$28 / unit'**
+  String get onboardingDemoToteOffer;
+
+  /// No description provided for @onboardingDemoToteMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'4 members · 6/6 units'**
+  String get onboardingDemoToteMembers;
+
+  /// No description provided for @onboardingDemoToteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You buy 1 unit. Together, 6 units unlock \$28 per unit for everyone.'**
+  String get onboardingDemoToteHint;
+
+  /// No description provided for @onboardingMorePeopleLessPay.
+  ///
+  /// In en, this message translates to:
+  /// **'More people. Less to pay.'**
+  String get onboardingMorePeopleLessPay;
+
+  /// No description provided for @onboardingDemoWeekendToteCircle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekend tote circle'**
+  String get onboardingDemoWeekendToteCircle;
+
+  /// No description provided for @onboardingGroupTargetReachedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'6 of 6 units committed'**
+  String get onboardingGroupTargetReachedSubtitle;
+
+  /// No description provided for @onboardingSellerConfirmedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your order is being prepared'**
+  String get onboardingSellerConfirmedSubtitle;
+
+  /// No description provided for @onboardingOutForDeliverySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow your order in My Groups'**
+  String get onboardingOutForDeliverySubtitle;
+
+  /// No description provided for @roleJoinCoDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Join CoDeal'**
+  String get roleJoinCoDeal;
+
+  /// No description provided for @roleHowWillYouUse.
+  ///
+  /// In en, this message translates to:
+  /// **'How will you use CoDeal?'**
+  String get roleHowWillYouUse;
+
+  /// No description provided for @roleChooseRoleSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your role to get started. Both roles use the same secure sign in.'**
+  String get roleChooseRoleSubtitle;
+
+  /// No description provided for @roleCustomer.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer'**
+  String get roleCustomer;
+
+  /// No description provided for @roleSeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get roleSeller;
+
+  /// No description provided for @roleCustomerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover deals, buy multiple units and save with your buying groups.'**
+  String get roleCustomerDescription;
+
+  /// No description provided for @roleSellerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create promotions, manage your store and fulfil group orders.'**
+  String get roleSellerDescription;
+
+  /// No description provided for @continueAsRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue as {role}'**
+  String continueAsRole(String role);
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get welcomeBack;
+
+  /// No description provided for @signInToKeepDealsGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep the good deals going.'**
+  String get signInToKeepDealsGoing;
+
+  /// No description provided for @customerAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer account'**
+  String get customerAccount;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @checkYourDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your details'**
+  String get checkYourDetails;
+
+  /// No description provided for @signInDetailsError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address and your password to continue.'**
+  String get signInDetailsError;
+
+  /// No description provided for @enterValidEmailExample.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email, such as name@example.com.'**
+  String get enterValidEmailExample;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required.'**
+  String get passwordRequired;
+
+  /// No description provided for @enterYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterYourPassword;
+
+  /// No description provided for @newToCoDealSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'New to CoDeal? Sign up'**
+  String get newToCoDealSignUp;
+
+  /// No description provided for @yourAccountYourCommunity.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account, your community.'**
+  String get yourAccountYourCommunity;
+
+  /// No description provided for @signInCommunityBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Your sign-in keeps your groups, saved deals and orders in one trusted place.'**
+  String get signInCommunityBanner;
+
+  /// No description provided for @createYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get createYourAccount;
+
+  /// No description provided for @joinCoDealFindDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Join CoDeal and find better deals together.'**
+  String get joinCoDealFindDeals;
+
+  /// No description provided for @signUpAsRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up as {role}'**
+  String signUpAsRole(String role);
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @enterYourFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get enterYourFullName;
+
+  /// No description provided for @phoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'555 123 456'**
+  String get phoneHint;
+
+  /// No description provided for @passwordMinChars.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 8 characters'**
+  String get passwordMinChars;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPassword;
+
+  /// No description provided for @reenterPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get reenterPassword;
+
+  /// No description provided for @agreeTermsText.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the Terms and Privacy Policy'**
+  String get agreeTermsText;
+
+  /// No description provided for @termsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'You must accept the terms to continue.'**
+  String get termsRequired;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match.'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @enterValidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid phone number.'**
+  String get enterValidPhoneNumber;
+
+  /// No description provided for @forgotPasswordTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password'**
+  String get forgotPasswordTitle;
+
+  /// No description provided for @forgotPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email and we’ll send you a reset link.'**
+  String get forgotPasswordSubtitle;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address'**
+  String get emailAddress;
+
+  /// No description provided for @sendResetLinkBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset link'**
+  String get sendResetLinkBtn;
+
+  /// No description provided for @resetLinkSent.
+  ///
+  /// In en, this message translates to:
+  /// **'If an account exists for this email, a reset link has been sent.'**
+  String get resetLinkSent;
+
+  /// No description provided for @resetPasswordSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password for your account.'**
+  String get resetPasswordSubtitle;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPassword;
+
+  /// No description provided for @resetPasswordBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset password'**
+  String get resetPasswordBtn;
+
+  /// No description provided for @passwordResetSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password has been reset successfully.'**
+  String get passwordResetSuccess;
+
+  /// No description provided for @completeYourProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get completeYourProfileTitle;
+
+  /// No description provided for @completeProfileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a few details to finish setting up your account.'**
+  String get completeProfileSubtitle;
+
+  /// No description provided for @continueBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueBtn;
+
+  /// No description provided for @profileCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile completed.'**
+  String get profileCompleted;
+
+  /// No description provided for @welcomeToCoDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to CoDeal'**
+  String get welcomeToCoDeal;
+
+  /// No description provided for @iAlreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account'**
+  String get iAlreadyHaveAccount;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get somethingWentWrong;
+
+  /// No description provided for @googleSignInCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in was cancelled.'**
+  String get googleSignInCancelled;
+
+  /// No description provided for @googleSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in failed. Please try again.'**
+  String get googleSignInFailed;
+
+  /// No description provided for @checkInputs.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your inputs.'**
+  String get checkInputs;
+
+  /// No description provided for @createAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create account. Please try again.'**
+  String get createAccountError;
+
+  /// No description provided for @signInError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not sign in. Please try again.'**
+  String get signInError;
 }
 
 class _AppLocalizationsDelegate

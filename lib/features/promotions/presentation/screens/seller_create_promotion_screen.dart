@@ -144,9 +144,6 @@ class _SellerCreatePromotionScreenState
       ),
     );
 
-    minQtyController.dispose();
-    priceController.dispose();
-
     if (updated != null && mounted) {
       setState(() {
         _tiers[index] = updated;
@@ -158,6 +155,11 @@ class _SellerCreatePromotionScreenState
         }
       });
     }
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      minQtyController.dispose();
+      priceController.dispose();
+    });
   }
 
   void _addTier() {

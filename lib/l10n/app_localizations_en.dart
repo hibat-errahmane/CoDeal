@@ -3829,4 +3829,411 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get doneReturnWorkspace => 'Done & Return to Workspace';
+
+  @override
+  String get profileSavedMessage => 'Your profile has been saved.';
+
+  @override
+  String get unableToLoadProfile => 'Unable to load profile.';
+
+  @override
+  String get customerAccountUpper => 'CUSTOMER ACCOUNT';
+
+  @override
+  String get sellerAccountUpper => 'SELLER ACCOUNT';
+
+  @override
+  String get enterFullNameHint => 'Enter your full name';
+
+  @override
+  String get fullNameRequired => 'Full name is required.';
+
+  @override
+  String get emailAddressLabel => 'Email address';
+
+  @override
+  String get phoneNumberOptionalLabel => 'Phone number (optional)';
+
+  @override
+  String get enterValidAlgerianPhone => 'Enter a valid Algerian phone number.';
+
+  @override
+  String get selectBothWilayaAndCommune =>
+      'Please select both wilaya and commune.';
+
+  @override
+  String get pleaseLoadProfileFirst => 'Please load your profile first.';
+
+  @override
+  String get sellerActionOnly => 'This action is only available for sellers.';
+
+  @override
+  String get storeNameRequiredMsg => 'Store name is required.';
+
+  @override
+  String get storeCategoryRequiredMsg => 'Please select a store category.';
+
+  @override
+  String get storeLocationRequiredMsg => 'Please select your store location.';
+
+  @override
+  String get passwordAuthNotAvailable =>
+      'Your account does not use password authentication.';
+
+  @override
+  String get currentPasswordRequired => 'Enter your current password.';
+
+  @override
+  String get passwordRequirementsMsg =>
+      'Your password must contain at least 8 characters, an uppercase letter, a lowercase letter and a number.';
+
+  @override
+  String get passwordsDoNotMatchMsg => 'Passwords do not match.';
+
+  @override
+  String get chooseDifferentPassword => 'Choose a different password.';
+
+  @override
+  String get currentPasswordIncorrect => 'Your current password is incorrect.';
+
+  @override
+  String get chooseStrongerPassword => 'Please choose a stronger password.';
+
+  @override
+  String get checkInternetConnectionMsg => 'Check your internet connection.';
+
+  @override
+  String get tooManyRequestsMsg => 'Too many requests. Please try again later.';
+
+  @override
+  String get userAccountNotFound => 'User account not found.';
+
+  @override
+  String get accountDisabledMsg => 'This account has been disabled.';
+
+  @override
+  String get signInAgainToContinue => 'Please sign in again to continue.';
+
+  @override
+  String get sessionChangedMsg => 'Your account session has changed.';
+
+  @override
+  String get noPermissionAction =>
+      'You do not have permission to perform this action.';
+
+  @override
+  String get serviceUnavailableMsg => 'Service unavailable. Please try again.';
+
+  @override
+  String get profileNotFoundMsg => 'Your profile could not be found.';
+
+  @override
+  String get unableToAccessProfile => 'Unable to access your profile.';
+
+  @override
+  String get completeYourProfile => 'Complete your profile';
+
+  @override
+  String get loadingYourAccount => 'Loading your account...';
+
+  @override
+  String get unableToLoadYourAccount => 'Unable to load your account';
+
+  @override
+  String get onboardingSearchHint => 'Find your next great deal';
+
+  @override
+  String get onboardingDiscoverDealsTitle => 'Discover deals';
+
+  @override
+  String get onboardingDiscoverDealsSubtitle =>
+      'Find everyday favourites from local sellers. Explore by location, category and the things you love.';
+
+  @override
+  String get onboardingBuyTogetherTitle => 'Buy together to save more';
+
+  @override
+  String get onboardingBuyTogetherSubtitle =>
+      'Choose a seller’s group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.';
+
+  @override
+  String get onboardingTrackOrdersTitle => 'Track group orders';
+
+  @override
+  String get onboardingTrackOrdersSubtitle =>
+      'Keep every group order in view, from seller confirmation to delivery or pickup. Know where things stand, all in one place.';
+
+  @override
+  String get onboardingOneOfThree => '1 of 3';
+
+  @override
+  String get onboardingTwoOfThree => '2 of 3';
+
+  @override
+  String get onboardingThreeOfThree => '3 of 3';
+
+  @override
+  String get onboardingDemoProductHeadphones => 'Soundcore Q45 Headphones';
+
+  @override
+  String get onboardingDemoSellerLocation =>
+      'Verdant Market · Alger Centre, Alger';
+
+  @override
+  String get onboardingDemoTier1Unit => '1 unit';
+
+  @override
+  String get onboardingDemoTier5Units => '5+ units';
+
+  @override
+  String get onboardingDemoTier8Units => '8+ units';
+
+  @override
+  String get onboardingDemoTier10Units => '10+ units';
+
+  @override
+  String get onboardingDemoTier4Units => '4 units';
+
+  @override
+  String get onboardingDemoTier6Units => '6+ units';
+
+  @override
+  String get onboardingDemoDetails1 =>
+      'Total group 1 · Unit \$149.99 · Save \$0';
+
+  @override
+  String get onboardingDemoDetails5 =>
+      'Total group 5 · Unit \$129.99 · Save \$20';
+
+  @override
+  String get onboardingDemoDetails8 =>
+      'Total group 8 · Unit \$114.99 · Save \$35';
+
+  @override
+  String get onboardingDemoDetails10 =>
+      'Total group 10 · Unit \$99.99 · Save \$50';
+
+  @override
+  String get onboardingDemoDetailsBag1 =>
+      'Total group 1 · Unit \$40.00 · Save \$0';
+
+  @override
+  String get onboardingDemoDetailsBag4 =>
+      'Total group 4 · Unit \$32.00 · Save \$8';
+
+  @override
+  String get onboardingDemoDetailsBag6 =>
+      'Total group 6 · Unit \$28.00 · Save \$12';
+
+  @override
+  String get onboardingDemoDetailsBag10 =>
+      'Total group 10 · Unit \$24.00 · Save \$16';
+
+  @override
+  String get onboardingDemoToteName => 'Everyday Canvas Tote';
+
+  @override
+  String get onboardingDemoToteOffer => '6+ group units · \$28 / unit';
+
+  @override
+  String get onboardingDemoToteMembers => '4 members · 6/6 units';
+
+  @override
+  String get onboardingDemoToteHint =>
+      'You buy 1 unit. Together, 6 units unlock \$28 per unit for everyone.';
+
+  @override
+  String get onboardingMorePeopleLessPay => 'More people. Less to pay.';
+
+  @override
+  String get onboardingDemoWeekendToteCircle => 'Weekend tote circle';
+
+  @override
+  String get onboardingGroupTargetReachedSubtitle => '6 of 6 units committed';
+
+  @override
+  String get onboardingSellerConfirmedSubtitle =>
+      'Your order is being prepared';
+
+  @override
+  String get onboardingOutForDeliverySubtitle =>
+      'Follow your order in My Groups';
+
+  @override
+  String get roleJoinCoDeal => 'Join CoDeal';
+
+  @override
+  String get roleHowWillYouUse => 'How will you use CoDeal?';
+
+  @override
+  String get roleChooseRoleSubtitle =>
+      'Choose your role to get started. Both roles use the same secure sign in.';
+
+  @override
+  String get roleCustomer => 'Customer';
+
+  @override
+  String get roleSeller => 'Seller';
+
+  @override
+  String get roleCustomerDescription =>
+      'Discover deals, buy multiple units and save with your buying groups.';
+
+  @override
+  String get roleSellerDescription =>
+      'Create promotions, manage your store and fulfil group orders.';
+
+  @override
+  String continueAsRole(String role) {
+    return 'Continue as $role';
+  }
+
+  @override
+  String get welcomeBack => 'Welcome back.';
+
+  @override
+  String get signInToKeepDealsGoing => 'Sign in to keep the good deals going.';
+
+  @override
+  String get customerAccount => 'Customer account';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get checkYourDetails => 'Check your details';
+
+  @override
+  String get signInDetailsError =>
+      'Enter a valid email address and your password to continue.';
+
+  @override
+  String get enterValidEmailExample =>
+      'Enter a valid email, such as name@example.com.';
+
+  @override
+  String get passwordRequired => 'Password is required.';
+
+  @override
+  String get enterYourPassword => 'Enter your password';
+
+  @override
+  String get newToCoDealSignUp => 'New to CoDeal? Sign up';
+
+  @override
+  String get yourAccountYourCommunity => 'Your account, your community.';
+
+  @override
+  String get signInCommunityBanner =>
+      'Your sign-in keeps your groups, saved deals and orders in one trusted place.';
+
+  @override
+  String get createYourAccount => 'Create your account';
+
+  @override
+  String get joinCoDealFindDeals =>
+      'Join CoDeal and find better deals together.';
+
+  @override
+  String signUpAsRole(String role) {
+    return 'Sign up as $role';
+  }
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get enterYourFullName => 'Enter your full name';
+
+  @override
+  String get phoneHint => '555 123 456';
+
+  @override
+  String get passwordMinChars => 'At least 8 characters';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get reenterPassword => 'Re-enter your password';
+
+  @override
+  String get agreeTermsText => 'I agree to the Terms and Privacy Policy';
+
+  @override
+  String get termsRequired => 'You must accept the terms to continue.';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match.';
+
+  @override
+  String get enterValidPhoneNumber => 'Enter a valid phone number.';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot password';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your email and we’ll send you a reset link.';
+
+  @override
+  String get emailAddress => 'Email address';
+
+  @override
+  String get sendResetLinkBtn => 'Send reset link';
+
+  @override
+  String get resetLinkSent =>
+      'If an account exists for this email, a reset link has been sent.';
+
+  @override
+  String get resetPasswordSubtitle => 'Create a new password for your account.';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get resetPasswordBtn => 'Reset password';
+
+  @override
+  String get passwordResetSuccess =>
+      'Your password has been reset successfully.';
+
+  @override
+  String get completeYourProfileTitle => 'Complete your profile';
+
+  @override
+  String get completeProfileSubtitle =>
+      'Add a few details to finish setting up your account.';
+
+  @override
+  String get continueBtn => 'Continue';
+
+  @override
+  String get profileCompleted => 'Profile completed.';
+
+  @override
+  String get welcomeToCoDeal => 'Welcome to CoDeal';
+
+  @override
+  String get iAlreadyHaveAccount => 'I already have an account';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong.';
+
+  @override
+  String get googleSignInCancelled => 'Google sign-in was cancelled.';
+
+  @override
+  String get googleSignInFailed => 'Google sign-in failed. Please try again.';
+
+  @override
+  String get checkInputs => 'Please check your inputs.';
+
+  @override
+  String get createAccountError =>
+      'Could not create account. Please try again.';
+
+  @override
+  String get signInError => 'Could not sign in. Please try again.';
 }
