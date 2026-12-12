@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
 import 'package:codeal/l10n/l10n.dart';
 
-/// Lets sellers choose a bundled product image without requiring cloud storage.
 class PromotionAssetPicker extends StatelessWidget {
   const PromotionAssetPicker({
     super.key,

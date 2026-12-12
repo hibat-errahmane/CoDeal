@@ -1,5 +1,3 @@
-/// Small result object returned by Cubits/repositories when an operation must
-/// report both success and a human readable message to the UI.
 class ReturnResult {
   final bool state;
   final String message;

@@ -7,7 +7,6 @@ import 'package:codeal/features/profile/logic/profile_state.dart';
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/core/widgets/location_selector.dart';
-import 'package:codeal/l10n/l10n.dart';
 
 class EditProfileScreen extends StatelessWidget {
   const EditProfileScreen({super.key});
@@ -48,7 +47,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
     super.dispose();
   }
 
-  // Initialize the form using Firestore data.
   void _initializeForm(UserModel user) {
     if (_isInitialized) return;
 
@@ -68,7 +66,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
     _isInitialized = true;
   }
 
-  // Save profile information.
   void _saveProfile() {
     if (!_formKey.currentState!.validate()) {
       return;
@@ -154,8 +151,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
       listener: (context, state) {
         if (state is ProfileUpdated) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(context.l10n.profileSavedSuccess),
+            const SnackBar(
+              content: Text('Your profile has been saved.'),
               backgroundColor: AppColors.primary,
             ),
           );
@@ -187,8 +184,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
               backgroundColor: AppColors.background,
               surfaceTintColor: Colors.transparent,
 
-              title: Text(
-                context.l10n.editProfile,
+              title: const Text(
+                'Edit profile',
 
                 style: TextStyle(
                   color: AppColors.textDark,
@@ -219,7 +216,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
           mainAxisSize: MainAxisSize.min,
 
           children: [
-            Text(context.l10n.profileLoadError),
+            const Text('Unable to load profile.'),
 
             const SizedBox(height: 12),
 
@@ -228,7 +225,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                 context.read<ProfileCubit>().loadProfile();
               },
 
-              child: Text(context.l10n.tryAgain),
+              child: const Text('Try again'),
             ),
           ],
         ),
@@ -281,7 +278,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 24),
 
-                    // FULL NAME
                     _label('Full name'),
 
                     TextFormField(
@@ -302,7 +298,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 18),
 
-                    // EMAIL
                     _label('Email address'),
 
                     TextFormField(
@@ -322,7 +317,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 18),
 
-                    // PHONE
                     _label(
                       user.isCustomer
                           ? 'Phone number (optional)'
@@ -373,9 +367,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 16),
 
-                    // LOCATION
-                    Text(
-                      context.l10n.yourLocation,
+                    const Text(
+                      'Your location',
 
                       style: TextStyle(
                         fontSize: 19,
@@ -402,7 +395,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 30),
 
-                    // SAVE CHANGES
                     SizedBox(
                       width: double.infinity,
                       height: 48,
@@ -431,8 +423,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
                                   color: Colors.white,
                                 ),
                               )
-                            : Text(
-                                context.l10n.saveChanges,
+                            : const Text(
+                                'Save changes',
 
                                 style: TextStyle(fontWeight: FontWeight.w600),
                               ),
@@ -441,7 +433,6 @@ class _EditProfileViewState extends State<_EditProfileView> {
 
                     const SizedBox(height: 12),
 
-                    // CANCEL
                     SizedBox(
                       width: double.infinity,
                       height: 48,
@@ -463,7 +454,7 @@ class _EditProfileViewState extends State<_EditProfileView> {
                           ),
                         ),
 
-                        child: Text(context.l10n.cancel),
+                        child: const Text('Cancel'),
                       ),
                     ),
                   ],

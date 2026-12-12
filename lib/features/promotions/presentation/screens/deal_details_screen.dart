@@ -263,8 +263,6 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
     );
   }
 
-  // PRODUCT INFORMATION
-
   Widget _buildProductInformation(PromotionModel promotion) {
     final l10n = context.l10n;
     return Column(
@@ -360,8 +358,6 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
       ],
     );
   }
-
-  // PRODUCT SPECIFICATIONS
 
   Widget _buildProductSpecifications(PromotionModel promotion) {
     final l10n = context.l10n;
@@ -465,8 +461,6 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
     );
   }
 
-  // PROMOTION DEADLINE
-
   Widget _buildDeadline(PromotionModel promotion) {
     final l10n = context.l10n;
     return Container(
@@ -532,8 +526,6 @@ class _DealDetailsScreenState extends State<DealDetailsScreen> {
       ),
     );
   }
-
-  // PRICE TIERS
 
   Widget _buildPriceOptions(PromotionModel promotion) {
     final l10n = context.l10n;

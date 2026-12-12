@@ -19,7 +19,7 @@ class JoinGroupScreen extends StatefulWidget {
 }
 
 class _JoinGroupScreenState extends State<JoinGroupScreen> {
-  int _step = 1; // 1 = select location & quantity, 2 = review
+  int _step = 1;
   int _quantity = 1;
   String _selectedWilaya = 'Alger';
   String _selectedCity = 'Alger Centre';
@@ -173,7 +173,6 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         ),
         const SizedBox(height: 12),
 
-        // Product summary card
         SurfaceCard(
           child: Row(
             children: [
@@ -260,7 +259,6 @@ class _JoinGroupScreenState extends State<JoinGroupScreen> {
         ),
         const SizedBox(height: 16),
 
-        // Location form
         SurfaceCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

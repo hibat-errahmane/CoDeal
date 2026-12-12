@@ -1,7 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class UserModel {
-  // Account information
   final String uid;
   final String fullName;
   final String email;
@@ -9,11 +8,9 @@ class UserModel {
   final String role;
   final String? photoUrl;
 
-  // Location
   final String? wilaya;
   final String? commune;
 
-  // Seller store information
   final String? storeName;
   final String? storeLogoUrl;
   final String? storeDescription;
@@ -21,7 +18,6 @@ class UserModel {
   final String? storeWebsite;
   final String? storeAddress;
 
-  // Account metadata
   final bool termsAccepted;
   final DateTime? termsAcceptedAt;
   final DateTime? createdAt;
@@ -48,12 +44,10 @@ class UserModel {
     this.updatedAt,
   });
 
-  // Account type helpers
   bool get isCustomer => role.toLowerCase() == 'customer';
 
   bool get isSeller => role.toLowerCase() == 'seller';
 
-  // Convert the user model into a Firestore document.
   Map<String, dynamic> toMap() {
     return {
       'uid': uid,
@@ -85,7 +79,6 @@ class UserModel {
     };
   }
 
-  // Create a UserModel from a Firestore document.
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       uid: map['uid'] as String? ?? '',
@@ -113,7 +106,6 @@ class UserModel {
     );
   }
 
-  // Safely convert Firestore timestamps.
   static DateTime? _parseDate(dynamic value) {
     if (value is Timestamp) {
       return value.toDate();

@@ -6,8 +6,6 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-/// Runs when a push arrives while the app is terminated or in the background.
-/// Must stay a top-level function and keep the vm:entry-point annotation.
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   debugPrint('[FCM] background message ${message.messageId}');
@@ -17,11 +15,6 @@ Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   );
 }
 
-/// Minimal Firebase Cloud Messaging integration for Sprint 1:
-/// - asks for permission,
-/// - stores the device token on the user document,
-/// - shows foreground pushes as a snackbar,
-/// - handles background and notification-open events.
 class NotificationService {
   NotificationService._();
 
@@ -64,13 +57,8 @@ class NotificationService {
       _showSnackBar('Opened from notification: ${_titleOf(initialMessage)}');
     }
 
-    // `getToken`/`onTokenRefresh` are deprecated in firebase_messaging 17 in
-    // favour of the new registration API, but they are still the supported way
-    // to obtain an FCM registration token for console test sends.
-    // ignore: deprecated_member_use
     _tokenSubscription = messaging.onTokenRefresh.listen(_saveToken);
 
-    // Register the token for the signed-in user, including on cold start.
     _authSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
       if (user == null) return;
       unawaited(registerForUser(user.uid));
@@ -84,7 +72,6 @@ class NotificationService {
 
   Future<void> registerForUser(String uid) async {
     try {
-      // ignore: deprecated_member_use
       final token = await FirebaseMessaging.instance.getToken();
       if (token == null) return;
       await _saveToken(token, uid: uid);

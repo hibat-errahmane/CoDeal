@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/auth/presentation/screens/sign_in_screen.dart';
-import 'package:codeal/l10n/l10n.dart';
 
 class RoleSelectionScreen extends StatefulWidget {
   const RoleSelectionScreen({super.key});
@@ -34,11 +33,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
 
-      // App bar
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
@@ -52,9 +49,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
             size: 26,
           ),
         ),
-        title: Text(
-          l10n.joinCoDeal,
-          style: const TextStyle(
+        title: const Text(
+          'Join CoDeal',
+          style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
             color: AppColors.textDark,
@@ -68,10 +65,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Main title
-              Text(
-                l10n.howWillYouUseCoDeal,
-                style: const TextStyle(
+              const Text(
+                'How will you use CoDeal?',
+                style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
                   color: AppColors.textDark,
@@ -80,9 +76,10 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
               const SizedBox(height: 8),
 
-              Text(
-                l10n.chooseRoleSubtitle,
-                style: const TextStyle(
+              const Text(
+                'Choose your role to get started. Both '
+                'roles use the same secure sign in.',
+                style: TextStyle(
                   fontSize: 14,
                   height: 1.5,
                   color: AppColors.textGrey,
@@ -91,27 +88,26 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
               const SizedBox(height: 22),
 
-              // Customer card
               _buildRoleCard(
                 role: 'Customer',
-                displayTitle: l10n.customerRole,
                 icon: Icons.people_outline,
-                description: l10n.customerRoleDesc,
+                description:
+                    'Discover deals, buy multiple units '
+                    'and save with your buying groups.',
               ),
 
               const SizedBox(height: 14),
 
-              // Seller card
               _buildRoleCard(
                 role: 'Seller',
-                displayTitle: l10n.sellerRole,
                 icon: Icons.storefront_outlined,
-                description: l10n.sellerRoleDesc,
+                description:
+                    'Create promotions, manage your '
+                    'store and fulfil group orders.',
               ),
 
               const SizedBox(height: 22),
 
-              // Continue button
               SizedBox(
                 width: double.infinity,
                 height: 50,
@@ -126,9 +122,7 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
                     ),
                   ),
                   child: Text(
-                    selectedRole == 'Seller'
-                        ? l10n.continueAsSeller
-                        : l10n.continueAsCustomer,
+                    'Continue as $selectedRole',
                     style: const TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -139,13 +133,12 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
               const SizedBox(height: 22),
 
-              // Sign-in link
               Center(
                 child: TextButton(
                   onPressed: _signIn,
-                  child: Text(
-                    l10n.alreadyHaveAccountSignIn,
-                    style: const TextStyle(
+                  child: const Text(
+                    'Already have an account? Sign in',
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.primary,
@@ -160,14 +153,11 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
     );
   }
 
-  // Reusable role selection card
   Widget _buildRoleCard({
     required String role,
-    required String displayTitle,
     required IconData icon,
     required String description,
   }) {
-    final l10n = context.l10n;
     final bool isSelected = selectedRole == role;
 
     return Semantics(
@@ -196,7 +186,6 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Role icon
                 Container(
                   width: 44,
                   height: 44,
@@ -213,13 +202,12 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
                 const SizedBox(width: 14),
 
-                // Role information
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        displayTitle,
+                        role,
                         style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
@@ -240,9 +228,9 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
                       if (isSelected) ...[
                         const SizedBox(height: 8),
-                        Text(
-                          l10n.selectedLabel,
-                          style: const TextStyle(
+                        const Text(
+                          'Selected',
+                          style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
@@ -255,7 +243,6 @@ class _RoleSelectionScreenState extends State<RoleSelectionScreen> {
 
                 const SizedBox(width: 10),
 
-                // Selection indicator
                 Container(
                   width: 22,
                   height: 22,

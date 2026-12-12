@@ -12,7 +12,6 @@ import 'package:codeal/features/buying_groups/presentation/screens/create_buying
 import 'package:codeal/features/seller/presentation/screens/seller_workspace_shell.dart';
 import 'package:codeal/l10n/l10n.dart';
 
-/// Central place for route names and builders.
 abstract final class AppRoutes {
   static const onboarding = '/onboarding';
   static const onboardingStep2 = '/onboarding2';
@@ -61,7 +60,6 @@ abstract final class AppRoutes {
   };
 }
 
-/// Provides live buying-group repositories using the authenticated profile.
 class LiveBuyingGroupsRoute extends StatelessWidget {
   const LiveBuyingGroupsRoute({
     super.key,

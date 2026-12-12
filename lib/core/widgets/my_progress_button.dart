@@ -4,20 +4,15 @@ import 'package:codeal/core/models/return_result.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/core/widgets/my_snack_bar.dart';
 
-/// Button that disables itself and shows a spinner while an async action runs,
-/// then reports the returned [ReturnResult] as a snackbar.
 class MyProgressButton extends StatefulWidget {
   final String label;
 
-  /// 'action' (primary), 'danger' (red) or 'silent' (no snackbar).
   final String buttonType;
 
   final Future<ReturnResult> Function() onPressed;
 
-  /// Stretch the button to the full width of its parent.
   final bool expand;
 
-  /// Set to false when the caller shows its own feedback (e.g. dialogs).
   final bool showFeedback;
 
   const MyProgressButton({

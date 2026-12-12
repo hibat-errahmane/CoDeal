@@ -21,16 +21,11 @@ class ProfileCubit extends Cubit<ProfileState> {
   bool _hasPasswordProvider = false;
   bool _isBusy = false;
 
-  // ==========================================
-  // LOAD PROFILE
-  // ==========================================
-
   Future<void> loadProfile() async {
     if (_isBusy || isClosed) return;
 
     _isBusy = true;
 
-    // Clear previously cached account information.
     _user = null;
     _emailVerified = false;
     _hasPasswordProvider = false;
@@ -51,10 +46,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       _isBusy = false;
     }
   }
-
-  // ==========================================
-  // VALIDATION
-  // ==========================================
 
   bool _validatePersonalDetails({
     required String fullName,
@@ -117,10 +108,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     return true;
   }
 
-  // ==========================================
-  // UPDATE CUSTOMER PROFILE
-  // ==========================================
-
   Future<void> updateProfile({
     required String fullName,
     required String phoneNumber,
@@ -155,10 +142,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       ),
     );
   }
-
-  // ==========================================
-  // UPDATE SELLER PROFILE AND STORE
-  // ==========================================
 
   Future<void> updateSellerProfile({
     required String fullName,
@@ -216,10 +199,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  // ==========================================
-  // PERSONAL PROFILE PHOTO
-  // ==========================================
-
   Future<void> updateProfilePhoto(String photoUrl) async {
     if (!_canOperate()) return;
 
@@ -246,10 +225,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     );
   }
 
-  // ==========================================
-  // STORE LOGO
-  // ==========================================
-
   Future<void> updateStoreLogo(String logoUrl) async {
     if (!_requireSeller()) return;
 
@@ -275,10 +250,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       ),
     );
   }
-
-  // ==========================================
-  // EMAIL VERIFICATION
-  // ==========================================
 
   Future<void> sendEmailVerification() async {
     if (!_canOperate()) return;
@@ -328,10 +299,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       _isBusy = false;
     }
   }
-
-  // ==========================================
-  // CHANGE PASSWORD
-  // ==========================================
 
   Future<void> changePassword({
     required String currentPassword,
@@ -401,10 +368,6 @@ class ProfileCubit extends Cubit<ProfileState> {
     }
   }
 
-  // ==========================================
-  // COMMON OPERATION HANDLER
-  // ==========================================
-
   Future<void> _runProfileOperation({
     required Future<UserModel> Function() operation,
     required ProfileState Function(UserModel) successState,
@@ -429,10 +392,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       _isBusy = false;
     }
   }
-
-  // ==========================================
-  // STATE MANAGEMENT
-  // ==========================================
 
   void _emitLoaded({bool isUpdating = false}) {
     if (isClosed || _user == null) return;
@@ -470,10 +429,6 @@ class ProfileCubit extends Cubit<ProfileState> {
       ),
     );
   }
-
-  // ==========================================
-  // ERROR MESSAGES
-  // ==========================================
 
   String _getErrorMessage(Object error) {
     if (error is FirebaseAuthException) {

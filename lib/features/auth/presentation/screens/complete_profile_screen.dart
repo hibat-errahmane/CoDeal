@@ -6,7 +6,6 @@ import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/auth/data/models/google_profile_model.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
-import 'package:codeal/l10n/l10n.dart';
 
 class CompleteProfileScreen extends StatefulWidget {
   final GoogleProfileModel profile;
@@ -55,13 +54,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     super.dispose();
   }
 
-  // Phone number validation
-
   bool get _validPhone {
     return RegExp(r'^[567]\d{8}$').hasMatch(_phoneController.text.trim());
   }
-
-  // Check if the form is complete
 
   bool get _canSubmit =>
       _fullNameController.text.trim().isNotEmpty &&
@@ -73,8 +68,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       _errorMessage = null;
     });
   }
-
-  // Complete the Google user profile
 
   void _completeProfile() {
     if (!_canSubmit) return;
@@ -89,13 +82,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-  // Cancel registration and sign out
-
   void _cancelRegistration() {
     context.read<AuthCubit>().signOut();
   }
-
-  // Handle authentication states
 
   void _handleAuthState(BuildContext context, AuthState state) {
     if (state is AuthError) {
@@ -113,8 +102,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     }
   }
 
-  // Change account type
-
   Future<void> _changeRole() async {
     final result = await showModalBottomSheet<String>(
       context: context,
@@ -125,7 +112,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       ),
 
       builder: (sheetContext) {
-        final l10n = sheetContext.l10n;
         return SafeArea(
           child: Padding(
             padding: const EdgeInsets.all(20),
@@ -136,8 +122,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
 
               children: [
-                Text(
-                  l10n.chooseAccountType,
+                const Text(
+                  'Choose your account type',
                   style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.w800,
@@ -153,7 +139,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     color: AppColors.primary,
                   ),
 
-                  title: Text(l10n.customerRole),
+                  title: const Text('Customer'),
 
                   trailing: selectedRole == 'Customer'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)
@@ -170,7 +156,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     color: AppColors.primary,
                   ),
 
-                  title: Text(l10n.sellerRole),
+                  title: const Text('Seller'),
 
                   trailing: selectedRole == 'Seller'
                       ? const Icon(Icons.check_circle, color: AppColors.primary)
@@ -204,7 +190,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       listener: _handleAuthState,
 
       builder: (context, state) {
-        final l10n = context.l10n;
         final isLoading = state is AuthLoading;
 
         return PopScope(
@@ -229,8 +214,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                 ),
               ),
 
-              title: Text(
-                l10n.completeProfile,
+              title: const Text(
+                'Complete profile',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -254,8 +239,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
                       const SizedBox(height: 28),
 
-                      Text(
-                        l10n.almostThereTitle,
+                      const Text(
+                        'Almost there.',
                         style: TextStyle(
                           fontSize: 27,
                           fontWeight: FontWeight.w800,
@@ -265,8 +250,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
                       const SizedBox(height: 8),
 
-                      Text(
-                        l10n.completeProfileDescription,
+                      const Text(
+                        'Complete your profile to start '
+                        'enjoying better deals together.',
                         style: TextStyle(
                           fontSize: 14,
                           height: 1.5,
@@ -285,8 +271,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         const SizedBox(height: 18),
                       ],
 
-                      // Full name
-                      _buildLabel(l10n.fullNameLabel),
+                      _buildLabel('Full name'),
 
                       const SizedBox(height: 8),
 
@@ -297,15 +282,14 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                         keyboardType: TextInputType.name,
 
                         decoration: _inputDecoration(
-                          hint: l10n.fullNameHint,
+                          hint: 'Enter your full name',
                           icon: Icons.person_outline,
                         ),
                       ),
 
                       const SizedBox(height: 20),
 
-                      // Google email: read-only
-                      _buildLabel(l10n.emailLabel),
+                      _buildLabel('Email'),
 
                       const SizedBox(height: 8),
 
@@ -332,8 +316,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
                       const SizedBox(height: 20),
 
-                      // Phone number
-                      _buildLabel(l10n.phoneNumber),
+                      _buildLabel('Phone number'),
 
                       const SizedBox(height: 8),
 
@@ -342,8 +325,9 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                       if (_phoneController.text.isNotEmpty && !_validPhone) ...[
                         const SizedBox(height: 8),
 
-                        Text(
-                          l10n.phoneNumberValidationError,
+                        const Text(
+                          'Enter 9 digits starting '
+                          'with 5, 6 or 7.',
                           style: TextStyle(fontSize: 12, color: errorColor),
                         ),
                       ],
@@ -354,7 +338,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
                       const SizedBox(height: 24),
 
-                      // Complete profile button
                       SizedBox(
                         width: double.infinity,
                         height: 50,
@@ -390,8 +373,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                                     color: AppColors.primary,
                                   ),
                                 )
-                              : Text(
-                                  l10n.completeProfileButton,
+                              : const Text(
+                                  'Complete profile',
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w700,
@@ -402,13 +385,12 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
                       const SizedBox(height: 20),
 
-                      // Cancel registration
                       Center(
                         child: TextButton(
                           onPressed: isLoading ? null : _cancelRegistration,
 
-                          child: Text(
-                            l10n.cancelAndSignOut,
+                          child: const Text(
+                            'Cancel and sign out',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
@@ -427,8 +409,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       },
     );
   }
-
-  // Google profile picture
 
   Widget _buildGoogleProfile() {
     final photoUrl = widget.profile.photoUrl;
@@ -476,8 +456,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
               const SizedBox(width: 8),
 
-              Text(
-                context.l10n.connectedWithGoogle,
+              const Text(
+                'Connected with Google',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -503,10 +483,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-  // Account role banner
-
   Widget _buildRoleBanner() {
-    final l10n = context.l10n;
     return Container(
       width: double.infinity,
 
@@ -532,11 +509,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
           Expanded(
             child: Text(
-              l10n.accountRoleLabel(
-                selectedRole == 'Customer'
-                    ? l10n.customerRole
-                    : l10n.sellerRole,
-              ),
+              '$selectedRole account',
 
               style: const TextStyle(
                 color: AppColors.primary,
@@ -549,8 +522,8 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           TextButton(
             onPressed: _changeRole,
 
-            child: Text(
-              l10n.changeRole,
+            child: const Text(
+              'Change',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -563,8 +536,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-  // Field label
-
   Widget _buildLabel(String label) {
     return Text(
       label,
@@ -576,8 +547,6 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
       ),
     );
   }
-
-  // Common input decoration
 
   InputDecoration _inputDecoration({
     required String hint,
@@ -614,10 +583,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-  // Algerian phone number field
-
   Widget _buildPhoneField() {
-    final l10n = context.l10n;
     return TextField(
       controller: _phoneController,
 
@@ -630,7 +596,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
         LengthLimitingTextInputFormatter(9),
       ],
 
-      decoration: _inputDecoration(hint: l10n.phoneNumberHint).copyWith(
+      decoration: _inputDecoration(hint: '555 123 456').copyWith(
         prefixIcon: const Padding(
           padding: EdgeInsets.symmetric(horizontal: 12),
 
@@ -665,10 +631,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-  // Terms acceptance
-
   Widget _buildTermsCheckbox() {
-    final l10n = context.l10n;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
 
@@ -686,19 +649,19 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
           },
         ),
 
-        Expanded(
+        const Expanded(
           child: Padding(
             padding: EdgeInsets.only(top: 12),
 
             child: Text.rich(
               TextSpan(
-                text: l10n.agreeToTermsPrefix,
+                text: 'I agree to the ',
 
                 style: TextStyle(color: AppColors.textGrey, fontSize: 13),
 
                 children: [
                   TextSpan(
-                    text: l10n.termsOfService,
+                    text: 'Terms of Service',
 
                     style: TextStyle(
                       color: AppColors.primary,
@@ -706,10 +669,10 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
                     ),
                   ),
 
-                  TextSpan(text: l10n.andSeparator),
+                  TextSpan(text: ' and '),
 
                   TextSpan(
-                    text: l10n.privacyPolicy,
+                    text: 'Privacy Policy.',
 
                     style: TextStyle(
                       color: AppColors.primary,
@@ -725,10 +688,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
     );
   }
 
-  // Firebase error banner
-
   Widget _buildErrorBanner() {
-    final l10n = context.l10n;
     return Container(
       width: double.infinity,
 
@@ -747,7 +707,7 @@ class _CompleteProfileScreenState extends State<CompleteProfileScreen> {
 
           Expanded(
             child: Text(
-              l10n.authError(_errorMessage ?? ''),
+              _errorMessage ?? '',
 
               style: const TextStyle(fontSize: 13, color: errorColor),
             ),

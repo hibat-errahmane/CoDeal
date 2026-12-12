@@ -288,7 +288,6 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             ),
             const SizedBox(height: 12),
 
-            // Mini Product card
             SurfaceCard(
               child: Row(
                 children: [
@@ -381,7 +380,6 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             ),
             const SizedBox(height: 12),
 
-            // Selected group price tiers
             SurfaceCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -472,7 +470,6 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             ),
             const SizedBox(height: 12),
 
-            // Participant goal & Location
             SurfaceCard(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -620,7 +617,6 @@ class _CreateBuyingGroupScreenState extends State<CreateBuyingGroupScreen> {
             ),
             const SizedBox(height: 12),
 
-            // Delivery notice badge
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(

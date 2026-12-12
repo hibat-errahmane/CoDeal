@@ -39,22 +39,17 @@ class _BuyerMainScreenState extends State<BuyerMainScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final pages = <Widget>[
-      // 0 - Home
       BuyerHomeScreen(user: widget.user, onOpenExplore: _openExplore),
 
-      // 1 - Explore
       ExploreScreen(user: widget.user),
 
-      // 2 - Saved Promotions (SQLite)
       SavedPromotionsScreen(userId: widget.user.uid),
 
-      // 3 - Buying Groups
       BuyingGroupsRepositoryNavigator(
         user: widget.user,
         child: const BuyingGroupsScreen(),
       ),
 
-      // 4 - Profile
       _BuyerProfileTab(user: widget.user),
     ];
 

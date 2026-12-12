@@ -6,7 +6,6 @@ import 'package:codeal/features/profile/data/repositories/profile_repo_abstract.
 import 'package:codeal/core/constants/algeria_locations.dart';
 
 class ProfileRepository extends AbstractProfileRepo {
-  // Singleton pattern.
   ProfileRepository._internal();
 
   static final ProfileRepository _instance = ProfileRepository._internal();
@@ -21,10 +20,6 @@ class ProfileRepository extends AbstractProfileRepo {
 
   CollectionReference<Map<String, dynamic>> get _users =>
       _firestore.collection('users');
-
-  // ==========================================
-  // PRIVATE METHODS
-  // ==========================================
 
   User _requireCurrentUser() {
     final user = _auth.currentUser;
@@ -135,20 +130,12 @@ class ProfileRepository extends AbstractProfileRepo {
     return _getProfileByUid(uid);
   }
 
-  // ==========================================
-  // GET PROFILE
-  // ==========================================
-
   @override
   Future<UserModel> getProfile() async {
     final user = _requireCurrentUser();
 
     return _getProfileByUid(user.uid);
   }
-
-  // ==========================================
-  // UPDATE PERSONAL PROFILE
-  // ==========================================
 
   @override
   Future<UserModel> updateProfile({
@@ -170,8 +157,6 @@ class ProfileRepository extends AbstractProfileRepo {
       'phoneNumber': phoneNumber.trim(),
     };
 
-    // Preserve existing location when the old
-    // Cubit does not supply location fields.
     if (wilaya != null || commune != null) {
       await _validateLocation(wilaya, commune);
 
@@ -181,10 +166,6 @@ class ProfileRepository extends AbstractProfileRepo {
 
     return _updateFields(user.uid, fields);
   }
-
-  // ==========================================
-  // UPDATE SELLER PROFILE AND STORE
-  // ==========================================
 
   @override
   Future<UserModel> updateSellerProfile({
@@ -221,26 +202,19 @@ class ProfileRepository extends AbstractProfileRepo {
     await _validateLocation(wilaya, commune);
 
     return _updateFields(user.uid, {
-      // Personal information
       'fullName': fullName.trim(),
       'phoneNumber': phoneNumber.trim(),
 
-      // Store information
       'storeName': storeName.trim(),
       'storeDescription': storeDescription.trim(),
       'storeCategory': storeCategory.trim(),
       'storeWebsite': _optionalValue(storeWebsite),
       'storeAddress': _optionalValue(storeAddress),
 
-      // Store location
       'wilaya': wilaya.trim(),
       'commune': commune.trim(),
     });
   }
-
-  // ==========================================
-  // PERSONAL PROFILE PHOTO
-  // ==========================================
 
   @override
   Future<UserModel> updateProfilePhoto(String photoUrl) async {
@@ -257,10 +231,6 @@ class ProfileRepository extends AbstractProfileRepo {
 
     return _updateFields(user.uid, {'photoUrl': null});
   }
-
-  // ==========================================
-  // SELLER STORE LOGO
-  // ==========================================
 
   @override
   Future<UserModel> updateStoreLogo(String logoUrl) async {
@@ -281,10 +251,6 @@ class ProfileRepository extends AbstractProfileRepo {
 
     return _updateFields(user.uid, {'storeLogoUrl': null});
   }
-
-  // ==========================================
-  // EMAIL VERIFICATION
-  // ==========================================
 
   @override
   Future<bool> isEmailVerified() async {
@@ -321,10 +287,6 @@ class ProfileRepository extends AbstractProfileRepo {
 
     return true;
   }
-
-  // ==========================================
-  // CHANGE PASSWORD
-  // ==========================================
 
   @override
   Future<bool> hasPasswordProvider() async {
@@ -375,7 +337,6 @@ class ProfileRepository extends AbstractProfileRepo {
       throw Exception('Your new password must be different.');
     }
 
-    // Verify the user's current password.
     final credential = EmailAuthProvider.credential(
       email: email,
       password: currentPassword,
@@ -389,7 +350,6 @@ class ProfileRepository extends AbstractProfileRepo {
       throw Exception('Your account session has changed.');
     }
 
-    // Update the password securely using Firebase Auth.
     await currentUser.updatePassword(newPassword);
   }
 }

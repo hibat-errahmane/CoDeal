@@ -61,8 +61,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     super.dispose();
   }
 
-  // Password requirements displayed in the UI.
-
   bool get _hasMinLength => _passwordController.text.length >= 8;
 
   bool get _hasUppercase => RegExp(r'[A-Z]').hasMatch(_passwordController.text);
@@ -109,8 +107,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
     );
   }
 
-  // Send the registration request to AuthCubit.
-
   void _createAccount() {
     if (!_canRegister ||
         _isNavigating ||
@@ -129,8 +125,6 @@ class _CreateAccountScreenState extends State<CreateAccountScreen> {
       termsAccepted: _termsAccepted,
     );
   }
-
-  // Listen to authentication states.
 
   Future<void> _handleAuthState(BuildContext context, AuthState state) async {
     if (!mounted || _isNavigating || _openingGoogleProfile) return;

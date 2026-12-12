@@ -3,52 +3,40 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:codeal/features/promotions/data/models/price_tier_model.dart';
 
 class PromotionModel {
-  // Promotion identification.
   final String id;
   final String title;
 
-  // Seller ownership.
   final String sellerId;
 
-  // Product information.
   final String description;
   final String category;
   final String condition;
   final String image;
 
-  // Seller information.
   final String seller;
   final String city;
   final String? wilaya;
 
-  // Delivery information.
   final String delivery;
 
-  // Price information.
   final double basePrice;
   final List<PriceTierModel> tiers;
 
-  // Stock information.
   final int stock;
   final int reservedUnits;
 
-  // Group information.
   final String lastGroupId;
 
-  // Promotion deadline.
   final DateTime? deadline;
 
-  // Promotion status.
   final bool isActive;
   final bool isFeatured;
 
-  // Group constraints & seller verification.
   final int minGroupTarget;
   final int maxGroupTarget;
   final bool allowBuyerCreatedGroups;
   final bool isVerifiedSeller;
 
-  // Metadata.
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -80,20 +68,12 @@ class PromotionModel {
     this.updatedAt,
   });
 
-  // ==========================================
-  // STOCK INFORMATION
-  // ==========================================
-
   int get availableStock {
     final available = stock - reservedUnits;
     return available > 0 ? available : 0;
   }
 
   bool get isOutOfStock => availableStock == 0;
-
-  // ==========================================
-  // PROMOTION STATUS
-  // ==========================================
 
   bool get isExpired {
     final endDate = deadline;
@@ -104,10 +84,6 @@ class PromotionModel {
   }
 
   bool get isAvailable => isActive && !isExpired && !isOutOfStock;
-
-  // ==========================================
-  // PRICE INFORMATION
-  // ==========================================
 
   List<PriceTierModel> get groupTiers {
     final result = tiers.where((tier) => tier.minQuantity > 1).toList();
@@ -164,10 +140,6 @@ class PromotionModel {
     return stock >= tier.minQuantity;
   }
 
-  // ==========================================
-  // IMAGE INFORMATION
-  // ==========================================
-
   bool get hasImage => image.trim().isNotEmpty;
 
   bool get isNetworkImage {
@@ -179,10 +151,6 @@ class PromotionModel {
   }
 
   bool get isAssetImage => image.startsWith('assets/');
-
-  // ==========================================
-  // FIRESTORE MAPPING
-  // ==========================================
 
   factory PromotionModel.fromMap({
     required String id,
@@ -320,10 +288,6 @@ class PromotionModel {
     };
   }
 
-  // ==========================================
-  // PRIVATE HELPERS
-  // ==========================================
-
   static List<PriceTierModel> _parseTiers(dynamic value) {
     final result = <PriceTierModel>[];
 
@@ -392,8 +356,6 @@ class PromotionModel {
     );
     if (stock > 0) return stock;
 
-    // Older promotion documents stored the remaining amount instead of the
-    // total. Reconstruct total stock when the reservation count is present.
     final available = _readInt(map['availableStock'] ?? map['available_stock']);
     final reserved = _readInt(
       map['reservedUnits'] ?? map['reserved_units'] ?? map['committedUnits'],

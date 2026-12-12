@@ -331,7 +331,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
         children: [
-          // Banner
           if (isMember && !_dismissedBanner)
             Container(
               margin: const EdgeInsets.only(bottom: 12),
@@ -376,7 +375,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
               ),
             ),
 
-          // Lifecycle step banner
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -417,7 +415,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           ),
           const SizedBox(height: 12),
 
-          // Product Card
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -527,7 +524,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           ),
           const SizedBox(height: 12),
 
-          // Group Info & Progress Card
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -572,7 +568,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 ),
                 const SizedBox(height: 12),
 
-                // Large units committed display
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.baseline,
@@ -602,7 +597,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
                 ),
                 const SizedBox(height: 8),
 
-                // Dual progress bars
                 DualProgressBar(
                   participantsCurrent: group.activeParticipantCount,
                   participantsTarget: group.targetParticipants,
@@ -653,7 +647,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           ),
           const SizedBox(height: 14),
 
-          // Actions for Member or Non-Member
           if (canIncrease || canLeave) ...[
             SurfaceCard(
               child: Column(
@@ -732,7 +725,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           ],
           const SizedBox(height: 12),
 
-          // Share & Chat navigation buttons
           if (!widget.isSellerView)
             Row(
               children: [
@@ -799,7 +791,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
             ),
           const SizedBox(height: 16),
 
-          // Group members section
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -896,7 +887,6 @@ class _BuyingGroupDetailScreenState extends State<BuyingGroupDetailScreen> {
           ),
           const SizedBox(height: 14),
 
-          // Footer note
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(

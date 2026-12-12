@@ -9,17 +9,14 @@ abstract class ProfileState extends Equatable {
   List<Object?> get props => [];
 }
 
-// Initial state.
 class ProfileInitial extends ProfileState {
   const ProfileInitial();
 }
 
-// Loading profile.
 class ProfileLoading extends ProfileState {
   const ProfileLoading();
 }
 
-// Profile successfully loaded.
 class ProfileLoaded extends ProfileState {
   final UserModel user;
   final bool emailVerified;
@@ -42,7 +39,6 @@ class ProfileLoaded extends ProfileState {
   ];
 }
 
-// Personal or store information updated.
 class ProfileUpdated extends ProfileLoaded {
   const ProfileUpdated({
     required super.user,
@@ -51,7 +47,6 @@ class ProfileUpdated extends ProfileLoaded {
   });
 }
 
-// Personal photo updated or removed.
 class ProfilePhotoUpdated extends ProfileLoaded {
   const ProfilePhotoUpdated({
     required super.user,
@@ -60,7 +55,6 @@ class ProfilePhotoUpdated extends ProfileLoaded {
   });
 }
 
-// Store logo updated or removed.
 class StoreLogoUpdated extends ProfileLoaded {
   const StoreLogoUpdated({
     required super.user,
@@ -69,7 +63,6 @@ class StoreLogoUpdated extends ProfileLoaded {
   });
 }
 
-// Verification email request completed.
 class ProfileVerificationSent extends ProfileLoaded {
   final bool emailSent;
 
@@ -84,7 +77,6 @@ class ProfileVerificationSent extends ProfileLoaded {
   List<Object?> get props => [...super.props, emailSent];
 }
 
-// Password changed successfully.
 class ProfilePasswordChanged extends ProfileLoaded {
   const ProfilePasswordChanged({
     required super.user,
@@ -93,7 +85,6 @@ class ProfilePasswordChanged extends ProfileLoaded {
   });
 }
 
-// An operation failed.
 class ProfileError extends ProfileState {
   final String message;
   final UserModel? user;

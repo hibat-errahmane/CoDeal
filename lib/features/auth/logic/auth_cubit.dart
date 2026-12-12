@@ -13,10 +13,6 @@ class AuthCubit extends Cubit<AuthState> {
     : repo = repository ?? AuthRepository.getInstance(),
       super(const AuthInitial());
 
-  // ==========================================
-  // 1. CREATE ACCOUNT
-  // ==========================================
-
   Future<void> register({
     required String fullName,
     required String email,
@@ -63,10 +59,6 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  // ==========================================
-  // 2. SIGN IN
-  // ==========================================
-
   Future<void> signIn({required String email, required String password}) async {
     if (state is AuthLoading) return;
 
@@ -93,10 +85,6 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  // ==========================================
-  // 3. GOOGLE SIGN IN
-  // ==========================================
-
   Future<void> signInWithGoogle() async {
     if (state is AuthLoading) return;
 
@@ -108,6 +96,10 @@ class AuthCubit extends Cubit<AuthState> {
       if (!isClosed) {
         emit(AuthSuccess(user));
       }
+    } on GoogleSignInCancelledException {
+      if (!isClosed) {
+        emit(const AuthSignedOut());
+      }
     } on GoogleProfileRequiredException catch (e) {
       if (!isClosed) {
         emit(AuthProfileRequired(e.profile));
@@ -116,10 +108,6 @@ class AuthCubit extends Cubit<AuthState> {
       _emitError(e);
     }
   }
-
-  // ==========================================
-  // COMPLETE GOOGLE PROFILE
-  // ==========================================
 
   Future<void> completeGoogleProfile({
     required String fullName,
@@ -167,10 +155,6 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  // ==========================================
-  // 4. FORGOT PASSWORD
-  // ==========================================
-
   Future<void> resetPassword(String email) async {
     if (state is AuthLoading) return;
 
@@ -188,7 +172,6 @@ class AuthCubit extends Cubit<AuthState> {
         emit(AuthPasswordResetSent(email.trim()));
       }
     } on FirebaseAuthException catch (e) {
-      // Avoid revealing whether an email is registered.
       if (e.code == 'user-not-found') {
         if (!isClosed) {
           emit(AuthPasswordResetSent(email.trim()));
@@ -200,10 +183,6 @@ class AuthCubit extends Cubit<AuthState> {
       _emitError(e);
     }
   }
-
-  // ==========================================
-  // 5. CHECK CURRENT USER
-  // ==========================================
 
   Future<void> checkCurrentUser() async {
     if (state is AuthLoading) return;
@@ -229,10 +208,6 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  // ==========================================
-  // 6. EMAIL VERIFICATION
-  // ==========================================
-
   Future<void> sendEmailVerification() async {
     if (state is AuthLoading) return;
 
@@ -255,10 +230,6 @@ class AuthCubit extends Cubit<AuthState> {
     }
   }
 
-  // ==========================================
-  // 7. SIGN OUT
-  // ==========================================
-
   Future<void> signOut() async {
     if (state is AuthLoading) return;
 
@@ -274,10 +245,6 @@ class AuthCubit extends Cubit<AuthState> {
       _emitError(e);
     }
   }
-
-  // ==========================================
-  // 8. REGISTRATION VALIDATION
-  // ==========================================
 
   String? _validateRegistration({
     required String fullName,
@@ -335,10 +302,6 @@ class AuthCubit extends Cubit<AuthState> {
     return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.trim());
   }
 
-  // ==========================================
-  // 9. ERROR HANDLING
-  // ==========================================
-
   void _emitError(Object error) {
     if (isClosed) return;
 
@@ -373,6 +336,19 @@ class AuthCubit extends Cubit<AuthState> {
 
         case 'operation-not-allowed':
           return 'This authentication method is not enabled.';
+
+        case 'account-exists-with-different-credential':
+          return 'An account already exists with this email using a different sign-in method.';
+
+        case 'credential-already-in-use':
+          return 'This Google account is already linked to another user.';
+
+        case 'popup-blocked':
+          return 'The sign-in popup was blocked by the browser. Please allow popups and try again.';
+
+        case 'popup-closed-by-user':
+        case 'cancelled-popup-request':
+          return 'Google sign-in was cancelled.';
 
         default:
           return 'Authentication failed. Please try again.';

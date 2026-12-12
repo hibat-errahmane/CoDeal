@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
@@ -16,10 +15,6 @@ class FirestoreBuyerRequestRepository {
 
   CollectionReference<Map<String, dynamic>> get _requests =>
       _db.collection('buyer_requests');
-
-  // ==========================================
-  // PUBLISH BUYER REQUEST
-  // ==========================================
 
   Future<String> publishRequest({
     required String productName,
@@ -50,8 +45,7 @@ class FirestoreBuyerRequestRepository {
       throw Exception('At least two participants are required.');
     }
 
-    if (initialQuantity < 1 ||
-        initialQuantity > targetQuantity) {
+    if (initialQuantity < 1 || initialQuantity > targetQuantity) {
       throw Exception('Invalid group quantity.');
     }
 
@@ -63,24 +57,16 @@ class FirestoreBuyerRequestRepository {
       throw Exception('Choose a future deadline.');
     }
 
-    // Retrieve buyer profile.
-    final userDocument = await _db
-        .collection('users')
-        .doc(user.uid)
-        .get();
+    final userDocument = await _db.collection('users').doc(user.uid).get();
 
     final userData = userDocument.data();
 
-    final buyerName =
-        userData?['fullName']?.toString().trim() ?? '';
+    final buyerName = userData?['fullName']?.toString().trim() ?? '';
 
     if (!userDocument.exists || buyerName.isEmpty) {
-      throw Exception(
-        'Complete your profile before publishing a request.',
-      );
+      throw Exception('Complete your profile before publishing a request.');
     }
 
-    // Create a new Firestore document.
     final requestRef = _requests.doc();
 
     await requestRef.set({
@@ -101,9 +87,7 @@ class FirestoreBuyerRequestRepository {
 
       'deliveryAvailable': deliveryAvailable,
 
-      'deadline': deadline == null
-          ? null
-          : Timestamp.fromDate(deadline),
+      'deadline': deadline == null ? null : Timestamp.fromDate(deadline),
 
       'status': 'active',
       'moderationStatus': 'visible',
@@ -115,10 +99,6 @@ class FirestoreBuyerRequestRepository {
     return requestRef.id;
   }
 
-  // ==========================================
-  // WATCH ALL BUYER REQUESTS (ADMIN)
-  // ==========================================
-
   Stream<List<BuyerRequest>> watchRequests() {
     return _requests.snapshots().map((snapshot) {
       final requests = snapshot.docs
@@ -126,11 +106,9 @@ class FirestoreBuyerRequestRepository {
           .toList();
 
       requests.sort((a, b) {
-        final dateA = a.createdAt ??
-            DateTime.fromMillisecondsSinceEpoch(0);
+        final dateA = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 
-        final dateB = b.createdAt ??
-            DateTime.fromMillisecondsSinceEpoch(0);
+        final dateB = b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 
         return dateB.compareTo(dateA);
       });
@@ -139,40 +117,25 @@ class FirestoreBuyerRequestRepository {
     });
   }
 
-  // ==========================================
-  // WATCH REQUESTS BY BUYER
-  // ==========================================
+  Stream<List<BuyerRequest>> watchRequestsByBuyer(String buyerId) {
+    return _requests.where('buyerId', isEqualTo: buyerId).snapshots().map((
+      snapshot,
+    ) {
+      final requests = snapshot.docs
+          .map((document) => BuyerRequest.fromFirestore(document))
+          .toList();
 
-  Stream<List<BuyerRequest>> watchRequestsByBuyer(
-    String buyerId,
-  ) {
-    return _requests
-        .where('buyerId', isEqualTo: buyerId)
-        .snapshots()
-        .map((snapshot) {
-          final requests = snapshot.docs
-              .map(
-                (document) => BuyerRequest.fromFirestore(document),
-              )
-              .toList();
+      requests.sort((a, b) {
+        final dateA = a.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 
-          requests.sort((a, b) {
-            final dateA = a.createdAt ??
-                DateTime.fromMillisecondsSinceEpoch(0);
+        final dateB = b.createdAt ?? DateTime.fromMillisecondsSinceEpoch(0);
 
-            final dateB = b.createdAt ??
-                DateTime.fromMillisecondsSinceEpoch(0);
+        return dateB.compareTo(dateA);
+      });
 
-            return dateB.compareTo(dateA);
-          });
-
-          return requests;
-        });
+      return requests;
+    });
   }
-
-  // ==========================================
-  // GET ONE REQUEST
-  // ==========================================
 
   Future<BuyerRequest?> getRequestById(String requestId) async {
     final document = await _requests.doc(requestId).get();

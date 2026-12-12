@@ -118,10 +118,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     );
   }
 
-  // ==========================================
-  // HEADER
-  // ==========================================
-
   Widget _buildHeader(SellerPromotionState state) {
     final l10n = context.l10n;
     return Padding(
@@ -201,10 +197,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     );
   }
 
-  // ==========================================
-  // SEARCH
-  // ==========================================
-
   Widget _buildSearch() {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -249,10 +241,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       ),
     );
   }
-
-  // ==========================================
-  // FILTERS
-  // ==========================================
 
   Widget _buildFilters() {
     final l10n = context.l10n;
@@ -301,10 +289,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     );
   }
 
-  // ==========================================
-  // PROMOTION LIST
-  // ==========================================
-
   Widget _buildPromotionList(
     SellerPromotionState state,
     List<PromotionModel> promotions,
@@ -349,10 +333,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       ),
     );
   }
-
-  // ==========================================
-  // PROMOTION CARD
-  // ==========================================
 
   Widget _buildPromotionCard(PromotionModel promotion) {
     final l10n = context.l10n;
@@ -510,10 +490,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
     );
   }
 
-  // ==========================================
-  // STATUS
-  // ==========================================
-
   String _status(PromotionModel promotion) {
     if (promotion.isExpired) return 'Expired';
     if (promotion.isOutOfStock) return 'Out of stock';
@@ -561,10 +537,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       ),
     );
   }
-
-  // ==========================================
-  // MORE MENU
-  // ==========================================
 
   Widget _buildMoreMenu(PromotionModel promotion) {
     final l10n = context.l10n;
@@ -658,10 +630,6 @@ class _SellerPromotionsScreenState extends State<SellerPromotionsScreen> {
       await context.read<SellerPromotionCubit>().deletePromotion(promotion.id);
     }
   }
-
-  // ==========================================
-  // EMPTY STATE
-  // ==========================================
 
   Widget _buildEmptyState(IconData icon, String title, String description) {
     return Center(

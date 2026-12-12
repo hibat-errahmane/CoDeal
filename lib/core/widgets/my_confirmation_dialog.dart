@@ -4,19 +4,15 @@ import 'package:codeal/core/models/return_result.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/core/widgets/my_progress_button.dart';
 
-/// Reusable confirmation dialog for critical actions (delete, leave, etc.).
 class MyConfirmationDialog extends StatelessWidget {
   final String title;
   final String message;
 
-  /// 'confirm', 'delete' or 'danger'.
   final String dialogType;
 
   final String? confirmLabel;
   final String cancelLabel;
 
-  /// Runs the action. The dialog closes with the returned result, so the caller
-  /// can also inspect it if needed.
   final Future<ReturnResult> Function() onConfirm;
 
   final VoidCallback? onClose;

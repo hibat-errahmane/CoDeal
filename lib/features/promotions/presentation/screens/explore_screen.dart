@@ -179,8 +179,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  // SEARCH BAR
-
   Widget _buildSearchBar() {
     final l10n = context.l10n;
     return TextField(
@@ -231,8 +229,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
-
-  // CATEGORY FILTER
 
   Widget _buildCategories(PromotionLoaded state) {
     final cubit = context.read<PromotionCubit>();
@@ -291,8 +287,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
-
-  // LOCATION FILTER
 
   Widget _buildLocationFilter(PromotionLoaded state) {
     final l10n = context.l10n;
@@ -417,8 +411,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
     );
   }
 
-  // RESULTS HEADER
-
   Widget _buildResultsHeader(PromotionLoaded state) {
     final l10n = context.l10n;
     return Row(
@@ -451,8 +443,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ],
     );
   }
-
-  // PRODUCT CARDS
 
   Widget _buildProducts(List<PromotionModel> promotions) {
     return LayoutBuilder(
@@ -489,8 +479,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       },
     );
   }
-
-  // EMPTY STATE
 
   Widget _buildEmptyState() {
     final l10n = context.l10n;
@@ -537,8 +525,6 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ),
     );
   }
-
-  // ERROR STATE
 
   Widget _buildError(String message) {
     final l10n = context.l10n;

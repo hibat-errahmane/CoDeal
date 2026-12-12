@@ -4,36 +4,30 @@ class PriceTierModel {
 
   const PriceTierModel({required this.minQuantity, required this.pricePerUnit});
 
-  // Check if this is an individual purchase.
   bool get isBuyAlone => minQuantity == 1;
 
-  // Display label.
   String get label {
     return isBuyAlone ? 'Buy alone' : '$minQuantity+ group units';
   }
 
-  // Calculate savings per unit.
   double savingsPerUnit(double basePrice) {
     final savings = basePrice - pricePerUnit;
 
     return savings > 0 ? savings : 0.0;
   }
 
-  // Calculate the savings percentage.
   double savingsPercentage(double basePrice) {
     if (basePrice <= 0) return 0;
 
     return (savingsPerUnit(basePrice) / basePrice) * 100;
   }
 
-  // Calculate subtotal for personal quantity.
   double calculateSubtotal(int quantity) {
     if (quantity <= 0) return 0;
 
     return pricePerUnit * quantity;
   }
 
-  // Create a tier from Firestore.
   factory PriceTierModel.fromMap(Map<String, dynamic> map) {
     final quantity = _readNumber(
       map['minQuantity'] ??

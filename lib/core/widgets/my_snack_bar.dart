@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 
-/// App-wide snackbars so success/error feedback looks the same everywhere.
 class MySnackBar extends SnackBar {
   const MySnackBar({super.key, required super.content});
 

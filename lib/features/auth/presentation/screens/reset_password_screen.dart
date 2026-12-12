@@ -4,7 +4,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
-import 'package:codeal/l10n/l10n.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final String email;
@@ -31,17 +30,18 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     selectedRole = widget.role;
   }
 
-  // Resend reset link using Firebase
   void _resendResetLink() {
     context.read<AuthCubit>().resetPassword(widget.email.trim());
   }
 
-  // Handle authentication states
   void _handleAuthState(BuildContext context, AuthState state) {
     if (state is AuthPasswordResetSent) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.resetLinkSentMessage),
+        const SnackBar(
+          content: Text(
+            'If an account exists for this email, '
+            'you will receive a new reset link.',
+          ),
           backgroundColor: AppColors.primary,
         ),
       );
@@ -49,15 +49,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
     if (state is AuthError) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(context.l10n.authError(state.message)),
-          backgroundColor: Colors.red,
-        ),
+        SnackBar(content: Text(state.message), backgroundColor: Colors.red),
       );
     }
   }
 
-  // Return to the sign-in screen
   void _backToSignIn() {
     int poppedRoutes = 0;
 
@@ -66,26 +62,23 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     });
   }
 
-  // Return to the email input screen
   void _useDifferentEmail() {
     Navigator.maybePop(context);
   }
 
-  // Change account role
   Future<void> _changeRole() async {
     final result = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: Colors.white,
       builder: (sheetContext) {
-        final l10n = sheetContext.l10n;
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 16),
 
-              Text(
-                l10n.chooseAccountType,
+              const Text(
+                'Choose your account type',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -100,7 +93,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   Icons.person_outline,
                   color: AppColors.primary,
                 ),
-                title: Text(l10n.customerRole),
+                title: const Text('Customer'),
                 trailing: selectedRole == 'Customer'
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
@@ -112,7 +105,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   Icons.storefront_outlined,
                   color: AppColors.primary,
                 ),
-                title: Text(l10n.sellerRole),
+                title: const Text('Seller'),
                 trailing: selectedRole == 'Seller'
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
@@ -141,7 +134,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       listener: _handleAuthState,
 
       builder: (context, state) {
-        final l10n = context.l10n;
         final isLoading = state is AuthLoading;
 
         return PopScope(
@@ -166,8 +158,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ),
               ),
 
-              title: Text(
-                l10n.resetPasswordTitle,
+              title: const Text(
+                'Reset password',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.w800,
@@ -184,12 +176,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
 
                   children: [
-                    // Account role
                     _buildRoleBanner(isLoading),
 
                     const SizedBox(height: 44),
 
-                    // Email confirmation illustration
                     Center(
                       child: Container(
                         width: 86,
@@ -231,9 +221,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 24),
 
-                    // Main title
-                    Text(
-                      l10n.checkInboxTitle,
+                    const Text(
+                      'Check your email',
                       style: TextStyle(
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
@@ -243,8 +232,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 8),
 
-                    Text(
-                      l10n.resetPrivacyMessage,
+                    const Text(
+                      'If an account exists for this email, '
+                      'you’ll receive a reset link.',
                       style: TextStyle(
                         fontSize: 14,
                         height: 1.5,
@@ -254,7 +244,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 12),
 
-                    // Display the entered email
                     Text(
                       widget.email,
                       style: const TextStyle(
@@ -266,7 +255,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 32),
 
-                    // Help card
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(16),
@@ -287,12 +275,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         ],
                       ),
 
-                      child: Column(
+                      child: const Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
 
                         children: [
                           Text(
-                            l10n.checkSpamTitle,
+                            'Haven’t received it?',
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w800,
@@ -303,7 +291,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           SizedBox(height: 10),
 
                           Text(
-                            l10n.checkSpamDescription,
+                            'Check your spam folder or try '
+                            'resending. You can also go back '
+                            'and check the email you entered.',
                             style: TextStyle(
                               fontSize: 13,
                               height: 1.5,
@@ -316,7 +306,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 22),
 
-                    // Resend reset link
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -344,8 +333,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                   color: AppColors.primary,
                                 ),
                               )
-                            : Text(
-                                l10n.resendResetLink,
+                            : const Text(
+                                'Resend reset link',
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
@@ -356,7 +345,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 22),
 
-                    // Back to sign in button
                     SizedBox(
                       width: double.infinity,
                       height: 50,
@@ -374,8 +362,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           ),
                         ),
 
-                        child: Text(
-                          l10n.backToSignIn,
+                        child: const Text(
+                          'Back to sign in',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -386,13 +374,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
                     const SizedBox(height: 24),
 
-                    // Use a different email
                     Center(
                       child: TextButton(
                         onPressed: isLoading ? null : _useDifferentEmail,
 
-                        child: Text(
-                          l10n.useDifferentEmail,
+                        child: const Text(
+                          'Use a different email',
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -411,9 +398,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     );
   }
 
-  // Account role banner
   Widget _buildRoleBanner(bool isLoading) {
-    final l10n = context.l10n;
     return Container(
       width: double.infinity,
 
@@ -439,11 +424,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
 
           Expanded(
             child: Text(
-              l10n.accountRoleLabel(
-                selectedRole == 'Customer'
-                    ? l10n.customerRole
-                    : l10n.sellerRole,
-              ),
+              '$selectedRole account',
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -455,8 +436,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
           TextButton(
             onPressed: isLoading ? null : _changeRole,
 
-            child: Text(
-              l10n.changeRole,
+            child: const Text(
+              'Change',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,

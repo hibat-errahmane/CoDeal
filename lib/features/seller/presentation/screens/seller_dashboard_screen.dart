@@ -72,10 +72,6 @@ class SellerDashboardScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // HEADER
-  // ==========================================
-
   Widget _buildHeader(BuildContext context) {
     return Container(
       height: 68,
@@ -86,7 +82,6 @@ class SellerDashboardScreen extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // CoDeal logo ONLY
           Image.asset(
             'assets/images/logo.png',
             width: 115,
@@ -97,7 +92,6 @@ class SellerDashboardScreen extends StatelessWidget {
 
           const Spacer(),
 
-          // Notifications
           IconButton(
             tooltip: 'Notifications',
             onPressed: () {
@@ -115,7 +109,6 @@ class SellerDashboardScreen extends StatelessWidget {
             ),
           ),
 
-          // Logout
           IconButton(
             tooltip: 'Logout',
             onPressed: () {
@@ -131,11 +124,6 @@ class SellerDashboardScreen extends StatelessWidget {
       ),
     );
   }
-
-  // ==========================================
-  // STORE INFORMATION
-  // NO LOGO, NO PLANT, NO ICON
-  // ==========================================
 
   Widget _buildStoreInformation() {
     return Padding(
@@ -174,10 +162,6 @@ class SellerDashboardScreen extends StatelessWidget {
       ),
     );
   }
-
-  // ==========================================
-  // WELCOME BANNER
-  // ==========================================
 
   Widget _buildWelcomeBanner() {
     return Container(
@@ -237,10 +221,6 @@ class SellerDashboardScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // STATISTICS
-  // ==========================================
-
   Widget _buildStatistics() {
     return BlocBuilder<PromotionCubit, PromotionState>(
       builder: (context, state) {
@@ -299,10 +279,6 @@ class SellerDashboardScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // CREATE PROMOTION
-  // ==========================================
-
   Widget _buildCreateButton(BuildContext context) {
     return SizedBox(
       height: 46,
@@ -330,10 +306,6 @@ class SellerDashboardScreen extends StatelessWidget {
       ),
     );
   }
-
-  // ==========================================
-  // RECENT ACTIVITY
-  // ==========================================
 
   Widget _buildRecentActivity() {
     return Column(
@@ -393,10 +365,6 @@ class SellerDashboardScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // SELLER PROMOTIONS
-  // ==========================================
-
   List<PromotionModel> _getSellerPromotions(List<PromotionModel> promotions) {
     final store = _storeName.toLowerCase();
     final sellerName = user.fullName.trim().toLowerCase();
@@ -410,10 +378,6 @@ class SellerDashboardScreen extends StatelessWidget {
           seller == user.uid.toLowerCase();
     }).toList();
   }
-
-  // ==========================================
-  // PROMOTION SPOTLIGHT
-  // ==========================================
 
   Widget _buildPromotionSpotlight() {
     return BlocBuilder<PromotionCubit, PromotionState>(
@@ -452,10 +416,6 @@ class SellerDashboardScreen extends StatelessWidget {
       },
     );
   }
-
-  // ==========================================
-  // PROMOTION CARD
-  // ==========================================
 
   Widget _promotionCard(PromotionModel promotion) {
     return Container(
@@ -525,10 +485,6 @@ class SellerDashboardScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // PROMOTION IMAGE
-  // ==========================================
-
   Widget _buildPromotionImage(PromotionModel promotion) {
     if (promotion.isNetworkImage) {
       return Image.network(
@@ -564,10 +520,6 @@ class SellerDashboardScreen extends StatelessWidget {
     );
   }
 
-  // ==========================================
-  // SECTION HEADER
-  // ==========================================
-
   Widget _sectionHeader(String title, String action) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -592,10 +544,6 @@ class SellerDashboardScreen extends StatelessWidget {
       ],
     );
   }
-
-  // ==========================================
-  // EMPTY STATE
-  // ==========================================
 
   Widget _emptyCard(IconData icon, String title, String description) {
     return Container(

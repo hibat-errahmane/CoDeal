@@ -4,10 +4,6 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // ==========================================
-    // AUTHENTICATION & USER HELPERS
-    // ==========================================
-
     function signedIn() {
       return request.auth != null;
     }
@@ -21,10 +17,6 @@ service cloud.firestore {
         && exists(userPath(request.auth.uid))
         && get(userPath(request.auth.uid)).data.role == 'seller';
     }
-
-    // ==========================================
-    // ADMIN AUTHORIZATION
-    // ==========================================
 
     function isAdmin() {
       return signedIn()
@@ -76,10 +68,6 @@ service cloud.firestore {
       return /databases/$(database)/documents/promotions/$(id);
     }
 
-    // ==========================================
-    // GROUP STOCK HELPERS
-    // ==========================================
-
     function held(g) {
       return g.status in ['expired', 'cancelled']
         ? 0
@@ -108,29 +96,18 @@ service cloud.firestore {
         );
     }
 
-    // ==========================================
-    // USERS
-    // ==========================================
-
     match /users/{uid} {
 
-      // READ USER PROFILES
-      // Users can read their own profile.
-      // Admins can read all profiles.
       allow read: if signedIn()
         && (
           request.auth.uid == uid
           || isAdmin()
         );
 
-      // CREATE USER PROFILE
-      // Public registration: customer and seller only.
       allow create: if signedIn()
         && request.auth.uid == uid
         && request.resource.data.role in ['customer', 'seller'];
 
-      // UPDATE USER PROFILE
-      // Users cannot change their role or moderation status.
       allow update: if (
           signedIn()
           && request.auth.uid == uid
@@ -144,7 +121,6 @@ service cloud.firestore {
             ])
         )
 
-        // ADMIN: SUSPEND / REACTIVATE BUYERS AND SELLERS
         || (
           isAdmin()
           && uid != request.auth.uid
@@ -168,20 +144,13 @@ service cloud.firestore {
           )
         );
 
-      // NO ACCOUNT DELETION
       allow delete: if false;
     }
 
-    // ==========================================
-    // PROMOTIONS
-    // ==========================================
-
     match /promotions/{promoId} {
 
-      // BUYERS, SELLERS AND ADMINS CAN VIEW PROMOTIONS
       allow read: if signedIn();
 
-      // SELLER: CREATE
       allow create: if isSeller()
         && request.resource.data.sellerId == request.auth.uid
         && request.resource.data.stock > 0
@@ -190,7 +159,6 @@ service cloud.firestore {
         && request.resource.data.lastGroupId == ''
         && request.resource.data.isActive is bool;
 
-      // SELLER: UPDATE PRODUCT INFORMATION
       function sellerUpdate() {
         return ownsPromotion(resource.data)
           && isSeller()
@@ -199,7 +167,6 @@ service cloud.firestore {
           && request.resource.data.lastGroupId == resource.data.lastGroupId
           && request.resource.data.stock >= request.resource.data.reservedUnits
 
-          // A seller cannot reactivate an admin-hidden promotion.
           && (
             !('moderationStatus' in resource.data)
             || resource.data.moderationStatus != 'hidden'
@@ -233,7 +200,6 @@ service cloud.firestore {
             ]);
       }
 
-      // GROUP: UPDATE RESERVED STOCK
       function groupStockUpdate() {
         return signedIn()
           && request.resource.data.diff(resource.data)
@@ -266,10 +232,6 @@ service cloud.firestore {
           ).data.promotionId == promoId;
       }
 
-      // ==========================================
-      // ADMIN: PROMOTION MODERATION
-      // ==========================================
-
       function adminModerationUpdate() {
         return isAdmin()
 
@@ -300,20 +262,14 @@ service cloud.firestore {
           && request.resource.data.moderatedAt is timestamp;
       }
 
-      // UPDATE PERMISSIONS
       allow update: if sellerUpdate()
         || groupStockUpdate()
         || adminModerationUpdate();
 
-      // SELLER: DELETE
       allow delete: if ownsPromotion(resource.data)
         && isSeller()
         && resource.data.reservedUnits == 0;
     }
-
-    // ==========================================
-    // GROUPS
-    // ==========================================
 
     match /groups/{groupId} {
 
@@ -321,7 +277,6 @@ service cloud.firestore {
 
       allow delete: if false;
 
-      // CREATE GROUP
       allow create: if signedIn()
         && request.resource.data.creatorId == request.auth.uid
         && request.resource.data.memberIds == [request.auth.uid]
@@ -363,7 +318,6 @@ service cloud.firestore {
           0
         );
 
-      // UPDATE GROUP
       allow update: if signedIn()
         && resource.data.status in ['forming', 'open', 'targetReached']
         && stockMatches(
@@ -378,7 +332,6 @@ service cloud.firestore {
           || sellerPhaseChange()
         );
 
-      // GROUP EXPIRY
       function expiry() {
         let target = 'targetUnits' in resource.data
           ? resource.data.targetUnits
@@ -397,7 +350,6 @@ service cloud.firestore {
             .hasOnly(['status']);
       }
 
-      // MEMBER JOIN / LEAVE / QUANTITY CHANGE
       function memberChange() {
         let me = request.auth.uid;
         let before = resource.data;
@@ -492,7 +444,6 @@ service cloud.firestore {
           && statusOk(after);
       }
 
-      // GROUP CANCELLATION
       function groupCancellation() {
         let promotion = get(promoPath(resource.data.promotionId)).data;
         let isCreator = request.auth.uid == resource.data.creatorId;
@@ -531,7 +482,6 @@ service cloud.firestore {
             ]);
       }
 
-      // SELLER GROUP WORKFLOW
       function sellerPhaseChange() {
         let promotion = get(promoPath(resource.data.promotionId)).data;
         let nextPhase = request.resource.data.lifecyclePhase;
@@ -568,10 +518,6 @@ service cloud.firestore {
           );
       }
 
-      // ==========================================
-      // GROUP MESSAGES
-      // ==========================================
-
       match /messages/{messageId} {
 
         function canAccessChat() {
@@ -595,10 +541,6 @@ service cloud.firestore {
 
         allow update, delete: if false;
       }
-
-      // ==========================================
-      // PRIVATE DELIVERY INFORMATION
-      // ==========================================
 
       match /delivery/{uid} {
         allow read, write: if signedIn()

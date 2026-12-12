@@ -121,7 +121,6 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
       body: SafeArea(
         child: Column(
           children: [
-            // Top pinned product card
             Container(
               margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),
               padding: const EdgeInsets.all(12),
@@ -187,7 +186,6 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
               ),
             ),
 
-            // Chat area
             Expanded(
               child: ListView(
                 padding: const EdgeInsets.symmetric(
@@ -228,7 +226,6 @@ class _GroupChatScreenState extends State<GroupChatScreen> {
               ),
             ),
 
-            // Bottom input bar
             Container(
               padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
               color: Colors.white,

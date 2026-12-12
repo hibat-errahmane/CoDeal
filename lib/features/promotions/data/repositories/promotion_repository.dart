@@ -18,20 +18,12 @@ class PromotionRepository extends AbstractPromotionRepo {
   CollectionReference<Map<String, dynamic>> get _promotions =>
       _firestore.collection('promotions');
 
-  // ==========================================
-  // GET ALL PROMOTIONS
-  // ==========================================
-
   @override
   Future<List<PromotionModel>> getPromotions() async {
     final snapshot = await _promotions.get();
 
     return _mapDocuments(snapshot.docs);
   }
-
-  // ==========================================
-  // GET PROMOTION BY ID
-  // ==========================================
 
   @override
   Future<PromotionModel> getPromotionById(String id) async {
@@ -48,20 +40,12 @@ class PromotionRepository extends AbstractPromotionRepo {
     return PromotionModel.fromFirestore(document);
   }
 
-  // ==========================================
-  // REAL-TIME PROMOTIONS
-  // ==========================================
-
   @override
   Stream<List<PromotionModel>> watchPromotions() {
     return _promotions.snapshots().map(
       (snapshot) => _mapDocuments(snapshot.docs),
     );
   }
-
-  // ==========================================
-  // REAL-TIME PROMOTION DETAILS
-  // ==========================================
 
   @override
   Stream<PromotionModel> watchPromotionById(String id) {
@@ -78,20 +62,12 @@ class PromotionRepository extends AbstractPromotionRepo {
     });
   }
 
-  // ==========================================
-  // AVAILABLE PROMOTIONS
-  // ==========================================
-
   @override
   Future<List<PromotionModel>> getAvailablePromotions() async {
     final promotions = await getPromotions();
 
     return promotions.where((promotion) => promotion.isAvailable).toList();
   }
-
-  // ==========================================
-  // FEATURED PROMOTIONS
-  // ==========================================
 
   @override
   Future<List<PromotionModel>> getFeaturedPromotions() async {
@@ -115,10 +91,6 @@ class PromotionRepository extends AbstractPromotionRepo {
     return sorted.take(3).toList();
   }
 
-  // ==========================================
-  // PROMOTIONS BY CATEGORY
-  // ==========================================
-
   @override
   Future<List<PromotionModel>> getPromotionsByCategory(String category) async {
     final normalizedCategory = category.trim().toLowerCase();
@@ -134,10 +106,6 @@ class PromotionRepository extends AbstractPromotionRepo {
     }).toList();
   }
 
-  // ==========================================
-  // SELLER: GET PROMOTIONS
-  // ==========================================
-
   @override
   Future<List<PromotionModel>> getSellerPromotions(String sellerId) async {
     _validateSellerId(sellerId);
@@ -148,10 +116,6 @@ class PromotionRepository extends AbstractPromotionRepo {
         .where((promotion) => promotion.sellerId == sellerId)
         .toList(growable: false);
   }
-
-  // ==========================================
-  // SELLER: REAL-TIME PROMOTIONS
-  // ==========================================
 
   @override
   Stream<List<PromotionModel>> watchSellerPromotions(String sellerId) {
@@ -166,10 +130,6 @@ class PromotionRepository extends AbstractPromotionRepo {
               .toList(growable: false),
     );
   }
-
-  // ==========================================
-  // SELLER: CREATE PROMOTION
-  // ==========================================
 
   @override
   Future<String> createPromotion(PromotionModel promotion) async {
@@ -191,10 +151,6 @@ class PromotionRepository extends AbstractPromotionRepo {
 
     return document.id;
   }
-
-  // ==========================================
-  // SELLER: UPDATE PROMOTION
-  // ==========================================
 
   @override
   Future<void> updatePromotion(PromotionModel promotion) async {
@@ -220,7 +176,6 @@ class PromotionRepository extends AbstractPromotionRepo {
         throw Exception('You cannot modify another seller promotion.');
       }
 
-      // Protect group reservation information.
       if (promotion.reservedUnits != _readInt(existing['reservedUnits']) ||
           promotion.lastGroupId !=
               (existing['lastGroupId']?.toString() ?? '')) {
@@ -231,7 +186,6 @@ class PromotionRepository extends AbstractPromotionRepo {
 
       final data = promotion.toMap();
 
-      // Keep original ownership and creation date.
       data['sellerId'] = promotion.sellerId;
       data['createdAt'] = existing['createdAt'];
       data['updatedAt'] = FieldValue.serverTimestamp();
@@ -239,10 +193,6 @@ class PromotionRepository extends AbstractPromotionRepo {
       transaction.update(reference, data);
     });
   }
-
-  // ==========================================
-  // SELLER: PAUSE / REACTIVATE
-  // ==========================================
 
   @override
   Future<void> setPromotionActive(
@@ -275,10 +225,6 @@ class PromotionRepository extends AbstractPromotionRepo {
       });
     });
   }
-
-  // ==========================================
-  // SELLER: DELETE PROMOTION
-  // ==========================================
 
   @override
   Future<void> deletePromotion(String promotionId, String sellerId) async {
@@ -315,10 +261,6 @@ class PromotionRepository extends AbstractPromotionRepo {
       transaction.delete(reference);
     });
   }
-
-  // ==========================================
-  // PRIVATE VALIDATION
-  // ==========================================
 
   void _validateSellerId(String sellerId) {
     if (sellerId.trim().isEmpty) {
@@ -371,10 +313,6 @@ class PromotionRepository extends AbstractPromotionRepo {
     return int.tryParse(value?.toString() ?? '') ?? 0;
   }
 
-  // ==========================================
-  // PRIVATE FIRESTORE MAPPING
-  // ==========================================
-
   List<PromotionModel> _mapDocuments(
     List<QueryDocumentSnapshot<Map<String, dynamic>>> documents,
   ) {
@@ -383,8 +321,6 @@ class PromotionRepository extends AbstractPromotionRepo {
       try {
         promotions.add(PromotionModel.fromFirestore(document));
       } catch (error, stackTrace) {
-        // A single legacy or malformed Firestore document must not prevent
-        // every valid promotion from appearing in seller and buyer screens.
         FlutterError.reportError(
           FlutterErrorDetails(
             exception: FormatException(

@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 class AlgeriaLocations {
-  // Singleton pattern.
   AlgeriaLocations._internal();
 
   static final AlgeriaLocations _instance = AlgeriaLocations._internal();
@@ -18,7 +17,6 @@ class AlgeriaLocations {
 
   bool get isLoaded => _isLoaded;
 
-  // Load locations from the local JSON file.
   Future<void> load() async {
     if (_isLoaded) return;
 
@@ -57,22 +55,18 @@ class AlgeriaLocations {
     _isLoaded = true;
   }
 
-  // Retrieve all wilayas in alphabetical order.
   List<String> getWilayas() {
     return _locations.keys.toList()..sort();
   }
 
-  // Retrieve communes belonging to a wilaya.
   List<String> getCommunes(String? wilaya) {
     return List<String>.unmodifiable(_locations[wilaya] ?? []);
   }
 
-  // Check whether a wilaya exists.
   bool isValidWilaya(String wilaya) {
     return _locations.containsKey(wilaya);
   }
 
-  // Check whether a commune belongs to a wilaya.
   bool isValidCommune({required String wilaya, required String commune}) {
     return _locations[wilaya]?.contains(commune) ?? false;
   }

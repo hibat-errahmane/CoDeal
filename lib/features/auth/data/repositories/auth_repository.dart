@@ -1,14 +1,15 @@
-import 'package:codeal/features/auth/data/models/google_profile_model.dart';
+import 'dart:async';
 
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:codeal/features/auth/data/models/google_profile_model.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
 import 'package:codeal/features/auth/data/models/user_model.dart';
 import 'package:codeal/features/auth/data/repositories/auth_repo_abstract.dart';
 
 class AuthRepository extends AbstractAuthRepo {
-  // Singleton Pattern
   AuthRepository._internal();
 
   static final AuthRepository _instance = AuthRepository._internal();
@@ -17,18 +18,18 @@ class AuthRepository extends AbstractAuthRepo {
     return _instance;
   }
 
-  // Firebase instances
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
 
-  // Users collection
+  final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
+
+  bool _googleInitialized = false;
+
+  Future<void>? _googleInitialization;
+
   CollectionReference<Map<String, dynamic>> get _users =>
       _firestore.collection('users');
-
-  // ==========================================
-  // 1. CREATE ACCOUNT
-  // ==========================================
 
   @override
   Future<UserModel> register({
@@ -49,7 +50,6 @@ class AuthRepository extends AbstractAuthRepo {
       throw Exception('You must accept the terms of service.');
     }
 
-    // Create the Firebase Authentication account.
     final credential = await _auth.createUserWithEmailAndPassword(
       email: email.trim(),
       password: password,
@@ -61,7 +61,6 @@ class AuthRepository extends AbstractAuthRepo {
       throw Exception('Account creation failed.');
     }
 
-    // Create the user profile.
     final user = UserModel(
       uid: firebaseUser.uid,
       fullName: fullName.trim(),
@@ -72,14 +71,12 @@ class AuthRepository extends AbstractAuthRepo {
       termsAccepted: termsAccepted,
     );
 
-    // Convert the model into Firestore data.
     final data = user.toMap();
 
     data['createdAt'] = FieldValue.serverTimestamp();
     data['updatedAt'] = FieldValue.serverTimestamp();
     data['termsAcceptedAt'] = FieldValue.serverTimestamp();
 
-    // Save the profile using the Firebase UID.
     try {
       await _users.doc(firebaseUser.uid).set(data);
     } catch (_) {
@@ -90,13 +87,8 @@ class AuthRepository extends AbstractAuthRepo {
       );
     }
 
-    // Return the saved profile.
     return await _getUserProfile(firebaseUser.uid);
   }
-
-  // ==========================================
-  // 2. SIGN IN
-  // ==========================================
 
   @override
   Future<UserModel> signIn({
@@ -122,21 +114,24 @@ class AuthRepository extends AbstractAuthRepo {
     }
   }
 
-  // ==========================================
-  // 3. GOOGLE AUTHENTICATION
-  // ==========================================
-
   @override
   Future<UserModel> signInWithGoogle() async {
-    if (!kIsWeb) {
-      throw Exception('Google sign-in is not configured for mobile yet.');
+    final UserCredential credential;
+    if (kIsWeb) {
+      final googleProvider = GoogleAuthProvider();
+      googleProvider.setCustomParameters({'prompt': 'select_account'});
+      try {
+        credential = await _auth.signInWithPopup(googleProvider);
+      } on FirebaseAuthException catch (e) {
+        if (e.code == 'popup-closed-by-user' ||
+            e.code == 'cancelled-popup-request') {
+          throw const GoogleSignInCancelledException();
+        }
+        rethrow;
+      }
+    } else {
+      credential = await _signInWithGoogleMobile();
     }
-
-    final googleProvider = GoogleAuthProvider();
-
-    googleProvider.setCustomParameters({'prompt': 'select_account'});
-
-    final credential = await _auth.signInWithPopup(googleProvider);
 
     final firebaseUser = credential.user;
 
@@ -149,12 +144,12 @@ class AuthRepository extends AbstractAuthRepo {
 
       final data = document.data();
 
-      // Existing CoDeal user.
       if (document.exists && data != null) {
-        return UserModel.fromMap(data);
+        final existingUser = UserModel.fromMap(data);
+        await _refreshGoogleProfileIfNeeded(firebaseUser, existingUser);
+        return await _getUserProfile(firebaseUser.uid);
       }
 
-      // New Google user.
       final profile = GoogleProfileModel(
         uid: firebaseUser.uid,
         fullName: firebaseUser.displayName ?? '',
@@ -164,13 +159,109 @@ class AuthRepository extends AbstractAuthRepo {
 
       throw GoogleProfileRequiredException(profile);
     } on GoogleProfileRequiredException {
-      // Keep the user authenticated
-      // while they complete their profile.
       rethrow;
     } catch (_) {
-      await _auth.signOut();
+      await _safeSignOutAfterFailedProfileLoad();
       rethrow;
     }
+  }
+
+  Future<UserCredential> _signInWithGoogleMobile() async {
+    if (!_supportsGoogleAuthenticate()) {
+      throw Exception('Google sign-in is not supported on this platform yet.');
+    }
+
+    await _ensureGoogleInitialized();
+
+    final GoogleSignInAccount account;
+    try {
+      account = await _googleSignIn.authenticate();
+    } on GoogleSignInException catch (e) {
+      if (e.code == GoogleSignInExceptionCode.canceled ||
+          e.code == GoogleSignInExceptionCode.interrupted) {
+        throw const GoogleSignInCancelledException();
+      }
+      if (e.code == GoogleSignInExceptionCode.clientConfigurationError ||
+          e.code == GoogleSignInExceptionCode.uiUnavailable) {
+        throw Exception(
+          'Google sign-in is not configured correctly for this app. '
+          'Please check Firebase and Google Sign-In setup.',
+        );
+      }
+      throw Exception(
+        e.description ?? 'Google sign-in failed. Please try again.',
+      );
+    }
+
+    final idToken = account.authentication.idToken;
+    if (idToken == null || idToken.isEmpty) {
+      throw Exception(
+        'Google sign-in did not return a valid ID token. '
+        'Please try again.',
+      );
+    }
+
+    String? accessToken;
+    try {
+      final authorization = await account.authorizationClient
+          .authorizationForScopes(const <String>[]);
+      accessToken = authorization?.accessToken;
+    } catch (_) {
+      accessToken = null;
+    }
+
+    final oauthCredential = GoogleAuthProvider.credential(
+      idToken: idToken,
+      accessToken: accessToken,
+    );
+
+    return _auth.signInWithCredential(oauthCredential);
+  }
+
+  bool _supportsGoogleAuthenticate() {
+    if (kIsWeb) return false;
+    return defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS ||
+        defaultTargetPlatform == TargetPlatform.macOS;
+  }
+
+  Future<void> _ensureGoogleInitialized() async {
+    if (_googleInitialized) return;
+    _googleInitialization ??= _googleSignIn.initialize();
+    await _googleInitialization;
+    _googleInitialized = true;
+  }
+
+  Future<void> _refreshGoogleProfileIfNeeded(
+    User firebaseUser,
+    UserModel existingUser,
+  ) async {
+    final updates = <String, dynamic>{};
+
+    final photoUrl = firebaseUser.photoURL;
+    if (photoUrl != null &&
+        photoUrl.isNotEmpty &&
+        photoUrl != existingUser.photoUrl) {
+      updates['photoUrl'] = photoUrl;
+    }
+
+    final displayName = firebaseUser.displayName?.trim();
+    if ((existingUser.fullName.trim().isEmpty) &&
+        displayName != null &&
+        displayName.isNotEmpty) {
+      updates['fullName'] = displayName;
+    }
+
+    if (updates.isEmpty) return;
+
+    updates['updatedAt'] = FieldValue.serverTimestamp();
+    await _users.doc(firebaseUser.uid).update(updates);
+  }
+
+  Future<void> _safeSignOutAfterFailedProfileLoad() async {
+    try {
+      await signOut();
+    } catch (_) {}
   }
 
   @override
@@ -196,22 +287,18 @@ class AuthRepository extends AbstractAuthRepo {
 
     final normalizedRole = role.trim().toLowerCase();
 
-    // Validate the full name.
     if (fullName.trim().isEmpty) {
       throw Exception('Please enter your full name.');
     }
 
-    // Validate the phone number.
     if (!RegExp(r'^\+213[567]\d{8}$').hasMatch(phoneNumber.trim())) {
       throw Exception('Enter a valid Algerian phone number.');
     }
 
-    // Validate account role.
     if (!['customer', 'seller'].contains(normalizedRole)) {
       throw Exception('Invalid account role.');
     }
 
-    // Validate terms acceptance.
     if (!termsAccepted) {
       throw Exception('You must accept the terms and privacy policy.');
     }
@@ -222,7 +309,6 @@ class AuthRepository extends AbstractAuthRepo {
       throw Exception('Google email address is missing.');
     }
 
-    // Create the complete user profile.
     final user = UserModel(
       uid: firebaseUser.uid,
       fullName: fullName.trim(),
@@ -241,7 +327,6 @@ class AuthRepository extends AbstractAuthRepo {
 
     final userReference = _users.doc(firebaseUser.uid);
 
-    // Prevent overwriting an existing profile.
     await _firestore.runTransaction((transaction) async {
       final existing = await transaction.get(userReference);
 
@@ -253,18 +338,10 @@ class AuthRepository extends AbstractAuthRepo {
     return await _getUserProfile(firebaseUser.uid);
   }
 
-  // ==========================================
-  // 4. RESET PASSWORD
-  // ==========================================
-
   @override
   Future<void> resetPassword(String email) async {
     await _auth.sendPasswordResetEmail(email: email.trim());
   }
-
-  // ==========================================
-  // 5. GET CURRENT USER
-  // ==========================================
 
   @override
   Future<UserModel?> getCurrentUser() async {
@@ -282,7 +359,6 @@ class AuthRepository extends AbstractAuthRepo {
       return UserModel.fromMap(data);
     }
 
-    // Recover an incomplete Google registration.
     final isGoogleUser = firebaseUser.providerData.any(
       (provider) => provider.providerId == 'google.com',
     );
@@ -301,10 +377,6 @@ class AuthRepository extends AbstractAuthRepo {
     throw Exception('User profile not found. Account recovery is required.');
   }
 
-  // ==========================================
-  // 6. EMAIL VERIFICATION
-  // ==========================================
-
   @override
   Future<void> sendEmailVerification() async {
     final firebaseUser = _auth.currentUser;
@@ -318,18 +390,16 @@ class AuthRepository extends AbstractAuthRepo {
     }
   }
 
-  // ==========================================
-  // 7. SIGN OUT
-  // ==========================================
-
   @override
   Future<void> signOut() async {
+    try {
+      if (_googleInitialized) {
+        await _googleSignIn.signOut();
+      }
+    } catch (_) {}
+
     await _auth.signOut();
   }
-
-  // ==========================================
-  // PRIVATE HELPER: GET USER PROFILE
-  // ==========================================
 
   Future<UserModel> _getUserProfile(String uid) async {
     final document = await _users.doc(uid).get();

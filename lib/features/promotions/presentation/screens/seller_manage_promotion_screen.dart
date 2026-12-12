@@ -734,7 +734,6 @@ class _SellerManagePromotionScreenState
           ),
           const SizedBox(height: 12),
 
-          // Inventory & stock
           SurfaceCard(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

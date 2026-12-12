@@ -7,7 +7,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:codeal/features/auth/logic/auth_cubit.dart';
 import 'package:codeal/features/auth/logic/auth_state.dart';
-import 'package:codeal/l10n/l10n.dart';
 
 class ForgotPasswordScreen extends StatefulWidget {
   final String role;
@@ -40,12 +39,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     super.dispose();
   }
 
-  // Email validation
   bool _isValidEmail(String email) {
     return RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email.trim());
   }
 
-  // Send reset link
   void _sendResetLink() {
     if (context.read<AuthCubit>().state is AuthLoading) return;
     FocusScope.of(context).unfocus();
@@ -63,9 +60,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
   void _handleAuthState(BuildContext context, AuthState state) {
     if (state is AuthError) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(context.l10n.authError(state.message))),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(state.message)));
     } else if (state is AuthPasswordResetSent) {
       Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -76,20 +72,18 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     }
   }
 
-  // Change account role
   Future<void> _changeRole() async {
     final result = await showModalBottomSheet<String>(
       context: context,
       backgroundColor: Colors.white,
       builder: (sheetContext) {
-        final l10n = sheetContext.l10n;
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               const SizedBox(height: 16),
-              Text(
-                l10n.chooseAccountType,
+              const Text(
+                'Choose your account type',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w800,
@@ -102,7 +96,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   Icons.person_outline,
                   color: AppColors.primary,
                 ),
-                title: Text(l10n.customerRole),
+                title: const Text('Customer'),
                 trailing: selectedRole == 'Customer'
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
@@ -113,7 +107,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                   Icons.storefront_outlined,
                   color: AppColors.primary,
                 ),
-                title: Text(l10n.sellerRole),
+                title: const Text('Seller'),
                 trailing: selectedRole == 'Seller'
                     ? const Icon(Icons.check_circle, color: AppColors.primary)
                     : null,
@@ -149,7 +143,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Widget _buildPage(BuildContext context, bool isLoading) {
-    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: AppColors.background,
 
@@ -166,8 +159,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             color: AppColors.textDark,
           ),
         ),
-        title: Text(
-          l10n.forgotPassword,
+        title: const Text(
+          'Forgot password',
           style: TextStyle(
             fontSize: 20,
             fontWeight: FontWeight.w800,
@@ -182,12 +175,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Account role banner
               _buildRoleBanner(isLoading),
 
               const SizedBox(height: 24),
 
-              // Key icon
               Container(
                 width: 64,
                 height: 64,
@@ -204,9 +195,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 22),
 
-              // Title
-              Text(
-                l10n.forgotPasswordIntro,
+              const Text(
+                'Let’s get you back in.',
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.w800,
@@ -216,8 +206,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 8),
 
-              Text(
-                l10n.forgotPasswordDescription,
+              const Text(
+                'Enter the email you use for CoDeal. '
+                'We’ll help you reset your password.',
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.5,
@@ -227,9 +218,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 24),
 
-              // Email label
-              Text(
-                l10n.emailShortLabel,
+              const Text(
+                'Email',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
@@ -239,7 +229,6 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 8),
 
-              // Email input
               TextField(
                 controller: _emailController,
                 enabled: !isLoading,
@@ -259,7 +248,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 },
                 style: const TextStyle(fontSize: 14, color: AppColors.textDark),
                 decoration: InputDecoration(
-                  hintText: l10n.emailHint,
+                  hintText: 'you@example.com',
                   hintStyle: const TextStyle(
                     fontSize: 14,
                     color: AppColors.textGrey,
@@ -286,18 +275,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
               ),
 
-              // Email validation message
               if (_hasError) ...[
                 const SizedBox(height: 8),
-                Text(
-                  l10n.emailFormatError,
+                const Text(
+                  'Error: Enter a valid email, '
+                  'such as name@example.com.',
                   style: TextStyle(fontSize: 12, color: errorColor),
                 ),
               ],
 
               const SizedBox(height: 22),
 
-              // Send reset link button
               SizedBox(
                 width: double.infinity,
                 height: 50,
@@ -322,8 +310,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             color: AppColors.primary,
                           ),
                         )
-                      : Text(
-                          l10n.sendResetLink,
+                      : const Text(
+                          'Send reset link',
                           style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -334,19 +322,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
 
               const SizedBox(height: 22),
 
-              // Privacy information
               _buildPrivacyBanner(),
 
               const SizedBox(height: 24),
 
-              // Back to sign in
               Center(
                 child: TextButton(
                   onPressed: isLoading
                       ? null
                       : () => Navigator.maybePop(context),
-                  child: Text(
-                    l10n.backToSignIn,
+                  child: const Text(
+                    'Back to sign in',
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -362,9 +348,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  // Account banner
   Widget _buildRoleBanner(bool isLoading) {
-    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -384,11 +368,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              l10n.accountRoleLabel(
-                selectedRole == 'Customer'
-                    ? l10n.customerRole
-                    : l10n.sellerRole,
-              ),
+              '$selectedRole account',
               style: const TextStyle(
                 color: AppColors.primary,
                 fontSize: 13,
@@ -398,8 +378,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           TextButton(
             onPressed: isLoading ? null : _changeRole,
-            child: Text(
-              l10n.changeRole,
+            child: const Text(
+              'Change',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -412,9 +392,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     );
   }
 
-  // Privacy banner
   Widget _buildPrivacyBanner() {
-    final l10n = context.l10n;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
@@ -436,7 +414,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  _hasError ? l10n.privacyAccountTitle : l10n.checkInboxTitle,
+                  _hasError
+                      ? 'Your account details stay private'
+                      : 'Check your inbox',
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w800,
@@ -445,7 +425,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  l10n.resetPrivacyMessage,
+                  _hasError
+                      ? 'If an account exists for this '
+                            'email, you’ll receive a reset link.'
+                      : 'If an account exists for this '
+                            'email, you’ll receive a reset link. '
+                            'This helps keep your account '
+                            'details private.',
                   style: const TextStyle(
                     fontSize: 12,
                     height: 1.5,

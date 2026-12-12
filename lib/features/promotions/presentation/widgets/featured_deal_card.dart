@@ -46,12 +46,10 @@ class FeaturedDealCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
-              // Product image.
               PromotionImage(promotion: promotion, aspectRatio: 1.65),
 
               const SizedBox(height: 13),
 
-              // Product title.
               Text(
                 promotion.title,
 
@@ -64,7 +62,6 @@ class FeaturedDealCard extends StatelessWidget {
 
               const SizedBox(height: 6),
 
-              // Seller and location.
               Text(
                 [
                   promotion.seller,
@@ -76,7 +73,6 @@ class FeaturedDealCard extends StatelessWidget {
 
               const SizedBox(height: 15),
 
-              // Display all price options.
               ...promotion.allPriceOptions.map((tier) {
                 final isEnabled =
                     promotion.isAvailable && promotion.canSupportTier(tier);
@@ -104,7 +100,6 @@ class FeaturedDealCard extends StatelessWidget {
 
               const SizedBox(height: 5),
 
-              // Product information footer.
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
 

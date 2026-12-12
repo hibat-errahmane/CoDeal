@@ -86,20 +86,17 @@ void main() {
       expect(find.text('Original price: 22500 DZD/u'), findsAtLeastNWidgets(1));
       expect(find.text('Oran Reusable Bag Group'), findsNothing);
 
-      // Filter chips
       expect(find.text('Active'), findsOneWidget);
       expect(find.text('Completed'), findsOneWidget);
       expect(find.text('Nearly'), findsOneWidget);
       expect(find.text('Expired'), findsOneWidget);
       expect(find.text('Cancelled'), findsOneWidget);
 
-      // Switch to Completed tab
       await tester.tap(find.text('Completed'));
       await tester.pumpAndSettle();
       expect(find.byType(BuyingGroupsScreen), findsOneWidget);
       expect(find.text('Setif Trail Bottle Buyers'), findsOneWidget);
 
-      // Expired and cancelled groups have separate filters.
       await tester.tap(find.text('Expired'));
       await tester.pumpAndSettle();
       expect(find.text('Previous Serum Group'), findsOneWidget);
@@ -460,33 +457,28 @@ void main() {
   ) async {
     final group = groups.groups.first;
 
-    // Rules screen
     await tester.pumpWidget(const MaterialApp(home: GroupRulesScreen()));
     expect(find.text('Group rules'), findsOneWidget);
     expect(find.text('Two targets. One clear commitment.'), findsOneWidget);
 
-    // Target Reached screen
     await tester.pumpWidget(
       MaterialApp(home: TargetReachedScreen(group: group)),
     );
     expect(find.text('Target reached'), findsOneWidget);
     expect(find.text('View seller response status'), findsOneWidget);
 
-    // Awaiting seller screen
     await tester.pumpWidget(
       MaterialApp(home: AwaitingSellerScreen(group: group)),
     );
     expect(find.text('Awaiting seller'), findsOneWidget);
     expect(find.text('Refresh seller response'), findsOneWidget);
 
-    // Seller confirmed screen
     await tester.pumpWidget(
       MaterialApp(home: SellerConfirmedScreen(group: group)),
     );
     expect(find.text('Seller confirmed'), findsOneWidget);
     expect(find.text('Open my confirmed order'), findsOneWidget);
 
-    // Order tracking screen
     await tester.pumpWidget(
       MaterialApp(home: OrderTrackingScreen(group: group)),
     );
@@ -525,7 +517,6 @@ void main() {
     expect(find.text('Publish a request'), findsOneWidget);
     expect(find.text('Bring buyers together.'), findsOneWidget);
 
-    // Step 1 -> Step 2
     await tester.tap(find.text('Continue to group setup'));
     await tester.pumpAndSettle();
 
@@ -534,14 +525,12 @@ void main() {
     expect(find.text('Set a group deadline'), findsOneWidget);
     expect(find.text('Deadline date and time'), findsOneWidget);
 
-    // Step 2 -> Step 3
     await tester.tap(find.text('Review request'));
     await tester.pumpAndSettle();
 
     expect(find.text('Review request'), findsOneWidget);
     expect(find.text('Ready to coordinate?'), findsOneWidget);
 
-    // Step 3 -> Publish
     await tester.tap(find.text('Publish buyer request'));
     await tester.pumpAndSettle();
 

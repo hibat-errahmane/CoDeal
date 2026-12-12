@@ -19,10 +19,6 @@ class SellerPromotionCubit extends Cubit<SellerPromotionState> {
   }) : _repository = repository ?? PromotionRepository.getInstance(),
        super(const SellerPromotionState());
 
-  // ==========================================
-  // LOAD SELLER PROMOTIONS
-  // ==========================================
-
   Future<void> loadPromotions() async {
     if (sellerId.trim().isEmpty) {
       emit(
@@ -72,10 +68,6 @@ class SellerPromotionCubit extends Cubit<SellerPromotionState> {
     }
   }
 
-  // ==========================================
-  // CREATE PROMOTION
-  // ==========================================
-
   Future<String?> createPromotion(PromotionModel promotion) async {
     if (promotion.sellerId != sellerId) {
       emit(
@@ -117,10 +109,6 @@ class SellerPromotionCubit extends Cubit<SellerPromotionState> {
       return null;
     }
   }
-
-  // ==========================================
-  // UPDATE PROMOTION
-  // ==========================================
 
   Future<bool> updatePromotion(PromotionModel promotion) async {
     if (promotion.sellerId != sellerId) {
@@ -164,10 +152,6 @@ class SellerPromotionCubit extends Cubit<SellerPromotionState> {
     }
   }
 
-  // ==========================================
-  // PAUSE / REACTIVATE PROMOTION
-  // ==========================================
-
   Future<bool> setPromotionActive(String promotionId, bool isActive) async {
     emit(
       state.copyWith(
@@ -202,10 +186,6 @@ class SellerPromotionCubit extends Cubit<SellerPromotionState> {
     }
   }
 
-  // ==========================================
-  // DELETE PROMOTION
-  // ==========================================
-
   Future<bool> deletePromotion(String promotionId) async {
     emit(
       state.copyWith(
@@ -237,10 +217,6 @@ class SellerPromotionCubit extends Cubit<SellerPromotionState> {
       return false;
     }
   }
-
-  // ==========================================
-  // HELPERS
-  // ==========================================
 
   String _errorMessage(Object error) {
     return error.toString().replaceFirst('Exception: ', '');

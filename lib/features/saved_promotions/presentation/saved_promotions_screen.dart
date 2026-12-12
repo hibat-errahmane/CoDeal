@@ -36,13 +36,11 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
 
       body: BlocBuilder<SavedPromotionsCubit, SavedPromotionsState>(
         builder: (context, state) {
-          // Loading state
           if (state is SavedPromotionsLoading ||
               state is SavedPromotionsInitial) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          // Error state
           if (state is SavedPromotionsError) {
             return Center(
               child: Text(
@@ -52,11 +50,9 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
             );
           }
 
-          // Loaded state
           if (state is SavedPromotionsLoaded) {
             final promotions = state.promotions;
 
-            // Empty list
             if (promotions.isEmpty) {
               return Center(
                 child: Column(
@@ -73,7 +69,6 @@ class _SavedPromotionsScreenState extends State<SavedPromotionsScreen> {
               );
             }
 
-            // Display saved promotions
             return ListView.builder(
               padding: const EdgeInsets.all(12),
               itemCount: promotions.length,

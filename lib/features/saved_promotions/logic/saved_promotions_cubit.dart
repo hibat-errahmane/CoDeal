@@ -10,7 +10,6 @@ class SavedPromotionsCubit extends Cubit<SavedPromotionsState> {
 
   SavedPromotionsCubit(this.repository) : super(SavedPromotionsInitial());
 
-  // Retrieve saved promotions
   Future<void> loadSavedPromotions(String userId) async {
     emit(SavedPromotionsLoading());
 
@@ -23,7 +22,6 @@ class SavedPromotionsCubit extends Cubit<SavedPromotionsState> {
     }
   }
 
-  // Save a promotion
   Future<void> savePromotion(PromotionModel promotion, String userId) async {
     try {
       await repository.savePromotion(promotion, userId);
@@ -34,7 +32,6 @@ class SavedPromotionsCubit extends Cubit<SavedPromotionsState> {
     }
   }
 
-  // Remove a promotion
   Future<ReturnResult> removePromotion(
     String promotionId,
     String userId,

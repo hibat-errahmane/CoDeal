@@ -27,7 +27,6 @@ class SavedPromotionRepository {
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
-  // SELECT: Retrieve saved promotions for one user.
   Future<List<Map<String, dynamic>>> getSavedPromotions(String userId) async {
     final db = await _databaseHelper.database;
 
@@ -39,7 +38,6 @@ class SavedPromotionRepository {
     );
   }
 
-  // DELETE: Remove a saved promotion.
   Future<int> removePromotion(String promotionId, String userId) async {
     final db = await _databaseHelper.database;
 
@@ -50,7 +48,6 @@ class SavedPromotionRepository {
     );
   }
 
-  // CHECK: Verify whether a promotion is already saved.
   Future<bool> isPromotionSaved(String promotionId, String userId) async {
     final db = await _databaseHelper.database;
 

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import 'package:codeal/features/buyer/data/repositories/firestore_buyer_request_repository.dart';
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
-import 'package:codeal/l10n/l10n.dart';
 
 class PublishBuyerRequestScreen extends StatefulWidget {
   const PublishBuyerRequestScreen({super.key});
@@ -13,24 +12,12 @@ class PublishBuyerRequestScreen extends StatefulWidget {
 }
 
 class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
-  // ==========================================
-  // PUBLICATION STEPS
-  // ==========================================
-
   int _step = 1;
-
-  // ==========================================
-  // FIRESTORE REPOSITORY
-  // ==========================================
 
   final FirestoreBuyerRequestRepository _requestRepository =
       FirestoreBuyerRequestRepository();
 
   String? _createdRequestId;
-
-  // ==========================================
-  // FORM CONTROLLERS
-  // ==========================================
 
   final _productNameController = TextEditingController();
   final _descriptionController = TextEditingController();
@@ -42,16 +29,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
   final _wilayaController = TextEditingController();
   final _cityController = TextEditingController();
 
-  // ==========================================
-  // PRODUCT INFORMATION
-  // ==========================================
-
   String _condition = 'New';
   String _category = 'Electronics';
-
-  // ==========================================
-  // GROUP INFORMATION
-  // ==========================================
 
   int _participantGoal = 8;
   int _myQuantity = 2;
@@ -68,10 +47,6 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
   bool _submitting = false;
 
-  // ==========================================
-  // DISPOSE
-  // ==========================================
-
   @override
   void dispose() {
     _productNameController.dispose();
@@ -84,10 +59,6 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     super.dispose();
   }
 
-  // ==========================================
-  // HELPER: SHOW MESSAGE
-  // ==========================================
-
   void _showMessage(String message, {bool error = false}) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
@@ -99,22 +70,14 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 1 VALIDATION
-  // ==========================================
-
   bool _validateProductDetails() {
     if (_productNameController.text.trim().isEmpty) {
-      _showMessage(context.l10n.enterProductNameError, error: true);
+      _showMessage('Please enter a product name.', error: true);
       return false;
     }
 
     return true;
   }
-
-  // ==========================================
-  // STEP 2 VALIDATION
-  // ==========================================
 
   bool _validateGroupDetails() {
     final participants = int.tryParse(_participantGoalController.text);
@@ -122,22 +85,25 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     final quantity = int.tryParse(_myQuantityController.text);
 
     if (participants == null || participants < 2) {
-      _showMessage(context.l10n.buyerRequestParticipantsRequired, error: true);
+      _showMessage('At least two participants are required.', error: true);
       return false;
     }
 
     if (quantity == null || quantity < 1) {
-      _showMessage(context.l10n.buyerRequestValidInitialQuantity, error: true);
+      _showMessage('Enter a valid initial quantity.', error: true);
       return false;
     }
 
     if (quantity > _targetQuantity) {
-      _showMessage(context.l10n.buyerRequestQuantityExceedsTarget, error: true);
+      _showMessage(
+        'Your quantity cannot exceed the group target.',
+        error: true,
+      );
       return false;
     }
 
     if (_deadlineEnabled && !_deadline.isAfter(DateTime.now())) {
-      _showMessage(context.l10n.buyerRequestFutureDeadline, error: true);
+      _showMessage('Please select a future deadline.', error: true);
       return false;
     }
 
@@ -148,10 +114,6 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
     return true;
   }
-
-  // ==========================================
-  // PUBLISH BUYER REQUEST TO FIRESTORE
-  // ==========================================
 
   Future<void> _publishRequest() async {
     if (_submitting) return;
@@ -183,7 +145,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
         _step = 4;
       });
 
-      _showMessage(context.l10n.buyerRequestPublishedSuccess);
+      _showMessage('Buyer request published successfully!');
     } catch (e) {
       if (!mounted) return;
 
@@ -194,10 +156,6 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
       }
     }
   }
-
-  // ==========================================
-  // MAIN BUILD
-  // ==========================================
 
   @override
   Widget build(BuildContext context) {
@@ -228,10 +186,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
           children: [
             Text(
               _step == 1
-                  ? context.l10n.publishRequestHeader
+                  ? 'Publish a request'
                   : _step == 2
-                  ? context.l10n.groupSetupHeader
-                  : context.l10n.reviewRequestHeader,
+                  ? 'Group setup'
+                  : 'Review request',
               style: const TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -239,9 +197,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               ),
             ),
 
-            Text(
-              context.l10n.buyerWorkspaceHeader,
-              style: const TextStyle(
+            const Text(
+              'BUYER WORKSPACE',
+              style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
                 fontWeight: FontWeight.w700,
@@ -260,19 +218,14 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 1: PRODUCT DETAILS
-  // ==========================================
-
   Widget _buildStep1() {
-    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(16),
 
       children: [
-        Text(
-          l10n.step1ProductDetails,
-          style: const TextStyle(
+        const Text(
+          '1 of 3 · Product details',
+          style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
             color: BuyingGroupColors.green,
@@ -281,9 +234,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
         const SizedBox(height: 4),
 
-        Text(
-          l10n.bringBuyersTogether,
-          style: const TextStyle(
+        const Text(
+          'Bring buyers together.',
+          style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
             color: BuyingGroupColors.greenDark,
@@ -292,9 +245,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
         const SizedBox(height: 6),
 
-        Text(
-          l10n.buyerRequestDesc,
-          style: const TextStyle(
+        const Text(
+          'Publish a buyer request, not a seller promotion. '
+          'Coordinate demand; the seller defines quantity-based prices.',
+          style: TextStyle(
             fontSize: 13,
             color: BuyingGroupColors.muted,
             height: 1.4,
@@ -308,9 +262,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
-              Text(
-                l10n.productNameLabel,
-                style: const TextStyle(
+              const Text(
+                'Product name',
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: BuyingGroupColors.ink,
@@ -321,18 +275,18 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               TextField(
                 controller: _productNameController,
-                decoration: InputDecoration(
-                  hintText: l10n.enterProductNameHint,
+                decoration: const InputDecoration(
+                  hintText: 'Enter product name',
                   isDense: true,
-                  border: const OutlineInputBorder(),
+                  border: OutlineInputBorder(),
                 ),
               ),
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.descriptionLabel,
-                style: const TextStyle(
+              const Text(
+                'Description',
+                style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
                   color: BuyingGroupColors.ink,
@@ -344,17 +298,17 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               TextField(
                 controller: _descriptionController,
                 maxLines: 3,
-                decoration: InputDecoration(
-                  hintText: l10n.describeLookingForHint,
+                decoration: const InputDecoration(
+                  hintText: 'Describe what you are looking for...',
                   isDense: true,
-                  border: const OutlineInputBorder(),
+                  border: OutlineInputBorder(),
                 ),
               ),
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.conditionLabel,
+              const Text(
+                'Product condition',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -366,22 +320,13 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               DropdownButtonFormField<String>(
                 initialValue: _condition,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
 
                 items: ['New', 'Like New', 'Good']
-                    .map(
-                      (c) => DropdownMenuItem(
-                        value: c,
-                        child: Text(switch (c) {
-                          'New' => l10n.conditionNew,
-                          'Like New' => l10n.conditionLikeNew,
-                          _ => l10n.conditionGood,
-                        }),
-                      ),
-                    )
+                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                     .toList(),
 
                 onChanged: (val) {
@@ -393,8 +338,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.categoryLabel,
+              const Text(
+                'Category',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -406,18 +351,13 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               DropdownButtonFormField<String>(
                 initialValue: _category,
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
 
                 items: ['Electronics', 'Fashion', 'Beauty', 'Home']
-                    .map(
-                      (c) => DropdownMenuItem(
-                        value: c,
-                        child: Text(l10n.localizeCategory(c)),
-                      ),
-                    )
+                    .map((c) => DropdownMenuItem(value: c, child: Text(c)))
                     .toList(),
 
                 onChanged: (val) {
@@ -451,8 +391,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               ),
             ),
 
-            child: Text(
-              l10n.continueToGroupSetup,
+            child: const Text(
+              'Continue to group setup',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
@@ -461,18 +401,13 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 2: GROUP SETUP
-  // ==========================================
-
   Widget _buildStep2() {
-    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(16),
 
       children: [
-        Text(
-          '${l10n.stepOfThree(2)} · ${l10n.buyerRequestParticipantsStep}',
+        const Text(
+          '2 of 3 · Participants and quantity',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -482,8 +417,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
         const SizedBox(height: 4),
 
-        Text(
-          l10n.buyerRequestSetExactGroupSize,
+        const Text(
+          'Set an exact group size.',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
@@ -493,8 +428,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
         const SizedBox(height: 6),
 
-        Text(
-          l10n.buyerRequestCapacityExplanation,
+        const Text(
+          'Exact participant capacity AND target units must both '
+          'be reached. Count people and units separately.',
           style: TextStyle(
             fontSize: 13,
             color: BuyingGroupColors.muted,
@@ -509,8 +445,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
 
             children: [
-              Text(
-                l10n.buyerRequestParticipantGoalHint,
+              const Text(
+                'Participant goal · separate from units',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -536,8 +472,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.buyerRequestCommittedQuantityHint,
+              const Text(
+                'Your committed quantity · units',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -563,8 +499,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.buyerRequestTargetQuantityHint,
+              const Text(
+                'Target total group quantity · units',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -584,10 +520,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
                 items: [5, 8, 10, 12]
                     .map(
-                      (u) => DropdownMenuItem(
-                        value: u,
-                        child: Text(l10n.quantityUnits(u)),
-                      ),
+                      (u) =>
+                          DropdownMenuItem(value: u, child: Text('$u units')),
                     )
                     .toList(),
 
@@ -600,8 +534,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.buyerRequestWilayaLabel,
+              const Text(
+                'Wilaya for this publication',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -613,8 +547,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               TextField(
                 controller: _wilayaController,
-                decoration: InputDecoration(
-                  hintText: l10n.enterWilayaHint,
+                decoration: const InputDecoration(
+                  hintText: 'Enter wilaya',
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
@@ -622,8 +556,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               const SizedBox(height: 14),
 
-              Text(
-                l10n.buyerRequestCityLabel,
+              const Text(
+                'City / commune for this publication',
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -635,8 +569,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               TextField(
                 controller: _cityController,
-                decoration: InputDecoration(
-                  hintText: l10n.enterCityOrCommuneHint,
+                decoration: const InputDecoration(
+                  hintText: 'Enter city or commune',
                   isDense: true,
                   border: OutlineInputBorder(),
                 ),
@@ -648,9 +582,9 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
 
                 children: [
-                  Expanded(
+                  const Expanded(
                     child: Text(
-                      l10n.buyerRequestOfferDelivery,
+                      'Offer delivery for this publication',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
@@ -709,8 +643,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               ),
             ),
 
-            child: Text(
-              l10n.buyerRequestReviewAction,
+            child: const Text(
+              'Review request',
               style: TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
@@ -719,18 +653,13 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 3: REVIEW REQUEST
-  // ==========================================
-
   Widget _buildStep3() {
-    final l10n = context.l10n;
     return ListView(
       padding: const EdgeInsets.all(16),
 
       children: [
-        Text(
-          '${l10n.stepOfThree(3)} · ${l10n.buyerRequestReviewStep}',
+        const Text(
+          '3 of 3 · Check before publishing',
           style: TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
@@ -740,8 +669,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
         const SizedBox(height: 4),
 
-        Text(
-          l10n.buyerRequestReadyToCoordinate,
+        const Text(
+          'Ready to coordinate?',
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.w800,
@@ -768,11 +697,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 4),
 
               Text(
-                '${switch (_condition) {
-                  'New' => l10n.conditionNew,
-                  'Like New' => l10n.conditionLikeNew,
-                  _ => l10n.conditionGood,
-                }} · ${l10n.localizeCategory(_category)}',
+                '$_condition · $_category',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -794,7 +719,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 12),
 
               Text(
-                l10n.buyerRequestGoalSummary(_participantGoal),
+                'Goal: $_participantGoal participants · '
+                '1 person committed',
                 style: const TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w700,
@@ -805,10 +731,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 4),
 
               Text(
-                l10n.buyerRequestCommitmentSummary(
-                  _myQuantity,
-                  _targetQuantity,
-                ),
+                'Your commitment: $_myQuantity units · '
+                'Target: $_targetQuantity units',
                 style: const TextStyle(
                   fontSize: 13,
                   color: BuyingGroupColors.ink,
@@ -818,7 +742,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 4),
 
               Text(
-                l10n.buyerRequestLocationSummary(_city, _wilaya),
+                'Location: $_city, $_wilaya',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -828,7 +752,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 4),
 
               Text(
-                _deliveryAvailable ? l10n.deliveryAvailable : l10n.pickupOnly,
+                _deliveryAvailable ? 'Delivery available' : 'Pickup only',
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -839,12 +763,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               const SizedBox(height: 4),
 
               Text(
-                l10n.buyerRequestDeadlineSummary(
-                  formatGroupDeadline(
-                    _deadlineEnabled ? _deadline : null,
-                    noDeadlineLabel: l10n.noDeadline,
-                  ),
-                ),
+                'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null)}',
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,
@@ -880,8 +799,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                       strokeWidth: 2,
                     ),
                   )
-                : Text(
-                    l10n.publishRequestAction,
+                : const Text(
+                    'Publish buyer request',
                     style: TextStyle(fontWeight: FontWeight.w700),
                   ),
           ),
@@ -890,12 +809,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
     );
   }
 
-  // ==========================================
-  // STEP 4: PUBLICATION SUCCESS
-  // ==========================================
-
   Widget _buildPublished() {
-    final l10n = context.l10n;
     return Scaffold(
       backgroundColor: BuyingGroupColors.canvas,
 
@@ -903,12 +817,12 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
 
-        title: Column(
+        title: const Column(
           crossAxisAlignment: CrossAxisAlignment.start,
 
           children: [
             Text(
-              l10n.requestPublishedTitle,
+              'Request published',
               style: TextStyle(
                 color: BuyingGroupColors.ink,
                 fontSize: 17,
@@ -917,7 +831,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
             ),
 
             Text(
-              l10n.buyerRequestWorkspaceLive,
+              'BUYER WORKSPACE · LIVE',
               style: TextStyle(
                 color: BuyingGroupColors.green,
                 fontSize: 10,
@@ -940,8 +854,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
           const SizedBox(height: 16),
 
-          Text(
-            l10n.buyerRequestPublishedHeadline,
+          const Text(
+            'Your request is published!',
             textAlign: TextAlign.center,
 
             style: TextStyle(
@@ -972,11 +886,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               children: [
                 Text(
-                  l10n.buyerRequestPublishedParticipants(
-                    _participantGoal,
-                    _myQuantity,
-                    _targetQuantity,
-                  ),
+                  '1 participant · goal $_participantGoal · '
+                  '$_myQuantity/$_targetQuantity units committed',
                   style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -986,8 +897,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
                 const SizedBox(height: 8),
 
-                Text(
-                  l10n.buyerRequestPublishedExplanation,
+                const Text(
+                  'Your request has been saved in CoDeal. '
+                  'Other buyers can discover it and coordinate '
+                  'their quantities.',
                   style: TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -998,12 +911,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 const SizedBox(height: 12),
 
                 Text(
-                  l10n.buyerRequestDeadlineSummary(
-                    formatGroupDeadline(
-                      _deadlineEnabled ? _deadline : null,
-                      noDeadlineLabel: l10n.noDeadline,
-                    ),
-                  ),
+                  'Deadline: ${formatGroupDeadline(_deadlineEnabled ? _deadline : null)}',
                   style: const TextStyle(
                     fontSize: 12,
                     color: BuyingGroupColors.muted,
@@ -1016,8 +924,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
                 const SizedBox(height: 6),
 
-                Text(
-                  l10n.buyerRequestPublicationReference,
+                const Text(
+                  'Publication reference',
                   style: TextStyle(
                     fontSize: 11,
                     color: BuyingGroupColors.muted,
@@ -1055,8 +963,8 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 ),
               ),
 
-              child: Text(
-                l10n.backToBuyerWorkspace,
+              child: const Text(
+                'Back to buyer workspace',
                 style: TextStyle(fontWeight: FontWeight.w700),
               ),
             ),

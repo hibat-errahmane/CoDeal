@@ -16,20 +16,16 @@ class PromotionCubit extends Cubit<PromotionState> {
     : repo = repository ?? PromotionRepository.getInstance(),
       super(const PromotionInitial());
 
-  // Real-time Firestore subscription.
   StreamSubscription<List<PromotionModel>>? _subscription;
 
-  // Periodically refresh promotion expiration status.
   Timer? _expirationTimer;
 
   int _loadGeneration = 0;
 
-  // Store all retrieved promotions.
   List<PromotionModel> _allPromotions = [];
 
   bool _hasLoaded = false;
 
-  // Search and filter values.
   String _searchQuery = '';
 
   String? _selectedCategory;
@@ -41,10 +37,6 @@ class PromotionCubit extends Cubit<PromotionState> {
   double? _maxPrice;
 
   PromotionSort _sortBy = PromotionSort.recommended;
-
-  // ==========================================
-  // LOAD PROMOTIONS
-  // ==========================================
 
   Future<void> loadPromotions() async {
     if (isClosed) return;
@@ -85,8 +77,6 @@ class PromotionCubit extends Cubit<PromotionState> {
         },
       );
 
-      // Deadlines can expire even when Firestore
-      // documents have not changed.
       _expirationTimer = Timer.periodic(const Duration(minutes: 1), (_) {
         if (!isClosed && _hasLoaded) {
           _emitLoaded();
@@ -101,14 +91,9 @@ class PromotionCubit extends Cubit<PromotionState> {
     }
   }
 
-  // Refresh the promotion collection.
   Future<void> refreshPromotions() async {
     await loadPromotions();
   }
-
-  // ==========================================
-  // SEARCH
-  // ==========================================
 
   void searchPromotions(String query) {
     _searchQuery = query.trim();
@@ -122,10 +107,6 @@ class PromotionCubit extends Cubit<PromotionState> {
     _emitLoaded();
   }
 
-  // ==========================================
-  // CATEGORY FILTER
-  // ==========================================
-
   void selectCategory(String? category) {
     final value = _optionalValue(category);
 
@@ -134,15 +115,10 @@ class PromotionCubit extends Cubit<PromotionState> {
     _emitLoaded();
   }
 
-  // ==========================================
-  // LOCATION FILTERS
-  // ==========================================
-
   void selectWilaya(String? wilaya) {
     final value = _optionalValue(wilaya);
 
     if (_selectedWilaya != value) {
-      // Clear the previous city when changing wilaya.
       _selectedCity = null;
     }
 
@@ -164,10 +140,6 @@ class PromotionCubit extends Cubit<PromotionState> {
     _emitLoaded();
   }
 
-  // ==========================================
-  // CONDITION FILTER
-  // ==========================================
-
   void selectCondition(String? condition) {
     final value = _optionalValue(condition);
 
@@ -175,10 +147,6 @@ class PromotionCubit extends Cubit<PromotionState> {
 
     _emitLoaded();
   }
-
-  // ==========================================
-  // PRICE FILTER
-  // ==========================================
 
   bool setPriceRange({double? minPrice, double? maxPrice}) {
     if (!_isValidPriceRange(minPrice, maxPrice)) {
@@ -200,19 +168,11 @@ class PromotionCubit extends Cubit<PromotionState> {
     _emitLoaded();
   }
 
-  // ==========================================
-  // SORTING
-  // ==========================================
-
   void setSort(PromotionSort sortBy) {
     _sortBy = sortBy;
 
     _emitLoaded();
   }
-
-  // ==========================================
-  // APPLY MULTIPLE FILTERS
-  // ==========================================
 
   bool applyFilters({
     String? category,
@@ -249,10 +209,6 @@ class PromotionCubit extends Cubit<PromotionState> {
     return true;
   }
 
-  // ==========================================
-  // RESET FILTERS
-  // ==========================================
-
   void clearFilters() {
     _selectedCategory = null;
     _selectedCity = null;
@@ -273,29 +229,19 @@ class PromotionCubit extends Cubit<PromotionState> {
     clearFilters();
   }
 
-  // ==========================================
-  // AVAILABLE PROMOTIONS
-  // ==========================================
-
   List<PromotionModel> _getAvailablePromotions() {
     return _allPromotions.where((promotion) => promotion.isAvailable).toList();
   }
-
-  // ==========================================
-  // FEATURED PROMOTIONS
-  // ==========================================
 
   List<PromotionModel> _getFeaturedPromotions(List<PromotionModel> promotions) {
     final featured = promotions
         .where((promotion) => promotion.isFeatured)
         .toList();
 
-    // Prioritize promotions marked as featured.
     if (featured.isNotEmpty) {
       return featured;
     }
 
-    // Fallback: promotions with highest savings.
     final sorted = [...promotions];
 
     sorted.sort(
@@ -306,15 +252,9 @@ class PromotionCubit extends Cubit<PromotionState> {
     return sorted.take(3).toList();
   }
 
-  // ==========================================
-  // POPULAR PROMOTIONS
-  // ==========================================
-
   List<PromotionModel> _getPopularPromotions(List<PromotionModel> promotions) {
     final sorted = [...promotions];
 
-    // Use reserved units as a temporary
-    // popularity indicator for the MVP.
     sorted.sort((a, b) {
       final comparison = b.reservedUnits.compareTo(a.reservedUnits);
 
@@ -328,15 +268,10 @@ class PromotionCubit extends Cubit<PromotionState> {
     return sorted.take(10).toList();
   }
 
-  // ==========================================
-  // FILTERING LOGIC
-  // ==========================================
-
   List<PromotionModel> _filterPromotions(List<PromotionModel> promotions) {
     final query = _normalize(_searchQuery);
 
     return promotions.where((promotion) {
-      // Search across product information.
       if (query.isNotEmpty) {
         final searchableText = _normalize(
           '${promotion.title} '
@@ -358,32 +293,26 @@ class PromotionCubit extends Cubit<PromotionState> {
         }
       }
 
-      // Category filter.
       if (_selectedCategory != null &&
           _normalize(promotion.category) != _normalize(_selectedCategory!)) {
         return false;
       }
 
-      // Wilaya filter.
       if (_selectedWilaya != null &&
           _normalize(promotion.wilaya ?? '') != _normalize(_selectedWilaya!)) {
         return false;
       }
 
-      // City filter.
       if (_selectedCity != null &&
           _normalize(promotion.city) != _normalize(_selectedCity!)) {
         return false;
       }
 
-      // Condition filter.
       if (_selectedCondition != null &&
           _normalize(promotion.condition) != _normalize(_selectedCondition!)) {
         return false;
       }
 
-      // Price filter based on the lowest
-      // advertised group-buying price.
       final price = promotion.lowestPrice;
 
       if (_minPrice != null && price < _minPrice!) {
@@ -397,10 +326,6 @@ class PromotionCubit extends Cubit<PromotionState> {
       return true;
     }).toList();
   }
-
-  // ==========================================
-  // SORTING LOGIC
-  // ==========================================
 
   List<PromotionModel> _sortPromotions(List<PromotionModel> promotions) {
     final sorted = [...promotions];
@@ -447,10 +372,6 @@ class PromotionCubit extends Cubit<PromotionState> {
     return sorted;
   }
 
-  // ==========================================
-  // FILTER OPTIONS
-  // ==========================================
-
   List<String> get categories {
     return _getAvailablePromotions()
         .map((promotion) => promotion.category)
@@ -487,10 +408,6 @@ class PromotionCubit extends Cubit<PromotionState> {
       ..sort();
   }
 
-  // ==========================================
-  // EMIT UPDATED STATE
-  // ==========================================
-
   void _emitLoaded() {
     if (isClosed || !_hasLoaded) return;
 
@@ -523,10 +440,6 @@ class PromotionCubit extends Cubit<PromotionState> {
     );
   }
 
-  // ==========================================
-  // HELPERS
-  // ==========================================
-
   String _normalize(String value) {
     return value.trim().toLowerCase();
   }
@@ -557,10 +470,6 @@ class PromotionCubit extends Cubit<PromotionState> {
     return true;
   }
 
-  // ==========================================
-  // ERROR HANDLING
-  // ==========================================
-
   String _getErrorMessage(Object error) {
     if (error is FirebaseException) {
       switch (error.code) {
@@ -586,10 +495,6 @@ class PromotionCubit extends Cubit<PromotionState> {
 
     return error.toString().replaceFirst('Exception: ', '');
   }
-
-  // ==========================================
-  // CLEANUP
-  // ==========================================
 
   @override
   Future<void> close() async {
