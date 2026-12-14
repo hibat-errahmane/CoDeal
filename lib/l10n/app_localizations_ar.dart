@@ -4389,4 +4389,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get newNotification => 'إشعار جديد';
+
+  @override
+  String get buyerHomeHeroTitle => 'أشياء جيدة.\nأفضل معًا.';
+
+  @override
+  String get tryDifferentSearchOrFilters =>
+      'جرّب تغيير البحث أو عوامل التصفية.';
+
+  @override
+  String get priceLabel => 'السعر';
+
+  @override
+  String get categoryAll => 'الكل';
 }

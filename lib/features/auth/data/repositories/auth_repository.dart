@@ -24,6 +24,11 @@ class AuthRepository extends AbstractAuthRepo {
 
   final GoogleSignIn _googleSignIn = GoogleSignIn.instance;
 
+  // Web OAuth client ID (Firebase/Google Cloud). Required by google_sign_in v7
+  // on Android to obtain an ID token for Firebase credential exchange.
+  static const String _googleServerClientId =
+      '266997214865-3fnng7b9p8j8evr0rkr8v4ikaspocho8.apps.googleusercontent.com';
+
   bool _googleInitialized = false;
 
   Future<void>? _googleInitialization;
@@ -79,11 +84,18 @@ class AuthRepository extends AbstractAuthRepo {
 
     try {
       await _users.doc(firebaseUser.uid).set(data);
-    } catch (_) {
+    } catch (e) {
+      // Avoid leaving an orphaned Auth account when Firestore profile creation fails.
+      try {
+        await firebaseUser.delete();
+      } catch (_) {
+        try {
+          await _auth.signOut();
+        } catch (_) {}
+      }
       throw Exception(
-        'Authentication account created, but profile '
-        'storage could not be confirmed. '
-        'Account recovery is required before retrying.',
+        'Account could not be created because profile storage failed. '
+        'Please try again. (${e.toString()})',
       );
     }
 
@@ -197,7 +209,7 @@ class AuthRepository extends AbstractAuthRepo {
     if (idToken == null || idToken.isEmpty) {
       throw Exception(
         'Google sign-in did not return a valid ID token. '
-        'Please try again.',
+        'Check Firebase SHA-1/SHA-256, google-services.json, and Google Sign-In configuration.',
       );
     }
 
@@ -227,7 +239,9 @@ class AuthRepository extends AbstractAuthRepo {
 
   Future<void> _ensureGoogleInitialized() async {
     if (_googleInitialized) return;
-    _googleInitialization ??= _googleSignIn.initialize();
+    _googleInitialization ??= _googleSignIn.initialize(
+      serverClientId: _googleServerClientId,
+    );
     await _googleInitialization;
     _googleInitialized = true;
   }

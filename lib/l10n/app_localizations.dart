@@ -7687,6 +7687,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New notification'**
   String get newNotification;
+
+  /// No description provided for @buyerHomeHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Good things.\nBetter together.'**
+  String get buyerHomeHeroTitle;
+
+  /// No description provided for @tryDifferentSearchOrFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Try changing your search or filters.'**
+  String get tryDifferentSearchOrFilters;
+
+  /// No description provided for @priceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get priceLabel;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
 }
 
 class _AppLocalizationsDelegate

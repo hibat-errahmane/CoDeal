@@ -49,26 +49,18 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
     super.dispose();
   }
 
-  String get _firstName {
+  String _firstName() {
     final name = widget.user.fullName.trim();
-
-    if (name.isEmpty) return 'there';
-
+    if (name.isEmpty) return '';
     return name.split(RegExp(r'\s+')).first;
   }
 
-  String get _greeting {
+  String _greeting(BuildContext context) {
+    final l10n = context.l10n;
     final hour = DateTime.now().hour;
-
-    if (hour < 12) {
-      return 'Good morning';
-    }
-
-    if (hour < 18) {
-      return 'Good afternoon';
-    }
-
-    return 'Good evening';
+    if (hour < 12) return l10n.goodMorning;
+    if (hour < 18) return l10n.goodAfternoon;
+    return l10n.goodEvening;
   }
 
   void _openPromotion(PromotionModel promotion) {
@@ -80,6 +72,46 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
         ),
       ),
     );
+  }
+
+  String _localizedCategoryName(BuildContext context, String name) {
+    final l10n = context.l10n;
+    switch (name.toLowerCase()) {
+      case 'electronics':
+        return l10n.catElectronics;
+      case 'fashion':
+        return l10n.catFashion;
+      case 'beauty':
+        return l10n.catBeauty;
+      case 'food':
+        return l10n.catFood;
+      case 'home':
+        return l10n.catHome;
+      case 'other':
+        return l10n.catOther;
+      default:
+        return name;
+    }
+  }
+
+  String? _localizedCategoryLabel(BuildContext context, String? value) {
+    if (value == null) return null;
+    return _localizedCategoryName(context, value);
+  }
+
+  String? _localizedConditionLabel(BuildContext context, String? value) {
+    if (value == null) return null;
+    final l10n = context.l10n;
+    switch (value.toLowerCase()) {
+      case 'new':
+        return l10n.conditionNew;
+      case 'used':
+        return l10n.conditionUsed;
+      case 'refurbished':
+        return l10n.conditionRefurbished;
+      default:
+        return value;
+    }
   }
 
   @override
@@ -193,23 +225,26 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   Widget _buildGreeting() {
+    final l10n = context.l10n;
+    final name = _firstName();
+    final greeting = name.isEmpty
+        ? _greeting(context)
+        : '${_greeting(context)}, $name';
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '$_greeting, $_firstName 👋',
+          '$greeting 👋',
           style: const TextStyle(
             fontSize: 14,
             color: AppColors.textGrey,
             fontWeight: FontWeight.w500,
           ),
         ),
-
         const SizedBox(height: 10),
-
-        const Text(
-          'Good things.\nBetter together.',
-          style: TextStyle(
+        Text(
+          l10n.buyerHomeHeroTitle,
+          style: const TextStyle(
             fontSize: 27,
             height: 1.15,
             letterSpacing: -0.6,
@@ -217,7 +252,6 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
             color: AppColors.textDark,
           ),
         ),
-
         const SizedBox(height: 10),
       ],
     );
@@ -301,13 +335,10 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                 const SizedBox(height: 7),
 
                 Text(
-                  name,
-
+                  _localizedCategoryName(context, name),
                   textAlign: TextAlign.center,
-
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-
                   style: TextStyle(
                     fontSize: 11,
                     color: isSelected ? AppColors.primary : AppColors.textGrey,
@@ -536,7 +567,13 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
   void _showConditionFilter(PromotionLoaded state) {
     final cubit = context.read<PromotionCubit>();
-    final conditions = ['All conditions', 'New', 'Used', 'Refurbished'];
+    final l10n = context.l10n;
+    final conditions = <({String label, String? value})>[
+      (label: l10n.allConditions, value: null),
+      (label: l10n.conditionNew, value: 'New'),
+      (label: l10n.conditionUsed, value: 'Used'),
+      (label: l10n.conditionRefurbished, value: 'Refurbished'),
+    ];
 
     showModalBottomSheet<void>(
       context: context,
@@ -550,26 +587,31 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 child: Text(
-                  'Select Condition',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  l10n.selectCondition,
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               ...conditions.map((cond) {
-                final isAll = cond == 'All conditions';
-                final isSelected = isAll
-                    ? state.selectedCondition == null
-                    : state.selectedCondition?.toLowerCase() ==
-                          cond.toLowerCase();
+                final isSelected =
+                    state.selectedCondition?.toLowerCase() ==
+                        cond.value?.toLowerCase() ||
+                    (cond.value == null && state.selectedCondition == null);
                 return ListTile(
-                  title: Text(cond),
+                  title: Text(cond.label),
                   trailing: isSelected
                       ? const Icon(Icons.check, color: AppColors.primary)
                       : null,
                   onTap: () {
-                    cubit.selectCondition(isAll ? null : cond);
+                    cubit.selectCondition(cond.value);
                     Navigator.pop(bottomSheetContext);
                   },
                 );
@@ -582,12 +624,13 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   Widget _buildFilterBar(PromotionLoaded state) {
+    final l10n = context.l10n;
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       child: Row(
         children: [
           _buildFilterButton(
-            label: state.selectedCity ?? state.selectedWilaya ?? 'Location',
+            label: state.selectedCity ?? state.selectedWilaya ?? l10n.location,
             icon: Icons.location_on_outlined,
             selected:
                 state.selectedCity != null || state.selectedWilaya != null,
@@ -595,7 +638,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           ),
           const SizedBox(width: 7),
           _buildFilterButton(
-            label: state.selectedCategory ?? 'Category',
+            label:
+                _localizedCategoryLabel(context, state.selectedCategory) ??
+                l10n.categoryLabel,
             icon: Icons.grid_view_outlined,
             selected: state.selectedCategory != null,
             onTap: widget.onOpenExplore,
@@ -603,15 +648,17 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           const SizedBox(width: 7),
           _buildFilterButton(
             label: state.minPrice != null || state.maxPrice != null
-                ? 'Price: ${state.minPrice?.toInt() ?? 0} - ${state.maxPrice?.toInt() ?? '...'}'
-                : 'Price',
+                ? '${l10n.priceLabel}: ${state.minPrice?.toInt() ?? 0} - ${state.maxPrice?.toInt() ?? '...'}'
+                : l10n.priceLabel,
             icon: Icons.sell_outlined,
             selected: state.minPrice != null || state.maxPrice != null,
             onTap: () => _showPriceFilter(state),
           ),
           const SizedBox(width: 7),
           _buildFilterButton(
-            label: state.selectedCondition ?? 'Condition',
+            label:
+                _localizedConditionLabel(context, state.selectedCondition) ??
+                l10n.conditionLabel,
             icon: Icons.check_circle_outline,
             selected: state.selectedCondition != null,
             onTap: () => _showConditionFilter(state),
@@ -619,7 +666,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           if (state.hasActiveFilters) ...[
             const SizedBox(width: 7),
             _buildFilterButton(
-              label: 'Reset',
+              label: l10n.reset,
               icon: Icons.close,
               selected: false,
               onTap: () => context.read<PromotionCubit>().clearFilters(),
@@ -684,6 +731,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   Widget _buildPopularSection(PromotionLoaded state) {
+    final l10n = context.l10n;
     final isSearching = state.hasSearchQuery || state.hasActiveFilters;
 
     final promotions = isSearching
@@ -698,7 +746,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           children: [
             Expanded(
               child: Text(
-                isSearching ? 'Search results' : 'Popular right now',
+                isSearching ? l10n.searchResults : l10n.popularRightNow,
 
                 style: const TextStyle(
                   fontSize: 20,
@@ -716,9 +764,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                   context.read<PromotionCubit>().resetSearchAndFilters();
                 },
 
-                child: const Text(
-                  'Clear',
-                  style: TextStyle(color: AppColors.primary),
+                child: Text(
+                  l10n.clear,
+                  style: const TextStyle(color: AppColors.primary),
                 ),
               )
             else
@@ -729,10 +777,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
                   widget.onOpenExplore();
                 },
 
-                child: const Text(
-                  'View all',
-
-                  style: TextStyle(
+                child: Text(
+                  l10n.viewAll,
+                  style: const TextStyle(
                     color: AppColors.primary,
                     fontWeight: FontWeight.w600,
                   ),
@@ -743,7 +790,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
         if (isSearching) ...[
           Text(
-            '${promotions.length} deals found',
+            l10n.dealsFoundCount(promotions.length),
 
             style: const TextStyle(fontSize: 12, color: AppColors.textGrey),
           ),
@@ -792,6 +839,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   Widget _buildEmptyState() {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 40),
@@ -806,10 +854,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
             const SizedBox(height: 15),
 
-            const Text(
-              'No deals found',
-
-              style: TextStyle(
+            Text(
+              l10n.buyerNoDealsFound,
+              style: const TextStyle(
                 fontSize: 19,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textDark,
@@ -818,12 +865,10 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
             const SizedBox(height: 8),
 
-            const Text(
-              'Try changing your search or filters.',
-
+            Text(
+              l10n.tryDifferentSearchOrFilters,
               textAlign: TextAlign.center,
-
-              style: TextStyle(fontSize: 13, color: AppColors.textGrey),
+              style: const TextStyle(fontSize: 13, color: AppColors.textGrey),
             ),
 
             const SizedBox(height: 15),
@@ -844,6 +889,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
   }
 
   Widget _buildErrorState(String message) {
+    final l10n = context.l10n;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(25),
@@ -856,10 +902,9 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
 
             const SizedBox(height: 15),
 
-            const Text(
-              'Unable to load deals',
-
-              style: TextStyle(
+            Text(
+              l10n.buyerUnableToLoadDeals,
+              style: const TextStyle(
                 fontSize: 20,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textDark,

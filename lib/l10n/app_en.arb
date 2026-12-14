@@ -2975,5 +2975,9 @@
   "youAreAllCaughtUp": "You're all caught up!",
   "noNotificationsDescription": "You don't have any notifications yet. We'll let you know when something happens.",
   "markAsRead": "Mark as read",
-  "newNotification": "New notification"
+  "newNotification": "New notification",
+  "buyerHomeHeroTitle": "Good things.\nBetter together.",
+  "tryDifferentSearchOrFilters": "Try changing your search or filters.",
+  "priceLabel": "Price",
+  "categoryAll": "All"
 }

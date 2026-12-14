@@ -2975,5 +2975,9 @@
   "youAreAllCaughtUp": "أنت على اطلاع بكل جديد!",
   "noNotificationsDescription": "ليس لديك أي إشعارات بعد. سنخبرك عندما يحدث شيء ما.",
   "markAsRead": "تحديد كمقروء",
-  "newNotification": "إشعار جديد"
+  "newNotification": "إشعار جديد",
+  "buyerHomeHeroTitle": "أشياء جيدة.\nأفضل معًا.",
+  "tryDifferentSearchOrFilters": "جرّب تغيير البحث أو عوامل التصفية.",
+  "priceLabel": "السعر",
+  "categoryAll": "الكل"
 }

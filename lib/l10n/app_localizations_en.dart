@@ -4429,4 +4429,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get newNotification => 'New notification';
+
+  @override
+  String get buyerHomeHeroTitle => 'Good things.\nBetter together.';
+
+  @override
+  String get tryDifferentSearchOrFilters =>
+      'Try changing your search or filters.';
+
+  @override
+  String get priceLabel => 'Price';
+
+  @override
+  String get categoryAll => 'All';
 }
