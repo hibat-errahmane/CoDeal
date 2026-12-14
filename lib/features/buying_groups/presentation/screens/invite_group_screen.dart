@@ -28,9 +28,9 @@ class InviteGroupScreen extends StatelessWidget {
           icon: const Icon(Icons.arrow_back, color: BuyingGroupColors.ink),
           onPressed: () => Navigator.of(context).pop(),
         ),
-        title: const Text(
-          'Invite your people',
-          style: TextStyle(
+        title: Text(
+          context.l10n.inviteYourPeople,
+          style: const TextStyle(
             color: BuyingGroupColors.ink,
             fontSize: 17,
             fontWeight: FontWeight.w800,
@@ -62,11 +62,11 @@ class InviteGroupScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 16),
-          const Center(
+          Center(
             child: Text(
-              'Great sound is\nbetter shared.',
+              context.l10n.betterTogether,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w800,
                 color: BuyingGroupColors.greenDark,
@@ -77,7 +77,11 @@ class InviteGroupScreen extends StatelessWidget {
           const SizedBox(height: 8),
           Center(
             child: Text(
-              '$remainingUnits more committed units reach the ${group.targetQuantity}-unit tier at ${group.unitPrice} DZD per unit.',
+              context.l10n.inviteGroupBody(
+                remainingUnits,
+                group.targetQuantity,
+                group.unitPrice.toStringAsFixed(0),
+              ),
               textAlign: TextAlign.center,
               style: const TextStyle(
                 fontSize: 13,
@@ -218,9 +222,7 @@ class InviteGroupScreen extends StatelessWidget {
               onPressed: () {
                 Clipboard.setData(ClipboardData(text: link));
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(context.l10n.inviteLinkCopied),
-                  ),
+                  SnackBar(content: Text(context.l10n.inviteLinkCopied)),
                 );
               },
               icon: const Icon(Icons.copy, size: 18),
@@ -251,7 +253,7 @@ class InviteGroupScreen extends StatelessWidget {
             children: [
               _ShareChannel(
                 icon: Icons.chat_bubble_outline,
-                label: 'Messages',
+                label: context.l10n.messagesAction,
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(context.l10n.openingMessages)),
@@ -260,7 +262,7 @@ class InviteGroupScreen extends StatelessWidget {
               ),
               _ShareChannel(
                 icon: Icons.email_outlined,
-                label: 'Email',
+                label: context.l10n.emailAction,
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(context.l10n.openingEmail)),
@@ -269,7 +271,7 @@ class InviteGroupScreen extends StatelessWidget {
               ),
               _ShareChannel(
                 icon: Icons.share_outlined,
-                label: 'More',
+                label: context.l10n.shareAction,
                 onTap: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(content: Text(context.l10n.openingShareOptions)),

@@ -10,6 +10,7 @@ import 'package:codeal/features/buying_groups/presentation/providers/buying_grou
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/notifications/presentation/notification_bell.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/featured_deal_card.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_card.dart';
@@ -175,7 +176,6 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
       elevation: 0,
       toolbarHeight: 72,
       titleSpacing: 20,
-
       title: Row(
         children: [
           Image.asset(
@@ -185,6 +185,10 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
           ),
         ],
       ),
+      actions: [
+        NotificationBell(userId: widget.user.uid),
+        const SizedBox(width: 8),
+      ],
     );
   }
 
@@ -227,7 +231,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
         readOnly: true,
         onTap: widget.onOpenExplore,
         decoration: InputDecoration(
-          hintText: 'Search for your next great deal',
+          hintText: context.l10n.searchNextGreatDeal,
           hintStyle: const TextStyle(fontSize: 14, color: AppColors.textGrey),
           prefixIcon: const Icon(
             Icons.search,
@@ -431,10 +435,16 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 8,
+                ),
                 child: Text(
                   context.l10n.selectLocation,
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ),
               ListTile(

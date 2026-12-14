@@ -4294,4 +4294,99 @@ class AppLocalizationsAr extends AppLocalizations {
   String promotionGroupsSummary(int count, int forming) {
     return '$count مجموعات لهذا العرض · $forming قيد التكوين';
   }
+
+  @override
+  String get searchNextGreatDeal => 'ابحث عن صفقتك الرائعة القادمة';
+
+  @override
+  String get describeWhatYouWantHint => 'صف ما الذي تبحث عنه...';
+
+  @override
+  String unitsCount(int count) {
+    return '$count وحدات';
+  }
+
+  @override
+  String get betterTogether => 'معًا أفضل.';
+
+  @override
+  String inviteGroupBody(int remaining, int target, String price) {
+    return 'بقي $remaining وحدات ملتزمة للوصول إلى شريحة $target وحدات بسعر $price دج للوحدة.';
+  }
+
+  @override
+  String get shareInviteLink => 'مشاركة رابط الدعوة';
+
+  @override
+  String get copyLinkAction => 'نسخ الرابط';
+
+  @override
+  String get messagesAction => 'الرسائل';
+
+  @override
+  String get emailAction => 'البريد الإلكتروني';
+
+  @override
+  String get shareAction => 'مشاركة';
+
+  @override
+  String get forming => 'قيد التكوين';
+
+  @override
+  String get completed => 'مكتملة';
+
+  @override
+  String get cancelled => 'ملغاة';
+
+  @override
+  String get groupsTitle => 'المجموعات';
+
+  @override
+  String get sellerWorkspace => 'مساحة البائع';
+
+  @override
+  String groupsSummary(int groups, int buyers, int promotions) {
+    return '$groups مجموعات · $buyers مشترون مشاركون · $promotions عروض';
+  }
+
+  @override
+  String get noGroupsMatchFilters => 'لا توجد مجموعات تطابق عوامل التصفية.';
+
+  @override
+  String get membersUnitsSeparate =>
+      'يتم احتساب الأعضاء والوحدات الملتزمة بشكل منفصل. كل مجموعة تنتمي إلى أحد عروضك.';
+
+  @override
+  String membersCount(int count) {
+    return '$count أعضاء';
+  }
+
+  @override
+  String unitsProgress(int committed, int target) {
+    return '$committed/$target وحدات';
+  }
+
+  @override
+  String groupMembersUnits(int members, int committed, int target) {
+    return '$members أعضاء · $committed/$target وحدات';
+  }
+
+  @override
+  String get markAllAsRead => 'تحديد الكل كمقروء';
+
+  @override
+  String get noNotificationsYet => 'لا توجد إشعارات بعد';
+
+  @override
+  String get youAreAllCaughtUp => 'أنت على اطلاع بكل جديد!';
+
+  @override
+  String get noNotificationsDescription =>
+      'ليس لديك أي إشعارات بعد. سنخبرك عندما يحدث شيء ما.';
+
+  @override
+  String get markAsRead => 'تحديد كمقروء';
+
+  @override
+  String get newNotification => 'إشعار جديد';
 }

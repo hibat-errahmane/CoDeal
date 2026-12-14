@@ -7,6 +7,7 @@ import 'package:codeal/features/promotions/data/repositories/seller_promotion_re
 import 'package:codeal/features/buying_groups/presentation/widgets/buying_group_components.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_image_provider.dart';
 import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/notifications/presentation/notification_bell.dart';
 
 class SellerWorkspaceDashboardScreen extends StatelessWidget {
   const SellerWorkspaceDashboardScreen({
@@ -70,15 +71,8 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
           ],
         ),
         actions: [
-          IconButton(
-            tooltip: l10n.notifications,
-            icon: const Icon(
-              Icons.notifications_none,
-              color: BuyingGroupColors.ink,
-            ),
-            onPressed: () => ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(l10n.noNewNotifications))),
-          ),
+          NotificationBell(userId: profile.sellerId),
+          const SizedBox(width: 8),
         ],
       ),
       body: ListView(
@@ -225,7 +219,10 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
             onTap: () => onSwitchTab(2),
             child: Row(
               children: [
-                const Icon(Icons.groups_2_outlined, color: BuyingGroupColors.green),
+                const Icon(
+                  Icons.groups_2_outlined,
+                  color: BuyingGroupColors.green,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
@@ -287,62 +284,63 @@ class SellerWorkspaceDashboardScreen extends StatelessWidget {
     ),
   );
 
-  Widget _promotionRow(BuildContext context, SellerPromotion promotion) => Padding(
-    padding: const EdgeInsets.only(bottom: 9),
-    child: SurfaceCard(
-      padding: const EdgeInsets.all(10),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image(
-              image: promotionImageProvider(promotion.image),
-              width: 58,
-              height: 58,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(
-                width: 58,
-                height: 58,
-                color: BuyingGroupColors.greenTint,
-                child: const Icon(
-                  Icons.shopping_bag_outlined,
-                  color: BuyingGroupColors.green,
+  Widget _promotionRow(BuildContext context, SellerPromotion promotion) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 9),
+        child: SurfaceCard(
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image(
+                  image: promotionImageProvider(promotion.image),
+                  width: 58,
+                  height: 58,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, _, _) => Container(
+                    width: 58,
+                    height: 58,
+                    color: BuyingGroupColors.greenTint,
+                    child: const Icon(
+                      Icons.shopping_bag_outlined,
+                      color: BuyingGroupColors.green,
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  promotion.productName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: BuyingGroupColors.ink,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13,
-                  ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      promotion.productName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: BuyingGroupColors.ink,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 13,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      context.l10n.availableStatusLabel(
+                        promotion.availableStock,
+                        promotion.status.name,
+                      ),
+                      style: const TextStyle(
+                        color: BuyingGroupColors.muted,
+                        fontSize: 11,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  context.l10n.availableStatusLabel(
-                    promotion.availableStock,
-                    promotion.status.name,
-                  ),
-                  style: const TextStyle(
-                    color: BuyingGroupColors.muted,
-                    fontSize: 11,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              const Icon(Icons.chevron_right, color: BuyingGroupColors.muted),
+            ],
           ),
-          const Icon(Icons.chevron_right, color: BuyingGroupColors.muted),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 }

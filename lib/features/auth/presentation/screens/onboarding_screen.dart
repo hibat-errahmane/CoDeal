@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/auth/presentation/screens/role_selection_screen.dart';
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -11,10 +11,30 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tiers = [
-      _Tier(l10n.onboardingDemoTier1Unit, l10n.onboardingDemoDetails1, l10n.onboardingBuyNow, false),
-      _Tier(l10n.onboardingDemoTier5Units, l10n.onboardingDemoDetails5, l10n.onboardingJoin, false),
-      _Tier(l10n.onboardingDemoTier8Units, l10n.onboardingDemoDetails8, l10n.onboardingJoin, true),
-      _Tier(l10n.onboardingDemoTier10Units, l10n.onboardingDemoDetails10, l10n.onboardingJoin, false),
+      _Tier(
+        l10n.onboardingDemoTier1Unit,
+        l10n.onboardingDemoDetails1,
+        l10n.onboardingBuyNow,
+        false,
+      ),
+      _Tier(
+        l10n.onboardingDemoTier5Units,
+        l10n.onboardingDemoDetails5,
+        l10n.onboardingJoin,
+        false,
+      ),
+      _Tier(
+        l10n.onboardingDemoTier8Units,
+        l10n.onboardingDemoDetails8,
+        l10n.onboardingJoin,
+        true,
+      ),
+      _Tier(
+        l10n.onboardingDemoTier10Units,
+        l10n.onboardingDemoDetails10,
+        l10n.onboardingJoin,
+        false,
+      ),
     ];
 
     return Scaffold(
@@ -57,7 +77,12 @@ class OnboardingScreen extends StatelessWidget {
                   ),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/onboarding2');
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const RoleSelectionScreen(),
+                        ),
+                        (route) => false,
+                      );
                     },
                     child: Text(
                       l10n.skip,
@@ -166,7 +191,10 @@ class OnboardingScreen extends StatelessWidget {
                   ],
                   Text(
                     l10n.onboardingOneOfThree,
-                    style: const TextStyle(fontSize: 11, color: AppColors.textGrey),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textGrey,
+                    ),
                   ),
                 ],
               ),

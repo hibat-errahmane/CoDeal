@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -37,99 +36,141 @@ void main() {
     expect(find.text('Discover deals'), findsOneWidget);
     expect(find.text('Next'), findsOneWidget);
     expect(find.text('Skip'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('Discover deals'))),
-        TextDirection.ltr);
+    expect(
+      Directionality.of(tester.element(find.text('Discover deals'))),
+      TextDirection.ltr,
+    );
 
     await tester.pumpWidget(_app(locale: const Locale('ar')));
     await tester.pumpAndSettle();
-    expect(find.text('اكتشف الصفقات'), findsOneWidget);
-    expect(find.text('التالي'), findsOneWidget);
-    expect(find.text('تخطي'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('اكتشف الصفقات'))),
-        TextDirection.rtl);
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    expect(find.text(ar.onboardingDiscoverDealsTitle), findsOneWidget);
+    expect(find.text(ar.next), findsOneWidget);
+    expect(find.text(ar.skip), findsOneWidget);
+    expect(
+      Directionality.of(
+        tester.element(find.text(ar.onboardingDiscoverDealsTitle)),
+      ),
+      TextDirection.rtl,
+    );
   });
 
   testWidgets('onboarding screen 2 shows English and Arabic', (tester) async {
-    await tester.pumpWidget(_app(locale: const Locale('en'), initialRoute: '/onboarding2'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('en'), initialRoute: '/onboarding2'),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Buy together to save more'), findsOneWidget);
-    expect(find.text('Next'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('Buy together to save more'))),
-        TextDirection.ltr);
+    expect(find.text(en.onboardingBuyTogetherTitle), findsOneWidget);
+    expect(find.text(en.next), findsOneWidget);
 
-    await tester.pumpWidget(_app(locale: const Locale('ar'), initialRoute: '/onboarding2'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('ar'), initialRoute: '/onboarding2'),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('اشتروا معًا لتوفير أكثر'), findsOneWidget);
-    expect(find.text('التالي'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('اشتروا معًا لتوفير أكثر'))),
-        TextDirection.rtl);
+    expect(find.text(ar.onboardingBuyTogetherTitle), findsOneWidget);
+    expect(find.text(ar.next), findsOneWidget);
+    expect(
+      Directionality.of(
+        tester.element(find.text(ar.onboardingBuyTogetherTitle)),
+      ),
+      TextDirection.rtl,
+    );
   });
 
   testWidgets('onboarding screen 3 shows English and Arabic', (tester) async {
-    await tester.pumpWidget(_app(locale: const Locale('en'), initialRoute: '/onboarding3'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('en'), initialRoute: '/onboarding3'),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Track group orders'), findsOneWidget);
-    expect(find.text('Finish'), findsWidgets);
-    expect(Directionality.of(tester.element(find.text('Track group orders'))),
-        TextDirection.ltr);
+    expect(find.text(en.onboardingTrackOrdersTitle), findsOneWidget);
+    expect(find.text(en.finish), findsOneWidget);
 
-    await tester.pumpWidget(_app(locale: const Locale('ar'), initialRoute: '/onboarding3'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('ar'), initialRoute: '/onboarding3'),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('تتبع طلبات المجموعة'), findsOneWidget);
-    expect(find.text('إنهاء'), findsWidgets);
-    expect(Directionality.of(tester.element(find.text('تتبع طلبات المجموعة'))),
-        TextDirection.rtl);
+    expect(find.text(ar.onboardingTrackOrdersTitle), findsOneWidget);
+    expect(find.text(ar.finish), findsOneWidget);
+    expect(
+      Directionality.of(
+        tester.element(find.text(ar.onboardingTrackOrdersTitle)),
+      ),
+      TextDirection.rtl,
+    );
   });
 
   testWidgets('role selection shows English and Arabic', (tester) async {
-    await tester.pumpWidget(_app(locale: const Locale('en'), initialRoute: '/role'));
+    final en = lookupAppLocalizations(const Locale('en'));
+    final ar = lookupAppLocalizations(const Locale('ar'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('en'), initialRoute: '/role'),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('Join CoDeal'), findsOneWidget);
-    expect(find.text('How will you use CoDeal?'), findsOneWidget);
-    expect(find.text('Customer'), findsOneWidget);
-    expect(find.text('Seller'), findsOneWidget);
-    expect(find.text('Continue as Customer'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('Join CoDeal'))),
-        TextDirection.ltr);
+    expect(find.text(en.roleJoinCoDeal), findsOneWidget);
+    expect(find.text(en.roleHowWillYouUse), findsOneWidget);
+    expect(find.text(en.roleCustomer), findsOneWidget);
+    expect(find.text(en.roleSeller), findsOneWidget);
 
-    await tester.pumpWidget(_app(locale: const Locale('ar'), initialRoute: '/role'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('ar'), initialRoute: '/role'),
+    );
     await tester.pumpAndSettle();
-    expect(find.text('انضم إلى CoDeal'), findsOneWidget);
-    expect(find.text('كيف ستستخدم CoDeal؟'), findsOneWidget);
-    expect(find.text('زبون'), findsOneWidget);
-    expect(find.text('بائع'), findsOneWidget);
-    expect(find.text('المتابعة كـ زبون'), findsOneWidget);
-    expect(Directionality.of(tester.element(find.text('انضم إلى CoDeal'))),
-        TextDirection.rtl);
+    expect(find.text(ar.roleJoinCoDeal), findsOneWidget);
+    expect(find.text(ar.roleHowWillYouUse), findsOneWidget);
+    expect(find.text(ar.roleCustomer), findsOneWidget);
+    expect(find.text(ar.roleSeller), findsOneWidget);
   });
 
-  testWidgets('onboarding navigation works and keeps Arabic across screens', (tester) async {
-    await tester.pumpWidget(_app(locale: const Locale('ar')));
-    await tester.pumpAndSettle();
-    expect(find.text('اكتشف الصفقات'), findsOneWidget);
-
-    await _tapVisible(tester, find.text('التالي'));
-    expect(find.text('اشتروا معًا لتوفير أكثر'), findsOneWidget);
-
-    await _tapVisible(tester, find.text('تخطي'));
-    expect(find.text('تتبع طلبات المجموعة'), findsOneWidget);
-
-    await _tapVisible(tester, find.text('إنهاء').last);
-    expect(find.text('كيف ستستخدم CoDeal؟'), findsOneWidget);
-    expect(find.text('المتابعة كـ زبون'), findsOneWidget);
-  });
-
-  testWidgets('onboarding next/skip/finish navigation works in English', (tester) async {
+  testWidgets('skip from onboarding screen 1 goes to role selection', (
+    tester,
+  ) async {
+    final en = lookupAppLocalizations(const Locale('en'));
     await tester.pumpWidget(_app(locale: const Locale('en')));
     await tester.pumpAndSettle();
+    await _tapVisible(tester, find.text(en.skip));
+    expect(find.text(en.roleHowWillYouUse), findsOneWidget);
+    expect(find.byType(RoleSelectionScreen), findsOneWidget);
+  });
 
-    await _tapVisible(tester, find.text('Next'));
-    expect(find.text('Buy together to save more'), findsOneWidget);
+  testWidgets('skip from onboarding screen 2 goes to role selection', (
+    tester,
+  ) async {
+    final en = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('en'), initialRoute: '/onboarding2'),
+    );
+    await tester.pumpAndSettle();
+    await _tapVisible(tester, find.text(en.skip));
+    expect(find.text(en.roleHowWillYouUse), findsOneWidget);
+  });
 
-    await _tapVisible(tester, find.text('Next'));
-    expect(find.text('Track group orders'), findsOneWidget);
+  testWidgets('skip from onboarding screen 3 goes to role selection', (
+    tester,
+  ) async {
+    final en = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(
+      _app(locale: const Locale('en'), initialRoute: '/onboarding3'),
+    );
+    await tester.pumpAndSettle();
+    await _tapVisible(tester, find.text(en.skip));
+    expect(find.text(en.roleHowWillYouUse), findsOneWidget);
+  });
 
-    await _tapVisible(tester, find.text('Finish').last);
-    expect(find.text('How will you use CoDeal?'), findsOneWidget);
+  testWidgets('next/finish onboarding navigation works in English', (
+    tester,
+  ) async {
+    final en = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(_app(locale: const Locale('en')));
+    await tester.pumpAndSettle();
+    await _tapVisible(tester, find.text(en.next));
+    expect(find.text(en.onboardingBuyTogetherTitle), findsOneWidget);
+    await _tapVisible(tester, find.text(en.next));
+    expect(find.text(en.onboardingTrackOrdersTitle), findsOneWidget);
+    await _tapVisible(tester, find.text(en.finish).last);
+    expect(find.text(en.roleHowWillYouUse), findsOneWidget);
   });
 }

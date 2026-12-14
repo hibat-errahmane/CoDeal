@@ -13,6 +13,7 @@ import 'package:codeal/features/saved_promotions/presentation/saved_promotions_s
 import 'package:codeal/bloc/locale/locale_cubit.dart';
 import 'package:codeal/l10n/l10n.dart';
 import 'package:codeal/widgets/language_selector.dart';
+import 'package:codeal/features/notifications/presentation/notification_bell.dart';
 
 class BuyerMainScreen extends StatefulWidget {
   final UserModel user;
@@ -120,6 +121,7 @@ class _BuyerProfileTab extends StatelessWidget {
         ),
 
         actions: [
+          NotificationBell(userId: user.uid),
           IconButton(
             tooltip: l10n.signOut,
             icon: const Icon(Icons.logout_rounded, color: AppColors.primary),

@@ -11,6 +11,7 @@ import 'package:codeal/features/buying_groups/presentation/screens/buying_group_
 import 'package:codeal/features/buying_groups/presentation/screens/group_chat_screen.dart';
 import 'package:codeal/features/seller/presentation/screens/seller_orders_screens.dart';
 import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/notifications/presentation/notification_bell.dart';
 
 class SellerGroupsScreen extends StatefulWidget {
   const SellerGroupsScreen({
@@ -56,14 +57,12 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
     final formingCount = allSellerGroups
         .where((g) => g.currentPhase(now) == GroupLifecyclePhase.forming)
         .length;
-    final completedCount = allSellerGroups.where((g) {
+    final completedCount = allSellerGroups
+        .where((g) => g.currentPhase(now) == GroupLifecyclePhase.completed)
+        .length;
+    final cancelledCount = allSellerGroups.where((g) {
       final phase = g.currentPhase(now);
-      return phase == GroupLifecyclePhase.completed ||
-          phase == GroupLifecyclePhase.preparing ||
-          phase == GroupLifecyclePhase.orderConfirmed ||
-          phase == GroupLifecyclePhase.sellerConfirmed ||
-          phase == GroupLifecyclePhase.targetReached ||
-          phase == GroupLifecyclePhase.awaitingSeller;
+      return phase == GroupLifecyclePhase.cancelled;
     }).length;
     final totalBuyers = allSellerGroups.fold<int>(
       0,
@@ -86,12 +85,9 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
         case 'Forming':
           return phase == GroupLifecyclePhase.forming;
         case 'Completed':
-          return phase == GroupLifecyclePhase.completed ||
-              phase == GroupLifecyclePhase.preparing ||
-              phase == GroupLifecyclePhase.orderConfirmed ||
-              phase == GroupLifecyclePhase.sellerConfirmed ||
-              phase == GroupLifecyclePhase.targetReached ||
-              phase == GroupLifecyclePhase.awaitingSeller;
+          return phase == GroupLifecyclePhase.completed;
+        case 'Cancelled':
+          return phase == GroupLifecyclePhase.cancelled;
         case 'All':
         default:
           return true;
@@ -107,18 +103,18 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
               elevation: 0,
               title: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: const [
+                children: [
                   Text(
-                    'Groups',
-                    style: TextStyle(
+                    context.l10n.groupsTitle,
+                    style: const TextStyle(
                       color: BuyingGroupColors.ink,
                       fontSize: 18,
                       fontWeight: FontWeight.w800,
                     ),
                   ),
                   Text(
-                    'SELLER WORKSPACE',
-                    style: TextStyle(
+                    context.l10n.sellerWorkspace,
+                    style: const TextStyle(
                       color: BuyingGroupColors.green,
                       fontSize: 9,
                       fontWeight: FontWeight.w800,
@@ -127,13 +123,11 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
                 ],
               ),
               actions: [
-                IconButton(
-                  icon: const Icon(
-                    Icons.notifications_none,
-                    color: BuyingGroupColors.ink,
-                  ),
-                  onPressed: () {},
+                NotificationBell(
+                  userId: sellerId,
+                  iconColor: BuyingGroupColors.ink,
                 ),
+                const SizedBox(width: 8),
               ],
             ),
       body: ListView(
@@ -141,9 +135,9 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
         children: [
           if (groupRepo.isLoading || promoRepo.isLoading)
             const LinearProgressIndicator(),
-          const Text(
-            'Community in motion.',
-            style: TextStyle(
+          Text(
+            context.l10n.betterDealsYourPeople,
+            style: const TextStyle(
               fontSize: 23,
               fontWeight: FontWeight.w800,
               color: BuyingGroupColors.ink,
@@ -152,7 +146,11 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
           ),
           const SizedBox(height: 4),
           Text(
-            '${allSellerGroups.length} groups · $totalBuyers participating buyers · ${sellerPromos.length} promotions',
+            context.l10n.groupsSummary(
+              allSellerGroups.length,
+              totalBuyers,
+              sellerPromos.length,
+            ),
             style: const TextStyle(
               fontSize: 12,
               color: BuyingGroupColors.muted,
@@ -194,11 +192,12 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
             child: Row(
               children:
                   [
-                    ('All', allSellerGroups.length),
-                    ('Forming', formingCount),
-                    ('Completed', completedCount),
+                    (context.l10n.all, 'All', allSellerGroups.length),
+                    (context.l10n.forming, 'Forming', formingCount),
+                    (context.l10n.completed, 'Completed', completedCount),
+                    (context.l10n.cancelled, 'Cancelled', cancelledCount),
                   ].map((item) {
-                    final selected = _filter == item.$1;
+                    final selected = _filter == item.$2;
                     return Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
@@ -222,7 +221,7 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
                               ? BuyingGroupColors.greenDark
                               : BuyingGroupColors.border,
                         ),
-                        onSelected: (_) => setState(() => _filter = item.$1),
+                        onSelected: (_) => setState(() => _filter = item.$2),
                       ),
                     );
                   }).toList(),
@@ -314,11 +313,14 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
               const SizedBox(height: 12),
             ],
 
-          const Center(
+          Center(
             child: Text(
-              'Members and committed units are counted separately. Each group belongs to one of your promotions.',
+              context.l10n.membersUnitsSeparate,
               textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 11, color: BuyingGroupColors.muted),
+              style: const TextStyle(
+                fontSize: 11,
+                color: BuyingGroupColors.muted,
+              ),
             ),
           ),
         ],
@@ -439,7 +441,11 @@ class _SellerGroupsScreenState extends State<SellerGroupsScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                '${group.activeParticipantCount} members · ${group.committedQuantity}/${group.targetQuantity} units',
+                context.l10n.groupMembersUnits(
+                  group.activeParticipantCount,
+                  group.committedQuantity,
+                  group.targetQuantity,
+                ),
                 style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,

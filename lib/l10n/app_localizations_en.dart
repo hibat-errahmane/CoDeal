@@ -4334,4 +4334,99 @@ class AppLocalizationsEn extends AppLocalizations {
   String promotionGroupsSummary(int count, int forming) {
     return '$count groups for this promotion · $forming forming';
   }
+
+  @override
+  String get searchNextGreatDeal => 'Search for your next great deal';
+
+  @override
+  String get describeWhatYouWantHint => 'Describe what you are looking for...';
+
+  @override
+  String unitsCount(int count) {
+    return '$count units';
+  }
+
+  @override
+  String get betterTogether => 'Better together.';
+
+  @override
+  String inviteGroupBody(int remaining, int target, String price) {
+    return '$remaining more committed units reach the $target-unit tier at $price DZD per unit.';
+  }
+
+  @override
+  String get shareInviteLink => 'Share invite link';
+
+  @override
+  String get copyLinkAction => 'Copy Link';
+
+  @override
+  String get messagesAction => 'Messages';
+
+  @override
+  String get emailAction => 'Email';
+
+  @override
+  String get shareAction => 'Share';
+
+  @override
+  String get forming => 'Forming';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get groupsTitle => 'Groups';
+
+  @override
+  String get sellerWorkspace => 'SELLER WORKSPACE';
+
+  @override
+  String groupsSummary(int groups, int buyers, int promotions) {
+    return '$groups groups · $buyers participating buyers · $promotions promotions';
+  }
+
+  @override
+  String get noGroupsMatchFilters => 'No groups match your filters.';
+
+  @override
+  String get membersUnitsSeparate =>
+      'Members and committed units are counted separately. Each group belongs to one of your promotions.';
+
+  @override
+  String membersCount(int count) {
+    return '$count members';
+  }
+
+  @override
+  String unitsProgress(int committed, int target) {
+    return '$committed/$target units';
+  }
+
+  @override
+  String groupMembersUnits(int members, int committed, int target) {
+    return '$members members · $committed/$target units';
+  }
+
+  @override
+  String get markAllAsRead => 'Mark all as read';
+
+  @override
+  String get noNotificationsYet => 'No notifications yet';
+
+  @override
+  String get youAreAllCaughtUp => 'You\'re all caught up!';
+
+  @override
+  String get noNotificationsDescription =>
+      'You don\'t have any notifications yet. We\'ll let you know when something happens.';
+
+  @override
+  String get markAsRead => 'Mark as read';
+
+  @override
+  String get newNotification => 'New notification';
 }

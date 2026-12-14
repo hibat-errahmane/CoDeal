@@ -28,6 +28,10 @@
         </activity>
 
         <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="co_deal_default" />
+
+        <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
     </application>

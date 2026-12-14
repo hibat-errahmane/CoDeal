@@ -189,8 +189,15 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               const SizedBox(height: 4),
               Text(
                 widget.promotionId == null
-                    ? context.l10n.groupsJoinedSummary(myGroups.length, repository.currentActor.name, communityDealsForming)
-                    : context.l10n.promotionGroupsSummary(promotionGroups.length, communityDealsForming),
+                    ? context.l10n.groupsJoinedSummary(
+                        myGroups.length,
+                        repository.currentActor.name,
+                        communityDealsForming,
+                      )
+                    : context.l10n.promotionGroupsSummary(
+                        promotionGroups.length,
+                        communityDealsForming,
+                      ),
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,

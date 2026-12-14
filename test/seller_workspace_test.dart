@@ -169,7 +169,7 @@ void main() {
       await tester.tap(find.text('Groups'));
       await tester.pumpAndSettle();
       expect(find.byType(SellerGroupsScreen), findsOneWidget);
-      expect(find.text('Community in motion.'), findsOneWidget);
+      expect(find.text('Better deals, your people.'), findsOneWidget);
       expect(find.text("Noah's listening crew"), findsOneWidget);
 
       await tester.tap(find.text('Business'));

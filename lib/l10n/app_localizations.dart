@@ -7525,6 +7525,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} groups for this promotion · {forming} forming'**
   String promotionGroupsSummary(int count, int forming);
+
+  /// No description provided for @searchNextGreatDeal.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for your next great deal'**
+  String get searchNextGreatDeal;
+
+  /// No description provided for @describeWhatYouWantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Describe what you are looking for...'**
+  String get describeWhatYouWantHint;
+
+  /// No description provided for @unitsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} units'**
+  String unitsCount(int count);
+
+  /// No description provided for @betterTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Better together.'**
+  String get betterTogether;
+
+  /// No description provided for @inviteGroupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} more committed units reach the {target}-unit tier at {price} DZD per unit.'**
+  String inviteGroupBody(int remaining, int target, String price);
+
+  /// No description provided for @shareInviteLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Share invite link'**
+  String get shareInviteLink;
+
+  /// No description provided for @copyLinkAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Link'**
+  String get copyLinkAction;
+
+  /// No description provided for @messagesAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages'**
+  String get messagesAction;
+
+  /// No description provided for @emailAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailAction;
+
+  /// No description provided for @shareAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get shareAction;
+
+  /// No description provided for @forming.
+  ///
+  /// In en, this message translates to:
+  /// **'Forming'**
+  String get forming;
+
+  /// No description provided for @completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get completed;
+
+  /// No description provided for @cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cancelled;
+
+  /// No description provided for @groupsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Groups'**
+  String get groupsTitle;
+
+  /// No description provided for @sellerWorkspace.
+  ///
+  /// In en, this message translates to:
+  /// **'SELLER WORKSPACE'**
+  String get sellerWorkspace;
+
+  /// No description provided for @groupsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{groups} groups · {buyers} participating buyers · {promotions} promotions'**
+  String groupsSummary(int groups, int buyers, int promotions);
+
+  /// No description provided for @noGroupsMatchFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups match your filters.'**
+  String get noGroupsMatchFilters;
+
+  /// No description provided for @membersUnitsSeparate.
+  ///
+  /// In en, this message translates to:
+  /// **'Members and committed units are counted separately. Each group belongs to one of your promotions.'**
+  String get membersUnitsSeparate;
+
+  /// No description provided for @membersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String membersCount(int count);
+
+  /// No description provided for @unitsProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'{committed}/{target} units'**
+  String unitsProgress(int committed, int target);
+
+  /// No description provided for @groupMembersUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'{members} members · {committed}/{target} units'**
+  String groupMembersUnits(int members, int committed, int target);
+
+  /// No description provided for @markAllAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get markAllAsRead;
+
+  /// No description provided for @noNotificationsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications yet'**
+  String get noNotificationsYet;
+
+  /// No description provided for @youAreAllCaughtUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re all caught up!'**
+  String get youAreAllCaughtUp;
+
+  /// No description provided for @noNotificationsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t have any notifications yet. We\'ll let you know when something happens.'**
+  String get noNotificationsDescription;
+
+  /// No description provided for @markAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get markAsRead;
+
+  /// No description provided for @newNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'New notification'**
+  String get newNotification;
 }
 
 class _AppLocalizationsDelegate

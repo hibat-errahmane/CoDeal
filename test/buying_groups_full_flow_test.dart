@@ -463,7 +463,7 @@ void main() {
     await tester.pumpWidget(buildApp(InviteGroupScreen(group: group)));
 
     expect(find.text('Invite your people'), findsOneWidget);
-    expect(find.text('Great sound is\nbetter shared.'), findsOneWidget);
+    expect(find.text('Better together.'), findsOneWidget);
     expect(find.text('Copy Link'), findsOneWidget);
     expect(find.text('Messages'), findsOneWidget);
     expect(find.text('Email'), findsOneWidget);

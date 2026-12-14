@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:codeal/features/auth/presentation/screens/auth_gate.dart';
@@ -27,8 +26,6 @@ class _SignInScreenState extends State<SignInScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
 
-  late String selectedRole;
-
   bool _obscurePassword = true;
   bool _submitted = false;
 
@@ -40,12 +37,6 @@ class _SignInScreenState extends State<SignInScreen> {
   static const Color errorBackground = Color(0xFFF9ECE8);
 
   bool get _hasErrors => _emailError != null || _passwordError != null;
-
-  @override
-  void initState() {
-    super.initState();
-    selectedRole = widget.role;
-  }
 
   @override
   void dispose() {
@@ -90,71 +81,6 @@ class _SignInScreenState extends State<SignInScreen> {
         .showSnackBar(SnackBar(content: Text(message)));
   }
 
-  Future<void> _changeRole() async {
-    final l10n = context.l10n;
-    final String? result = await showModalBottomSheet<String>(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.chooseAccountType,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.textDark,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                ListTile(
-                  leading: const Icon(
-                    Icons.people_outline,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(l10n.customerRole),
-                  trailing: selectedRole == 'Customer'
-                      ? const Icon(Icons.check_circle, color: AppColors.primary)
-                      : null,
-                  onTap: () {
-                    Navigator.pop(sheetContext, 'Customer');
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(
-                    Icons.storefront_outlined,
-                    color: AppColors.primary,
-                  ),
-                  title: Text(l10n.sellerRole),
-                  trailing: selectedRole == 'Seller'
-                      ? const Icon(Icons.check_circle, color: AppColors.primary)
-                      : null,
-                  onTap: () {
-                    Navigator.pop(sheetContext, 'Seller');
-                  },
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-
-    if (!mounted || result == null) return;
-
-    setState(() {
-      selectedRole = result;
-    });
-  }
-
   Future<void> _handleAuthState(BuildContext context, AuthState state) async {
     if (state is AuthError) {
       _showMessage(state.message);
@@ -165,8 +91,7 @@ class _SignInScreenState extends State<SignInScreen> {
     } else if (state is AuthProfileRequired) {
       final user = await Navigator.of(context).push<UserModel>(
         MaterialPageRoute<UserModel>(
-          builder: (_) =>
-              CompleteProfileScreen(profile: state.profile, role: selectedRole),
+          builder: (_) => CompleteProfileScreen(profile: state.profile),
         ),
       );
 
@@ -243,8 +168,6 @@ class _SignInScreenState extends State<SignInScreen> {
                         height: 1.4,
                       ),
                     ),
-                    const SizedBox(height: 22),
-                    _buildRoleBanner(l10n),
                     if (_hasErrors) ...[
                       const SizedBox(height: 22),
                       _buildErrorBanner(l10n),
@@ -323,8 +246,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute<void>(
-                              builder: (_) =>
-                                  ForgotPasswordScreen(role: selectedRole),
+                              builder: (_) => const ForgotPasswordScreen(),
                             ),
                           );
                         },
@@ -374,7 +296,9 @@ class _SignInScreenState extends State<SignInScreen> {
                       const SizedBox(height: 18),
                       Row(
                         children: [
-                          const Expanded(child: Divider(color: AppColors.border)),
+                          const Expanded(
+                            child: Divider(color: AppColors.border),
+                          ),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: Text(
@@ -385,7 +309,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               ),
                             ),
                           ),
-                          const Expanded(child: Divider(color: AppColors.border)),
+                          const Expanded(
+                            child: Divider(color: AppColors.border),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 18),
@@ -397,8 +323,7 @@ class _SignInScreenState extends State<SignInScreen> {
                         onPressed: () {
                           Navigator.of(context).push(
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  CreateAccountScreen(role: selectedRole),
+                              builder: (_) => const CreateAccountScreen(),
                             ),
                           );
                         },
@@ -423,56 +348,6 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
         );
       },
-    );
-  }
-
-  Widget _buildRoleBanner(AppLocalizations l10n) {
-    final roleLabel = selectedRole == 'Customer' ? l10n.customerAccount : l10n.sellerAccount;
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: lightGreen,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: [
-          Icon(
-            selectedRole == 'Customer'
-                ? Icons.person_outline
-                : Icons.storefront_outlined,
-            color: AppColors.primary,
-            size: 24,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              roleLabel,
-              style: const TextStyle(
-                color: AppColors.primary,
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-          TextButton(
-            onPressed: _changeRole,
-            style: TextButton.styleFrom(
-              minimumSize: const Size(0, 30),
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            ),
-            child: Text(
-              l10n.change,
-              style: const TextStyle(
-                color: AppColors.primary,
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-        ],
-      ),
     );
   }
 
@@ -596,7 +471,10 @@ class _SignInScreenState extends State<SignInScreen> {
               child: Text(
                 l10n.continueWithGoogle,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
             const SizedBox(width: 20),

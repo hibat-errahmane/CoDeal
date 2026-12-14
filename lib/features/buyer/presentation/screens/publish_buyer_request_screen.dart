@@ -278,10 +278,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               TextField(
                 controller: _productNameController,
-                decoration: const InputDecoration(
-                  hintText: 'Enter product name',
+                decoration: InputDecoration(
+                  hintText: context.l10n.enterProductNameHint,
                   isDense: true,
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
               ),
 
@@ -301,10 +301,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
               TextField(
                 controller: _descriptionController,
                 maxLines: 3,
-                decoration: const InputDecoration(
-                  hintText: 'Describe what you are looking for...',
+                decoration: InputDecoration(
+                  hintText: context.l10n.describeWhatYouWantHint,
                   isDense: true,
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
               ),
 
@@ -524,7 +524,7 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
                 items: [5, 8, 10, 12]
                     .map(
                       (u) =>
-                          DropdownMenuItem(value: u, child: Text('$u units')),
+                          DropdownMenuItem(value: u, child: Text(context.l10n.unitsCount(u))),
                     )
                     .toList(),
 
@@ -550,10 +550,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               TextField(
                 controller: _wilayaController,
-                decoration: const InputDecoration(
-                  hintText: 'Enter wilaya',
+                decoration: InputDecoration(
+                  hintText: context.l10n.enterWilayaHint,
                   isDense: true,
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
               ),
 
@@ -572,10 +572,10 @@ class _PublishBuyerRequestScreenState extends State<PublishBuyerRequestScreen> {
 
               TextField(
                 controller: _cityController,
-                decoration: const InputDecoration(
-                  hintText: 'Enter city or commune',
+                decoration: InputDecoration(
+                  hintText: context.l10n.enterCityOrCommuneHint,
                   isDense: true,
-                  border: OutlineInputBorder(),
+                  border: const OutlineInputBorder(),
                 ),
               ),
 

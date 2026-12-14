@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
@@ -11,8 +10,9 @@ class OnboardingScreen3 extends StatelessWidget {
   static const Color lightGreen = Color(0xFFE6F1EB);
 
   void _finish(BuildContext context) {
-    Navigator.of(context).push(
+    Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute<void>(builder: (_) => const RoleSelectionScreen()),
+      (route) => false,
     );
   }
 
@@ -65,7 +65,7 @@ class OnboardingScreen3 extends StatelessWidget {
                     onPressed: () => _finish(context),
                     style: TextButton.styleFrom(padding: EdgeInsets.zero),
                     child: Text(
-                      l10n.finish,
+                      l10n.skip,
                       style: const TextStyle(
                         color: AppColors.primary,
                         fontWeight: FontWeight.w600,
@@ -203,7 +203,10 @@ class OnboardingScreen3 extends StatelessWidget {
                   const SizedBox(width: 8),
                   Text(
                     l10n.onboardingThreeOfThree,
-                    style: const TextStyle(fontSize: 11, color: AppColors.textGrey),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textGrey,
+                    ),
                   ),
                 ],
               ),
@@ -245,7 +248,10 @@ class OnboardingScreen3 extends StatelessWidget {
                   ),
                   child: Text(
                     l10n.finish,
-                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),

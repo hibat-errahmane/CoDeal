@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/auth/presentation/screens/role_selection_screen.dart';
 
 class OnboardingScreen2 extends StatefulWidget {
   const OnboardingScreen2({super.key});
@@ -18,10 +18,26 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tiers = [
-      _Tier(l10n.onboardingDemoTier1Unit, l10n.onboardingDemoDetailsBag1, l10n.onboardingBuyNow),
-      _Tier(l10n.onboardingDemoTier4Units, l10n.onboardingDemoDetailsBag4, l10n.onboardingJoin),
-      _Tier(l10n.onboardingDemoTier6Units, l10n.onboardingDemoDetailsBag6, l10n.onboardingJoin),
-      _Tier(l10n.onboardingDemoTier10Units, l10n.onboardingDemoDetailsBag10, l10n.onboardingJoin),
+      _Tier(
+        l10n.onboardingDemoTier1Unit,
+        l10n.onboardingDemoDetailsBag1,
+        l10n.onboardingBuyNow,
+      ),
+      _Tier(
+        l10n.onboardingDemoTier4Units,
+        l10n.onboardingDemoDetailsBag4,
+        l10n.onboardingJoin,
+      ),
+      _Tier(
+        l10n.onboardingDemoTier6Units,
+        l10n.onboardingDemoDetailsBag6,
+        l10n.onboardingJoin,
+      ),
+      _Tier(
+        l10n.onboardingDemoTier10Units,
+        l10n.onboardingDemoDetailsBag10,
+        l10n.onboardingJoin,
+      ),
     ];
 
     return Scaffold(
@@ -64,7 +80,12 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                   ),
                   TextButton(
                     onPressed: () {
-                      Navigator.pushNamed(context, '/onboarding3');
+                      Navigator.of(context).pushAndRemoveUntil(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const RoleSelectionScreen(),
+                        ),
+                        (route) => false,
+                      );
                     },
                     child: Text(
                       l10n.skip,
@@ -232,7 +253,10 @@ class _OnboardingScreen2State extends State<OnboardingScreen2> {
                   const SizedBox(width: 10),
                   Text(
                     l10n.onboardingTwoOfThree,
-                    style: const TextStyle(fontSize: 11, color: AppColors.textGrey),
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textGrey,
+                    ),
                   ),
                 ],
               ),

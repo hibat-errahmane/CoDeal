@@ -2885,5 +2885,95 @@
         "type": "int"
       }
     }
-  }
+  },
+  "searchNextGreatDeal": "Search for your next great deal",
+  "describeWhatYouWantHint": "Describe what you are looking for...",
+  "unitsCount": "{count} units",
+  "@unitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "betterTogether": "Better together.",
+  "inviteGroupBody": "{remaining} more committed units reach the {target}-unit tier at {price} DZD per unit.",
+  "@inviteGroupBody": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shareInviteLink": "Share invite link",
+  "copyLinkAction": "Copy Link",
+  "messagesAction": "Messages",
+  "emailAction": "Email",
+  "shareAction": "Share",
+  "forming": "Forming",
+  "completed": "Completed",
+  "cancelled": "Cancelled",
+  "groupsTitle": "Groups",
+  "sellerWorkspace": "SELLER WORKSPACE",
+  "groupsSummary": "{groups} groups · {buyers} participating buyers · {promotions} promotions",
+  "@groupsSummary": {
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "buyers": {
+        "type": "int"
+      },
+      "promotions": {
+        "type": "int"
+      }
+    }
+  },
+  "noGroupsMatchFilters": "No groups match your filters.",
+  "membersUnitsSeparate": "Members and committed units are counted separately. Each group belongs to one of your promotions.",
+  "membersCount": "{count} members",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsProgress": "{committed}/{target} units",
+  "@unitsProgress": {
+    "placeholders": {
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "groupMembersUnits": "{members} members · {committed}/{target} units",
+  "@groupMembersUnits": {
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "markAllAsRead": "Mark all as read",
+  "noNotificationsYet": "No notifications yet",
+  "youAreAllCaughtUp": "You're all caught up!",
+  "noNotificationsDescription": "You don't have any notifications yet. We'll let you know when something happens.",
+  "markAsRead": "Mark as read",
+  "newNotification": "New notification"
 }

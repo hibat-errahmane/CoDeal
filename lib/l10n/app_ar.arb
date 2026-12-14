@@ -2885,5 +2885,95 @@
         "type": "int"
       }
     }
-  }
+  },
+  "searchNextGreatDeal": "ابحث عن صفقتك الرائعة القادمة",
+  "describeWhatYouWantHint": "صف ما الذي تبحث عنه...",
+  "unitsCount": "{count} وحدات",
+  "@unitsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "betterTogether": "معًا أفضل.",
+  "inviteGroupBody": "بقي {remaining} وحدات ملتزمة للوصول إلى شريحة {target} وحدات بسعر {price} دج للوحدة.",
+  "@inviteGroupBody": {
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "shareInviteLink": "مشاركة رابط الدعوة",
+  "copyLinkAction": "نسخ الرابط",
+  "messagesAction": "الرسائل",
+  "emailAction": "البريد الإلكتروني",
+  "shareAction": "مشاركة",
+  "forming": "قيد التكوين",
+  "completed": "مكتملة",
+  "cancelled": "ملغاة",
+  "groupsTitle": "المجموعات",
+  "sellerWorkspace": "مساحة البائع",
+  "groupsSummary": "{groups} مجموعات · {buyers} مشترون مشاركون · {promotions} عروض",
+  "@groupsSummary": {
+    "placeholders": {
+      "groups": {
+        "type": "int"
+      },
+      "buyers": {
+        "type": "int"
+      },
+      "promotions": {
+        "type": "int"
+      }
+    }
+  },
+  "noGroupsMatchFilters": "لا توجد مجموعات تطابق عوامل التصفية.",
+  "membersUnitsSeparate": "يتم احتساب الأعضاء والوحدات الملتزمة بشكل منفصل. كل مجموعة تنتمي إلى أحد عروضك.",
+  "membersCount": "{count} أعضاء",
+  "@membersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "unitsProgress": "{committed}/{target} وحدات",
+  "@unitsProgress": {
+    "placeholders": {
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "groupMembersUnits": "{members} أعضاء · {committed}/{target} وحدات",
+  "@groupMembersUnits": {
+    "placeholders": {
+      "members": {
+        "type": "int"
+      },
+      "committed": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "markAllAsRead": "تحديد الكل كمقروء",
+  "noNotificationsYet": "لا توجد إشعارات بعد",
+  "youAreAllCaughtUp": "أنت على اطلاع بكل جديد!",
+  "noNotificationsDescription": "ليس لديك أي إشعارات بعد. سنخبرك عندما يحدث شيء ما.",
+  "markAsRead": "تحديد كمقروء",
+  "newNotification": "إشعار جديد"
 }
