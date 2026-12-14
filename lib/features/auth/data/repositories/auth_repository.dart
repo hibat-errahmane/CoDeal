@@ -179,55 +179,75 @@ class AuthRepository extends AbstractAuthRepo {
   }
 
   Future<UserCredential> _signInWithGoogleMobile() async {
-    if (!_supportsGoogleAuthenticate()) {
-      throw Exception('Google sign-in is not supported on this platform yet.');
-    }
-
-    await _ensureGoogleInitialized();
-
-    final GoogleSignInAccount account;
+    // Fallback-friendly: try native Google Sign-In first, then Firebase provider flow.
     try {
-      account = await _googleSignIn.authenticate();
+      if (!_supportsGoogleAuthenticate()) {
+        return await _signInWithGoogleProvider();
+      }
+
+      await _ensureGoogleInitialized();
+
+      final GoogleSignInAccount account = await _googleSignIn.authenticate();
+
+      final idToken = account.authentication.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        throw Exception(
+          'Google sign-in did not return a valid ID token. '
+          'Check Firebase SHA-1/SHA-256, google-services.json, and Google Sign-In configuration.',
+        );
+      }
+
+      String? accessToken;
+      try {
+        final authorization = await account.authorizationClient
+            .authorizationForScopes(const <String>[]);
+        accessToken = authorization?.accessToken;
+      } catch (_) {
+        accessToken = null;
+      }
+
+      final oauthCredential = GoogleAuthProvider.credential(
+        idToken: idToken,
+        accessToken: accessToken,
+      );
+
+      return await _auth.signInWithCredential(oauthCredential);
+    } on GoogleSignInCancelledException {
+      rethrow;
     } on GoogleSignInException catch (e) {
       if (e.code == GoogleSignInExceptionCode.canceled ||
           e.code == GoogleSignInExceptionCode.interrupted) {
         throw const GoogleSignInCancelledException();
       }
-      if (e.code == GoogleSignInExceptionCode.clientConfigurationError ||
-          e.code == GoogleSignInExceptionCode.uiUnavailable) {
-        throw Exception(
-          'Google sign-in is not configured correctly for this app. '
-          'Please check Firebase and Google Sign-In setup.',
-        );
+      // Config/native issues: fallback to Firebase provider-based sign-in.
+      debugPrint('[Auth] Native Google sign-in failed (${e.code}): ${e.description}');
+      return await _signInWithGoogleProvider();
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'popup-closed-by-user' ||
+          e.code == 'cancelled-popup-request' ||
+          e.code == 'web-context-canceled') {
+        throw const GoogleSignInCancelledException();
       }
-      throw Exception(
-        e.description ?? 'Google sign-in failed. Please try again.',
-      );
+      rethrow;
+    } catch (e) {
+      debugPrint('[Auth] Native Google sign-in failed: $e');
+      return await _signInWithGoogleProvider();
     }
+  }
 
-    final idToken = account.authentication.idToken;
-    if (idToken == null || idToken.isEmpty) {
-      throw Exception(
-        'Google sign-in did not return a valid ID token. '
-        'Check Firebase SHA-1/SHA-256, google-services.json, and Google Sign-In configuration.',
-      );
-    }
-
-    String? accessToken;
+  Future<UserCredential> _signInWithGoogleProvider() async {
+    final googleProvider = GoogleAuthProvider();
+    googleProvider.setCustomParameters({'prompt': 'select_account'});
     try {
-      final authorization = await account.authorizationClient
-          .authorizationForScopes(const <String>[]);
-      accessToken = authorization?.accessToken;
-    } catch (_) {
-      accessToken = null;
+      return await _auth.signInWithProvider(googleProvider);
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'popup-closed-by-user' ||
+          e.code == 'cancelled-popup-request' ||
+          e.code == 'web-context-canceled') {
+        throw const GoogleSignInCancelledException();
+      }
+      rethrow;
     }
-
-    final oauthCredential = GoogleAuthProvider.credential(
-      idToken: idToken,
-      accessToken: accessToken,
-    );
-
-    return _auth.signInWithCredential(oauthCredential);
   }
 
   bool _supportsGoogleAuthenticate() {

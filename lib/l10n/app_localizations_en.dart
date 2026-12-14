@@ -4442,4 +4442,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get categoryAll => 'All';
+
+  @override
+  String get groupUnits => 'group units';
+
+  @override
+  String get unitsPlural => 'units';
 }

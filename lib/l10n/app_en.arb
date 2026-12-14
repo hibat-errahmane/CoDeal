@@ -2979,5 +2979,7 @@
   "buyerHomeHeroTitle": "Good things.\nBetter together.",
   "tryDifferentSearchOrFilters": "Try changing your search or filters.",
   "priceLabel": "Price",
-  "categoryAll": "All"
+  "categoryAll": "All",
+  "groupUnits": "group units",
+  "unitsPlural": "units"
 }

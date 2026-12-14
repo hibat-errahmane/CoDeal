@@ -2979,5 +2979,7 @@
   "buyerHomeHeroTitle": "أشياء جيدة.\nأفضل معًا.",
   "tryDifferentSearchOrFilters": "جرّب تغيير البحث أو عوامل التصفية.",
   "priceLabel": "السعر",
-  "categoryAll": "الكل"
+  "categoryAll": "الكل",
+  "groupUnits": "وحدات المجموعة",
+  "unitsPlural": "وحدات"
 }

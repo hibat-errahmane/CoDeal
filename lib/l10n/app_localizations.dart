@@ -7711,6 +7711,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'All'**
   String get categoryAll;
+
+  /// No description provided for @groupUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'group units'**
+  String get groupUnits;
+
+  /// No description provided for @unitsPlural.
+  ///
+  /// In en, this message translates to:
+  /// **'units'**
+  String get unitsPlural;
 }
 
 class _AppLocalizationsDelegate

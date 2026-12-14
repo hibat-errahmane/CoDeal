@@ -4402,4 +4402,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get categoryAll => 'الكل';
+
+  @override
+  String get groupUnits => 'وحدات المجموعة';
+
+  @override
+  String get unitsPlural => 'وحدات';
 }
