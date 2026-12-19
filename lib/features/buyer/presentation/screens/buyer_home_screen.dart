@@ -10,7 +10,7 @@ import 'package:codeal/features/buying_groups/presentation/providers/buying_grou
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/l10n/l10n.dart';
-import 'package:codeal/features/notifications/presentation/notification_bell.dart';
+import 'package:codeal/features/notifications/presentation/widgets/notification_bell.dart';
 
 import 'package:codeal/features/promotions/presentation/widgets/featured_deal_card.dart';
 import 'package:codeal/features/promotions/presentation/widgets/promotion_card.dart';
@@ -218,7 +218,7 @@ class _BuyerHomeScreenState extends State<BuyerHomeScreen> {
         ],
       ),
       actions: [
-        NotificationBell(userId: widget.user.uid),
+        const NotificationBell(),
         const SizedBox(width: 8),
       ],
     );
