@@ -4,6 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
 import 'package:codeal/features/buying_groups/data/models/buying_group.dart';
+import 'package:codeal/features/notifications/data/models/app_notification.dart';
+import 'package:codeal/features/notifications/data/repositories/notification_repository.dart';
 import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/data/repositories/buying_group_repository.dart';
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
@@ -13,9 +15,12 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     required GroupActor actor,
     required SellerPromotionRepository promotions,
     FirebaseFirestore? firestore,
+    NotificationRepository? notifications,
   }) : _actor = actor,
        _promotions = promotions,
-       _db = firestore ?? FirebaseFirestore.instance {
+       _db = firestore ?? FirebaseFirestore.instance,
+       _notifications =
+           notifications ?? NotificationRepository(firestore: firestore) {
     _groupsSubscription = _groupsRef.snapshots().listen(
       _handleGroupSnapshot,
       onError: (Object error, StackTrace stackTrace) {
@@ -38,6 +43,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   }
 
   final FirebaseFirestore _db;
+  final NotificationRepository _notifications;
   final GroupActor _actor;
   final SellerPromotionRepository _promotions;
   final List<BuyingGroup> _groups = [];
@@ -128,7 +134,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     final promotionRef = _db.collection('promotions').doc(promotionId);
     final userRef = _db.collection('users').doc(_actor.id);
 
-    return _runAction(
+    final result = await _runAction(
       () => _db.runTransaction((transaction) async {
         final promotionSnapshot = await transaction.get(promotionRef);
         final userSnapshot = await transaction.get(userRef);
@@ -221,6 +227,11 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         return group;
       }),
     );
+    _notifyAfterSuccess(result.id, const [
+      NotificationType.groupCreated,
+      NotificationType.targetReached,
+    ]);
+    return result;
   }
 
   @override
@@ -244,8 +255,9 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     }
     final groupRef = _groupsRef.doc(groupId);
     final deliveryRef = groupRef.collection('delivery').doc(_actor.id);
+    var joinedAsNewMember = false;
 
-    return _runAction(
+    final result = await _runAction(
       () => _db.runTransaction((transaction) async {
         final groupSnapshot = await transaction.get(groupRef);
         if (!groupSnapshot.exists || groupSnapshot.data() == null) {
@@ -292,6 +304,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         final existing = members[_actor.id];
         final existingQuantity = _readInt(existing?['qty'], fallback: 0);
         final isNewMember = existingQuantity == 0;
+        joinedAsNewMember = isNewMember;
         if (isNewMember &&
             group.activeParticipantCount >= group.targetParticipants) {
           throw const GroupActionException('This group is full.');
@@ -351,6 +364,11 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         });
       }),
     );
+    _notifyAfterSuccess(groupId, [
+      if (joinedAsNewMember) NotificationType.memberJoined,
+      NotificationType.targetReached,
+    ]);
+    return result;
   }
 
   @override
@@ -493,7 +511,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
   @override
   Future<BuyingGroup> approveGroup({required String groupId}) async {
     final groupRef = _groupsRef.doc(groupId);
-    return _runAction(
+    final result = await _runAction(
       () => _db.runTransaction((transaction) async {
         final groupSnapshot = await transaction.get(groupRef);
         if (!groupSnapshot.exists || groupSnapshot.data() == null) {
@@ -531,6 +549,8 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         });
       }),
     );
+    _notifyAfterSuccess(groupId, const [NotificationType.sellerConfirmed]);
+    return result;
   }
 
   @override
@@ -554,7 +574,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
       throw const GroupActionException('This is not a valid order phase.');
     }
     final groupRef = _groupsRef.doc(groupId);
-    return _runAction(
+    final result = await _runAction(
       () => _db.runTransaction((transaction) async {
         final groupSnapshot = await transaction.get(groupRef);
         if (!groupSnapshot.exists || groupSnapshot.data() == null) {
@@ -583,6 +603,8 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         return group.copyWith(lifecyclePhase: nextPhase);
       }),
     );
+    _notifyAfterSuccess(groupId, [NotificationType.fromName(nextPhase.name)]);
+    return result;
   }
 
   @override
@@ -616,7 +638,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
     GroupLifecyclePhase phase = GroupLifecyclePhase.cancelled,
   }) async {
     final groupRef = _groupsRef.doc(groupId);
-    return _runAction(
+    final result = await _runAction(
       () => _db.runTransaction((transaction) async {
         final groupSnapshot = await transaction.get(groupRef);
         if (!groupSnapshot.exists || groupSnapshot.data() == null) {
@@ -688,6 +710,12 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         );
       }),
     );
+    _notifyAfterSuccess(groupId, [
+      phase == GroupLifecyclePhase.sellerRejected
+          ? NotificationType.sellerRejected
+          : NotificationType.groupCancelled,
+    ]);
+    return result;
   }
 
   void _handleGroupSnapshot(QuerySnapshot<Map<String, dynamic>> snapshot) {
@@ -777,9 +805,9 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
 
   Future<void> _expireGroup(String groupId) async {
     final groupRef = _groupsRef.doc(groupId);
-    await _db.runTransaction((transaction) async {
+    final expired = await _db.runTransaction<bool>((transaction) async {
       final groupSnapshot = await transaction.get(groupRef);
-      if (!groupSnapshot.exists || groupSnapshot.data() == null) return;
+      if (!groupSnapshot.exists || groupSnapshot.data() == null) return false;
       final groupData = groupSnapshot.data()!;
       final group = BuyingGroup.fromMap(groupId, groupData);
       if (group.deadline == null ||
@@ -787,7 +815,7 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
           group.committedQuantity >= group.targetQuantity ||
           groupData['status'] == 'expired' ||
           groupData['status'] == 'cancelled') {
-        return;
+        return false;
       }
       final promotionRef = _db.collection('promotions').doc(group.promotionId);
       final promotionSnapshot = await transaction.get(promotionRef);
@@ -809,7 +837,26 @@ class FirestoreBuyingGroupRepository extends BuyingGroupRepository {
         'reservedUnits': reservedUnits - group.committedQuantity,
         'lastGroupId': groupId,
       });
+      return true;
     });
+    if (expired) {
+      _notifyAfterSuccess(groupId, const [NotificationType.groupExpired]);
+    }
+  }
+
+  /// Writes notifications for [types]. Called only after the Firestore
+  /// transaction above it has completed successfully. It is not awaited and
+  /// never throws, so a notification problem can never block, delay or undo
+  /// the group action itself.
+  void _notifyAfterSuccess(String groupId, List<NotificationType> types) {
+    if (types.isEmpty) return;
+    unawaited(
+      _notifications.notifyGroupEvents(
+        groupId: groupId,
+        actorId: _actor.id,
+        types: types,
+      ),
+    );
   }
 
   void _requireSeller(Map<String, dynamic> promotionData) {

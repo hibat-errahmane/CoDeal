@@ -24,6 +24,33 @@ service cloud.firestore {
         && get(userPath(request.auth.uid)).data.role == 'admin';
     }
 
+    // A seller may only move their own verification to 'inReview'
+    // (submit for review). 'verified' and 'changesRequired' can only be
+    // set by an administrator (today: from the Firebase Console).
+    function selfVerificationOk() {
+      let before = resource.data.get('verificationState', 'unverified');
+      let after = request.resource.data.get('verificationState', 'unverified');
+      return (
+          after == before
+          || (after == 'inReview'
+            && before in ['unverified', 'changesRequired'])
+        )
+        && (
+          !request.resource.data.diff(resource.data)
+            .affectedKeys()
+            .hasAny(['verificationSubmittedAt'])
+          || (
+            after == 'inReview'
+            && request.resource.data.verificationSubmittedAt == request.time
+          )
+        );
+    }
+
+    function sellerIsVerified() {
+      return get(userPath(request.auth.uid)).data
+        .get('verificationState', 'unverified') == 'verified';
+    }
+
     function ownsPromotion(data) {
       return signedIn()
         && data.sellerId == request.auth.uid;
@@ -106,7 +133,10 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && request.auth.uid == uid
-        && request.resource.data.role in ['customer', 'seller'];
+        && request.resource.data.role in ['customer', 'seller']
+        && request.resource.data.get('verificationState', 'unverified')
+          == 'unverified'
+        && !('verificationSubmittedAt' in request.resource.data);
 
       allow update: if (
           signedIn()
@@ -119,6 +149,7 @@ service cloud.firestore {
               'suspensionReason',
               'suspendedAt'
             ])
+          && selfVerificationOk()
         )
 
         || (
@@ -157,7 +188,11 @@ service cloud.firestore {
         && request.resource.data.basePrice > 0
         && request.resource.data.reservedUnits == 0
         && request.resource.data.lastGroupId == ''
-        && request.resource.data.isActive is bool;
+        && request.resource.data.isActive is bool
+        && (
+          request.resource.data.get('isVerifiedSeller', false) == false
+          || sellerIsVerified()
+        );
 
       function sellerUpdate() {
         return ownsPromotion(resource.data)
@@ -166,6 +201,13 @@ service cloud.firestore {
           && request.resource.data.reservedUnits == resource.data.reservedUnits
           && request.resource.data.lastGroupId == resource.data.lastGroupId
           && request.resource.data.stock >= request.resource.data.reservedUnits
+          && (
+            !request.resource.data.diff(resource.data)
+              .affectedKeys()
+              .hasAny(['isVerifiedSeller'])
+            || request.resource.data.isVerifiedSeller == false
+            || sellerIsVerified()
+          )
 
           && (
             !('moderationStatus' in resource.data)
@@ -546,6 +588,269 @@ service cloud.firestore {
         allow read, write: if signedIn()
           && request.auth.uid == uid;
       }
+    }
+
+    // ------------------------------------------------------------------
+    // Buyer requests (publish_buyer_request_screen.dart)
+    // ------------------------------------------------------------------
+    function buyerRequestOk(d) {
+      let me = get(userPath(request.auth.uid)).data;
+      return me.role == 'customer'
+        && d.keys().hasOnly([
+          'buyerId', 'buyerName', 'productName', 'description',
+          'category', 'condition', 'participantGoal', 'initialQuantity',
+          'targetQuantity', 'wilaya', 'city', 'deliveryAvailable',
+          'deadline', 'status', 'moderationStatus', 'createdAt',
+          'updatedAt'
+        ])
+        && d.buyerId == request.auth.uid
+        && d.buyerName == me.fullName
+        && d.productName is string
+        && d.productName.size() > 0
+        && d.productName.size() <= 120
+        && d.description is string
+        && d.description.size() <= 2000
+        && d.category is string
+        && d.condition is string
+        && d.wilaya is string
+        && d.city is string
+        && d.deliveryAvailable is bool
+        && d.participantGoal is int
+        && d.participantGoal >= 2
+        && d.targetQuantity is int
+        && d.initialQuantity is int
+        && d.initialQuantity >= 1
+        && d.initialQuantity <= d.targetQuantity
+        && (d.deadline == null || d.deadline > request.time)
+        && d.status == 'active'
+        && d.moderationStatus == 'visible'
+        && d.createdAt == request.time
+        && d.updatedAt == request.time;
+    }
+
+    match /buyer_requests/{requestId} {
+      allow read: if signedIn();
+      allow create: if signedIn() && buyerRequestOk(request.resource.data);
+      allow update, delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Notifications (Spark plan: written by the app of the user who acted)
+    //
+    // Every record is checked against the real data, so a user cannot
+    // invent an event, write in somebody else's name, or add free text.
+    // Document IDs are built from the event, and records can only be
+    // created (never overwritten), so the same event cannot be stored
+    // twice for the same person.
+    // ------------------------------------------------------------------
+    function notificationShapeOk(d) {
+      return d.keys().hasOnly([
+          'type', 'actorId', 'groupId', 'promotionId', 'subject',
+          'createdAt', 'read'
+        ])
+        && d.keys().hasAll(['type', 'actorId', 'subject', 'createdAt', 'read'])
+        && d.actorId == request.auth.uid
+        && d.subject is string
+        && d.read == false
+        && d.createdAt == request.time;
+    }
+
+    function millis(value) {
+      return string(value.toMillis());
+    }
+
+    function groupNotificationOk(uid, nid, d) {
+      let g = get(groupPath(d.groupId)).data;
+      let p = get(promoPath(g.promotionId)).data;
+      let me = request.auth.uid;
+      let toMember = uid in g.memberIds;
+      let toSeller = uid == p.sellerId;
+      let phase = g.get('lifecyclePhase', '');
+      let stampedId = d.groupId + '_' + d.type + '_'
+        + millis(g.get('updatedAt', timestamp.value(0)));
+
+      return !('promotionId' in d)
+        && d.groupId is string
+        && d.subject == g.get('name', '')
+        && (
+          (
+            d.type == 'groupCreated'
+            && me == g.creatorId
+            && toSeller
+            && uid != me
+            && nid == d.groupId + '_groupCreated'
+          )
+          || (
+            d.type == 'memberJoined'
+            && me in g.memberIds
+            && (toMember || toSeller)
+            && uid != me
+            && nid == d.groupId + '_memberJoined_' + me + '_'
+              + millis(g.members[me].joinedAt)
+          )
+          || (
+            d.type == 'targetReached'
+            && g.status == 'targetReached'
+            && me in g.memberIds
+            && (toMember || toSeller)
+            && uid != me
+            && nid == stampedId
+          )
+          || (
+            d.type in [
+              'sellerConfirmed', 'orderConfirmed', 'preparing',
+              'delivered', 'completed'
+            ]
+            && me == p.sellerId
+            && phase == d.type
+            && toMember
+            && uid != me
+            && nid == stampedId
+          )
+          || (
+            d.type == 'sellerRejected'
+            && me == p.sellerId
+            && g.status == 'cancelled'
+            && phase == 'sellerRejected'
+            && toMember
+            && uid != me
+            && nid == stampedId
+          )
+          || (
+            d.type == 'groupCancelled'
+            && g.status == 'cancelled'
+            && phase != 'sellerRejected'
+            && (
+              (g.get('cancelledBy', '') == 'seller' && me == p.sellerId)
+              || (g.get('cancelledBy', '') == 'creator' && me == g.creatorId)
+            )
+            && (toMember || toSeller)
+            && uid != me
+            && nid == stampedId
+          )
+          || (
+            d.type == 'groupExpired'
+            && g.status == 'expired'
+            && (toMember || toSeller)
+            && nid == d.groupId + '_groupExpired'
+          )
+        );
+    }
+
+    function promotionNotificationOk(uid, nid, d) {
+      let p = get(promoPath(d.promotionId)).data;
+
+      return !('groupId' in d)
+        && d.promotionId is string
+        && isAdmin()
+        && uid == p.sellerId
+        && uid != request.auth.uid
+        && p.get('moderatedBy', '') == request.auth.uid
+        && d.subject == p.get('title', '')
+        && (
+          (d.type == 'promotionHidden' && p.moderationStatus == 'hidden')
+          || (d.type == 'promotionRestored' && p.moderationStatus == 'active')
+        )
+        && nid == d.promotionId + '_' + d.type + '_' + millis(p.moderatedAt);
+    }
+
+    function accountNotificationOk(uid, nid, d) {
+      let u = get(userPath(uid)).data;
+
+      return !('groupId' in d)
+        && !('promotionId' in d)
+        && isAdmin()
+        && uid != request.auth.uid
+        && d.subject == ''
+        && (
+          (
+            d.type == 'accountSuspended'
+            && u.get('isSuspended', false) == true
+            && nid == 'accountSuspended_' + millis(u.suspendedAt)
+          )
+          || (
+            d.type == 'accountReactivated'
+            && u.get('isSuspended', false) == false
+            && nid == 'accountReactivated_' + millis(u.updatedAt)
+          )
+        );
+    }
+
+    match /users/{uid}/notifications/{nid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+
+      allow create: if signedIn()
+        && notificationShapeOk(request.resource.data)
+        && (
+          (
+            request.resource.data.type in [
+              'groupCreated', 'memberJoined', 'targetReached',
+              'sellerConfirmed', 'orderConfirmed', 'preparing',
+              'delivered', 'completed', 'sellerRejected',
+              'groupCancelled', 'groupExpired'
+            ]
+            && groupNotificationOk(uid, nid, request.resource.data)
+          )
+          || (
+            request.resource.data.type in [
+              'promotionHidden', 'promotionRestored'
+            ]
+            && promotionNotificationOk(uid, nid, request.resource.data)
+          )
+          || (
+            request.resource.data.type in [
+              'accountSuspended', 'accountReactivated'
+            ]
+            && accountNotificationOk(uid, nid, request.resource.data)
+          )
+        );
+
+      // The owner may only mark a notification as read.
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['read', 'readAt'])
+        && request.resource.data.read == true
+        && request.resource.data.readAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // Seller -> admin notifications. Sellers cannot see who the admins
+    // are, so these go to one shared collection that only admins can read.
+    // `readBy` holds the uids of the admins who read the record, so each
+    // admin has an independent read status.
+    match /admin_notifications/{nid} {
+      allow read: if isAdmin();
+
+      allow create: if isSeller()
+        && request.resource.data.keys().hasOnly([
+          'type', 'actorId', 'subject', 'createdAt', 'readBy'
+        ])
+        && request.resource.data.type == 'verificationSubmitted'
+        && request.resource.data.actorId == request.auth.uid
+        && request.resource.data.readBy == []
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.subject
+          == get(userPath(request.auth.uid)).data.get('storeName', '')
+        && get(userPath(request.auth.uid)).data
+          .get('verificationState', '') == 'inReview'
+        && nid == 'verificationSubmitted_' + request.auth.uid + '_'
+          + millis(get(userPath(request.auth.uid)).data
+            .verificationSubmittedAt);
+
+      // An admin may only add their own uid to readBy.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data)
+          .affectedKeys()
+          .hasOnly(['readBy'])
+        && request.resource.data.readBy.toSet()
+          == resource.data.readBy.toSet().union([request.auth.uid].toSet())
+        && request.resource.data.readBy.size()
+          == request.resource.data.readBy.toSet().size();
+
+      allow delete: if false;
     }
   }
 }

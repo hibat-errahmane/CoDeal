@@ -10,6 +10,7 @@ import 'package:codeal/features/admin/presentation/screens/admin_buyers_screen.d
 import 'package:codeal/features/admin/presentation/screens/admin_sellers_screen.dart';
 import 'package:codeal/features/admin/presentation/screens/admin_promotions_screen.dart';
 import 'package:codeal/l10n/l10n.dart';
+import 'package:codeal/features/notifications/presentation/widgets/notification_bell.dart';
 
 class AdminMainScreen extends StatefulWidget {
   final UserModel user;
@@ -94,6 +95,8 @@ class _AdminMainScreenState extends State<AdminMainScreen> {
         ),
 
         actions: [
+          const NotificationBell(color: AppColors.primary),
+          const SizedBox(width: 4),
           CircleAvatar(
             backgroundColor: const Color(0xFFE6F1EB),
             child: Text(

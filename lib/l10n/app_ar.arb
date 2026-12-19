@@ -1,82 +1,82 @@
 {
   "@@locale": "ar",
   "appTitle": "CoDeal",
-  "language": "اللغة",
+  "language": "Ïº┘ä┘äÏ║Ï®",
   "english": "English",
-  "arabic": "العربية",
-  "selectLanguage": "اختر اللغة",
-  "back": "رجوع",
-  "next": "التالي",
-  "skip": "تخطي",
-  "finish": "إنهاء",
-  "cancel": "إلغاء",
-  "confirm": "تأكيد",
-  "save": "حفظ",
-  "close": "إغلاق",
-  "clear": "مسح",
-  "reset": "إعادة ضبط",
-  "tryAgain": "إعادة المحاولة",
-  "goBack": "العودة",
-  "all": "الكل",
-  "notSet": "غير محدد",
-  "notSpecified": "غير محدد",
-  "dzdCurrency": "دج",
-  "welcomeTagline": "اشتروا معاً. وفّروا أكثر.",
-  "welcomeHeadline": "أشياء رائعة. أفضل معاً.",
-  "welcomeSubtitle": "اكتشف العروض المحلية، وانضم إلى مجموعات الشراء واحصل على أسعار أفضل معاً.",
-  "getStarted": "ابدأ الآن",
-  "alreadyHaveAccountSignIn": "لديك حساب بالفعل؟ تسجيل الدخول",
-  "welcomeFooter": "بائعون موثوقون. توفير حقيقي. يتم الدفع للبائعين خارج CoDeal.",
-  "selectedLabel": "محدد",
-  "joinCoDeal": "انضم إلى CoDeal",
-  "howWillYouUseCoDeal": "كيف ستستخدم CoDeal؟",
-  "chooseRoleSubtitle": "اختر دورك للبدء. يستخدم كلا الدورين نفس نظام تسجيل الدخول الآمن.",
-  "customerRole": "مشتري",
-  "customerRoleDesc": "اكتشف العروض، واشترِ كميات متعددة ووفّر مع مجموعات الشراء.",
-  "sellerRole": "بائع",
-  "sellerRoleDesc": "أنشئ عروضاً ترويجية، وأدر متجرك ونفّذ طلبات المجموعات.",
-  "continueAsCustomer": "المتابعة كمشتري",
-  "continueAsSeller": "المتابعة كبائع",
-  "chooseAccountType": "اختر نوع حسابك",
-  "signIn": "تسجيل الدخول",
-  "signInTitle": "مرحباً بعودتك",
-  "signInSubtitle": "سجّل الدخول للمتابعة إلى CoDeal.",
-  "emailLabel": "البريد الإلكتروني",
+  "arabic": "Ïº┘äÏ╣Ï▒Ï¿┘èÏ®",
+  "selectLanguage": "ÏºÏ«Ï¬Ï▒ Ïº┘ä┘äÏ║Ï®",
+  "back": "Ï▒Ï¼┘êÏ╣",
+  "next": "Ïº┘äÏ¬Ïº┘ä┘è",
+  "skip": "Ï¬Ï«ÏÀ┘è",
+  "finish": "ÏÑ┘å┘çÏºÏí",
+  "cancel": "ÏÑ┘äÏ║ÏºÏí",
+  "confirm": "Ï¬Ïú┘â┘èÏ»",
+  "save": "Ï¡┘üÏ©",
+  "close": "ÏÑÏ║┘äÏº┘é",
+  "clear": "┘àÏ│Ï¡",
+  "reset": "ÏÑÏ╣ÏºÏ»Ï® ÏÂÏ¿ÏÀ",
+  "tryAgain": "ÏÑÏ╣ÏºÏ»Ï® Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ®",
+  "goBack": "Ïº┘äÏ╣┘êÏ»Ï®",
+  "all": "Ïº┘ä┘â┘ä",
+  "notSet": "Ï║┘èÏ▒ ┘àÏ¡Ï»Ï»",
+  "notSpecified": "Ï║┘èÏ▒ ┘àÏ¡Ï»Ï»",
+  "dzdCurrency": "Ï»Ï¼",
+  "welcomeTagline": "ÏºÏ┤Ï¬Ï▒┘êÏº ┘àÏ╣Ïº┘ï. ┘ê┘ü┘æÏ▒┘êÏº Ïú┘âÏ½Ï▒.",
+  "welcomeHeadline": "ÏúÏ┤┘èÏºÏí Ï▒ÏºÏªÏ╣Ï®. Ïú┘üÏÂ┘ä ┘àÏ╣Ïº┘ï.",
+  "welcomeSubtitle": "Ïº┘âÏ¬Ï┤┘ü Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘ä┘àÏ¡┘ä┘èÏ®Ïî ┘êÏº┘åÏÂ┘à ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí ┘êÏºÏ¡ÏÁ┘ä Ï╣┘ä┘ë ÏúÏ│Ï╣ÏºÏ▒ Ïú┘üÏÂ┘ä ┘àÏ╣Ïº┘ï.",
+  "getStarted": "ÏºÏ¿Ï»Ïú Ïº┘äÏó┘å",
+  "alreadyHaveAccountSignIn": "┘äÏ»┘è┘â Ï¡Ï│ÏºÏ¿ Ï¿Ïº┘ä┘üÏ╣┘äÏƒ Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä",
+  "welcomeFooter": "Ï¿ÏºÏªÏ╣┘ê┘å ┘à┘êÏ½┘ê┘é┘ê┘å. Ï¬┘ê┘ü┘èÏ▒ Ï¡┘é┘è┘é┘è. ┘èÏ¬┘à Ïº┘äÏ»┘üÏ╣ ┘ä┘äÏ¿ÏºÏªÏ╣┘è┘å Ï«ÏºÏ▒Ï¼ CoDeal.",
+  "selectedLabel": "┘àÏ¡Ï»Ï»",
+  "joinCoDeal": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë CoDeal",
+  "howWillYouUseCoDeal": "┘â┘è┘ü Ï│Ï¬Ï│Ï¬Ï«Ï»┘à CoDealÏƒ",
+  "chooseRoleSubtitle": "ÏºÏ«Ï¬Ï▒ Ï»┘êÏ▒┘â ┘ä┘äÏ¿Ï»Ïí. ┘èÏ│Ï¬Ï«Ï»┘à ┘â┘äÏº Ïº┘äÏ»┘êÏ▒┘è┘å ┘å┘üÏ│ ┘åÏ©Ïº┘à Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä Ïº┘äÏó┘à┘å.",
+  "customerRole": "┘àÏ┤Ï¬Ï▒┘è",
+  "customerRoleDesc": "Ïº┘âÏ¬Ï┤┘ü Ïº┘äÏ╣Ï▒┘êÏÂÏî ┘êÏºÏ┤Ï¬Ï▒┘É ┘â┘à┘èÏºÏ¬ ┘àÏ¬Ï╣Ï»Ï»Ï® ┘ê┘ê┘ü┘æÏ▒ ┘àÏ╣ ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí.",
+  "sellerRole": "Ï¿ÏºÏªÏ╣",
+  "sellerRoleDesc": "Ïú┘åÏ┤Ïª Ï╣Ï▒┘êÏÂÏº┘ï Ï¬Ï▒┘ê┘èÏ¼┘èÏ®Ïî ┘êÏúÏ»Ï▒ ┘àÏ¬Ï¼Ï▒┘â ┘ê┘å┘ü┘æÏ░ ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬.",
+  "continueAsCustomer": "Ïº┘ä┘àÏ¬ÏºÏ¿Ï╣Ï® ┘â┘àÏ┤Ï¬Ï▒┘è",
+  "continueAsSeller": "Ïº┘ä┘àÏ¬ÏºÏ¿Ï╣Ï® ┘âÏ¿ÏºÏªÏ╣",
+  "chooseAccountType": "ÏºÏ«Ï¬Ï▒ ┘å┘êÏ╣ Ï¡Ï│ÏºÏ¿┘â",
+  "signIn": "Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä",
+  "signInTitle": "┘àÏ▒Ï¡Ï¿Ïº┘ï Ï¿Ï╣┘êÏ»Ï¬┘â",
+  "signInSubtitle": "Ï│Ï¼┘æ┘ä Ïº┘äÏ»Ï«┘ê┘ä ┘ä┘ä┘àÏ¬ÏºÏ¿Ï╣Ï® ÏÑ┘ä┘ë CoDeal.",
+  "emailLabel": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
   "emailHint": "name@example.com",
-  "passwordLabel": "كلمة المرور",
-  "passwordHint": "أدخل كلمة المرور",
-  "forgotPassword": "هل نسيت كلمة المرور؟",
-  "continueWithGoogle": "المتابعة عبر Google",
-  "orDivider": "أو",
-  "dontHaveAccount": "ليس لديك حساب؟",
-  "createAccount": "إنشاء حساب",
-  "invalidEmailError": "أدخل بريداً إلكترونياً صالحاً مثل name@example.com.",
-  "passwordRequiredError": "كلمة المرور مطلوبة.",
-  "completeProfile": "أكمل ملفك الشخصي",
-  "continueProfileSetup": "متابعة إعداد الملف الشخصي",
-  "loadingAccount": "جارٍ تحميل حسابك...",
-  "unableToLoadAccount": "تعذّر تحميل حسابك",
-  "signOut": "تسجيل الخروج",
-  "signOutConfirmTitle": "تسجيل الخروج",
-  "signOutConfirmMessage": "هل أنت متأكد من رغبتك في تسجيل الخروج؟",
-  "logOut": "تسجيل الخروج",
-  "logOutSellerConfirm": "هل أنت متأكد من رغبتك في تسجيل الخروج من حساب البائع؟",
-  "navHome": "الرئيسية",
-  "navExplore": "استكشاف",
-  "navMyGroups": "مجموعاتي",
-  "navProfile": "الملف الشخصي",
-  "navDashboard": "لوحة التحكم",
-  "navPromotions": "العروض",
-  "navGroups": "المجموعات",
-  "navMessages": "الرسائل",
-  "navBusiness": "المتجر",
-  "myProfile": "ملفي الشخصي",
-  "editProfile": "تعديل الملف الشخصي",
-  "groupDetails": "تفاصيل المجموعة",
-  "backToSellerGroups": "العودة إلى مجموعات البائع",
-  "backToMyGroups": "العودة إلى مجموعاتي",
-  "cancelledGroupHeader": "أُلغيت",
-  "cancelledGroupReason": "ألغى {actor} المجموعة. تم تحرير جميع الحجوزات. لم تُنشأ طلبات للمشترين. أُغلقت المجموعة.",
+  "passwordLabel": "┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "passwordHint": "ÏúÏ»Ï«┘ä ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "forgotPassword": "┘ç┘ä ┘åÏ│┘èÏ¬ ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒Ïƒ",
+  "continueWithGoogle": "Ïº┘ä┘àÏ¬ÏºÏ¿Ï╣Ï® Ï╣Ï¿Ï▒ Google",
+  "orDivider": "Ïú┘ê",
+  "dontHaveAccount": "┘ä┘èÏ│ ┘äÏ»┘è┘â Ï¡Ï│ÏºÏ¿Ïƒ",
+  "createAccount": "ÏÑ┘åÏ┤ÏºÏí Ï¡Ï│ÏºÏ¿",
+  "invalidEmailError": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»Ïº┘ï ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘èÏº┘ï ÏÁÏº┘äÏ¡Ïº┘ï ┘àÏ½┘ä name@example.com.",
+  "passwordRequiredError": "┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ ┘àÏÀ┘ä┘êÏ¿Ï®.",
+  "completeProfile": "Ïú┘â┘à┘ä ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "continueProfileSetup": "┘àÏ¬ÏºÏ¿Ï╣Ï® ÏÑÏ╣Ï»ÏºÏ» Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "loadingAccount": "Ï¼ÏºÏ▒┘ì Ï¬Ï¡┘à┘è┘ä Ï¡Ï│ÏºÏ¿┘â...",
+  "unableToLoadAccount": "Ï¬Ï╣Ï░┘æÏ▒ Ï¬Ï¡┘à┘è┘ä Ï¡Ï│ÏºÏ¿┘â",
+  "signOut": "Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼",
+  "signOutConfirmTitle": "Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼",
+  "signOutConfirmMessage": "┘ç┘ä Ïú┘åÏ¬ ┘àÏ¬Ïú┘âÏ» ┘à┘å Ï▒Ï║Ï¿Ï¬┘â ┘ü┘è Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼Ïƒ",
+  "logOut": "Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼",
+  "logOutSellerConfirm": "┘ç┘ä Ïú┘åÏ¬ ┘àÏ¬Ïú┘âÏ» ┘à┘å Ï▒Ï║Ï¿Ï¬┘â ┘ü┘è Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼ ┘à┘å Ï¡Ï│ÏºÏ¿ Ïº┘äÏ¿ÏºÏªÏ╣Ïƒ",
+  "navHome": "Ïº┘äÏ▒Ïª┘èÏ│┘èÏ®",
+  "navExplore": "ÏºÏ│Ï¬┘âÏ┤Ïº┘ü",
+  "navMyGroups": "┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘è",
+  "navProfile": "Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "navDashboard": "┘ä┘êÏ¡Ï® Ïº┘äÏ¬Ï¡┘â┘à",
+  "navPromotions": "Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "navGroups": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "navMessages": "Ïº┘äÏ▒Ï│ÏºÏª┘ä",
+  "navBusiness": "Ïº┘ä┘àÏ¬Ï¼Ï▒",
+  "myProfile": "┘à┘ä┘ü┘è Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "editProfile": "Ï¬Ï╣Ï»┘è┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "groupDetails": "Ï¬┘üÏºÏÁ┘è┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "backToSellerGroups": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "backToMyGroups": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘è",
+  "cancelledGroupHeader": "Ïú┘Å┘äÏ║┘èÏ¬",
+  "cancelledGroupReason": "Ïú┘äÏ║┘ë {actor} Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®. Ï¬┘à Ï¬Ï¡Ï▒┘èÏ▒ Ï¼┘à┘èÏ╣ Ïº┘äÏ¡Ï¼┘êÏ▓ÏºÏ¬. ┘ä┘à Ï¬┘Å┘åÏ┤Ïú ÏÀ┘äÏ¿ÏºÏ¬ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å. Ïú┘ÅÏ║┘ä┘éÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
   "@cancelledGroupReason": {
     "placeholders": {
       "actor": {
@@ -84,9 +84,9 @@
       }
     }
   },
-  "cancellationSourceNotRecorded": "غير مسجل",
-  "orderConfirmedHeader": "تم تأكيد الطلب",
-  "orderCreatedAfterAcceptance": "{orderId} · أُنشئ تلقائيًا بعد قبول البائع. لا توجد خطوة للدفع أو إتمام الشراء.",
+  "cancellationSourceNotRecorded": "Ï║┘èÏ▒ ┘àÏ│Ï¼┘ä",
+  "orderConfirmedHeader": "Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏÀ┘äÏ¿",
+  "orderCreatedAfterAcceptance": "{orderId} ┬À Ïú┘Å┘åÏ┤Ïª Ï¬┘ä┘éÏºÏª┘è┘ïÏº Ï¿Ï╣Ï» ┘éÏ¿┘ê┘ä Ïº┘äÏ¿ÏºÏªÏ╣. ┘äÏº Ï¬┘êÏ¼Ï» Ï«ÏÀ┘êÏ® ┘ä┘äÏ»┘üÏ╣ Ïú┘ê ÏÑÏ¬┘àÏº┘à Ïº┘äÏ┤Ï▒ÏºÏí.",
   "@orderCreatedAfterAcceptance": {
     "placeholders": {
       "orderId": {
@@ -94,7 +94,7 @@
       }
     }
   },
-  "productQuantitySummary": "{product} · {quantity} وحدات",
+  "productQuantitySummary": "{product} ┬À {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@productQuantitySummary": {
     "placeholders": {
       "product": {
@@ -105,7 +105,7 @@
       }
     }
   },
-  "protectedPriceOrderTotals": "سعر الوحدة المحمي {unitPrice} · إجمالي الطلب {total} · توصيل مجاني",
+  "protectedPriceOrderTotals": "Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï® Ïº┘ä┘àÏ¡┘à┘è {unitPrice} ┬À ÏÑÏ¼┘àÏº┘ä┘è Ïº┘äÏÀ┘äÏ¿ {total} ┬À Ï¬┘êÏÁ┘è┘ä ┘àÏ¼Ïº┘å┘è",
   "@protectedPriceOrderTotals": {
     "placeholders": {
       "unitPrice": {
@@ -116,7 +116,7 @@
       }
     }
   },
-  "sellerLocationSummary": "البائع: {seller} · {location}",
+  "sellerLocationSummary": "Ïº┘äÏ¿ÏºÏªÏ╣: {seller} ┬À {location}",
   "@sellerLocationSummary": {
     "placeholders": {
       "seller": {
@@ -127,14 +127,14 @@
       }
     }
   },
-  "nextPreparing": "التالي: التجهيز",
-  "sellerPreparingOrder": "يجهز البائع طلبك. سنرسل إليك تحديثًا عندما يصبح جاهزًا للتوصيل أو الاستلام.",
-  "trackDelivery": "تتبع التوصيل",
-  "pickupTracking": "تتبع الاستلام",
-  "orderTracking": "تتبع الطلب",
-  "preparingPickupSelected": "قيد التجهيز · تم اختيار الاستلام",
-  "preparingDeliverySelected": "قيد التجهيز · تم اختيار التوصيل",
-  "orderIdProductQuantity": "{orderId} · {product} · {quantity} وحدات",
+  "nextPreparing": "Ïº┘äÏ¬Ïº┘ä┘è: Ïº┘äÏ¬Ï¼┘ç┘èÏ▓",
+  "sellerPreparingOrder": "┘èÏ¼┘çÏ▓ Ïº┘äÏ¿ÏºÏªÏ╣ ÏÀ┘äÏ¿┘â. Ï│┘åÏ▒Ï│┘ä ÏÑ┘ä┘è┘â Ï¬Ï¡Ï»┘èÏ½┘ïÏº Ï╣┘åÏ»┘àÏº ┘èÏÁÏ¿Ï¡ Ï¼Ïº┘çÏ▓┘ïÏº ┘ä┘äÏ¬┘êÏÁ┘è┘ä Ïú┘ê Ïº┘äÏºÏ│Ï¬┘äÏº┘à.",
+  "trackDelivery": "Ï¬Ï¬Ï¿Ï╣ Ïº┘äÏ¬┘êÏÁ┘è┘ä",
+  "pickupTracking": "Ï¬Ï¬Ï¿Ï╣ Ïº┘äÏºÏ│Ï¬┘äÏº┘à",
+  "orderTracking": "Ï¬Ï¬Ï¿Ï╣ Ïº┘äÏÀ┘äÏ¿",
+  "preparingPickupSelected": "┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓ ┬À Ï¬┘à ÏºÏ«Ï¬┘èÏºÏ▒ Ïº┘äÏºÏ│Ï¬┘äÏº┘à",
+  "preparingDeliverySelected": "┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓ ┬À Ï¬┘à ÏºÏ«Ï¬┘èÏºÏ▒ Ïº┘äÏ¬┘êÏÁ┘è┘ä",
+  "orderIdProductQuantity": "{orderId} ┬À {product} ┬À {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@orderIdProductQuantity": {
     "placeholders": {
       "orderId": {
@@ -148,7 +148,7 @@
       }
     }
   },
-  "protectedTotalAtLocation": "الإجمالي المحمي {total} · {location}",
+  "protectedTotalAtLocation": "Ïº┘äÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¡┘à┘è {total} ┬À {location}",
   "@protectedTotalAtLocation": {
     "placeholders": {
       "total": {
@@ -159,7 +159,7 @@
       }
     }
   },
-  "pickupCodeLabel": "رمز الاستلام · {code}",
+  "pickupCodeLabel": "Ï▒┘àÏ▓ Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┬À {code}",
   "@pickupCodeLabel": {
     "placeholders": {
       "code": {
@@ -167,19 +167,19 @@
       }
     }
   },
-  "pickupCodeInstructions": "شارك هذا الرمز عند التسليم فقط. استلم طلبك خلال ساعات عمل البائع المتفق عليها.",
-  "orderTimeline": "مراحل الطلب",
-  "targetReachedTimeline": "✓ تم بلوغ الهدف · تحقق الهدفان",
-  "sellerConfirmedTimeline": "✓ أكد البائع · تم حجز المخزون",
-  "orderConfirmedTimeline": "✓ تأكد الطلب · أُنشئ تلقائيًا",
-  "preparingTimeline": "● قيد التجهيز · البائع يحزم الوحدات",
-  "outForDeliveryTimeline": "○ خرج للتوصيل / جاهز للاستلام",
-  "completedTimeline": "○ مكتمل · بعد تأكيد الاستلام",
-  "confirmCollectedComplete": "تأكيد الاستلام والإكمال",
-  "confirmDeliveredComplete": "تأكيد التوصيل والإكمال",
-  "orderCompleted": "اكتمل الطلب",
-  "deliveredCollectedCompleted": "تم التوصيل / الاستلام ← مكتمل",
-  "orderReceiptConfirmed": "{orderId} · تم تأكيد الاستلام. اكتمل طلبك.",
+  "pickupCodeInstructions": "Ï┤ÏºÏ▒┘â ┘çÏ░Ïº Ïº┘äÏ▒┘àÏ▓ Ï╣┘åÏ» Ïº┘äÏ¬Ï│┘ä┘è┘à ┘ü┘éÏÀ. ÏºÏ│Ï¬┘ä┘à ÏÀ┘äÏ¿┘â Ï«┘äÏº┘ä Ï│ÏºÏ╣ÏºÏ¬ Ï╣┘à┘ä Ïº┘äÏ¿ÏºÏªÏ╣ Ïº┘ä┘àÏ¬┘ü┘é Ï╣┘ä┘è┘çÏº.",
+  "orderTimeline": "┘àÏ▒ÏºÏ¡┘ä Ïº┘äÏÀ┘äÏ¿",
+  "targetReachedTimeline": "Ô£ô Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü ┬À Ï¬Ï¡┘é┘é Ïº┘ä┘çÏ»┘üÏº┘å",
+  "sellerConfirmedTimeline": "Ô£ô Ïú┘âÏ» Ïº┘äÏ¿ÏºÏªÏ╣ ┬À Ï¬┘à Ï¡Ï¼Ï▓ Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "orderConfirmedTimeline": "Ô£ô Ï¬Ïú┘âÏ» Ïº┘äÏÀ┘äÏ¿ ┬À Ïú┘Å┘åÏ┤Ïª Ï¬┘ä┘éÏºÏª┘è┘ïÏº",
+  "preparingTimeline": "ÔùÅ ┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓ ┬À Ïº┘äÏ¿ÏºÏªÏ╣ ┘èÏ¡Ï▓┘à Ïº┘ä┘êÏ¡Ï»ÏºÏ¬",
+  "outForDeliveryTimeline": "Ôùï Ï«Ï▒Ï¼ ┘ä┘äÏ¬┘êÏÁ┘è┘ä / Ï¼Ïº┘çÏ▓ ┘ä┘äÏºÏ│Ï¬┘äÏº┘à",
+  "completedTimeline": "Ôùï ┘à┘âÏ¬┘à┘ä ┬À Ï¿Ï╣Ï» Ï¬Ïú┘â┘èÏ» Ïº┘äÏºÏ│Ï¬┘äÏº┘à",
+  "confirmCollectedComplete": "Ï¬Ïú┘â┘èÏ» Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘êÏº┘äÏÑ┘â┘àÏº┘ä",
+  "confirmDeliveredComplete": "Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘êÏº┘äÏÑ┘â┘àÏº┘ä",
+  "orderCompleted": "Ïº┘âÏ¬┘à┘ä Ïº┘äÏÀ┘äÏ¿",
+  "deliveredCollectedCompleted": "Ï¬┘à Ïº┘äÏ¬┘êÏÁ┘è┘ä / Ïº┘äÏºÏ│Ï¬┘äÏº┘à ÔåÉ ┘à┘âÏ¬┘à┘ä",
+  "orderReceiptConfirmed": "{orderId} ┬À Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏºÏ│Ï¬┘äÏº┘à. Ïº┘âÏ¬┘à┘ä ÏÀ┘äÏ¿┘â.",
   "@orderReceiptConfirmed": {
     "placeholders": {
       "orderId": {
@@ -187,8 +187,8 @@
       }
     }
   },
-  "yourOrderSummary": "ملخص طلبك",
-  "productUnitPriceSummary": "{product} · {quantity} × {unitPrice}",
+  "yourOrderSummary": "┘à┘äÏ«ÏÁ ÏÀ┘äÏ¿┘â",
+  "productUnitPriceSummary": "{product} ┬À {quantity} ├ù {unitPrice}",
   "@productUnitPriceSummary": {
     "placeholders": {
       "product": {
@@ -202,7 +202,7 @@
       }
     }
   },
-  "totalAndSavings": "الإجمالي {total} · التوفير {savings}",
+  "totalAndSavings": "Ïº┘äÏÑÏ¼┘àÏº┘ä┘è {total} ┬À Ïº┘äÏ¬┘ê┘ü┘èÏ▒ {savings}",
   "@totalAndSavings": {
     "placeholders": {
       "total": {
@@ -213,14 +213,14 @@
       }
     }
   },
-  "orderRecordNotReceipt": "هذا سجل طلب وليس إيصال دفع.",
-  "everyStepComplete": "اكتملت جميع المراحل",
-  "orderLifecycleCompleteSummary": "✓ التكوين ← بلوغ الهدف\n✓ انتظار البائع ← تأكيد البائع\n✓ تأكيد الطلب ← التجهيز\n✓ التوصيل/الاستلام ← الاكتمال",
-  "feedbackFormOpened": "تم فتح نموذج التقييم.",
-  "rateProductAndSeller": "قيّم المنتج والبائع",
-  "backToMyOrders": "العودة إلى طلباتي",
-  "orderSummaryTitle": "ملخص الطلب",
-  "orderIdLabel": "الطلب {orderId}",
+  "orderRecordNotReceipt": "┘çÏ░Ïº Ï│Ï¼┘ä ÏÀ┘äÏ¿ ┘ê┘ä┘èÏ│ ÏÑ┘èÏÁÏº┘ä Ï»┘üÏ╣.",
+  "everyStepComplete": "Ïº┘âÏ¬┘à┘äÏ¬ Ï¼┘à┘èÏ╣ Ïº┘ä┘àÏ▒ÏºÏ¡┘ä",
+  "orderLifecycleCompleteSummary": "Ô£ô Ïº┘äÏ¬┘â┘ê┘è┘å ÔåÉ Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü\nÔ£ô Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘äÏ¿ÏºÏªÏ╣ ÔåÉ Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¿ÏºÏªÏ╣\nÔ£ô Ï¬Ïú┘â┘èÏ» Ïº┘äÏÀ┘äÏ¿ ÔåÉ Ïº┘äÏ¬Ï¼┘ç┘èÏ▓\nÔ£ô Ïº┘äÏ¬┘êÏÁ┘è┘ä/Ïº┘äÏºÏ│Ï¬┘äÏº┘à ÔåÉ Ïº┘äÏº┘âÏ¬┘àÏº┘ä",
+  "feedbackFormOpened": "Ï¬┘à ┘üÏ¬Ï¡ ┘å┘à┘êÏ░Ï¼ Ïº┘äÏ¬┘é┘è┘è┘à.",
+  "rateProductAndSeller": "┘é┘è┘æ┘à Ïº┘ä┘à┘åÏ¬Ï¼ ┘êÏº┘äÏ¿ÏºÏªÏ╣",
+  "backToMyOrders": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ÏÀ┘äÏ¿ÏºÏ¬┘è",
+  "orderSummaryTitle": "┘à┘äÏ«ÏÁ Ïº┘äÏÀ┘äÏ¿",
+  "orderIdLabel": "Ïº┘äÏÀ┘äÏ¿ {orderId}",
   "@orderIdLabel": {
     "placeholders": {
       "orderId": {
@@ -228,8 +228,8 @@
       }
     }
   },
-  "protectedOrderPrice": "سعر طلبك المحمي",
-  "unitPriceCalculation": "{quantity} وحدات × {unitPrice} = {total}",
+  "protectedOrderPrice": "Ï│Ï╣Ï▒ ÏÀ┘äÏ¿┘â Ïº┘ä┘àÏ¡┘à┘è",
+  "unitPriceCalculation": "{quantity} ┘êÏ¡Ï»ÏºÏ¬ ├ù {unitPrice} = {total}",
   "@unitPriceCalculation": {
     "placeholders": {
       "quantity": {
@@ -243,7 +243,7 @@
       }
     }
   },
-  "originalAndSavings": "السعر الأصلي: {original} · التوفير: {savings}",
+  "originalAndSavings": "Ïº┘äÏ│Ï╣Ï▒ Ïº┘äÏúÏÁ┘ä┘è: {original} ┬À Ïº┘äÏ¬┘ê┘ü┘èÏ▒: {savings}",
   "@originalAndSavings": {
     "placeholders": {
       "original": {
@@ -254,7 +254,7 @@
       }
     }
   },
-  "deliveryFreeOrPickup": "التوصيل مجاني أو الاستلام من {location}",
+  "deliveryFreeOrPickup": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘àÏ¼Ïº┘å┘è Ïú┘ê Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘à┘å {location}",
   "@deliveryFreeOrPickup": {
     "placeholders": {
       "location": {
@@ -262,10 +262,10 @@
       }
     }
   },
-  "orderCreatedAutomatically": "أُنشئ الطلب تلقائيًا",
-  "orderCreatedPolicy": "ينشئ قبول البائع طلبًا لكل مشترٍ. لا تعالج CoDeal المدفوعات أبدًا. يدفع المشترون للبائعين خارج CoDeal.",
-  "viewConfirmedOrder": "عرض الطلب المؤكد",
-  "sellerGroupNameSummary": "{seller} · {group}",
+  "orderCreatedAutomatically": "Ïú┘Å┘åÏ┤Ïª Ïº┘äÏÀ┘äÏ¿ Ï¬┘ä┘éÏºÏª┘è┘ïÏº",
+  "orderCreatedPolicy": "┘è┘åÏ┤Ïª ┘éÏ¿┘ê┘ä Ïº┘äÏ¿ÏºÏªÏ╣ ÏÀ┘äÏ¿┘ïÏº ┘ä┘â┘ä ┘àÏ┤Ï¬Ï▒┘ì. ┘äÏº Ï¬Ï╣Ïº┘äÏ¼ CoDeal Ïº┘ä┘àÏ»┘ü┘êÏ╣ÏºÏ¬ ÏúÏ¿Ï»┘ïÏº. ┘èÏ»┘üÏ╣ Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å ┘ä┘äÏ¿ÏºÏªÏ╣┘è┘å Ï«ÏºÏ▒Ï¼ CoDeal.",
+  "viewConfirmedOrder": "Ï╣Ï▒ÏÂ Ïº┘äÏÀ┘äÏ¿ Ïº┘ä┘àÏñ┘âÏ»",
+  "sellerGroupNameSummary": "{seller} ┬À {group}",
   "@sellerGroupNameSummary": {
     "placeholders": {
       "seller": {
@@ -276,11 +276,11 @@
       }
     }
   },
-  "sellerGroupDetails": "تفاصيل مجموعة البائع",
-  "joinedGroup": "مجموعة انضممت إليها",
-  "availableGroup": "مجموعة متاحة",
-  "createYourGroup": "أنشئ مجموعتك",
-  "groupCreatedSuccess": "تم إنشاء \"{group}\"!",
+  "sellerGroupDetails": "Ï¬┘üÏºÏÁ┘è┘ä ┘àÏ¼┘à┘êÏ╣Ï® Ïº┘äÏ¿ÏºÏªÏ╣",
+  "joinedGroup": "┘àÏ¼┘à┘êÏ╣Ï® Ïº┘åÏÂ┘à┘àÏ¬ ÏÑ┘ä┘è┘çÏº",
+  "availableGroup": "┘àÏ¼┘à┘êÏ╣Ï® ┘àÏ¬ÏºÏ¡Ï®",
+  "createYourGroup": "Ïú┘åÏ┤Ïª ┘àÏ¼┘à┘êÏ╣Ï¬┘â",
+  "groupCreatedSuccess": "Ï¬┘à ÏÑ┘åÏ┤ÏºÏí \"{group}\"!",
   "@groupCreatedSuccess": {
     "placeholders": {
       "group": {
@@ -288,12 +288,12 @@
       }
     }
   },
-  "nextDealHeadline": "عرضك القادم بانتظارك.",
-  "nextDealSubtitle": "استكشف العروض واعثر على ما يستحق المشاركة.",
-  "inviteYourPeople": "ادعُ أصدقاءك",
-  "shareGroup": "مشاركة المجموعة",
-  "greatSoundShared": "الصوت الرائع\nيزداد روعة بالمشاركة.",
-  "moreUnitsReachTier": "تبقّى {remaining} وحدة ملتزم بها للوصول إلى فئة {target} وحدة بسعر {price} للوحدة.",
+  "nextDealHeadline": "Ï╣Ï▒ÏÂ┘â Ïº┘ä┘éÏºÏ»┘à Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒┘â.",
+  "nextDealSubtitle": "ÏºÏ│Ï¬┘âÏ┤┘ü Ïº┘äÏ╣Ï▒┘êÏÂ ┘êÏºÏ╣Ï½Ï▒ Ï╣┘ä┘ë ┘àÏº ┘èÏ│Ï¬Ï¡┘é Ïº┘ä┘àÏ┤ÏºÏ▒┘âÏ®.",
+  "inviteYourPeople": "ÏºÏ»Ï╣┘Å ÏúÏÁÏ»┘éÏºÏí┘â",
+  "shareGroup": "┘àÏ┤ÏºÏ▒┘âÏ® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "greatSoundShared": "Ïº┘äÏÁ┘êÏ¬ Ïº┘äÏ▒ÏºÏªÏ╣\n┘èÏ▓Ï»ÏºÏ» Ï▒┘êÏ╣Ï® Ï¿Ïº┘ä┘àÏ┤ÏºÏ▒┘âÏ®.",
+  "moreUnitsReachTier": "Ï¬Ï¿┘é┘æ┘ë {remaining} ┘êÏ¡Ï»Ï® ┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº ┘ä┘ä┘êÏÁ┘ê┘ä ÏÑ┘ä┘ë ┘üÏªÏ® {target} ┘êÏ¡Ï»Ï® Ï¿Ï│Ï╣Ï▒ {price} ┘ä┘ä┘êÏ¡Ï»Ï®.",
   "@moreUnitsReachTier": {
     "placeholders": {
       "remaining": {
@@ -307,7 +307,7 @@
       }
     }
   },
-  "groupTierPrice": "{target}+ وحدة للمجموعة · {price} للوحدة",
+  "groupTierPrice": "{target}+ ┘êÏ¡Ï»Ï® ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï® ┬À {price} ┘ä┘ä┘êÏ¡Ï»Ï®",
   "@groupTierPrice": {
     "placeholders": {
       "target": {
@@ -318,7 +318,7 @@
       }
     }
   },
-  "groupPeopleGoalUnits": "{people} أشخاص · الهدف {targetPeople} · {committed}/{targetUnits} وحدة",
+  "groupPeopleGoalUnits": "{people} ÏúÏ┤Ï«ÏºÏÁ ┬À Ïº┘ä┘çÏ»┘ü {targetPeople} ┬À {committed}/{targetUnits} ┘êÏ¡Ï»Ï®",
   "@groupPeopleGoalUnits": {
     "placeholders": {
       "people": {
@@ -335,18 +335,18 @@
       }
     }
   },
-  "groupInviteLink": "رابط دعوة مجموعتك",
-  "copyLink": "نسخ الرابط",
-  "inviteLinkCopied": "تم نسخ رابط الدعوة!",
-  "orInviteWith": "أو ادعُ عبر",
-  "messages": "الرسائل",
-  "email": "البريد الإلكتروني",
-  "more": "المزيد",
-  "openingMessages": "جارٍ فتح الرسائل...",
-  "openingEmail": "جارٍ فتح البريد الإلكتروني...",
-  "openingShareOptions": "جارٍ فتح خيارات المشاركة...",
-  "groupInvitePolicy": "يجب تحقيق كلا الهدفين. يتفق المشترون مع البائعين مباشرةً خارج CoDeal.",
-  "saveAmountPerUnit": "وفّر {price} لكل وحدة",
+  "groupInviteLink": "Ï▒ÏºÏ¿ÏÀ Ï»Ï╣┘êÏ® ┘àÏ¼┘à┘êÏ╣Ï¬┘â",
+  "copyLink": "┘åÏ│Ï« Ïº┘äÏ▒ÏºÏ¿ÏÀ",
+  "inviteLinkCopied": "Ï¬┘à ┘åÏ│Ï« Ï▒ÏºÏ¿ÏÀ Ïº┘äÏ»Ï╣┘êÏ®!",
+  "orInviteWith": "Ïú┘ê ÏºÏ»Ï╣┘Å Ï╣Ï¿Ï▒",
+  "messages": "Ïº┘äÏ▒Ï│ÏºÏª┘ä",
+  "email": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "more": "Ïº┘ä┘àÏ▓┘èÏ»",
+  "openingMessages": "Ï¼ÏºÏ▒┘ì ┘üÏ¬Ï¡ Ïº┘äÏ▒Ï│ÏºÏª┘ä...",
+  "openingEmail": "Ï¼ÏºÏ▒┘ì ┘üÏ¬Ï¡ Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è...",
+  "openingShareOptions": "Ï¼ÏºÏ▒┘ì ┘üÏ¬Ï¡ Ï«┘èÏºÏ▒ÏºÏ¬ Ïº┘ä┘àÏ┤ÏºÏ▒┘âÏ®...",
+  "groupInvitePolicy": "┘èÏ¼Ï¿ Ï¬Ï¡┘é┘è┘é ┘â┘äÏº Ïº┘ä┘çÏ»┘ü┘è┘å. ┘èÏ¬┘ü┘é Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å ┘àÏ╣ Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å ┘àÏ¿ÏºÏ┤Ï▒Ï®┘ï Ï«ÏºÏ▒Ï¼ CoDeal.",
+  "saveAmountPerUnit": "┘ê┘ü┘æÏ▒ {price} ┘ä┘â┘ä ┘êÏ¡Ï»Ï®",
   "@saveAmountPerUnit": {
     "placeholders": {
       "price": {
@@ -354,7 +354,7 @@
       }
     }
   },
-  "groupPriceSummary": "السعر الحالي: {currentPrice} · السعر المستهدف: {targetPrice} · الإجمالي: {total}",
+  "groupPriceSummary": "Ïº┘äÏ│Ï╣Ï▒ Ïº┘äÏ¡Ïº┘ä┘è: {currentPrice} ┬À Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü: {targetPrice} ┬À Ïº┘äÏÑÏ¼┘àÏº┘ä┘è: {total}",
   "@groupPriceSummary": {
     "placeholders": {
       "currentPrice": {
@@ -368,11 +368,11 @@
       }
     }
   },
-  "sellerBusinessDetails": "تفاصيل النشاط التجاري",
-  "sellerActivePromotions": "العروض\nالنشطة",
-  "sellerGroups": "المجموعات",
-  "sellerParticipatingBuyers": "المشترون\nالمشاركون",
-  "businessVerificationState": "التحقق من النشاط التجاري · {state}",
+  "sellerBusinessDetails": "Ï¬┘üÏºÏÁ┘è┘ä Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "sellerActivePromotions": "Ïº┘äÏ╣Ï▒┘êÏÂ\nÏº┘ä┘åÏ┤ÏÀÏ®",
+  "sellerGroups": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "sellerParticipatingBuyers": "Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å\nÏº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å",
+  "businessVerificationState": "Ïº┘äÏ¬Ï¡┘é┘é ┘à┘å Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┬À {state}",
   "@businessVerificationState": {
     "placeholders": {
       "state": {
@@ -380,10 +380,10 @@
       }
     }
   },
-  "sellerStartVerification": "ابدأ",
-  "sellerCategory": "الفئة",
-  "sellerContactSupportEmail": "تواصل مع الدعم support@codeal.example",
-  "sellerBusinessWorkspaceSummary": "مساحة عمل النشاط التجاري · {storeName}\nتظهر عروض نشاطك التجاري فقط هنا.",
+  "sellerStartVerification": "ÏºÏ¿Ï»Ïú",
+  "sellerCategory": "Ïº┘ä┘üÏªÏ®",
+  "sellerContactSupportEmail": "Ï¬┘êÏºÏÁ┘ä ┘àÏ╣ Ïº┘äÏ»Ï╣┘à support@codeal.example",
+  "sellerBusinessWorkspaceSummary": "┘àÏ│ÏºÏ¡Ï® Ï╣┘à┘ä Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┬À {storeName}\nÏ¬Ï©┘çÏ▒ Ï╣Ï▒┘êÏÂ ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┘ü┘éÏÀ ┘ç┘åÏº.",
   "@sellerBusinessWorkspaceSummary": {
     "placeholders": {
       "storeName": {
@@ -391,23 +391,23 @@
       }
     }
   },
-  "sellerProfileStoreSaved": "تم حفظ بيانات المتجر والملف الشخصي.",
-  "sellerEditProfileAndStore": "تعديل الملف الشخصي والمتجر",
-  "sellerPersonalDetails": "البيانات الشخصية",
-  "sellerStoreDetails": "بيانات المتجر",
-  "sellerStoreName": "اسم المتجر",
-  "sellerDescription": "الوصف",
-  "sellerWebsite": "الموقع الإلكتروني",
-  "sellerStoreAddress": "عنوان المتجر",
-  "sellerCityCommune": "المدينة / البلدية",
-  "sellerSaveChanges": "حفظ التغييرات",
-  "sellerBusinessVerified": "تم التحقق من النشاط التجاري",
-  "sellerVerifiedBusiness": "نشاط تجاري موثّق",
-  "sellerPendingVerification": "التحقق قيد الانتظار",
-  "sellerVerifiedBadge": "موثّق",
-  "sellerBusinessIsVerified": "تم التحقق من نشاطك التجاري",
-  "sellerApprovalDate": "٢٢ أكتوبر، ٠٩:٠٠",
-  "sellerApprovedDescription": "تمت الموافقة في {date}. تظهر الآن شارة النشاط التجاري الموثّق في متجرك.",
+  "sellerProfileStoreSaved": "Ï¬┘à Ï¡┘üÏ© Ï¿┘èÏº┘åÏºÏ¬ Ïº┘ä┘àÏ¬Ï¼Ï▒ ┘êÏº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "sellerEditProfileAndStore": "Ï¬Ï╣Ï»┘è┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è ┘êÏº┘ä┘àÏ¬Ï¼Ï▒",
+  "sellerPersonalDetails": "Ïº┘äÏ¿┘èÏº┘åÏºÏ¬ Ïº┘äÏ┤Ï«ÏÁ┘èÏ®",
+  "sellerStoreDetails": "Ï¿┘èÏº┘åÏºÏ¬ Ïº┘ä┘àÏ¬Ï¼Ï▒",
+  "sellerStoreName": "ÏºÏ│┘à Ïº┘ä┘àÏ¬Ï¼Ï▒",
+  "sellerDescription": "Ïº┘ä┘êÏÁ┘ü",
+  "sellerWebsite": "Ïº┘ä┘à┘ê┘éÏ╣ Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "sellerStoreAddress": "Ï╣┘å┘êÏº┘å Ïº┘ä┘àÏ¬Ï¼Ï▒",
+  "sellerCityCommune": "Ïº┘ä┘àÏ»┘è┘åÏ® / Ïº┘äÏ¿┘äÏ»┘èÏ®",
+  "sellerSaveChanges": "Ï¡┘üÏ© Ïº┘äÏ¬Ï║┘è┘èÏ▒ÏºÏ¬",
+  "sellerBusinessVerified": "Ï¬┘à Ïº┘äÏ¬Ï¡┘é┘é ┘à┘å Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "sellerVerifiedBusiness": "┘åÏ┤ÏºÏÀ Ï¬Ï¼ÏºÏ▒┘è ┘à┘êÏ½┘æ┘é",
+  "sellerPendingVerification": "Ïº┘äÏ¬Ï¡┘é┘é ┘é┘èÏ» Ïº┘äÏº┘åÏ¬Ï©ÏºÏ▒",
+  "sellerVerifiedBadge": "┘à┘êÏ½┘æ┘é",
+  "sellerBusinessIsVerified": "Ï¬┘à Ïº┘äÏ¬Ï¡┘é┘é ┘à┘å ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "sellerApprovalDate": "┘ó┘ó Ïú┘âÏ¬┘êÏ¿Ï▒Ïî ┘á┘®:┘á┘á",
+  "sellerApprovedDescription": "Ï¬┘àÏ¬ Ïº┘ä┘à┘êÏº┘ü┘éÏ® ┘ü┘è {date}. Ï¬Ï©┘çÏ▒ Ïº┘äÏó┘å Ï┤ÏºÏ▒Ï® Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è Ïº┘ä┘à┘êÏ½┘æ┘é ┘ü┘è ┘àÏ¬Ï¼Ï▒┘â.",
   "@sellerApprovedDescription": {
     "placeholders": {
       "date": {
@@ -415,7 +415,7 @@
       }
     }
   },
-  "sellerApplicationDetails": "الطلب رقم {applicationId}\n{address}\n{email}",
+  "sellerApplicationDetails": "Ïº┘äÏÀ┘äÏ¿ Ï▒┘é┘à {applicationId}\n{address}\n{email}",
   "@sellerApplicationDetails": {
     "placeholders": {
       "applicationId": {
@@ -429,43 +429,43 @@
       }
     }
   },
-  "sellerDocumentsVerified": "السجل التجاري · موثّق\nهوية الممثل · موثّقة\nإثبات العنوان · موثّق",
-  "sellerWhatHappensNext": "ما الخطوة التالية؟",
-  "sellerVerifiedNextSteps": "يمكنك نشر العروض وقبول طلبات المجموعات. حافظ على تحديث بياناتك؛ فقد تتطلب التغييرات الجوهرية مراجعة جديدة.",
-  "sellerGoToDashboard": "الانتقال إلى لوحة تحكم البائع",
-  "sellerUpdateVerificationDetails": "تحديث بيانات التحقق",
-  "sellerUpdateDocuments": "تحديث المستندات",
-  "sellerChangesRequired": "تغييرات مطلوبة",
-  "sellerDocumentNeedsAttention": "هناك مستند يحتاج إلى مراجعة",
-  "sellerAddressDocumentUnreadable": "مستند العنوان غير مقروء. ارفع نسخة أوضح يظهر فيها عنوان النشاط التجاري كاملًا وتاريخ الإصدار.",
-  "sellerDocumentsAcceptedWithAddressIssue": "السجل التجاري · مقبول\nهوية الممثل · مقبولة\nإثبات العنوان · استبدل الصورة غير الواضحة",
-  "sellerReplaceAddressProof": "استبدال إثبات العنوان",
-  "sellerVerificationSupportContacted": "تم التواصل مع دعم التحقق.",
-  "sellerContactVerificationSupport": "التواصل مع دعم التحقق",
-  "sellerBusinessVerification": "التحقق من النشاط التجاري",
-  "sellerVerificationStepsDetails": "١ بيانات النشاط التجاري ← ٢ المستندات ← ٣ المراجعة",
-  "sellerBuildTrust": "عزّز الثقة مع كل مجموعة.",
-  "sellerVerificationIntro": "تُستخدم بيانات نشاطك التجاري القانونية للتحقق من متجرك. الحقول المطلوبة محددة بعلامة *.",
-  "sellerLegalBusinessName": "الاسم القانوني للنشاط التجاري *",
-  "sellerBusinessType": "نوع النشاط التجاري *",
-  "sellerRegistrationNumber": "رقم السجل التجاري *",
-  "sellerTaxId": "رقم التعريف الضريبي *",
-  "sellerRegisteredAddress": "العنوان المسجّل *",
-  "sellerBusinessEmail": "البريد الإلكتروني للنشاط التجاري *",
-  "sellerBusinessPhone": "هاتف النشاط التجاري *",
-  "sellerRetailer": "تاجر تجزئة مسجّل",
-  "sellerWholesaler": "تاجر جملة",
-  "sellerManufacturer": "مصنّع",
-  "sellerContinueToDocuments": "متابعة إلى المستندات",
-  "sellerSaveAndFinishLater": "حفظ والإنهاء لاحقًا",
-  "sellerSubmitForVerification": "إرسال للتحقق",
-  "sellerUploadAddressProofToContinue": "ارفع إثبات العنوان للمتابعة",
-  "sellerBusinessDocuments": "مستندات النشاط التجاري",
-  "sellerVerificationStepsDocuments": "✓ البيانات ← ٢ المستندات ← ٣ المراجعة",
-  "sellerVerifyBusiness": "تحقّق من نشاطك التجاري.",
-  "sellerDocumentsIntro": "استخدم مستندات واضحة وكاملة تطابق اسم نشاطك التجاري وعنوانه المسجّل.",
-  "sellerBusinessRegistrationDocument": "السجل التجاري *",
-  "sellerUploadedFileSummary": "✓ تم الرفع · {format} · {size}",
+  "sellerDocumentsVerified": "Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┬À ┘à┘êÏ½┘æ┘é\n┘ç┘ê┘èÏ® Ïº┘ä┘à┘àÏ½┘ä ┬À ┘à┘êÏ½┘æ┘éÏ®\nÏÑÏ½Ï¿ÏºÏ¬ Ïº┘äÏ╣┘å┘êÏº┘å ┬À ┘à┘êÏ½┘æ┘é",
+  "sellerWhatHappensNext": "┘àÏº Ïº┘äÏ«ÏÀ┘êÏ® Ïº┘äÏ¬Ïº┘ä┘èÏ®Ïƒ",
+  "sellerVerifiedNextSteps": "┘è┘à┘â┘å┘â ┘åÏ┤Ï▒ Ïº┘äÏ╣Ï▒┘êÏÂ ┘ê┘éÏ¿┘ê┘ä ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬. Ï¡Ïº┘üÏ© Ï╣┘ä┘ë Ï¬Ï¡Ï»┘èÏ½ Ï¿┘èÏº┘åÏºÏ¬┘âÏø ┘ü┘éÏ» Ï¬Ï¬ÏÀ┘äÏ¿ Ïº┘äÏ¬Ï║┘è┘èÏ▒ÏºÏ¬ Ïº┘äÏ¼┘ê┘çÏ▒┘èÏ® ┘àÏ▒ÏºÏ¼Ï╣Ï® Ï¼Ï»┘èÏ»Ï®.",
+  "sellerGoToDashboard": "Ïº┘äÏº┘åÏ¬┘éÏº┘ä ÏÑ┘ä┘ë ┘ä┘êÏ¡Ï® Ï¬Ï¡┘â┘à Ïº┘äÏ¿ÏºÏªÏ╣",
+  "sellerUpdateVerificationDetails": "Ï¬Ï¡Ï»┘èÏ½ Ï¿┘èÏº┘åÏºÏ¬ Ïº┘äÏ¬Ï¡┘é┘é",
+  "sellerUpdateDocuments": "Ï¬Ï¡Ï»┘èÏ½ Ïº┘ä┘àÏ│Ï¬┘åÏ»ÏºÏ¬",
+  "sellerChangesRequired": "Ï¬Ï║┘è┘èÏ▒ÏºÏ¬ ┘àÏÀ┘ä┘êÏ¿Ï®",
+  "sellerDocumentNeedsAttention": "┘ç┘åÏº┘â ┘àÏ│Ï¬┘åÏ» ┘èÏ¡Ï¬ÏºÏ¼ ÏÑ┘ä┘ë ┘àÏ▒ÏºÏ¼Ï╣Ï®",
+  "sellerAddressDocumentUnreadable": "┘àÏ│Ï¬┘åÏ» Ïº┘äÏ╣┘å┘êÏº┘å Ï║┘èÏ▒ ┘à┘éÏ▒┘êÏí. ÏºÏ▒┘üÏ╣ ┘åÏ│Ï«Ï® Ïú┘êÏÂÏ¡ ┘èÏ©┘çÏ▒ ┘ü┘è┘çÏº Ï╣┘å┘êÏº┘å Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┘âÏº┘à┘ä┘ïÏº ┘êÏ¬ÏºÏ▒┘èÏ« Ïº┘äÏÑÏÁÏ»ÏºÏ▒.",
+  "sellerDocumentsAcceptedWithAddressIssue": "Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┬À ┘à┘éÏ¿┘ê┘ä\n┘ç┘ê┘èÏ® Ïº┘ä┘à┘àÏ½┘ä ┬À ┘à┘éÏ¿┘ê┘äÏ®\nÏÑÏ½Ï¿ÏºÏ¬ Ïº┘äÏ╣┘å┘êÏº┘å ┬À ÏºÏ│Ï¬Ï¿Ï»┘ä Ïº┘äÏÁ┘êÏ▒Ï® Ï║┘èÏ▒ Ïº┘ä┘êÏºÏÂÏ¡Ï®",
+  "sellerReplaceAddressProof": "ÏºÏ│Ï¬Ï¿Ï»Ïº┘ä ÏÑÏ½Ï¿ÏºÏ¬ Ïº┘äÏ╣┘å┘êÏº┘å",
+  "sellerVerificationSupportContacted": "Ï¬┘à Ïº┘äÏ¬┘êÏºÏÁ┘ä ┘àÏ╣ Ï»Ï╣┘à Ïº┘äÏ¬Ï¡┘é┘é.",
+  "sellerContactVerificationSupport": "Ïº┘äÏ¬┘êÏºÏÁ┘ä ┘àÏ╣ Ï»Ï╣┘à Ïº┘äÏ¬Ï¡┘é┘é",
+  "sellerBusinessVerification": "Ïº┘äÏ¬Ï¡┘é┘é ┘à┘å Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "sellerVerificationStepsDetails": "┘í Ï¿┘èÏº┘åÏºÏ¬ Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ÔåÉ ┘ó Ïº┘ä┘àÏ│Ï¬┘åÏ»ÏºÏ¬ ÔåÉ ┘ú Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï®",
+  "sellerBuildTrust": "Ï╣Ï▓┘æÏ▓ Ïº┘äÏ½┘éÏ® ┘àÏ╣ ┘â┘ä ┘àÏ¼┘à┘êÏ╣Ï®.",
+  "sellerVerificationIntro": "Ï¬┘ÅÏ│Ï¬Ï«Ï»┘à Ï¿┘èÏº┘åÏºÏ¬ ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è Ïº┘ä┘éÏº┘å┘ê┘å┘èÏ® ┘ä┘äÏ¬Ï¡┘é┘é ┘à┘å ┘àÏ¬Ï¼Ï▒┘â. Ïº┘äÏ¡┘é┘ê┘ä Ïº┘ä┘àÏÀ┘ä┘êÏ¿Ï® ┘àÏ¡Ï»Ï»Ï® Ï¿Ï╣┘äÏº┘àÏ® *.",
+  "sellerLegalBusinessName": "Ïº┘äÏºÏ│┘à Ïº┘ä┘éÏº┘å┘ê┘å┘è ┘ä┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerBusinessType": "┘å┘êÏ╣ Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerRegistrationNumber": "Ï▒┘é┘à Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerTaxId": "Ï▒┘é┘à Ïº┘äÏ¬Ï╣Ï▒┘è┘ü Ïº┘äÏÂÏ▒┘èÏ¿┘è *",
+  "sellerRegisteredAddress": "Ïº┘äÏ╣┘å┘êÏº┘å Ïº┘ä┘àÏ│Ï¼┘æ┘ä *",
+  "sellerBusinessEmail": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è ┘ä┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerBusinessPhone": "┘çÏºÏ¬┘ü Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerRetailer": "Ï¬ÏºÏ¼Ï▒ Ï¬Ï¼Ï▓ÏªÏ® ┘àÏ│Ï¼┘æ┘ä",
+  "sellerWholesaler": "Ï¬ÏºÏ¼Ï▒ Ï¼┘à┘äÏ®",
+  "sellerManufacturer": "┘àÏÁ┘å┘æÏ╣",
+  "sellerContinueToDocuments": "┘àÏ¬ÏºÏ¿Ï╣Ï® ÏÑ┘ä┘ë Ïº┘ä┘àÏ│Ï¬┘åÏ»ÏºÏ¬",
+  "sellerSaveAndFinishLater": "Ï¡┘üÏ© ┘êÏº┘äÏÑ┘å┘çÏºÏí ┘äÏºÏ¡┘é┘ïÏº",
+  "sellerSubmitForVerification": "ÏÑÏ▒Ï│Ïº┘ä ┘ä┘äÏ¬Ï¡┘é┘é",
+  "sellerUploadAddressProofToContinue": "ÏºÏ▒┘üÏ╣ ÏÑÏ½Ï¿ÏºÏ¬ Ïº┘äÏ╣┘å┘êÏº┘å ┘ä┘ä┘àÏ¬ÏºÏ¿Ï╣Ï®",
+  "sellerBusinessDocuments": "┘àÏ│Ï¬┘åÏ»ÏºÏ¬ Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "sellerVerificationStepsDocuments": "Ô£ô Ïº┘äÏ¿┘èÏº┘åÏºÏ¬ ÔåÉ ┘ó Ïº┘ä┘àÏ│Ï¬┘åÏ»ÏºÏ¬ ÔåÉ ┘ú Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï®",
+  "sellerVerifyBusiness": "Ï¬Ï¡┘é┘æ┘é ┘à┘å ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è.",
+  "sellerDocumentsIntro": "ÏºÏ│Ï¬Ï«Ï»┘à ┘àÏ│Ï¬┘åÏ»ÏºÏ¬ ┘êÏºÏÂÏ¡Ï® ┘ê┘âÏº┘à┘äÏ® Ï¬ÏÀÏºÏ¿┘é ÏºÏ│┘à ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┘êÏ╣┘å┘êÏº┘å┘ç Ïº┘ä┘àÏ│Ï¼┘æ┘ä.",
+  "sellerBusinessRegistrationDocument": "Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerUploadedFileSummary": "Ô£ô Ï¬┘à Ïº┘äÏ▒┘üÏ╣ ┬À {format} ┬À {size}",
   "@sellerUploadedFileSummary": {
     "placeholders": {
       "format": {
@@ -476,31 +476,31 @@
       }
     }
   },
-  "sellerCommercialRegisterHelp": "السجل التجاري · جميع الصفحات واضحة",
-  "sellerReplaceDocument": "استبدال المستند",
-  "sellerRegistrationFileSelected": "تم اختيار ملف السجل التجاري.",
-  "sellerRepresentativeIdentity": "هوية الممثل *",
-  "sellerGovernmentIdHelp": "هوية صادرة عن جهة حكومية · الوجه الأمامي والخلفي",
-  "sellerRepresentativeFileSelected": "تم اختيار ملف هوية الممثل.",
-  "sellerAddressProof": "إثبات عنوان النشاط التجاري *",
-  "sellerAddressProofHelp": "فاتورة خدمات أو عقد إيجار · صادر خلال آخر ٣ أشهر",
-  "sellerAddressProofUploaded": "✓ تم الرفع · PDF · 0.9 MB",
-  "sellerUploadRequired": "الرفع مطلوب",
-  "sellerReplaceAddressDocument": "استبدال مستند العنوان",
-  "sellerUploadAddressDocument": "رفع مستند العنوان",
-  "sellerAcceptedFileTypes": "الملفات المقبولة: PDF أو JPG أو PNG · بحد أقصى 10 MB لكل مستند",
-  "sellerConfirmDetailsAccurate": "أؤكد أن هذه البيانات صحيحة.",
-  "sellerDocumentPrivacy": "تُشارك المستندات مع فريق التحقق فقط ولا تظهر في ملف متجرك العام.",
-  "sellerVerificationStatus": "حالة التحقق",
-  "sellerInReview": "قيد المراجعة",
-  "sellerApplicationInReview": "طلبك قيد المراجعة",
-  "sellerSubmittedReviewPending": "تم الإرسال للتو. لا حاجة إلى إعادة الإرسال ما دامت المراجعة جارية.",
-  "sellerDocumentsReceived": "السجل التجاري · تم الاستلام\nهوية الممثل · تم الاستلام\nإثبات العنوان · تم الاستلام",
-  "sellerReviewCompletedNextSteps": "سنُعلمك عند اكتمال المراجعة. سيظل متجرك غير موثّق حتى الموافقة. يمكنك مواصلة إعداد العروض كمسودات.",
-  "sellerBackToBusinessProfile": "العودة إلى ملف النشاط التجاري",
-  "adminDashboardLabel": "لوحة تحكم المسؤول",
-  "adminMarketManagement": "إدارة السوق",
-  "adminWelcome": "مرحبًا، {name}",
+  "sellerCommercialRegisterHelp": "Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┬À Ï¼┘à┘èÏ╣ Ïº┘äÏÁ┘üÏ¡ÏºÏ¬ ┘êÏºÏÂÏ¡Ï®",
+  "sellerReplaceDocument": "ÏºÏ│Ï¬Ï¿Ï»Ïº┘ä Ïº┘ä┘àÏ│Ï¬┘åÏ»",
+  "sellerRegistrationFileSelected": "Ï¬┘à ÏºÏ«Ï¬┘èÏºÏ▒ ┘à┘ä┘ü Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è.",
+  "sellerRepresentativeIdentity": "┘ç┘ê┘èÏ® Ïº┘ä┘à┘àÏ½┘ä *",
+  "sellerGovernmentIdHelp": "┘ç┘ê┘èÏ® ÏÁÏºÏ»Ï▒Ï® Ï╣┘å Ï¼┘çÏ® Ï¡┘â┘ê┘à┘èÏ® ┬À Ïº┘ä┘êÏ¼┘ç Ïº┘äÏú┘àÏº┘à┘è ┘êÏº┘äÏ«┘ä┘ü┘è",
+  "sellerRepresentativeFileSelected": "Ï¬┘à ÏºÏ«Ï¬┘èÏºÏ▒ ┘à┘ä┘ü ┘ç┘ê┘èÏ® Ïº┘ä┘à┘àÏ½┘ä.",
+  "sellerAddressProof": "ÏÑÏ½Ï¿ÏºÏ¬ Ï╣┘å┘êÏº┘å Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è *",
+  "sellerAddressProofHelp": "┘üÏºÏ¬┘êÏ▒Ï® Ï«Ï»┘àÏºÏ¬ Ïú┘ê Ï╣┘éÏ» ÏÑ┘èÏ¼ÏºÏ▒ ┬À ÏÁÏºÏ»Ï▒ Ï«┘äÏº┘ä ÏóÏ«Ï▒ ┘ú ÏúÏ┤┘çÏ▒",
+  "sellerAddressProofUploaded": "Ô£ô Ï¬┘à Ïº┘äÏ▒┘üÏ╣ ┬À PDF ┬À 0.9 MB",
+  "sellerUploadRequired": "Ïº┘äÏ▒┘üÏ╣ ┘àÏÀ┘ä┘êÏ¿",
+  "sellerReplaceAddressDocument": "ÏºÏ│Ï¬Ï¿Ï»Ïº┘ä ┘àÏ│Ï¬┘åÏ» Ïº┘äÏ╣┘å┘êÏº┘å",
+  "sellerUploadAddressDocument": "Ï▒┘üÏ╣ ┘àÏ│Ï¬┘åÏ» Ïº┘äÏ╣┘å┘êÏº┘å",
+  "sellerAcceptedFileTypes": "Ïº┘ä┘à┘ä┘üÏºÏ¬ Ïº┘ä┘à┘éÏ¿┘ê┘äÏ®: PDF Ïú┘ê JPG Ïú┘ê PNG ┬À Ï¿Ï¡Ï» Ïú┘éÏÁ┘ë 10 MB ┘ä┘â┘ä ┘àÏ│Ï¬┘åÏ»",
+  "sellerConfirmDetailsAccurate": "ÏúÏñ┘âÏ» Ïú┘å ┘çÏ░┘ç Ïº┘äÏ¿┘èÏº┘åÏºÏ¬ ÏÁÏ¡┘èÏ¡Ï®.",
+  "sellerDocumentPrivacy": "Ï¬┘ÅÏ┤ÏºÏ▒┘â Ïº┘ä┘àÏ│Ï¬┘åÏ»ÏºÏ¬ ┘àÏ╣ ┘üÏ▒┘è┘é Ïº┘äÏ¬Ï¡┘é┘é ┘ü┘éÏÀ ┘ê┘äÏº Ï¬Ï©┘çÏ▒ ┘ü┘è ┘à┘ä┘ü ┘àÏ¬Ï¼Ï▒┘â Ïº┘äÏ╣Ïº┘à.",
+  "sellerVerificationStatus": "Ï¡Ïº┘äÏ® Ïº┘äÏ¬Ï¡┘é┘é",
+  "sellerInReview": "┘é┘èÏ» Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï®",
+  "sellerApplicationInReview": "ÏÀ┘äÏ¿┘â ┘é┘èÏ» Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï®",
+  "sellerSubmittedReviewPending": "Ï¬┘à Ïº┘äÏÑÏ▒Ï│Ïº┘ä ┘ä┘äÏ¬┘ê. ┘äÏº Ï¡ÏºÏ¼Ï® ÏÑ┘ä┘ë ÏÑÏ╣ÏºÏ»Ï® Ïº┘äÏÑÏ▒Ï│Ïº┘ä ┘àÏº Ï»Ïº┘àÏ¬ Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï® Ï¼ÏºÏ▒┘èÏ®.",
+  "sellerDocumentsReceived": "Ïº┘äÏ│Ï¼┘ä Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┬À Ï¬┘à Ïº┘äÏºÏ│Ï¬┘äÏº┘à\n┘ç┘ê┘èÏ® Ïº┘ä┘à┘àÏ½┘ä ┬À Ï¬┘à Ïº┘äÏºÏ│Ï¬┘äÏº┘à\nÏÑÏ½Ï¿ÏºÏ¬ Ïº┘äÏ╣┘å┘êÏº┘å ┬À Ï¬┘à Ïº┘äÏºÏ│Ï¬┘äÏº┘à",
+  "sellerReviewCompletedNextSteps": "Ï│┘å┘ÅÏ╣┘ä┘à┘â Ï╣┘åÏ» Ïº┘âÏ¬┘àÏº┘ä Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï®. Ï│┘èÏ©┘ä ┘àÏ¬Ï¼Ï▒┘â Ï║┘èÏ▒ ┘à┘êÏ½┘æ┘é Ï¡Ï¬┘ë Ïº┘ä┘à┘êÏº┘ü┘éÏ®. ┘è┘à┘â┘å┘â ┘à┘êÏºÏÁ┘äÏ® ÏÑÏ╣Ï»ÏºÏ» Ïº┘äÏ╣Ï▒┘êÏÂ ┘â┘àÏ│┘êÏ»ÏºÏ¬.",
+  "sellerBackToBusinessProfile": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘à┘ä┘ü Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "adminDashboardLabel": "┘ä┘êÏ¡Ï® Ï¬Ï¡┘â┘à Ïº┘ä┘àÏ│Ïñ┘ê┘ä",
+  "adminMarketManagement": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ│┘ê┘é",
+  "adminWelcome": "┘àÏ▒Ï¡Ï¿┘ïÏºÏî {name}",
   "@adminWelcome": {
     "placeholders": {
       "name": {
@@ -508,26 +508,26 @@
       }
     }
   },
-  "adminHomeDescription": "إدارة المشترين والبائعين وعروض السوق.",
-  "adminNameFallback": "المسؤول",
-  "adminOverview": "نظرة عامة على السوق",
-  "adminAccountStatistics": "إحصاءات الحسابات",
-  "adminTotalBuyers": "إجمالي المشترين",
-  "adminTotalSellers": "إجمالي البائعين",
-  "adminTotalAccounts": "إجمالي الحسابات",
-  "adminSuspendedAccounts": "الحسابات المعلّقة",
-  "adminQuickManagement": "إدارة سريعة",
-  "adminChooseManagementSection": "اختر قسمًا لإدارته",
-  "adminManageBuyers": "إدارة المشترين",
-  "adminManageCustomersDescription": "عرض حسابات العملاء وإدارتها",
-  "adminManageSellers": "إدارة البائعين",
-  "adminManageSellersDescription": "عرض حسابات البائعين وإدارتها",
-  "adminManagePromotions": "إدارة العروض",
-  "adminManagePromotionsDescription": "مراجعة الإعلانات والإشراف عليها",
-  "adminSignOutConfirm": "هل أنت متأكد من تسجيل الخروج؟",
-  "adminLoadDashboardError": "تعذر تحميل إحصاءات لوحة التحكم.",
-  "adminLoadAccountsError": "تعذر تحميل الحسابات. تحقق من صلاحيات Firebase.",
-  "adminAccountsSubtitle": "عرض حسابات {accountType} وإدارتها.",
+  "adminHomeDescription": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å ┘êÏº┘äÏ¿ÏºÏªÏ╣┘è┘å ┘êÏ╣Ï▒┘êÏÂ Ïº┘äÏ│┘ê┘é.",
+  "adminNameFallback": "Ïº┘ä┘àÏ│Ïñ┘ê┘ä",
+  "adminOverview": "┘åÏ©Ï▒Ï® Ï╣Ïº┘àÏ® Ï╣┘ä┘ë Ïº┘äÏ│┘ê┘é",
+  "adminAccountStatistics": "ÏÑÏ¡ÏÁÏºÏíÏºÏ¬ Ïº┘äÏ¡Ï│ÏºÏ¿ÏºÏ¬",
+  "adminTotalBuyers": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å",
+  "adminTotalSellers": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å",
+  "adminTotalAccounts": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘äÏ¡Ï│ÏºÏ¿ÏºÏ¬",
+  "adminSuspendedAccounts": "Ïº┘äÏ¡Ï│ÏºÏ¿ÏºÏ¬ Ïº┘ä┘àÏ╣┘ä┘æ┘éÏ®",
+  "adminQuickManagement": "ÏÑÏ»ÏºÏ▒Ï® Ï│Ï▒┘èÏ╣Ï®",
+  "adminChooseManagementSection": "ÏºÏ«Ï¬Ï▒ ┘éÏ│┘à┘ïÏº ┘äÏÑÏ»ÏºÏ▒Ï¬┘ç",
+  "adminManageBuyers": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å",
+  "adminManageCustomersDescription": "Ï╣Ï▒ÏÂ Ï¡Ï│ÏºÏ¿ÏºÏ¬ Ïº┘äÏ╣┘à┘äÏºÏí ┘êÏÑÏ»ÏºÏ▒Ï¬┘çÏº",
+  "adminManageSellers": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å",
+  "adminManageSellersDescription": "Ï╣Ï▒ÏÂ Ï¡Ï│ÏºÏ¿ÏºÏ¬ Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å ┘êÏÑÏ»ÏºÏ▒Ï¬┘çÏº",
+  "adminManagePromotions": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "adminManagePromotionsDescription": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘äÏÑÏ╣┘äÏº┘åÏºÏ¬ ┘êÏº┘äÏÑÏ┤Ï▒Ïº┘ü Ï╣┘ä┘è┘çÏº",
+  "adminSignOutConfirm": "┘ç┘ä Ïú┘åÏ¬ ┘àÏ¬Ïú┘âÏ» ┘à┘å Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼Ïƒ",
+  "adminLoadDashboardError": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä ÏÑÏ¡ÏÁÏºÏíÏºÏ¬ ┘ä┘êÏ¡Ï® Ïº┘äÏ¬Ï¡┘â┘à.",
+  "adminLoadAccountsError": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘äÏ¡Ï│ÏºÏ¿ÏºÏ¬. Ï¬Ï¡┘é┘é ┘à┘å ÏÁ┘äÏºÏ¡┘èÏºÏ¬ Firebase.",
+  "adminAccountsSubtitle": "Ï╣Ï▒ÏÂ Ï¡Ï│ÏºÏ¿ÏºÏ¬ {accountType} ┘êÏÑÏ»ÏºÏ▒Ï¬┘çÏº.",
   "@adminAccountsSubtitle": {
     "placeholders": {
       "accountType": {
@@ -535,8 +535,8 @@
       }
     }
   },
-  "adminSearchAccounts": "ابحث في الحسابات...",
-  "adminAccountsFound": "تم العثور على {count} حسابات",
+  "adminSearchAccounts": "ÏºÏ¿Ï¡Ï½ ┘ü┘è Ïº┘äÏ¡Ï│ÏºÏ¿ÏºÏ¬...",
+  "adminAccountsFound": "Ï¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë {count} Ï¡Ï│ÏºÏ¿ÏºÏ¬",
   "@adminAccountsFound": {
     "placeholders": {
       "count": {
@@ -544,10 +544,10 @@
       }
     }
   },
-  "adminNoAccountsFound": "لم يتم العثور على حسابات.",
-  "adminSuspendAccountQuestion": "تعليق الحساب؟",
-  "adminReactivateAccountQuestion": "إعادة تفعيل الحساب؟",
-  "adminConfirmSuspendAccount": "هل أنت متأكد من تعليق حساب {name}؟",
+  "adminNoAccountsFound": "┘ä┘à ┘èÏ¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë Ï¡Ï│ÏºÏ¿ÏºÏ¬.",
+  "adminSuspendAccountQuestion": "Ï¬Ï╣┘ä┘è┘é Ïº┘äÏ¡Ï│ÏºÏ¿Ïƒ",
+  "adminReactivateAccountQuestion": "ÏÑÏ╣ÏºÏ»Ï® Ï¬┘üÏ╣┘è┘ä Ïº┘äÏ¡Ï│ÏºÏ¿Ïƒ",
+  "adminConfirmSuspendAccount": "┘ç┘ä Ïú┘åÏ¬ ┘àÏ¬Ïú┘âÏ» ┘à┘å Ï¬Ï╣┘ä┘è┘é Ï¡Ï│ÏºÏ¿ {name}Ïƒ",
   "@adminConfirmSuspendAccount": {
     "placeholders": {
       "name": {
@@ -555,7 +555,7 @@
       }
     }
   },
-  "adminConfirmRestoreAccount": "هل تريد استعادة إمكانية وصول {name}؟",
+  "adminConfirmRestoreAccount": "┘ç┘ä Ï¬Ï▒┘èÏ» ÏºÏ│Ï¬Ï╣ÏºÏ»Ï® ÏÑ┘à┘âÏº┘å┘èÏ® ┘êÏÁ┘ê┘ä {name}Ïƒ",
   "@adminConfirmRestoreAccount": {
     "placeholders": {
       "name": {
@@ -563,11 +563,11 @@
       }
     }
   },
-  "adminSuspend": "تعليق",
-  "adminReactivate": "إعادة تفعيل",
-  "adminAccountSuspendedSuccess": "تم تعليق الحساب بنجاح.",
-  "adminAccountReactivatedSuccess": "تمت إعادة تفعيل الحساب بنجاح.",
-  "adminUnableToUpdateAccount": "تعذر تحديث الحساب: {error}",
+  "adminSuspend": "Ï¬Ï╣┘ä┘è┘é",
+  "adminReactivate": "ÏÑÏ╣ÏºÏ»Ï® Ï¬┘üÏ╣┘è┘ä",
+  "adminAccountSuspendedSuccess": "Ï¬┘à Ï¬Ï╣┘ä┘è┘é Ïº┘äÏ¡Ï│ÏºÏ¿ Ï¿┘åÏ¼ÏºÏ¡.",
+  "adminAccountReactivatedSuccess": "Ï¬┘àÏ¬ ÏÑÏ╣ÏºÏ»Ï® Ï¬┘üÏ╣┘è┘ä Ïº┘äÏ¡Ï│ÏºÏ¿ Ï¿┘åÏ¼ÏºÏ¡.",
+  "adminUnableToUpdateAccount": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡Ï»┘èÏ½ Ïº┘äÏ¡Ï│ÏºÏ¿: {error}",
   "@adminUnableToUpdateAccount": {
     "placeholders": {
       "error": {
@@ -575,26 +575,26 @@
       }
     }
   },
-  "adminAccountDetails": "تفاصيل الحساب",
-  "adminPhone": "الهاتف",
-  "adminRole": "الدور",
-  "adminCommune": "البلدية",
-  "adminStore": "المتجر",
-  "adminStatus": "الحالة",
-  "adminNotProvided": "غير مقدّم",
-  "adminUnknownUser": "مستخدم غير معروف",
-  "adminDetails": "التفاصيل",
-  "adminUnableToLoadPromotions": "تعذر تحميل العروض. تحقق من صلاحيات Firebase.",
-  "adminPromotionPausedBySeller": "أوقف البائع هذا العرض مؤقتًا.",
-  "adminHidePromotionQuestion": "إخفاء العرض؟",
-  "adminRestorePromotionQuestion": "استعادة العرض؟",
-  "adminPromotionHiddenExplanation": "لن يعود هذا العرض متاحًا للمشترين.",
-  "adminPromotionRestoredExplanation": "سيظهر هذا العرض للمشترين مجددًا.",
-  "adminHide": "إخفاء",
-  "adminRestore": "استعادة",
-  "adminPromotionHiddenSuccess": "تم إخفاء العرض بنجاح.",
-  "adminPromotionRestoredSuccess": "تمت استعادة العرض بنجاح.",
-  "adminUnableToUpdatePromotion": "تعذر تحديث العرض: {error}",
+  "adminAccountDetails": "Ï¬┘üÏºÏÁ┘è┘ä Ïº┘äÏ¡Ï│ÏºÏ¿",
+  "adminPhone": "Ïº┘ä┘çÏºÏ¬┘ü",
+  "adminRole": "Ïº┘äÏ»┘êÏ▒",
+  "adminCommune": "Ïº┘äÏ¿┘äÏ»┘èÏ®",
+  "adminStore": "Ïº┘ä┘àÏ¬Ï¼Ï▒",
+  "adminStatus": "Ïº┘äÏ¡Ïº┘äÏ®",
+  "adminNotProvided": "Ï║┘èÏ▒ ┘à┘éÏ»┘æ┘à",
+  "adminUnknownUser": "┘àÏ│Ï¬Ï«Ï»┘à Ï║┘èÏ▒ ┘àÏ╣Ï▒┘ê┘ü",
+  "adminDetails": "Ïº┘äÏ¬┘üÏºÏÁ┘è┘ä",
+  "adminUnableToLoadPromotions": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘äÏ╣Ï▒┘êÏÂ. Ï¬Ï¡┘é┘é ┘à┘å ÏÁ┘äÏºÏ¡┘èÏºÏ¬ Firebase.",
+  "adminPromotionPausedBySeller": "Ïú┘ê┘é┘ü Ïº┘äÏ¿ÏºÏªÏ╣ ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ ┘àÏñ┘éÏ¬┘ïÏº.",
+  "adminHidePromotionQuestion": "ÏÑÏ«┘üÏºÏí Ïº┘äÏ╣Ï▒ÏÂÏƒ",
+  "adminRestorePromotionQuestion": "ÏºÏ│Ï¬Ï╣ÏºÏ»Ï® Ïº┘äÏ╣Ï▒ÏÂÏƒ",
+  "adminPromotionHiddenExplanation": "┘ä┘å ┘èÏ╣┘êÏ» ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ ┘àÏ¬ÏºÏ¡┘ïÏº ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å.",
+  "adminPromotionRestoredExplanation": "Ï│┘èÏ©┘çÏ▒ ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å ┘àÏ¼Ï»Ï»┘ïÏº.",
+  "adminHide": "ÏÑÏ«┘üÏºÏí",
+  "adminRestore": "ÏºÏ│Ï¬Ï╣ÏºÏ»Ï®",
+  "adminPromotionHiddenSuccess": "Ï¬┘à ÏÑÏ«┘üÏºÏí Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡.",
+  "adminPromotionRestoredSuccess": "Ï¬┘àÏ¬ ÏºÏ│Ï¬Ï╣ÏºÏ»Ï® Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡.",
+  "adminUnableToUpdatePromotion": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡Ï»┘èÏ½ Ïº┘äÏ╣Ï▒ÏÂ: {error}",
   "@adminUnableToUpdatePromotion": {
     "placeholders": {
       "error": {
@@ -602,12 +602,12 @@
       }
     }
   },
-  "adminPromotionsManagement": "إدارة العروض",
-  "adminReviewPromotionsSubtitle": "مراجعة إعلانات السوق وإدارتها.",
-  "adminNoPromotions": "لا توجد عروض متاحة.",
-  "adminUnknownPromotion": "عرض بلا عنوان",
-  "adminUnknownSeller": "بائع غير معروف",
-  "adminSellerValue": "البائع: {seller}",
+  "adminPromotionsManagement": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "adminReviewPromotionsSubtitle": "┘àÏ▒ÏºÏ¼Ï╣Ï® ÏÑÏ╣┘äÏº┘åÏºÏ¬ Ïº┘äÏ│┘ê┘é ┘êÏÑÏ»ÏºÏ▒Ï¬┘çÏº.",
+  "adminNoPromotions": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ ┘àÏ¬ÏºÏ¡Ï®.",
+  "adminUnknownPromotion": "Ï╣Ï▒ÏÂ Ï¿┘äÏº Ï╣┘å┘êÏº┘å",
+  "adminUnknownSeller": "Ï¿ÏºÏªÏ╣ Ï║┘èÏ▒ ┘àÏ╣Ï▒┘ê┘ü",
+  "adminSellerValue": "Ïº┘äÏ¿ÏºÏªÏ╣: {seller}",
   "@adminSellerValue": {
     "placeholders": {
       "seller": {
@@ -615,7 +615,7 @@
       }
     }
   },
-  "adminCategoryValue": "الفئة: {category}",
+  "adminCategoryValue": "Ïº┘ä┘üÏªÏ®: {category}",
   "@adminCategoryValue": {
     "placeholders": {
       "category": {
@@ -623,21 +623,21 @@
       }
     }
   },
-  "adminHiddenByAdmin": "أخفاه المسؤول",
-  "adminPausedBySeller": "أوقفه البائع مؤقتًا",
-  "adminPublished": "منشور",
-  "adminBuyerManagementTitle": "إدارة المشترين",
-  "adminSellerManagementTitle": "إدارة البائعين",
-  "adminSuspended": "معلّق",
-  "adminOtherCategory": "أخرى",
-  "adminOverviewTab": "نظرة عامة",
-  "adminBuyersTab": "المشترون",
-  "adminSellersTab": "البائعون",
-  "adminPromotionsTab": "العروض",
-  "onboardingFindDeal": "اعثر على صفقتك القادمة",
-  "onboardingHeadphonesName": "سماعات ساوندكور Q45",
-  "onboardingExampleSeller": "سوق فيردانت · وسط الجزائر، الجزائر",
-  "onboardingTierUnits": "{count}+ وحدات",
+  "adminHiddenByAdmin": "ÏúÏ«┘üÏº┘ç Ïº┘ä┘àÏ│Ïñ┘ê┘ä",
+  "adminPausedBySeller": "Ïú┘ê┘é┘ü┘ç Ïº┘äÏ¿ÏºÏªÏ╣ ┘àÏñ┘éÏ¬┘ïÏº",
+  "adminPublished": "┘à┘åÏ┤┘êÏ▒",
+  "adminBuyerManagementTitle": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å",
+  "adminSellerManagementTitle": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å",
+  "adminSuspended": "┘àÏ╣┘ä┘æ┘é",
+  "adminOtherCategory": "ÏúÏ«Ï▒┘ë",
+  "adminOverviewTab": "┘åÏ©Ï▒Ï® Ï╣Ïº┘àÏ®",
+  "adminBuyersTab": "Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å",
+  "adminSellersTab": "Ïº┘äÏ¿ÏºÏªÏ╣┘ê┘å",
+  "adminPromotionsTab": "Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "onboardingFindDeal": "ÏºÏ╣Ï½Ï▒ Ï╣┘ä┘ë ÏÁ┘ü┘éÏ¬┘â Ïº┘ä┘éÏºÏ»┘àÏ®",
+  "onboardingHeadphonesName": "Ï│┘àÏºÏ╣ÏºÏ¬ Ï│Ïº┘ê┘åÏ»┘â┘êÏ▒ Q45",
+  "onboardingExampleSeller": "Ï│┘ê┘é ┘ü┘èÏ▒Ï»Ïº┘åÏ¬ ┬À ┘êÏ│ÏÀ Ïº┘äÏ¼Ï▓ÏºÏªÏ▒Ïî Ïº┘äÏ¼Ï▓ÏºÏªÏ▒",
+  "onboardingTierUnits": "{count}+ ┘êÏ¡Ï»ÏºÏ¬",
   "@onboardingTierUnits": {
     "placeholders": {
       "count": {
@@ -645,7 +645,7 @@
       }
     }
   },
-  "onboardingTierSummary": "إجمالي المجموعة {total} · سعر الوحدة {price} · التوفير {saving}",
+  "onboardingTierSummary": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® {total} ┬À Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï® {price} ┬À Ïº┘äÏ¬┘ê┘ü┘èÏ▒ {saving}",
   "@onboardingTierSummary": {
     "placeholders": {
       "total": {
@@ -659,11 +659,11 @@
       }
     }
   },
-  "onboardingOneUnit": "وحدة واحدة",
-  "onboardingBuyNow": "اشترِ الآن",
-  "onboardingJoin": "انضم",
-  "onboardingEverydayTote": "حقيبة قماشية يومية",
-  "onboardingToteTier": "٦ وحدات أو أكثر · {price} للوحدة",
+  "onboardingOneUnit": "┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï®",
+  "onboardingBuyNow": "ÏºÏ┤Ï¬Ï▒┘É Ïº┘äÏó┘å",
+  "onboardingJoin": "Ïº┘åÏÂ┘à",
+  "onboardingEverydayTote": "Ï¡┘é┘èÏ¿Ï® ┘é┘àÏºÏ┤┘èÏ® ┘è┘ê┘à┘èÏ®",
+  "onboardingToteTier": "┘ª ┘êÏ¡Ï»ÏºÏ¬ Ïú┘ê Ïú┘âÏ½Ï▒ ┬À {price} ┘ä┘ä┘êÏ¡Ï»Ï®",
   "@onboardingToteTier": {
     "placeholders": {
       "price": {
@@ -671,7 +671,7 @@
       }
     }
   },
-  "onboardingMembersUnits": "{members} أعضاء · {units}/{target} وحدات",
+  "onboardingMembersUnits": "{members} ÏúÏ╣ÏÂÏºÏí ┬À {units}/{target} ┘êÏ¡Ï»ÏºÏ¬",
   "@onboardingMembersUnits": {
     "placeholders": {
       "members": {
@@ -685,7 +685,7 @@
       }
     }
   },
-  "onboardingGroupPriceExplanation": "تشتري وحدة واحدة. معًا، تتيح {units} وحدات للجميع سعر {price} للوحدة.",
+  "onboardingGroupPriceExplanation": "Ï¬Ï┤Ï¬Ï▒┘è ┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï®. ┘àÏ╣┘ïÏºÏî Ï¬Ï¬┘èÏ¡ {units} ┘êÏ¡Ï»ÏºÏ¬ ┘ä┘äÏ¼┘à┘èÏ╣ Ï│Ï╣Ï▒ {price} ┘ä┘ä┘êÏ¡Ï»Ï®.",
   "@onboardingGroupPriceExplanation": {
     "placeholders": {
       "units": {
@@ -696,12 +696,12 @@
       }
     }
   },
-  "onboardingMorePeople": "كلما زاد العدد، قلّ السعر.",
-  "onboardingBuyTogether": "اشتروا معًا لتوفير المزيد",
-  "onboardingWeekendToteCircle": "مجموعة حقائب نهاية الأسبوع",
-  "onboardingOnTheWay": "في الطريق",
-  "onboardingGroupTargetReached": "تم بلوغ العدد المستهدف للمجموعة",
-  "onboardingCommittedUnits": "تم الالتزام بـ {committed} من أصل {target} وحدات",
+  "onboardingMorePeople": "┘â┘ä┘àÏº Ï▓ÏºÏ» Ïº┘äÏ╣Ï»Ï»Ïî ┘é┘ä┘æ Ïº┘äÏ│Ï╣Ï▒.",
+  "onboardingBuyTogether": "ÏºÏ┤Ï¬Ï▒┘êÏº ┘àÏ╣┘ïÏº ┘äÏ¬┘ê┘ü┘èÏ▒ Ïº┘ä┘àÏ▓┘èÏ»",
+  "onboardingWeekendToteCircle": "┘àÏ¼┘à┘êÏ╣Ï® Ï¡┘éÏºÏªÏ¿ ┘å┘çÏº┘èÏ® Ïº┘äÏúÏ│Ï¿┘êÏ╣",
+  "onboardingOnTheWay": "┘ü┘è Ïº┘äÏÀÏ▒┘è┘é",
+  "onboardingGroupTargetReached": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘äÏ╣Ï»Ï» Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "onboardingCommittedUnits": "Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {committed} ┘à┘å ÏúÏÁ┘ä {target} ┘êÏ¡Ï»ÏºÏ¬",
   "@onboardingCommittedUnits": {
     "placeholders": {
       "committed": {
@@ -712,38 +712,38 @@
       }
     }
   },
-  "onboardingSellerConfirmed": "أكد البائع الطلب",
-  "onboardingOrderBeingPrepared": "يجري تجهيز طلبك",
-  "onboardingOutForDelivery": "خرج للتوصيل",
-  "onboardingFollowOrder": "تابع طلبك في مجموعاتي",
-  "profileSavedSuccess": "تم حفظ ملفك الشخصي.",
-  "profileLoadError": "تعذر تحميل الملف الشخصي.",
-  "yourLocation": "موقعك",
-  "buyerNoDealsFound": "لم يتم العثور على عروض",
-  "buyerChangeSearchOrFilters": "جرّب تغيير البحث أو عوامل التصفية.",
-  "buyerUnableToLoadDeals": "تعذر تحميل العروض",
-  "saveChanges": "حفظ التغييرات",
-  "locationLoadError": "تعذر تحميل المواقع. يُرجى المحاولة مجددًا.",
-  "communeLabel": "البلدية",
-  "selectWilaya": "اختر الولاية",
-  "selectCommune": "اختر البلدية",
-  "selectWilayaFirst": "اختر ولاية أولًا",
-  "buyerRequestParticipantsRequired": "يجب أن تضم المجموعة مشاركين اثنين على الأقل.",
-  "buyerRequestValidInitialQuantity": "أدخل كمية ابتدائية صحيحة.",
-  "buyerRequestQuantityExceedsTarget": "لا يمكن أن تتجاوز كميتك الكمية المستهدفة للمجموعة.",
-  "buyerRequestFutureDeadline": "يُرجى اختيار موعد نهائي في المستقبل.",
-  "buyerRequestPublishedSuccess": "تم نشر طلب المشتري بنجاح!",
-  "categoryLabel": "الفئة",
-  "conditionLikeNew": "كالجديد",
-  "conditionGood": "جيد",
-  "continueToGroupSetup": "تابع لإعداد المجموعة",
-  "buyerRequestParticipantsStep": "المشاركون والكمية",
-  "buyerRequestSetExactGroupSize": "حدّد حجم المجموعة بدقة.",
-  "buyerRequestCapacityExplanation": "يجب بلوغ سعة المشاركين والكمية المستهدفة معًا. احسب الأشخاص والوحدات كلًّا على حدة.",
-  "buyerRequestParticipantGoalHint": "عدد المشاركين المستهدف · منفصل عن الوحدات",
-  "buyerRequestCommittedQuantityHint": "كميتك الملتزم بها · وحدات",
-  "buyerRequestTargetQuantityHint": "إجمالي كمية المجموعة المستهدفة · وحدات",
-  "quantityUnits": "{quantity} وحدات",
+  "onboardingSellerConfirmed": "Ïú┘âÏ» Ïº┘äÏ¿ÏºÏªÏ╣ Ïº┘äÏÀ┘äÏ¿",
+  "onboardingOrderBeingPrepared": "┘èÏ¼Ï▒┘è Ï¬Ï¼┘ç┘èÏ▓ ÏÀ┘äÏ¿┘â",
+  "onboardingOutForDelivery": "Ï«Ï▒Ï¼ ┘ä┘äÏ¬┘êÏÁ┘è┘ä",
+  "onboardingFollowOrder": "Ï¬ÏºÏ¿Ï╣ ÏÀ┘äÏ¿┘â ┘ü┘è ┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘è",
+  "profileSavedSuccess": "Ï¬┘à Ï¡┘üÏ© ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "profileLoadError": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "yourLocation": "┘à┘ê┘éÏ╣┘â",
+  "buyerNoDealsFound": "┘ä┘à ┘èÏ¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë Ï╣Ï▒┘êÏÂ",
+  "buyerChangeSearchOrFilters": "Ï¼Ï▒┘æÏ¿ Ï¬Ï║┘è┘èÏ▒ Ïº┘äÏ¿Ï¡Ï½ Ïú┘ê Ï╣┘êÏº┘à┘ä Ïº┘äÏ¬ÏÁ┘ü┘èÏ®.",
+  "buyerUnableToLoadDeals": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "saveChanges": "Ï¡┘üÏ© Ïº┘äÏ¬Ï║┘è┘èÏ▒ÏºÏ¬",
+  "locationLoadError": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘ä┘à┘êÏº┘éÏ╣. ┘è┘ÅÏ▒Ï¼┘ë Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ┘àÏ¼Ï»Ï»┘ïÏº.",
+  "communeLabel": "Ïº┘äÏ¿┘äÏ»┘èÏ®",
+  "selectWilaya": "ÏºÏ«Ï¬Ï▒ Ïº┘ä┘ê┘äÏº┘èÏ®",
+  "selectCommune": "ÏºÏ«Ï¬Ï▒ Ïº┘äÏ¿┘äÏ»┘èÏ®",
+  "selectWilayaFirst": "ÏºÏ«Ï¬Ï▒ ┘ê┘äÏº┘èÏ® Ïú┘ê┘ä┘ïÏº",
+  "buyerRequestParticipantsRequired": "┘èÏ¼Ï¿ Ïú┘å Ï¬ÏÂ┘à Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘àÏ┤ÏºÏ▒┘â┘è┘å ÏºÏ½┘å┘è┘å Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä.",
+  "buyerRequestValidInitialQuantity": "ÏúÏ»Ï«┘ä ┘â┘à┘èÏ® ÏºÏ¿Ï¬Ï»ÏºÏª┘èÏ® ÏÁÏ¡┘èÏ¡Ï®.",
+  "buyerRequestQuantityExceedsTarget": "┘äÏº ┘è┘à┘â┘å Ïú┘å Ï¬Ï¬Ï¼Ïº┘êÏ▓ ┘â┘à┘èÏ¬┘â Ïº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ® ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
+  "buyerRequestFutureDeadline": "┘è┘ÅÏ▒Ï¼┘ë ÏºÏ«Ï¬┘èÏºÏ▒ ┘à┘êÏ╣Ï» ┘å┘çÏºÏª┘è ┘ü┘è Ïº┘ä┘àÏ│Ï¬┘éÏ¿┘ä.",
+  "buyerRequestPublishedSuccess": "Ï¬┘à ┘åÏ┤Ï▒ ÏÀ┘äÏ¿ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è Ï¿┘åÏ¼ÏºÏ¡!",
+  "categoryLabel": "Ïº┘ä┘üÏªÏ®",
+  "conditionLikeNew": "┘âÏº┘äÏ¼Ï»┘èÏ»",
+  "conditionGood": "Ï¼┘èÏ»",
+  "continueToGroupSetup": "Ï¬ÏºÏ¿Ï╣ ┘äÏÑÏ╣Ï»ÏºÏ» Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "buyerRequestParticipantsStep": "Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å ┘êÏº┘ä┘â┘à┘èÏ®",
+  "buyerRequestSetExactGroupSize": "Ï¡Ï»┘æÏ» Ï¡Ï¼┘à Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ï¿Ï»┘éÏ®.",
+  "buyerRequestCapacityExplanation": "┘èÏ¼Ï¿ Ï¿┘ä┘êÏ║ Ï│Ï╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å ┘êÏº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ® ┘àÏ╣┘ïÏº. ÏºÏ¡Ï│Ï¿ Ïº┘äÏúÏ┤Ï«ÏºÏÁ ┘êÏº┘ä┘êÏ¡Ï»ÏºÏ¬ ┘â┘ä┘æ┘ïÏº Ï╣┘ä┘ë Ï¡Ï»Ï®.",
+  "buyerRequestParticipantGoalHint": "Ï╣Ï»Ï» Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü ┬À ┘à┘å┘üÏÁ┘ä Ï╣┘å Ïº┘ä┘êÏ¡Ï»ÏºÏ¬",
+  "buyerRequestCommittedQuantityHint": "┘â┘à┘èÏ¬┘â Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº ┬À ┘êÏ¡Ï»ÏºÏ¬",
+  "buyerRequestTargetQuantityHint": "ÏÑÏ¼┘àÏº┘ä┘è ┘â┘à┘èÏ® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ® ┬À ┘êÏ¡Ï»ÏºÏ¬",
+  "quantityUnits": "{quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@quantityUnits": {
     "placeholders": {
       "quantity": {
@@ -751,15 +751,15 @@
       }
     }
   },
-  "buyerRequestWilayaLabel": "الولاية لهذا الطلب",
-  "enterWilayaHint": "أدخل الولاية",
-  "buyerRequestCityLabel": "المدينة / البلدية لهذا الطلب",
-  "enterCityOrCommuneHint": "أدخل المدينة أو البلدية",
-  "buyerRequestOfferDelivery": "توفير التوصيل لهذا الطلب",
-  "buyerRequestReviewAction": "مراجعة الطلب",
-  "buyerRequestReviewStep": "تحقق قبل النشر",
-  "buyerRequestReadyToCoordinate": "هل أنت مستعد للتنسيق؟",
-  "buyerRequestGoalSummary": "الهدف: {participants} مشارك · شخص واحد ملتزم",
+  "buyerRequestWilayaLabel": "Ïº┘ä┘ê┘äÏº┘èÏ® ┘ä┘çÏ░Ïº Ïº┘äÏÀ┘äÏ¿",
+  "enterWilayaHint": "ÏúÏ»Ï«┘ä Ïº┘ä┘ê┘äÏº┘èÏ®",
+  "buyerRequestCityLabel": "Ïº┘ä┘àÏ»┘è┘åÏ® / Ïº┘äÏ¿┘äÏ»┘èÏ® ┘ä┘çÏ░Ïº Ïº┘äÏÀ┘äÏ¿",
+  "enterCityOrCommuneHint": "ÏúÏ»Ï«┘ä Ïº┘ä┘àÏ»┘è┘åÏ® Ïú┘ê Ïº┘äÏ¿┘äÏ»┘èÏ®",
+  "buyerRequestOfferDelivery": "Ï¬┘ê┘ü┘èÏ▒ Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘ä┘çÏ░Ïº Ïº┘äÏÀ┘äÏ¿",
+  "buyerRequestReviewAction": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘äÏÀ┘äÏ¿",
+  "buyerRequestReviewStep": "Ï¬Ï¡┘é┘é ┘éÏ¿┘ä Ïº┘ä┘åÏ┤Ï▒",
+  "buyerRequestReadyToCoordinate": "┘ç┘ä Ïú┘åÏ¬ ┘àÏ│Ï¬Ï╣Ï» ┘ä┘äÏ¬┘åÏ│┘è┘éÏƒ",
+  "buyerRequestGoalSummary": "Ïº┘ä┘çÏ»┘ü: {participants} ┘àÏ┤ÏºÏ▒┘â ┬À Ï┤Ï«ÏÁ ┘êÏºÏ¡Ï» ┘à┘äÏ¬Ï▓┘à",
   "@buyerRequestGoalSummary": {
     "placeholders": {
       "participants": {
@@ -767,7 +767,7 @@
       }
     }
   },
-  "buyerRequestCommitmentSummary": "التزامك: {quantity} وحدات · المستهدف: {target} وحدات",
+  "buyerRequestCommitmentSummary": "Ïº┘äÏ¬Ï▓Ïº┘à┘â: {quantity} ┘êÏ¡Ï»ÏºÏ¬ ┬À Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü: {target} ┘êÏ¡Ï»ÏºÏ¬",
   "@buyerRequestCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -778,7 +778,7 @@
       }
     }
   },
-  "buyerRequestLocationSummary": "الموقع: {city}، {wilaya}",
+  "buyerRequestLocationSummary": "Ïº┘ä┘à┘ê┘éÏ╣: {city}Ïî {wilaya}",
   "@buyerRequestLocationSummary": {
     "placeholders": {
       "city": {
@@ -789,7 +789,7 @@
       }
     }
   },
-  "buyerRequestDeadlineSummary": "الموعد النهائي: {deadline}",
+  "buyerRequestDeadlineSummary": "Ïº┘ä┘à┘êÏ╣Ï» Ïº┘ä┘å┘çÏºÏª┘è: {deadline}",
   "@buyerRequestDeadlineSummary": {
     "placeholders": {
       "deadline": {
@@ -797,9 +797,9 @@
       }
     }
   },
-  "buyerRequestWorkspaceLive": "مساحة المشتري · مباشر",
-  "buyerRequestPublishedHeadline": "تم نشر طلبك!",
-  "buyerRequestPublishedParticipants": "مشارك واحد · الهدف {goal} · تم الالتزام بـ {quantity}/{target} وحدات",
+  "buyerRequestWorkspaceLive": "┘àÏ│ÏºÏ¡Ï® Ïº┘ä┘àÏ┤Ï¬Ï▒┘è ┬À ┘àÏ¿ÏºÏ┤Ï▒",
+  "buyerRequestPublishedHeadline": "Ï¬┘à ┘åÏ┤Ï▒ ÏÀ┘äÏ¿┘â!",
+  "buyerRequestPublishedParticipants": "┘àÏ┤ÏºÏ▒┘â ┘êÏºÏ¡Ï» ┬À Ïº┘ä┘çÏ»┘ü {goal} ┬À Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {quantity}/{target} ┘êÏ¡Ï»ÏºÏ¬",
   "@buyerRequestPublishedParticipants": {
     "placeholders": {
       "goal": {
@@ -813,15 +813,15 @@
       }
     }
   },
-  "buyerRequestPublishedExplanation": "تم حفظ طلبك في CoDeal. يمكن للمشترين الآخرين العثور عليه والتنسيق بشأن كمياتهم.",
-  "buyerRequestPublicationReference": "مرجع النشر",
-  "backToBuyerWorkspace": "العودة إلى مساحة المشتري",
-  "leftGroupSuccess": "غادرت المجموعة وتم تحرير الوحدات الملتزم بها.",
-  "cancelGroupQuestion": "إلغاء هذه المجموعة؟",
-  "cancelGroupExplanation": "سيؤدي هذا إلى إغلاق المجموعة للجميع. يمكن لمنشئ المجموعة أو بائع العرض فقط إلغاؤها.",
-  "keepGroup": "الإبقاء على المجموعة",
-  "cancelGroupAction": "إلغاء المجموعة",
-  "groupCancelledBy": "ألغى {actor} المجموعة.",
+  "buyerRequestPublishedExplanation": "Ï¬┘à Ï¡┘üÏ© ÏÀ┘äÏ¿┘â ┘ü┘è CoDeal. ┘è┘à┘â┘å ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å Ïº┘äÏóÏ«Ï▒┘è┘å Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘è┘ç ┘êÏº┘äÏ¬┘åÏ│┘è┘é Ï¿Ï┤Ïú┘å ┘â┘à┘èÏºÏ¬┘ç┘à.",
+  "buyerRequestPublicationReference": "┘àÏ▒Ï¼Ï╣ Ïº┘ä┘åÏ┤Ï▒",
+  "backToBuyerWorkspace": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘àÏ│ÏºÏ¡Ï® Ïº┘ä┘àÏ┤Ï¬Ï▒┘è",
+  "leftGroupSuccess": "Ï║ÏºÏ»Ï▒Ï¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘êÏ¬┘à Ï¬Ï¡Ï▒┘èÏ▒ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº.",
+  "cancelGroupQuestion": "ÏÑ┘äÏ║ÏºÏí ┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®Ïƒ",
+  "cancelGroupExplanation": "Ï│┘èÏñÏ»┘è ┘çÏ░Ïº ÏÑ┘ä┘ë ÏÑÏ║┘äÏº┘é Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘ä┘äÏ¼┘à┘èÏ╣. ┘è┘à┘â┘å ┘ä┘à┘åÏ┤Ïª Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïú┘ê Ï¿ÏºÏªÏ╣ Ïº┘äÏ╣Ï▒ÏÂ ┘ü┘éÏÀ ÏÑ┘äÏ║ÏºÏñ┘çÏº.",
+  "keepGroup": "Ïº┘äÏÑÏ¿┘éÏºÏí Ï╣┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "cancelGroupAction": "ÏÑ┘äÏ║ÏºÏí Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "groupCancelledBy": "Ïú┘äÏ║┘ë {actor} Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
   "@groupCancelledBy": {
     "placeholders": {
       "actor": {
@@ -829,10 +829,10 @@
       }
     }
   },
-  "commitmentIncreaseSuccess": "تمت زيادة التزامك.",
-  "groupCreatorActor": "منشئ المجموعة",
-  "sellerNameFallback": "بائع غير معروف",
-  "promotionEndsDate": "ينتهي في {date}",
+  "commitmentIncreaseSuccess": "Ï¬┘àÏ¬ Ï▓┘èÏºÏ»Ï® Ïº┘äÏ¬Ï▓Ïº┘à┘â.",
+  "groupCreatorActor": "┘à┘åÏ┤Ïª Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "sellerNameFallback": "Ï¿ÏºÏªÏ╣ Ï║┘èÏ▒ ┘àÏ╣Ï▒┘ê┘ü",
+  "promotionEndsDate": "┘è┘åÏ¬┘ç┘è ┘ü┘è {date}",
   "@promotionEndsDate": {
     "placeholders": {
       "date": {
@@ -840,20 +840,20 @@
       }
     }
   },
-  "noActivePromotionsForGroups": "لا توجد عروض نشطة متاحة حاليًا.",
-  "promotionHasNoGroupTiers": "لا يحتوي هذا العرض على شرائح كميات للمجموعة.",
-  "createGroupTagline": "تعاون بسيط، وسعر أفضل بكثير.",
-  "choosePromotion": "اختر عرضًا",
-  "activePromotionsWithTiersOnly": "تُعرض فقط العروض النشطة ذات شرائح المجموعات والمخزون المتاح.",
-  "groupNameLabel": "اسم المجموعة",
-  "selectedGroupPrice": "سعر المجموعة المحدد",
-  "targetUnitsLabel": "الوحدات المستهدفة:",
-  "participantCapacitySeparate": "سعة المشاركين · منفصلة عن الوحدات",
-  "minimumParticipantsValidation": "أدخل هدفًا لا يقل عن مشاركين اثنين.",
-  "yourWilayaForGroup": "ولايتك لهذه المجموعة",
-  "yourCityForGroup": "مدينتك لهذه المجموعة",
-  "yourPersonalQuantity": "كميتك الشخصية",
-  "groupInitialCommitmentSummary": "عضو واحد · {quantity}/{target} وحدات · ما زالت {remaining} وحدات مطلوبة\nالمجموع الفرعي: {subtotal} (مشروط ببلوغ {target} وحدات للمجموعة.)",
+  "noActivePromotionsForGroups": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ ┘åÏ┤ÏÀÏ® ┘àÏ¬ÏºÏ¡Ï® Ï¡Ïº┘ä┘è┘ïÏº.",
+  "promotionHasNoGroupTiers": "┘äÏº ┘èÏ¡Ï¬┘ê┘è ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ Ï╣┘ä┘ë Ï┤Ï▒ÏºÏªÏ¡ ┘â┘à┘èÏºÏ¬ ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
+  "createGroupTagline": "Ï¬Ï╣Ïº┘ê┘å Ï¿Ï│┘èÏÀÏî ┘êÏ│Ï╣Ï▒ Ïú┘üÏÂ┘ä Ï¿┘âÏ½┘èÏ▒.",
+  "choosePromotion": "ÏºÏ«Ï¬Ï▒ Ï╣Ï▒ÏÂ┘ïÏº",
+  "activePromotionsWithTiersOnly": "Ï¬┘ÅÏ╣Ï▒ÏÂ ┘ü┘éÏÀ Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘ä┘åÏ┤ÏÀÏ® Ï░ÏºÏ¬ Ï┤Ï▒ÏºÏªÏ¡ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┘êÏº┘ä┘àÏ«Ï▓┘ê┘å Ïº┘ä┘àÏ¬ÏºÏ¡.",
+  "groupNameLabel": "ÏºÏ│┘à Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "selectedGroupPrice": "Ï│Ï╣Ï▒ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘ä┘àÏ¡Ï»Ï»",
+  "targetUnitsLabel": "Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ®:",
+  "participantCapacitySeparate": "Ï│Ï╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å ┬À ┘à┘å┘üÏÁ┘äÏ® Ï╣┘å Ïº┘ä┘êÏ¡Ï»ÏºÏ¬",
+  "minimumParticipantsValidation": "ÏúÏ»Ï«┘ä ┘çÏ»┘ü┘ïÏº ┘äÏº ┘è┘é┘ä Ï╣┘å ┘àÏ┤ÏºÏ▒┘â┘è┘å ÏºÏ½┘å┘è┘å.",
+  "yourWilayaForGroup": "┘ê┘äÏº┘èÏ¬┘â ┘ä┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "yourCityForGroup": "┘àÏ»┘è┘åÏ¬┘â ┘ä┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "yourPersonalQuantity": "┘â┘à┘èÏ¬┘â Ïº┘äÏ┤Ï«ÏÁ┘èÏ®",
+  "groupInitialCommitmentSummary": "Ï╣ÏÂ┘ê ┘êÏºÏ¡Ï» ┬À {quantity}/{target} ┘êÏ¡Ï»ÏºÏ¬ ┬À ┘àÏº Ï▓Ïº┘äÏ¬ {remaining} ┘êÏ¡Ï»ÏºÏ¬ ┘àÏÀ┘ä┘êÏ¿Ï®\nÏº┘ä┘àÏ¼┘à┘êÏ╣ Ïº┘ä┘üÏ▒Ï╣┘è: {subtotal} (┘àÏ┤Ï▒┘êÏÀ Ï¿Ï¿┘ä┘êÏ║ {target} ┘êÏ¡Ï»ÏºÏ¬ ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®.)",
   "@groupInitialCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -870,7 +870,7 @@
       }
     }
   },
-  "groupDeliverySubtotalSummary": "{delivery} · تكلفة {quantity} من وحداتك {subtotal} عند الالتزام بـ {target} وحدة.",
+  "groupDeliverySubtotalSummary": "{delivery} ┬À Ï¬┘â┘ä┘üÏ® {quantity} ┘à┘å ┘êÏ¡Ï»ÏºÏ¬┘â {subtotal} Ï╣┘åÏ» Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {target} ┘êÏ¡Ï»Ï®.",
   "@groupDeliverySubtotalSummary": {
     "placeholders": {
       "delivery": {
@@ -887,12 +887,12 @@
       }
     }
   },
-  "inviteFriends": "دعوة الأصدقاء",
-  "openGroupChat": "فتح دردشة المجموعة",
-  "groupCommitmentRules": "قواعد الالتزام بالمجموعة",
-  "groupLifecycleStatus": "مراحل المجموعة",
-  "connectionHelp": "مساعدة الاتصال",
-  "joinedGroupWelcome": "لقد انضممت! مرحبًا بك في {group}. تم إدراج {actor} ضمن الإجماليات أدناه.",
+  "inviteFriends": "Ï»Ï╣┘êÏ® Ïº┘äÏúÏÁÏ»┘éÏºÏí",
+  "openGroupChat": "┘üÏ¬Ï¡ Ï»Ï▒Ï»Ï┤Ï® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "groupCommitmentRules": "┘é┘êÏºÏ╣Ï» Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "groupLifecycleStatus": "┘àÏ▒ÏºÏ¡┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "connectionHelp": "┘àÏ│ÏºÏ╣Ï»Ï® Ïº┘äÏºÏ¬ÏÁÏº┘ä",
+  "joinedGroupWelcome": "┘ä┘éÏ» Ïº┘åÏÂ┘à┘àÏ¬! ┘àÏ▒Ï¡Ï¿┘ïÏº Ï¿┘â ┘ü┘è {group}. Ï¬┘à ÏÑÏ»Ï▒ÏºÏ¼ {actor} ÏÂ┘à┘å Ïº┘äÏÑÏ¼┘àÏº┘ä┘èÏºÏ¬ ÏúÏ»┘åÏº┘ç.",
   "@joinedGroupWelcome": {
     "placeholders": {
       "group": {
@@ -903,13 +903,13 @@
       }
     }
   },
-  "targetReachedBothGoalsMet": "تم بلوغ الهدف · تحقق الهدفان",
-  "expiredCommitmentsReleased": "انتهت المدة · تم تحرير الالتزامات",
-  "cancelledGroupClosed": "أُلغيت · أُغلقت المجموعة",
-  "formingCurrentStep": "١ التكوين · المرحلة الحالية",
-  "groupLifecycleStages": "تم بلوغ الهدف ← بانتظار البائع ← أكد البائع ← تأكد الطلب ← قيد التجهيز ← تم التوصيل/الاستلام ← مكتمل",
-  "groupDeadlinePolicy": "إذا لم يتحقق أي من الهدفين قبل الموعد النهائي، تنتهي المجموعة. يؤدي رفض البائع إلى تحرير الالتزامات.",
-  "deliveryAtLocation": "التوصيل متاح · الاستلام من {location}.",
+  "targetReachedBothGoalsMet": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü ┬À Ï¬Ï¡┘é┘é Ïº┘ä┘çÏ»┘üÏº┘å",
+  "expiredCommitmentsReleased": "Ïº┘åÏ¬┘çÏ¬ Ïº┘ä┘àÏ»Ï® ┬À Ï¬┘à Ï¬Ï¡Ï▒┘èÏ▒ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬",
+  "cancelledGroupClosed": "Ïú┘Å┘äÏ║┘èÏ¬ ┬À Ïú┘ÅÏ║┘ä┘éÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "formingCurrentStep": "┘í Ïº┘äÏ¬┘â┘ê┘è┘å ┬À Ïº┘ä┘àÏ▒Ï¡┘äÏ® Ïº┘äÏ¡Ïº┘ä┘èÏ®",
+  "groupLifecycleStages": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü ÔåÉ Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘äÏ¿ÏºÏªÏ╣ ÔåÉ Ïú┘âÏ» Ïº┘äÏ¿ÏºÏªÏ╣ ÔåÉ Ï¬Ïú┘âÏ» Ïº┘äÏÀ┘äÏ¿ ÔåÉ ┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓ ÔåÉ Ï¬┘à Ïº┘äÏ¬┘êÏÁ┘è┘ä/Ïº┘äÏºÏ│Ï¬┘äÏº┘à ÔåÉ ┘à┘âÏ¬┘à┘ä",
+  "groupDeadlinePolicy": "ÏÑÏ░Ïº ┘ä┘à ┘èÏ¬Ï¡┘é┘é Ïú┘è ┘à┘å Ïº┘ä┘çÏ»┘ü┘è┘å ┘éÏ¿┘ä Ïº┘ä┘à┘êÏ╣Ï» Ïº┘ä┘å┘çÏºÏª┘èÏî Ï¬┘åÏ¬┘ç┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®. ┘èÏñÏ»┘è Ï▒┘üÏÂ Ïº┘äÏ¿ÏºÏªÏ╣ ÏÑ┘ä┘ë Ï¬Ï¡Ï▒┘èÏ▒ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬.",
+  "deliveryAtLocation": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘àÏ¬ÏºÏ¡ ┬À Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘à┘å {location}.",
   "@deliveryAtLocation": {
     "placeholders": {
       "location": {
@@ -917,7 +917,7 @@
       }
     }
   },
-  "pickupAtLocation": "الاستلام فقط · استلم من {location}.",
+  "pickupAtLocation": "Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘ü┘éÏÀ ┬À ÏºÏ│Ï¬┘ä┘à ┘à┘å {location}.",
   "@pickupAtLocation": {
     "placeholders": {
       "location": {
@@ -925,7 +925,7 @@
       }
     }
   },
-  "createdByAtLocation": "أنشأها {creator} · {location}",
+  "createdByAtLocation": "Ïú┘åÏ┤Ïú┘çÏº {creator} ┬À {location}",
   "@createdByAtLocation": {
     "placeholders": {
       "creator": {
@@ -936,7 +936,7 @@
       }
     }
   },
-  "committedUnitsOfTarget": "تم الالتزام بـ {committed} من أصل {target} وحدات",
+  "committedUnitsOfTarget": "Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {committed} ┘à┘å ÏúÏÁ┘ä {target} ┘êÏ¡Ï»ÏºÏ¬",
   "@committedUnitsOfTarget": {
     "placeholders": {
       "committed": {
@@ -947,7 +947,7 @@
       }
     }
   },
-  "currentUserName": "{name} (أنت)",
+  "currentUserName": "{name} (Ïú┘åÏ¬)",
   "@currentUserName": {
     "placeholders": {
       "name": {
@@ -955,7 +955,7 @@
       }
     }
   },
-  "capacityFullJoiningClosed": "اكتملت السعة - {participants}/{participantTarget} مشاركًا. تم الالتزام بـ {committed}/{unitTarget} وحدات. ما زالت {remaining} وحدات مطلوبة. أُغلق الانضمام الجديد. يمكن للأعضاء الحاليين زيادة كمياتهم.",
+  "capacityFullJoiningClosed": "Ïº┘âÏ¬┘à┘äÏ¬ Ïº┘äÏ│Ï╣Ï® - {participants}/{participantTarget} ┘àÏ┤ÏºÏ▒┘â┘ïÏº. Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {committed}/{unitTarget} ┘êÏ¡Ï»ÏºÏ¬. ┘àÏº Ï▓Ïº┘äÏ¬ {remaining} ┘êÏ¡Ï»ÏºÏ¬ ┘àÏÀ┘ä┘êÏ¿Ï®. Ïú┘ÅÏ║┘ä┘é Ïº┘äÏº┘åÏÂ┘àÏº┘à Ïº┘äÏ¼Ï»┘èÏ». ┘è┘à┘â┘å ┘ä┘äÏúÏ╣ÏÂÏºÏí Ïº┘äÏ¡Ïº┘ä┘è┘è┘å Ï▓┘èÏºÏ»Ï® ┘â┘à┘èÏºÏ¬┘ç┘à.",
   "@capacityFullJoiningClosed": {
     "placeholders": {
       "participants": {
@@ -975,7 +975,7 @@
       }
     }
   },
-  "increaseMyQuantityAction": "زيادة كميتي · إضافة {quantity} وحدات",
+  "increaseMyQuantityAction": "Ï▓┘èÏºÏ»Ï® ┘â┘à┘èÏ¬┘è ┬À ÏÑÏÂÏº┘üÏ® {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@increaseMyQuantityAction": {
     "placeholders": {
       "quantity": {
@@ -983,10 +983,10 @@
       }
     }
   },
-  "leaveGroupAction": "مغادرة المجموعة...",
-  "openChatAction": "فتح الدردشة",
-  "groupMembers": "أعضاء المجموعة",
-  "groupParticipantCapacity": "{participants} مشارك · السعة {capacity}",
+  "leaveGroupAction": "┘àÏ║ÏºÏ»Ï▒Ï® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®...",
+  "openChatAction": "┘üÏ¬Ï¡ Ïº┘äÏ»Ï▒Ï»Ï┤Ï®",
+  "groupMembers": "ÏúÏ╣ÏÂÏºÏí Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "groupParticipantCapacity": "{participants} ┘àÏ┤ÏºÏ▒┘â ┬À Ïº┘äÏ│Ï╣Ï® {capacity}",
   "@groupParticipantCapacity": {
     "placeholders": {
       "participants": {
@@ -997,7 +997,7 @@
       }
     }
   },
-  "groupCreatorQuantity": "منشئ المجموعة · {quantity} وحدات",
+  "groupCreatorQuantity": "┘à┘åÏ┤Ïª Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┬À {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@groupCreatorQuantity": {
     "placeholders": {
       "quantity": {
@@ -1005,7 +1005,7 @@
       }
     }
   },
-  "quantityPrice": "{quantity} وحدات · {price}",
+  "quantityPrice": "{quantity} ┘êÏ¡Ï»ÏºÏ¬ ┬À {price}",
   "@quantityPrice": {
     "placeholders": {
       "quantity": {
@@ -1016,11 +1016,11 @@
       }
     }
   },
-  "reviewBuyerCommitmentsNote": "راجع التزامات المشترين والأسعار. يؤدي قبول المجموعة إلى إنشاء طلبات للمشترين، ويُسدّد المشترون للبائع خارج CoDeal.",
-  "protectedPriceAcceptanceNote": "سعرك الملتزم به محمي. يؤدي قبول البائع تلقائيًا إلى إنشاء الطلبات. يُسدّد المشترون خارج CoDeal.",
-  "groupFormingHeader": "المجموعة قيد التكوين",
-  "collectingCommitments": "جمع الالتزامات",
-  "groupNeedsTargets": "لا تزال مجموعة {group} قيد التكوين. تحتاج إلى {units} وحدات و{participants} مشاركًا لبلوغ أهدافها.",
+  "reviewBuyerCommitmentsNote": "Ï▒ÏºÏ¼Ï╣ Ïº┘äÏ¬Ï▓Ïº┘àÏºÏ¬ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å ┘êÏº┘äÏúÏ│Ï╣ÏºÏ▒. ┘èÏñÏ»┘è ┘éÏ¿┘ê┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ÏÑ┘ä┘ë ÏÑ┘åÏ┤ÏºÏí ÏÀ┘äÏ¿ÏºÏ¬ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘åÏî ┘ê┘è┘ÅÏ│Ï»┘æÏ» Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å ┘ä┘äÏ¿ÏºÏªÏ╣ Ï«ÏºÏ▒Ï¼ CoDeal.",
+  "protectedPriceAcceptanceNote": "Ï│Ï╣Ï▒┘â Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘ç ┘àÏ¡┘à┘è. ┘èÏñÏ»┘è ┘éÏ¿┘ê┘ä Ïº┘äÏ¿ÏºÏªÏ╣ Ï¬┘ä┘éÏºÏª┘è┘ïÏº ÏÑ┘ä┘ë ÏÑ┘åÏ┤ÏºÏí Ïº┘äÏÀ┘äÏ¿ÏºÏ¬. ┘è┘ÅÏ│Ï»┘æÏ» Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å Ï«ÏºÏ▒Ï¼ CoDeal.",
+  "groupFormingHeader": "Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘é┘èÏ» Ïº┘äÏ¬┘â┘ê┘è┘å",
+  "collectingCommitments": "Ï¼┘àÏ╣ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬",
+  "groupNeedsTargets": "┘äÏº Ï¬Ï▓Ïº┘ä ┘àÏ¼┘à┘êÏ╣Ï® {group} ┘é┘èÏ» Ïº┘äÏ¬┘â┘ê┘è┘å. Ï¬Ï¡Ï¬ÏºÏ¼ ÏÑ┘ä┘ë {units} ┘êÏ¡Ï»ÏºÏ¬ ┘ê{participants} ┘àÏ┤ÏºÏ▒┘â┘ïÏº ┘äÏ¿┘ä┘êÏ║ Ïú┘çÏ»Ïº┘ü┘çÏº.",
   "@groupNeedsTargets": {
     "placeholders": {
       "group": {
@@ -1034,7 +1034,7 @@
       }
     }
   },
-  "dealProductName": "العرض: {product}",
+  "dealProductName": "Ïº┘äÏ╣Ï▒ÏÂ: {product}",
   "@dealProductName": {
     "placeholders": {
       "product": {
@@ -1042,8 +1042,8 @@
       }
     }
   },
-  "groupTargetReachedHeader": "تم بلوغ الهدف",
-  "bothTargetsSatisfiedSummary": "{group} · تحقق الهدفان. اكتمل العدد المحدد وهو {participants} مشاركًا، وتم الالتزام بـ {units} وحدة.",
+  "groupTargetReachedHeader": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü",
+  "bothTargetsSatisfiedSummary": "{group} ┬À Ï¬Ï¡┘é┘é Ïº┘ä┘çÏ»┘üÏº┘å. Ïº┘âÏ¬┘à┘ä Ïº┘äÏ╣Ï»Ï» Ïº┘ä┘àÏ¡Ï»Ï» ┘ê┘ç┘ê {participants} ┘àÏ┤ÏºÏ▒┘â┘ïÏºÏî ┘êÏ¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {units} ┘êÏ¡Ï»Ï®.",
   "@bothTargetsSatisfiedSummary": {
     "placeholders": {
       "group": {
@@ -1057,8 +1057,8 @@
       }
     }
   },
-  "bothTargetsJoiningLocked": "تم بلوغ الهدفين · أُغلق الانضمام",
-  "unitPriceLocked": "{price} / وحدة · السعر ثابت",
+  "bothTargetsJoiningLocked": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å ┬À Ïú┘ÅÏ║┘ä┘é Ïº┘äÏº┘åÏÂ┘àÏº┘à",
+  "unitPriceLocked": "{price} / ┘êÏ¡Ï»Ï® ┬À Ïº┘äÏ│Ï╣Ï▒ Ï½ÏºÏ¿Ï¬",
   "@unitPriceLocked": {
     "placeholders": {
       "price": {
@@ -1066,7 +1066,7 @@
       }
     }
   },
-  "currentAndTargetUnitPrice": "السعر الحالي والمستهدف: {price}/وحدة",
+  "currentAndTargetUnitPrice": "Ïº┘äÏ│Ï╣Ï▒ Ïº┘äÏ¡Ïº┘ä┘è ┘êÏº┘ä┘àÏ│Ï¬┘çÏ»┘ü: {price}/┘êÏ¡Ï»Ï®",
   "@currentAndTargetUnitPrice": {
     "placeholders": {
       "price": {
@@ -1074,7 +1074,7 @@
       }
     }
   },
-  "finalTierUnitsRemaining": "شريحة السعر النهائية · الوحدات المتبقية: {units}",
+  "finalTierUnitsRemaining": "Ï┤Ï▒┘èÏ¡Ï® Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘å┘çÏºÏª┘èÏ® ┬À Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¬Ï¿┘é┘èÏ®: {units}",
   "@finalTierUnitsRemaining": {
     "placeholders": {
       "units": {
@@ -1082,7 +1082,7 @@
       }
     }
   },
-  "yourGroupTotal": "إجمالي مجموعتك: {total}",
+  "yourGroupTotal": "ÏÑÏ¼┘àÏº┘ä┘è ┘àÏ¼┘à┘êÏ╣Ï¬┘â: {total}",
   "@yourGroupTotal": {
     "placeholders": {
       "total": {
@@ -1090,13 +1090,13 @@
       }
     }
   },
-  "noChangesAfterGroupSuccess": "لا يمكن إضافة أعضاء أو تغيير الكميات بعد النجاح.",
-  "viewSellerResponseStatus": "عرض حالة رد البائع",
-  "groupDetailsBackAction": "العودة إلى تفاصيل المجموعة",
-  "awaitingSellerHeader": "بانتظار البائع",
-  "groupRulesTitle": "قواعد المجموعة",
-  "awaitingSellerTitle": "بانتظار البائع",
-  "sellerCheckingStock": "تم بلوغ الهدفين وأُغلق الانضمام. يتحقق {seller} من المخزون والتجهيز.",
+  "noChangesAfterGroupSuccess": "┘äÏº ┘è┘à┘â┘å ÏÑÏÂÏº┘üÏ® ÏúÏ╣ÏÂÏºÏí Ïú┘ê Ï¬Ï║┘è┘èÏ▒ Ïº┘ä┘â┘à┘èÏºÏ¬ Ï¿Ï╣Ï» Ïº┘ä┘åÏ¼ÏºÏ¡.",
+  "viewSellerResponseStatus": "Ï╣Ï▒ÏÂ Ï¡Ïº┘äÏ® Ï▒Ï» Ïº┘äÏ¿ÏºÏªÏ╣",
+  "groupDetailsBackAction": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë Ï¬┘üÏºÏÁ┘è┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "awaitingSellerHeader": "Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "groupRulesTitle": "┘é┘êÏºÏ╣Ï» Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "awaitingSellerTitle": "Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "sellerCheckingStock": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å ┘êÏú┘ÅÏ║┘ä┘é Ïº┘äÏº┘åÏÂ┘àÏº┘à. ┘èÏ¬Ï¡┘é┘é {seller} ┘à┘å Ïº┘ä┘àÏ«Ï▓┘ê┘å ┘êÏº┘äÏ¬Ï¼┘ç┘èÏ▓.",
   "@sellerCheckingStock": {
     "placeholders": {
       "seller": {
@@ -1104,8 +1104,8 @@
       }
     }
   },
-  "yourCommitmentProtected": "التزامك محمي",
-  "committedAtUnitPrice": "تم الالتزام بسعر {price} / وحدة",
+  "yourCommitmentProtected": "Ïº┘äÏ¬Ï▓Ïº┘à┘â ┘àÏ¡┘à┘è",
+  "committedAtUnitPrice": "Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿Ï│Ï╣Ï▒ {price} / ┘êÏ¡Ï»Ï®",
   "@committedAtUnitPrice": {
     "placeholders": {
       "price": {
@@ -1113,7 +1113,7 @@
       }
     }
   },
-  "sellerResponseWithinHours": "على البائع الرد خلال {hours} ساعة. يؤدي عدم الرد في الوقت المحدد إلى تحرير الالتزامات تلقائيًا.",
+  "sellerResponseWithinHours": "Ï╣┘ä┘ë Ïº┘äÏ¿ÏºÏªÏ╣ Ïº┘äÏ▒Ï» Ï«┘äÏº┘ä {hours} Ï│ÏºÏ╣Ï®. ┘èÏñÏ»┘è Ï╣Ï»┘à Ïº┘äÏ▒Ï» ┘ü┘è Ïº┘ä┘ê┘éÏ¬ Ïº┘ä┘àÏ¡Ï»Ï» ÏÑ┘ä┘ë Ï¬Ï¡Ï▒┘èÏ▒ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬ Ï¬┘ä┘éÏºÏª┘è┘ïÏº.",
   "@sellerResponseWithinHours": {
     "placeholders": {
       "hours": {
@@ -1121,25 +1121,25 @@
       }
     }
   },
-  "whatHappensNext": "ماذا يحدث بعد ذلك",
-  "sellerResponseOutcomes": "القبول ← تأكيد البائع ← إنشاء طلبات المشترين تلقائيًا. يؤدي الرفض أو عدم الرد إلى إغلاق المجموعة وتحرير الالتزامات.",
-  "checkingLatestSellerStatus": "جارٍ التحقق من أحدث حالة للبائع...",
-  "refreshSellerResponse": "تحديث رد البائع",
-  "viewCommitmentRules": "عرض قواعد الالتزام",
-  "twoTargetsOneCommitmentTitle": "هدفان والتزام واضح",
-  "twoTargetsRule": "يتطلب النجاح بلوغ سعة المشاركين المحددة تمامًا والكمية المستهدفة على الأقل. لا يؤدي بلوغ الوحدات وحده إلى النجاح.",
-  "whileFormingTitle": "أثناء تكوّن المجموعة",
-  "whileFormingRule": "انضم مرة واحدة لكل حساب. استخدم كميات صحيحة ضمن المخزون المتاح. غادر بعد التأكيد أو غيّر كميتك. إذا اكتملت السعة ولم تكتمل الوحدات، يمكن للأعضاء الحاليين فقط زيادة كمياتهم.",
-  "afterBothTargetsTitle": "بعد بلوغ الهدفين",
-  "afterBothTargetsRule": "يُغلق الانضمام وتعديل الكميات. يؤدي قبول البائع تلقائيًا إلى إنشاء طلبات المشترين. ويؤدي الرفض أو انتهاء المهلة أو الإلغاء إلى تحرير الالتزامات.",
-  "priceProtectionFulfilmentTitle": "حماية السعر والتجهيز",
-  "priceProtectionFulfilmentRule": "لا يمكن لتعديلات البائع رفع سعر الوحدة الملتزم به أو خفض المخزون عن الوحدات المحجوزة. يجب مراجعة أي تغيير في الكمية قبل التأكيد. التوصيل اختياري والاستلام متاح دائمًا.",
-  "noMoneyHandledTitle": "لا تتعامل CoDeal مع الأموال",
-  "noMoneyHandledRule": "يدفع المشترون للبائعين خارج CoDeal بالكامل. إجماليات الطلبات معلوماتية. عمولة ٥٪ افتراضية فقط ولا تُحصّل كإيراد.",
-  "backToMyGroup": "العودة إلى مجموعتي",
-  "sellerConfirmedHeader": "أكد البائع",
-  "sellerConfirmedTitle": "تم تأكيد البائع",
-  "sellerAcceptedAllUnits": "وافق {seller} على جميع الوحدات البالغ عددها {units} بالسعر المتفق عليه.",
+  "whatHappensNext": "┘àÏºÏ░Ïº ┘èÏ¡Ï»Ï½ Ï¿Ï╣Ï» Ï░┘ä┘â",
+  "sellerResponseOutcomes": "Ïº┘ä┘éÏ¿┘ê┘ä ÔåÉ Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¿ÏºÏªÏ╣ ÔåÉ ÏÑ┘åÏ┤ÏºÏí ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å Ï¬┘ä┘éÏºÏª┘è┘ïÏº. ┘èÏñÏ»┘è Ïº┘äÏ▒┘üÏÂ Ïú┘ê Ï╣Ï»┘à Ïº┘äÏ▒Ï» ÏÑ┘ä┘ë ÏÑÏ║┘äÏº┘é Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘êÏ¬Ï¡Ï▒┘èÏ▒ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬.",
+  "checkingLatestSellerStatus": "Ï¼ÏºÏ▒┘ì Ïº┘äÏ¬Ï¡┘é┘é ┘à┘å ÏúÏ¡Ï»Ï½ Ï¡Ïº┘äÏ® ┘ä┘äÏ¿ÏºÏªÏ╣...",
+  "refreshSellerResponse": "Ï¬Ï¡Ï»┘èÏ½ Ï▒Ï» Ïº┘äÏ¿ÏºÏªÏ╣",
+  "viewCommitmentRules": "Ï╣Ï▒ÏÂ ┘é┘êÏºÏ╣Ï» Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à",
+  "twoTargetsOneCommitmentTitle": "┘çÏ»┘üÏº┘å ┘êÏº┘äÏ¬Ï▓Ïº┘à ┘êÏºÏÂÏ¡",
+  "twoTargetsRule": "┘èÏ¬ÏÀ┘äÏ¿ Ïº┘ä┘åÏ¼ÏºÏ¡ Ï¿┘ä┘êÏ║ Ï│Ï╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å Ïº┘ä┘àÏ¡Ï»Ï»Ï® Ï¬┘àÏº┘à┘ïÏº ┘êÏº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ® Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä. ┘äÏº ┘èÏñÏ»┘è Ï¿┘ä┘êÏ║ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ ┘êÏ¡Ï»┘ç ÏÑ┘ä┘ë Ïº┘ä┘åÏ¼ÏºÏ¡.",
+  "whileFormingTitle": "ÏúÏ½┘åÏºÏí Ï¬┘â┘ê┘æ┘å Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "whileFormingRule": "Ïº┘åÏÂ┘à ┘àÏ▒Ï® ┘êÏºÏ¡Ï»Ï® ┘ä┘â┘ä Ï¡Ï│ÏºÏ¿. ÏºÏ│Ï¬Ï«Ï»┘à ┘â┘à┘èÏºÏ¬ ÏÁÏ¡┘èÏ¡Ï® ÏÂ┘à┘å Ïº┘ä┘àÏ«Ï▓┘ê┘å Ïº┘ä┘àÏ¬ÏºÏ¡. Ï║ÏºÏ»Ï▒ Ï¿Ï╣Ï» Ïº┘äÏ¬Ïú┘â┘èÏ» Ïú┘ê Ï║┘è┘æÏ▒ ┘â┘à┘èÏ¬┘â. ÏÑÏ░Ïº Ïº┘âÏ¬┘à┘äÏ¬ Ïº┘äÏ│Ï╣Ï® ┘ê┘ä┘à Ï¬┘âÏ¬┘à┘ä Ïº┘ä┘êÏ¡Ï»ÏºÏ¬Ïî ┘è┘à┘â┘å ┘ä┘äÏúÏ╣ÏÂÏºÏí Ïº┘äÏ¡Ïº┘ä┘è┘è┘å ┘ü┘éÏÀ Ï▓┘èÏºÏ»Ï® ┘â┘à┘èÏºÏ¬┘ç┘à.",
+  "afterBothTargetsTitle": "Ï¿Ï╣Ï» Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å",
+  "afterBothTargetsRule": "┘è┘ÅÏ║┘ä┘é Ïº┘äÏº┘åÏÂ┘àÏº┘à ┘êÏ¬Ï╣Ï»┘è┘ä Ïº┘ä┘â┘à┘èÏºÏ¬. ┘èÏñÏ»┘è ┘éÏ¿┘ê┘ä Ïº┘äÏ¿ÏºÏªÏ╣ Ï¬┘ä┘éÏºÏª┘è┘ïÏº ÏÑ┘ä┘ë ÏÑ┘åÏ┤ÏºÏí ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å. ┘ê┘èÏñÏ»┘è Ïº┘äÏ▒┘üÏÂ Ïú┘ê Ïº┘åÏ¬┘çÏºÏí Ïº┘ä┘à┘ç┘äÏ® Ïú┘ê Ïº┘äÏÑ┘äÏ║ÏºÏí ÏÑ┘ä┘ë Ï¬Ï¡Ï▒┘èÏ▒ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬.",
+  "priceProtectionFulfilmentTitle": "Ï¡┘àÏº┘èÏ® Ïº┘äÏ│Ï╣Ï▒ ┘êÏº┘äÏ¬Ï¼┘ç┘èÏ▓",
+  "priceProtectionFulfilmentRule": "┘äÏº ┘è┘à┘â┘å ┘äÏ¬Ï╣Ï»┘è┘äÏºÏ¬ Ïº┘äÏ¿ÏºÏªÏ╣ Ï▒┘üÏ╣ Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï® Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘ç Ïú┘ê Ï«┘üÏÂ Ïº┘ä┘àÏ«Ï▓┘ê┘å Ï╣┘å Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï®. ┘èÏ¼Ï¿ ┘àÏ▒ÏºÏ¼Ï╣Ï® Ïú┘è Ï¬Ï║┘è┘èÏ▒ ┘ü┘è Ïº┘ä┘â┘à┘èÏ® ┘éÏ¿┘ä Ïº┘äÏ¬Ïú┘â┘èÏ». Ïº┘äÏ¬┘êÏÁ┘è┘ä ÏºÏ«Ï¬┘èÏºÏ▒┘è ┘êÏº┘äÏºÏ│Ï¬┘äÏº┘à ┘àÏ¬ÏºÏ¡ Ï»ÏºÏª┘à┘ïÏº.",
+  "noMoneyHandledTitle": "┘äÏº Ï¬Ï¬Ï╣Ïº┘à┘ä CoDeal ┘àÏ╣ Ïº┘äÏú┘à┘êÏº┘ä",
+  "noMoneyHandledRule": "┘èÏ»┘üÏ╣ Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å ┘ä┘äÏ¿ÏºÏªÏ╣┘è┘å Ï«ÏºÏ▒Ï¼ CoDeal Ï¿Ïº┘ä┘âÏº┘à┘ä. ÏÑÏ¼┘àÏº┘ä┘èÏºÏ¬ Ïº┘äÏÀ┘äÏ¿ÏºÏ¬ ┘àÏ╣┘ä┘ê┘àÏºÏ¬┘èÏ®. Ï╣┘à┘ê┘äÏ® ┘Ñ┘¬ Ïº┘üÏ¬Ï▒ÏºÏÂ┘èÏ® ┘ü┘éÏÀ ┘ê┘äÏº Ï¬┘ÅÏ¡ÏÁ┘æ┘ä ┘âÏÑ┘èÏ▒ÏºÏ».",
+  "backToMyGroup": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣Ï¬┘è",
+  "sellerConfirmedHeader": "Ïú┘âÏ» Ïº┘äÏ¿ÏºÏªÏ╣",
+  "sellerConfirmedTitle": "Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¿ÏºÏªÏ╣",
+  "sellerAcceptedAllUnits": "┘êÏº┘ü┘é {seller} Ï╣┘ä┘ë Ï¼┘à┘èÏ╣ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘äÏ¿Ïº┘äÏ║ Ï╣Ï»Ï»┘çÏº {units} Ï¿Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ¬┘ü┘é Ï╣┘ä┘è┘ç.",
   "@sellerAcceptedAllUnits": {
     "placeholders": {
       "seller": {
@@ -1150,13 +1150,13 @@
       }
     }
   },
-  "buyerOrdersCreatedAutomatically": "تم إنشاء طلبات المشترين تلقائيًا",
-  "ordersCreatedNextSteps": "أُنشئت الطلبات لجميع المشاركين الملتزمين.\nالتالي: تأكيد الطلب، ثم التجهيز.\nلا تتعامل CoDeal مع أموال المشترين أو البائعين.",
-  "openMyConfirmedOrder": "فتح طلبي المؤكد",
-  "viewOrderSummary": "عرض ملخص الطلب",
-  "sellerRejectedHeader": "رفض البائع",
-  "closedNoJoining": "مغلقة · الانضمام غير متاح",
-  "sellerRejectedReason": "تعذّر على البائع توفير المخزون المطلوب. السبب: {reason}. تم تحرير الالتزامات ولم تُنشأ طلبات. أُغلقت المجموعة.",
+  "buyerOrdersCreatedAutomatically": "Ï¬┘à ÏÑ┘åÏ┤ÏºÏí ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å Ï¬┘ä┘éÏºÏª┘è┘ïÏº",
+  "ordersCreatedNextSteps": "Ïú┘Å┘åÏ┤ÏªÏ¬ Ïº┘äÏÀ┘äÏ¿ÏºÏ¬ ┘äÏ¼┘à┘èÏ╣ Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å Ïº┘ä┘à┘äÏ¬Ï▓┘à┘è┘å.\nÏº┘äÏ¬Ïº┘ä┘è: Ï¬Ïú┘â┘èÏ» Ïº┘äÏÀ┘äÏ¿Ïî Ï½┘à Ïº┘äÏ¬Ï¼┘ç┘èÏ▓.\n┘äÏº Ï¬Ï¬Ï╣Ïº┘à┘ä CoDeal ┘àÏ╣ Ïú┘à┘êÏº┘ä Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å Ïú┘ê Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å.",
+  "openMyConfirmedOrder": "┘üÏ¬Ï¡ ÏÀ┘äÏ¿┘è Ïº┘ä┘àÏñ┘âÏ»",
+  "viewOrderSummary": "Ï╣Ï▒ÏÂ ┘à┘äÏ«ÏÁ Ïº┘äÏÀ┘äÏ¿",
+  "sellerRejectedHeader": "Ï▒┘üÏÂ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "closedNoJoining": "┘àÏ║┘ä┘éÏ® ┬À Ïº┘äÏº┘åÏÂ┘àÏº┘à Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡",
+  "sellerRejectedReason": "Ï¬Ï╣Ï░┘æÏ▒ Ï╣┘ä┘ë Ïº┘äÏ¿ÏºÏªÏ╣ Ï¬┘ê┘ü┘èÏ▒ Ïº┘ä┘àÏ«Ï▓┘ê┘å Ïº┘ä┘àÏÀ┘ä┘êÏ¿. Ïº┘äÏ│Ï¿Ï¿: {reason}. Ï¬┘à Ï¬Ï¡Ï▒┘èÏ▒ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬ ┘ê┘ä┘à Ï¬┘Å┘åÏ┤Ïú ÏÀ┘äÏ¿ÏºÏ¬. Ïú┘ÅÏ║┘ä┘éÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
   "@sellerRejectedReason": {
     "placeholders": {
       "reason": {
@@ -1164,8 +1164,8 @@
       }
     }
   },
-  "supplierShortage": "نقص لدى المورّد",
-  "plannedTargetPrice": "السعر المستهدف المخطط: {price}/وحدة.",
+  "supplierShortage": "┘å┘éÏÁ ┘äÏ»┘ë Ïº┘ä┘à┘êÏ▒┘æÏ»",
+  "plannedTargetPrice": "Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü Ïº┘ä┘àÏ«ÏÀÏÀ: {price}/┘êÏ¡Ï»Ï®.",
   "@plannedTargetPrice": {
     "placeholders": {
       "price": {
@@ -1173,10 +1173,10 @@
       }
     }
   },
-  "newGroupFromAvailableDeal": "ابدأ مجموعة جديدة من عرض متاح؛ لا تُعِد تشغيل هذه المجموعة المغلقة.",
-  "findAnotherGroup": "العثور على مجموعة أخرى",
-  "expiredGroupHeader": "انتهت المهلة",
-  "expiredGroupSummary": "{group} · انتهى الموعد قبل بلوغ الهدفين. تم تحرير جميع الالتزامات. لا يمكن الانضمام إلى المجموعات المغلقة.",
+  "newGroupFromAvailableDeal": "ÏºÏ¿Ï»Ïú ┘àÏ¼┘à┘êÏ╣Ï® Ï¼Ï»┘èÏ»Ï® ┘à┘å Ï╣Ï▒ÏÂ ┘àÏ¬ÏºÏ¡Ïø ┘äÏº Ï¬┘ÅÏ╣┘ÉÏ» Ï¬Ï┤Ï║┘è┘ä ┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘ä┘àÏ║┘ä┘éÏ®.",
+  "findAnotherGroup": "Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë ┘àÏ¼┘à┘êÏ╣Ï® ÏúÏ«Ï▒┘ë",
+  "expiredGroupHeader": "Ïº┘åÏ¬┘çÏ¬ Ïº┘ä┘à┘ç┘äÏ®",
+  "expiredGroupSummary": "{group} ┬À Ïº┘åÏ¬┘ç┘ë Ïº┘ä┘à┘êÏ╣Ï» ┘éÏ¿┘ä Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å. Ï¬┘à Ï¬Ï¡Ï▒┘èÏ▒ Ï¼┘à┘èÏ╣ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬. ┘äÏº ┘è┘à┘â┘å Ïº┘äÏº┘åÏÂ┘àÏº┘à ÏÑ┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘ä┘àÏ║┘ä┘éÏ®.",
   "@expiredGroupSummary": {
     "placeholders": {
       "group": {
@@ -1184,8 +1184,8 @@
       }
     }
   },
-  "leaveGroupQuestion": "مغادرة هذه المجموعة؟",
-  "leaveGroupExplanation": "سيتم تحرير {quantity} من الوحدات التي التزمت بها. لن يتم حجز مكانك أو السعر المتفق عليه. يمكنك المغادرة فقط أثناء تكوّن المجموعة.",
+  "leaveGroupQuestion": "┘àÏ║ÏºÏ»Ï▒Ï® ┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®Ïƒ",
+  "leaveGroupExplanation": "Ï│┘èÏ¬┘à Ï¬Ï¡Ï▒┘èÏ▒ {quantity} ┘à┘å Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘äÏ¬┘è Ïº┘äÏ¬Ï▓┘àÏ¬ Ï¿┘çÏº. ┘ä┘å ┘èÏ¬┘à Ï¡Ï¼Ï▓ ┘à┘âÏº┘å┘â Ïú┘ê Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ¬┘ü┘é Ï╣┘ä┘è┘ç. ┘è┘à┘â┘å┘â Ïº┘ä┘àÏ║ÏºÏ»Ï▒Ï® ┘ü┘éÏÀ ÏúÏ½┘åÏºÏí Ï¬┘â┘ê┘æ┘å Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
   "@leaveGroupExplanation": {
     "placeholders": {
       "quantity": {
@@ -1193,7 +1193,7 @@
       }
     }
   },
-  "afterLeavingGroup": "بعد مغادرة {group}",
+  "afterLeavingGroup": "Ï¿Ï╣Ï» ┘àÏ║ÏºÏ»Ï▒Ï® {group}",
   "@afterLeavingGroup": {
     "placeholders": {
       "group": {
@@ -1201,7 +1201,7 @@
       }
     }
   },
-  "participantCountChange": "المشاركون {before}/{target} ← {after}/{target}",
+  "participantCountChange": "Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å {before}/{target} ÔåÉ {after}/{target}",
   "@participantCountChange": {
     "placeholders": {
       "before": {
@@ -1215,7 +1215,7 @@
       }
     }
   },
-  "committedUnitsChange": "الوحدات الملتزم بها {before}/{target} ← {after}/{target}",
+  "committedUnitsChange": "Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº {before}/{target} ÔåÉ {after}/{target}",
   "@committedUnitsChange": {
     "placeholders": {
       "before": {
@@ -1229,9 +1229,9 @@
       }
     }
   },
-  "bothTargetsStillRequired": "لا يزال بلوغ كلا الهدفين مطلوبًا.",
-  "stayInGroup": "البقاء في المجموعة",
-  "leaveAndReleaseUnits": "غادر وحرّر {quantity} وحدات",
+  "bothTargetsStillRequired": "┘äÏº ┘èÏ▓Ïº┘ä Ï¿┘ä┘êÏ║ ┘â┘äÏº Ïº┘ä┘çÏ»┘ü┘è┘å ┘àÏÀ┘ä┘êÏ¿┘ïÏº.",
+  "stayInGroup": "Ïº┘äÏ¿┘éÏºÏí ┘ü┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "leaveAndReleaseUnits": "Ï║ÏºÏ»Ï▒ ┘êÏ¡Ï▒┘æÏ▒ {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@leaveAndReleaseUnits": {
     "placeholders": {
       "quantity": {
@@ -1239,8 +1239,8 @@
       }
     }
   },
-  "increaseQuantityQuestion": "زيادة الكمية؟",
-  "fullGroupSummary": "{group} · اكتمل عدد المشاركين\nالمشاركون {participants}/{participantTarget} · الوحدات {units}/{unitTarget}",
+  "increaseQuantityQuestion": "Ï▓┘èÏºÏ»Ï® Ïº┘ä┘â┘à┘èÏ®Ïƒ",
+  "fullGroupSummary": "{group} ┬À Ïº┘âÏ¬┘à┘ä Ï╣Ï»Ï» Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å\nÏº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å {participants}/{participantTarget} ┬À Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ {units}/{unitTarget}",
   "@fullGroupSummary": {
     "placeholders": {
       "group": {
@@ -1260,7 +1260,7 @@
       }
     }
   },
-  "quantityChangeSummary": "كميتك: {before} ← {after} وحدات",
+  "quantityChangeSummary": "┘â┘à┘èÏ¬┘â: {before} ÔåÉ {after} ┘êÏ¡Ï»ÏºÏ¬",
   "@quantityChangeSummary": {
     "placeholders": {
       "before": {
@@ -1271,7 +1271,7 @@
       }
     }
   },
-  "groupUnitsChangeSummary": "وحدات المجموعة: {before} ← {after}/{target}",
+  "groupUnitsChangeSummary": "┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®: {before} ÔåÉ {after}/{target}",
   "@groupUnitsChangeSummary": {
     "placeholders": {
       "before": {
@@ -1285,7 +1285,7 @@
       }
     }
   },
-  "targetTierPriceSummary": "سعر الشريحة المستهدفة: {price}/وحدة",
+  "targetTierPriceSummary": "Ï│Ï╣Ï▒ Ïº┘äÏ┤Ï▒┘èÏ¡Ï® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ®: {price}/┘êÏ¡Ï»Ï®",
   "@targetTierPriceSummary": {
     "placeholders": {
       "price": {
@@ -1293,7 +1293,7 @@
       }
     }
   },
-  "newCommittedTotal": "إجمالي الالتزام الجديد: {total}",
+  "newCommittedTotal": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ïº┘äÏ¼Ï»┘èÏ»: {total}",
   "@newCommittedTotal": {
     "placeholders": {
       "total": {
@@ -1301,7 +1301,7 @@
       }
     }
   },
-  "participantCapacityRemainsExact": "تبقى سعة المشاركين محددة عند {capacity} بالضبط.",
+  "participantCapacityRemainsExact": "Ï¬Ï¿┘é┘ë Ï│Ï╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å ┘àÏ¡Ï»Ï»Ï® Ï╣┘åÏ» {capacity} Ï¿Ïº┘äÏÂÏ¿ÏÀ.",
   "@participantCapacityRemainsExact": {
     "placeholders": {
       "capacity": {
@@ -1309,8 +1309,8 @@
       }
     }
   },
-  "wholeQuantitiesOnlyNotice": "يُسمح بالأعداد الصحيحة فقط. احجز الوحدات الإضافية إذا كان المخزون متاحًا. إذا تغير المخزون، احتفظ بالتزامك الأصلي وحاول مجددًا.",
-  "confirmQuantityBothTargets": "تأكيد {quantity} وحدات · تم بلوغ الهدفين",
+  "wholeQuantitiesOnlyNotice": "┘è┘ÅÏ│┘àÏ¡ Ï¿Ïº┘äÏúÏ╣Ï»ÏºÏ» Ïº┘äÏÁÏ¡┘èÏ¡Ï® ┘ü┘éÏÀ. ÏºÏ¡Ï¼Ï▓ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘äÏÑÏÂÏº┘ü┘èÏ® ÏÑÏ░Ïº ┘âÏº┘å Ïº┘ä┘àÏ«Ï▓┘ê┘å ┘àÏ¬ÏºÏ¡┘ïÏº. ÏÑÏ░Ïº Ï¬Ï║┘èÏ▒ Ïº┘ä┘àÏ«Ï▓┘ê┘åÏî ÏºÏ¡Ï¬┘üÏ© Ï¿Ïº┘äÏ¬Ï▓Ïº┘à┘â Ïº┘äÏúÏÁ┘ä┘è ┘êÏ¡Ïº┘ê┘ä ┘àÏ¼Ï»Ï»┘ïÏº.",
+  "confirmQuantityBothTargets": "Ï¬Ïú┘â┘èÏ» {quantity} ┘êÏ¡Ï»ÏºÏ¬ ┬À Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å",
   "@confirmQuantityBothTargets": {
     "placeholders": {
       "quantity": {
@@ -1318,7 +1318,7 @@
       }
     }
   },
-  "keepCurrentQuantity": "الاحتفاظ بـ {quantity} وحدات",
+  "keepCurrentQuantity": "Ïº┘äÏºÏ¡Ï¬┘üÏºÏ© Ï¿┘Ç {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@keepCurrentQuantity": {
     "placeholders": {
       "quantity": {
@@ -1326,13 +1326,13 @@
       }
     }
   },
-  "connectionLost": "انقطع الاتصال",
-  "groupRefreshError": "تعذر تحديث المجموعة. لم يتغير آخر التزام محفوظ. تحقق من اتصالك وحاول مجددًا.",
-  "noDuplicateRequests": "لا توجد طلبات مكررة",
-  "retrySameRequestExplanation": "تعيد المحاولة استخدام الطلب نفسه. لا يؤدي الانضمام مرتين إلى إنشاء عضويات أو طلبات مكررة.",
-  "retryGroupRefresh": "إعادة محاولة تحديث المجموعة",
-  "keepLastSavedView": "الاحتفاظ بآخر عرض محفوظ",
-  "authenticatedWelcome": "مرحبًا، {name}!",
+  "connectionLost": "Ïº┘å┘éÏÀÏ╣ Ïº┘äÏºÏ¬ÏÁÏº┘ä",
+  "groupRefreshError": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡Ï»┘èÏ½ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®. ┘ä┘à ┘èÏ¬Ï║┘èÏ▒ ÏóÏ«Ï▒ Ïº┘äÏ¬Ï▓Ïº┘à ┘àÏ¡┘ü┘êÏ©. Ï¬Ï¡┘é┘é ┘à┘å ÏºÏ¬ÏÁÏº┘ä┘â ┘êÏ¡Ïº┘ê┘ä ┘àÏ¼Ï»Ï»┘ïÏº.",
+  "noDuplicateRequests": "┘äÏº Ï¬┘êÏ¼Ï» ÏÀ┘äÏ¿ÏºÏ¬ ┘à┘âÏ▒Ï▒Ï®",
+  "retrySameRequestExplanation": "Ï¬Ï╣┘èÏ» Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ÏºÏ│Ï¬Ï«Ï»Ïº┘à Ïº┘äÏÀ┘äÏ¿ ┘å┘üÏ│┘ç. ┘äÏº ┘èÏñÏ»┘è Ïº┘äÏº┘åÏÂ┘àÏº┘à ┘àÏ▒Ï¬┘è┘å ÏÑ┘ä┘ë ÏÑ┘åÏ┤ÏºÏí Ï╣ÏÂ┘ê┘èÏºÏ¬ Ïú┘ê ÏÀ┘äÏ¿ÏºÏ¬ ┘à┘âÏ▒Ï▒Ï®.",
+  "retryGroupRefresh": "ÏÑÏ╣ÏºÏ»Ï® ┘àÏ¡Ïº┘ê┘äÏ® Ï¬Ï¡Ï»┘èÏ½ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "keepLastSavedView": "Ïº┘äÏºÏ¡Ï¬┘üÏºÏ© Ï¿ÏóÏ«Ï▒ Ï╣Ï▒ÏÂ ┘àÏ¡┘ü┘êÏ©",
+  "authenticatedWelcome": "┘àÏ▒Ï¡Ï¿┘ïÏºÏî {name}!",
   "@authenticatedWelcome": {
     "placeholders": {
       "name": {
@@ -1340,52 +1340,52 @@
       }
     }
   },
-  "authenticatedSuccessMessage": "تم تسجيل دخولك بنجاح.",
-  "sellerBusinessTypeRetailer": "تاجر تجزئة مسجّل",
-  "sellerBusinessTypeWholesaler": "تاجر جملة",
-  "sellerBusinessTypeManufacturer": "مصنّع",
-  "phoneNumber": "رقم الهاتف",
-  "location": "الموقع",
-  "buyerAccount": "حساب مشتري",
-  "sellerAccount": "حساب بائع",
-  "goodMorning": "صباح الخير",
-  "goodAfternoon": "مساء الخير",
-  "goodEvening": "مساء الخير",
-  "thereFallback": "بك",
-  "homeHeadline": "أشياء رائعة.\nأفضل معاً.",
-  "searchDealsHint": "ابحث عن عرضك الرائع القادم",
-  "catElectronics": "إلكترونيات",
-  "catFashion": "أزياء",
-  "catBeauty": "تجميل",
-  "catFood": "أغذية",
-  "catHome": "المنزل",
-  "catOutdoor": "خارجي",
-  "catOther": "أخرى",
-  "bannerTitle": "مشاركون أكثر. تكلفة أقل.",
-  "bannerSubtitle": "انضم إلى مجموعة. افتح السعر المخفّض. وفّروا معاً.",
-  "featuredSectionTitle": "العرض المميز للشراء الجماعي",
-  "featuredSectionSubtitle": "أسعار أفضل عندما نشتري معاً.",
-  "filterLocation": "الموقع",
-  "filterCategory": "الفئة",
-  "filterPrice": "السعر",
-  "filterCondition": "الحالة",
-  "selectLocation": "اختر الموقع",
-  "allLocations": "جميع المواقع",
-  "selectPriceRange": "اختر نطاق السعر",
-  "anyPrice": "أي سعر",
-  "under5000": "أقل من 5,000 دج",
-  "price5kTo15k": "5,000 - 15,000 دج",
-  "price15kTo30k": "15,000 - 30,000 دج",
-  "over30k": "أكثر من 30,000 دج",
-  "selectCondition": "اختر الحالة",
-  "allConditions": "جميع الحالات",
-  "conditionNew": "جديد",
-  "conditionUsed": "مستعمل",
-  "conditionRefurbished": "مجدّد",
-  "searchResults": "نتائج البحث",
-  "popularRightNow": "الأكثر رواجاً الآن",
-  "viewAll": "عرض الكل",
-  "dealsFoundCount": "تم العثور على {count} عروض",
+  "authenticatedSuccessMessage": "Ï¬┘à Ï¬Ï│Ï¼┘è┘ä Ï»Ï«┘ê┘ä┘â Ï¿┘åÏ¼ÏºÏ¡.",
+  "sellerBusinessTypeRetailer": "Ï¬ÏºÏ¼Ï▒ Ï¬Ï¼Ï▓ÏªÏ® ┘àÏ│Ï¼┘æ┘ä",
+  "sellerBusinessTypeWholesaler": "Ï¬ÏºÏ¼Ï▒ Ï¼┘à┘äÏ®",
+  "sellerBusinessTypeManufacturer": "┘àÏÁ┘å┘æÏ╣",
+  "phoneNumber": "Ï▒┘é┘à Ïº┘ä┘çÏºÏ¬┘ü",
+  "location": "Ïº┘ä┘à┘ê┘éÏ╣",
+  "buyerAccount": "Ï¡Ï│ÏºÏ¿ ┘àÏ┤Ï¬Ï▒┘è",
+  "sellerAccount": "Ï¡Ï│ÏºÏ¿ Ï¿ÏºÏªÏ╣",
+  "goodMorning": "ÏÁÏ¿ÏºÏ¡ Ïº┘äÏ«┘èÏ▒",
+  "goodAfternoon": "┘àÏ│ÏºÏí Ïº┘äÏ«┘èÏ▒",
+  "goodEvening": "┘àÏ│ÏºÏí Ïº┘äÏ«┘èÏ▒",
+  "thereFallback": "Ï¿┘â",
+  "homeHeadline": "ÏúÏ┤┘èÏºÏí Ï▒ÏºÏªÏ╣Ï®.\nÏú┘üÏÂ┘ä ┘àÏ╣Ïº┘ï.",
+  "searchDealsHint": "ÏºÏ¿Ï¡Ï½ Ï╣┘å Ï╣Ï▒ÏÂ┘â Ïº┘äÏ▒ÏºÏªÏ╣ Ïº┘ä┘éÏºÏ»┘à",
+  "catElectronics": "ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘èÏºÏ¬",
+  "catFashion": "ÏúÏ▓┘èÏºÏí",
+  "catBeauty": "Ï¬Ï¼┘à┘è┘ä",
+  "catFood": "ÏúÏ║Ï░┘èÏ®",
+  "catHome": "Ïº┘ä┘à┘åÏ▓┘ä",
+  "catOutdoor": "Ï«ÏºÏ▒Ï¼┘è",
+  "catOther": "ÏúÏ«Ï▒┘ë",
+  "bannerTitle": "┘àÏ┤ÏºÏ▒┘â┘ê┘å Ïú┘âÏ½Ï▒. Ï¬┘â┘ä┘üÏ® Ïú┘é┘ä.",
+  "bannerSubtitle": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣Ï®. Ïº┘üÏ¬Ï¡ Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ«┘ü┘æÏÂ. ┘ê┘ü┘æÏ▒┘êÏº ┘àÏ╣Ïº┘ï.",
+  "featuredSectionTitle": "Ïº┘äÏ╣Ï▒ÏÂ Ïº┘ä┘à┘à┘èÏ▓ ┘ä┘äÏ┤Ï▒ÏºÏí Ïº┘äÏ¼┘àÏºÏ╣┘è",
+  "featuredSectionSubtitle": "ÏúÏ│Ï╣ÏºÏ▒ Ïú┘üÏÂ┘ä Ï╣┘åÏ»┘àÏº ┘åÏ┤Ï¬Ï▒┘è ┘àÏ╣Ïº┘ï.",
+  "filterLocation": "Ïº┘ä┘à┘ê┘éÏ╣",
+  "filterCategory": "Ïº┘ä┘üÏªÏ®",
+  "filterPrice": "Ïº┘äÏ│Ï╣Ï▒",
+  "filterCondition": "Ïº┘äÏ¡Ïº┘äÏ®",
+  "selectLocation": "ÏºÏ«Ï¬Ï▒ Ïº┘ä┘à┘ê┘éÏ╣",
+  "allLocations": "Ï¼┘à┘èÏ╣ Ïº┘ä┘à┘êÏº┘éÏ╣",
+  "selectPriceRange": "ÏºÏ«Ï¬Ï▒ ┘åÏÀÏº┘é Ïº┘äÏ│Ï╣Ï▒",
+  "anyPrice": "Ïú┘è Ï│Ï╣Ï▒",
+  "under5000": "Ïú┘é┘ä ┘à┘å 5,000 Ï»Ï¼",
+  "price5kTo15k": "5,000 - 15,000 Ï»Ï¼",
+  "price15kTo30k": "15,000 - 30,000 Ï»Ï¼",
+  "over30k": "Ïú┘âÏ½Ï▒ ┘à┘å 30,000 Ï»Ï¼",
+  "selectCondition": "ÏºÏ«Ï¬Ï▒ Ïº┘äÏ¡Ïº┘äÏ®",
+  "allConditions": "Ï¼┘à┘èÏ╣ Ïº┘äÏ¡Ïº┘äÏºÏ¬",
+  "conditionNew": "Ï¼Ï»┘èÏ»",
+  "conditionUsed": "┘àÏ│Ï¬Ï╣┘à┘ä",
+  "conditionRefurbished": "┘àÏ¼Ï»┘æÏ»",
+  "searchResults": "┘åÏ¬ÏºÏªÏ¼ Ïº┘äÏ¿Ï¡Ï½",
+  "popularRightNow": "Ïº┘äÏú┘âÏ½Ï▒ Ï▒┘êÏºÏ¼Ïº┘ï Ïº┘äÏó┘å",
+  "viewAll": "Ï╣Ï▒ÏÂ Ïº┘ä┘â┘ä",
+  "dealsFoundCount": "Ï¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë {count} Ï╣Ï▒┘êÏÂ",
   "@dealsFoundCount": {
     "placeholders": {
       "count": {
@@ -1393,18 +1393,18 @@
       }
     }
   },
-  "exploreTitle": "استكشاف",
-  "exploreSubtitle": "اعثر على عرضك الرائع القادم.",
-  "searchPromotionsHint": "ابحث في العروض...",
-  "searchYourPromotionsHint": "ابحث في عروضك...",
-  "clearSearch": "مسح البحث",
-  "noDealsFound": "لا توجد عروض تطابق عوامل التصفية",
-  "noDealsFoundSubtitle": "جرّب مسح التصفية أو البحث عن منتج آخر.",
-  "dealDetailsTitle": "تفاصيل العرض",
-  "unableToLoadPromo": "تعذّر تحميل هذا العرض.",
-  "noDeadlineSpecified": "لم يُحدد موعد نهائي",
-  "promotionExpired": "انتهت صلاحية العرض",
-  "daysLeft": "متبقي {count} يوم",
+  "exploreTitle": "ÏºÏ│Ï¬┘âÏ┤Ïº┘ü",
+  "exploreSubtitle": "ÏºÏ╣Ï½Ï▒ Ï╣┘ä┘ë Ï╣Ï▒ÏÂ┘â Ïº┘äÏ▒ÏºÏªÏ╣ Ïº┘ä┘éÏºÏ»┘à.",
+  "searchPromotionsHint": "ÏºÏ¿Ï¡Ï½ ┘ü┘è Ïº┘äÏ╣Ï▒┘êÏÂ...",
+  "searchYourPromotionsHint": "ÏºÏ¿Ï¡Ï½ ┘ü┘è Ï╣Ï▒┘êÏÂ┘â...",
+  "clearSearch": "┘àÏ│Ï¡ Ïº┘äÏ¿Ï¡Ï½",
+  "noDealsFound": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ Ï¬ÏÀÏºÏ¿┘é Ï╣┘êÏº┘à┘ä Ïº┘äÏ¬ÏÁ┘ü┘èÏ®",
+  "noDealsFoundSubtitle": "Ï¼Ï▒┘æÏ¿ ┘àÏ│Ï¡ Ïº┘äÏ¬ÏÁ┘ü┘èÏ® Ïú┘ê Ïº┘äÏ¿Ï¡Ï½ Ï╣┘å ┘à┘åÏ¬Ï¼ ÏóÏ«Ï▒.",
+  "dealDetailsTitle": "Ï¬┘üÏºÏÁ┘è┘ä Ïº┘äÏ╣Ï▒ÏÂ",
+  "unableToLoadPromo": "Ï¬Ï╣Ï░┘æÏ▒ Ï¬Ï¡┘à┘è┘ä ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ.",
+  "noDeadlineSpecified": "┘ä┘à ┘è┘ÅÏ¡Ï»Ï» ┘à┘êÏ╣Ï» ┘å┘çÏºÏª┘è",
+  "promotionExpired": "Ïº┘åÏ¬┘çÏ¬ ÏÁ┘äÏºÏ¡┘èÏ® Ïº┘äÏ╣Ï▒ÏÂ",
+  "daysLeft": "┘àÏ¬Ï¿┘é┘è {count} ┘è┘ê┘à",
   "@daysLeft": {
     "placeholders": {
       "count": {
@@ -1412,7 +1412,7 @@
       }
     }
   },
-  "hoursLeft": "متبقي {count} ساعة",
+  "hoursLeft": "┘àÏ¬Ï¿┘é┘è {count} Ï│ÏºÏ╣Ï®",
   "@hoursLeft": {
     "placeholders": {
       "count": {
@@ -1420,7 +1420,7 @@
       }
     }
   },
-  "minutesLeft": "متبقي {count} دقيقة",
+  "minutesLeft": "┘àÏ¬Ï¿┘é┘è {count} Ï»┘é┘è┘éÏ®",
   "@minutesLeft": {
     "placeholders": {
       "count": {
@@ -1428,13 +1428,13 @@
       }
     }
   },
-  "lessThanOneMinuteLeft": "متبقي أقل من دقيقة",
-  "deliveryAvailable": "التوصيل متاح",
-  "pickupOnly": "الاستلام من المتجر فقط",
-  "verifiedSeller": "بائع موثّق",
-  "groupBuyTiers": "فئات أسعار الشراء الجماعي",
-  "buyAlone": "الشراء منفرداً",
-  "unitsPlus": "{count}+ وحدة",
+  "lessThanOneMinuteLeft": "┘àÏ¬Ï¿┘é┘è Ïú┘é┘ä ┘à┘å Ï»┘é┘è┘éÏ®",
+  "deliveryAvailable": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘àÏ¬ÏºÏ¡",
+  "pickupOnly": "Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘à┘å Ïº┘ä┘àÏ¬Ï¼Ï▒ ┘ü┘éÏÀ",
+  "verifiedSeller": "Ï¿ÏºÏªÏ╣ ┘à┘êÏ½┘æ┘é",
+  "groupBuyTiers": "┘üÏªÏºÏ¬ ÏúÏ│Ï╣ÏºÏ▒ Ïº┘äÏ┤Ï▒ÏºÏí Ïº┘äÏ¼┘àÏºÏ╣┘è",
+  "buyAlone": "Ïº┘äÏ┤Ï▒ÏºÏí ┘à┘å┘üÏ▒Ï»Ïº┘ï",
+  "unitsPlus": "{count}+ ┘êÏ¡Ï»Ï®",
   "@unitsPlus": {
     "placeholders": {
       "count": {
@@ -1442,7 +1442,7 @@
       }
     }
   },
-  "availableStockCount": "متبقي {count} وحدة",
+  "availableStockCount": "┘àÏ¬Ï¿┘é┘è {count} ┘êÏ¡Ï»Ï®",
   "@availableStockCount": {
     "placeholders": {
       "count": {
@@ -1450,12 +1450,12 @@
       }
     }
   },
-  "joinGroup": "انضم إلى مجموعة",
-  "createGroup": "إنشاء مجموعة",
-  "viewGroups": "عرض المجموعات",
-  "buyingGroupsTitle": "مجموعات الشراء",
-  "groupsTagline": "عروض أفضل، مع مجموعتك.",
-  "myGroupsTabCount": "مجموعاتي ({count})",
+  "joinGroup": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣Ï®",
+  "createGroup": "ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï®",
+  "viewGroups": "Ï╣Ï▒ÏÂ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "buyingGroupsTitle": "┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí",
+  "groupsTagline": "Ï╣Ï▒┘êÏÂ Ïú┘üÏÂ┘äÏî ┘àÏ╣ ┘àÏ¼┘à┘êÏ╣Ï¬┘â.",
+  "myGroupsTabCount": "┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘è ({count})",
   "@myGroupsTabCount": {
     "placeholders": {
       "count": {
@@ -1463,7 +1463,7 @@
       }
     }
   },
-  "communityDealsTabCount": "عروض المجتمع ({count} قيد التشكيل)",
+  "communityDealsTabCount": "Ï╣Ï▒┘êÏÂ Ïº┘ä┘àÏ¼Ï¬┘àÏ╣ ({count} ┘é┘èÏ» Ïº┘äÏ¬Ï┤┘â┘è┘ä)",
   "@communityDealsTabCount": {
     "placeholders": {
       "count": {
@@ -1471,13 +1471,13 @@
       }
     }
   },
-  "publishBuyerRequest": "نشر طلب شراء",
-  "filterActive": "نشطة",
-  "filterCompleted": "مكتملة",
-  "filterNearly": "قريبة من الهدف",
-  "filterExpired": "منتهية",
-  "filterCancelled": "ملغاة",
-  "noMyGroupsTitle": "لم تنضم إلى أي مجموعات {filter} بعد",
+  "publishBuyerRequest": "┘åÏ┤Ï▒ ÏÀ┘äÏ¿ Ï┤Ï▒ÏºÏí",
+  "filterActive": "┘åÏ┤ÏÀÏ®",
+  "filterCompleted": "┘à┘âÏ¬┘à┘äÏ®",
+  "filterNearly": "┘éÏ▒┘èÏ¿Ï® ┘à┘å Ïº┘ä┘çÏ»┘ü",
+  "filterExpired": "┘à┘åÏ¬┘ç┘èÏ®",
+  "filterCancelled": "┘à┘äÏ║ÏºÏ®",
+  "noMyGroupsTitle": "┘ä┘à Ï¬┘åÏÂ┘à ÏÑ┘ä┘ë Ïú┘è ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ {filter} Ï¿Ï╣Ï»",
   "@noMyGroupsTitle": {
     "placeholders": {
       "filter": {
@@ -1485,7 +1485,7 @@
       }
     }
   },
-  "noCommunityGroupsTitle": "لا توجد عروض مجتمع {filter} قيد التشكيل حالياً",
+  "noCommunityGroupsTitle": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ ┘àÏ¼Ï¬┘àÏ╣ {filter} ┘é┘èÏ» Ïº┘äÏ¬Ï┤┘â┘è┘ä Ï¡Ïº┘ä┘èÏº┘ï",
   "@noCommunityGroupsTitle": {
     "placeholders": {
       "filter": {
@@ -1493,7 +1493,7 @@
       }
     }
   },
-  "noPromoGroupsTitle": "لا توجد مجموعات {filter} لهذا العرض",
+  "noPromoGroupsTitle": "┘äÏº Ï¬┘êÏ¼Ï» ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ {filter} ┘ä┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
   "@noPromoGroupsTitle": {
     "placeholders": {
       "filter": {
@@ -1501,15 +1501,15 @@
       }
     }
   },
-  "noMyGroupsSubtitle": "استكشف عروض المجتمع للانضمام إلى المجموعات وتخفيض السعر.",
-  "noGroupsSubtitle": "تصفّح عروض البائعين للعثور على صفقة أو أنشئ مجموعة جديدة.",
-  "exploreCommunityDeals": "استكشاف عروض المجتمع",
+  "noMyGroupsSubtitle": "ÏºÏ│Ï¬┘âÏ┤┘ü Ï╣Ï▒┘êÏÂ Ïº┘ä┘àÏ¼Ï¬┘àÏ╣ ┘ä┘äÏº┘åÏÂ┘àÏº┘à ÏÑ┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┘êÏ¬Ï«┘ü┘èÏÂ Ïº┘äÏ│Ï╣Ï▒.",
+  "noGroupsSubtitle": "Ï¬ÏÁ┘ü┘æÏ¡ Ï╣Ï▒┘êÏÂ Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å ┘ä┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë ÏÁ┘ü┘éÏ® Ïú┘ê Ïú┘åÏ┤Ïª ┘àÏ¼┘à┘êÏ╣Ï® Ï¼Ï»┘èÏ»Ï®.",
+  "exploreCommunityDeals": "ÏºÏ│Ï¬┘âÏ┤Ïº┘ü Ï╣Ï▒┘êÏÂ Ïº┘ä┘àÏ¼Ï¬┘àÏ╣",
   "noNewNotifications": "لا توجد إشعارات جديدة.",
-  "groupNotFound": "المجموعة غير موجودة",
-  "messageYourGroupHint": "راسل مجموعتك...",
-  "noMessagesYet": "لا توجد رسائل بعد. ابدأ المحادثة.",
-  "groupChatNotice": "يمكن لأعضاء المجموعة المشاركة في هذه المحادثة.",
-  "backToGroupDetails": "{count} مشاركين · العودة إلى تفاصيل المجموعة",
+  "groupNotFound": "Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ï║┘èÏ▒ ┘à┘êÏ¼┘êÏ»Ï®",
+  "messageYourGroupHint": "Ï▒ÏºÏ│┘ä ┘àÏ¼┘à┘êÏ╣Ï¬┘â...",
+  "noMessagesYet": "┘äÏº Ï¬┘êÏ¼Ï» Ï▒Ï│ÏºÏª┘ä Ï¿Ï╣Ï». ÏºÏ¿Ï»Ïú Ïº┘ä┘àÏ¡ÏºÏ»Ï½Ï®.",
+  "groupChatNotice": "┘è┘à┘â┘å ┘äÏúÏ╣ÏÂÏºÏí Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘âÏ® ┘ü┘è ┘çÏ░┘ç Ïº┘ä┘àÏ¡ÏºÏ»Ï½Ï®.",
+  "backToGroupDetails": "{count} ┘àÏ┤ÏºÏ▒┘â┘è┘å ┬À Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë Ï¬┘üÏºÏÁ┘è┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
   "@backToGroupDetails": {
     "placeholders": {
       "count": {
@@ -1517,10 +1517,10 @@
       }
     }
   },
-  "sellerDashboardHeader": "لوحة تحكم البائع",
-  "sellerWorkspaceHeader": "مساحة عمل البائع",
-  "yourStorefrontLive": "واجهة متجرك، مباشرة.",
-  "activeCountBadge": "{count} نشط",
+  "sellerDashboardHeader": "┘ä┘êÏ¡Ï® Ï¬Ï¡┘â┘à Ïº┘äÏ¿ÏºÏªÏ╣",
+  "sellerWorkspaceHeader": "┘àÏ│ÏºÏ¡Ï® Ï╣┘à┘ä Ïº┘äÏ¿ÏºÏªÏ╣",
+  "yourStorefrontLive": "┘êÏºÏ¼┘çÏ® ┘àÏ¬Ï¼Ï▒┘âÏî ┘àÏ¿ÏºÏ┤Ï▒Ï®.",
+  "activeCountBadge": "{count} ┘åÏ┤ÏÀ",
   "@activeCountBadge": {
     "placeholders": {
       "count": {
@@ -1528,10 +1528,10 @@
       }
     }
   },
-  "createNewPromotion": "إنشاء عرض جديد",
-  "businessProfileTitle": "ملف النشاط التجاري",
-  "managePromotions": "إدارة العروض",
-  "yourActivePromosCount": "{count} عروض نشطة لديك",
+  "createNewPromotion": "ÏÑ┘åÏ┤ÏºÏí Ï╣Ï▒ÏÂ Ï¼Ï»┘èÏ»",
+  "businessProfileTitle": "┘à┘ä┘ü Ïº┘ä┘åÏ┤ÏºÏÀ Ïº┘äÏ¬Ï¼ÏºÏ▒┘è",
+  "managePromotions": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "yourActivePromosCount": "{count} Ï╣Ï▒┘êÏÂ ┘åÏ┤ÏÀÏ® ┘äÏ»┘è┘â",
   "@yourActivePromosCount": {
     "placeholders": {
       "count": {
@@ -1541,20 +1541,20 @@
   },
   "notifications": "الإشعارات",
   "notificationsEnabled": "الإشعارات مفعّلة.",
-  "settings": "الإعدادات",
-  "helpAndSupport": "المساعدة والدعم",
-  "messagesTitle": "الرسائل",
-  "groupConversations": "محادثات المجموعات",
-  "groupConversationsSubtitle": "نسّق التوصيل وساعات الاستلام وتحديثات المخزون مباشرة مع مجموعات الشراء.",
-  "noActiveGroupChats": "لا توجد محادثات مجموعات نشطة بعد.",
-  "activePromotionsStat": "العروض النشطة",
-  "buyingGroupsStat": "مجموعات الشراء",
-  "participatingBuyersStat": "المشترون المشاركون",
-  "viewPromotions": "عرض العروض",
-  "viewGroupsAction": "عرض المجموعات",
-  "navSaved": "المحفوظة",
-  "changeRole": "تغيير",
-  "accountRoleLabel": "حساب {role}",
+  "settings": "Ïº┘äÏÑÏ╣Ï»ÏºÏ»ÏºÏ¬",
+  "helpAndSupport": "Ïº┘ä┘àÏ│ÏºÏ╣Ï»Ï® ┘êÏº┘äÏ»Ï╣┘à",
+  "messagesTitle": "Ïº┘äÏ▒Ï│ÏºÏª┘ä",
+  "groupConversations": "┘àÏ¡ÏºÏ»Ï½ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "groupConversationsSubtitle": "┘åÏ│┘æ┘é Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘êÏ│ÏºÏ╣ÏºÏ¬ Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘êÏ¬Ï¡Ï»┘èÏ½ÏºÏ¬ Ïº┘ä┘àÏ«Ï▓┘ê┘å ┘àÏ¿ÏºÏ┤Ï▒Ï® ┘àÏ╣ ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí.",
+  "noActiveGroupChats": "┘äÏº Ï¬┘êÏ¼Ï» ┘àÏ¡ÏºÏ»Ï½ÏºÏ¬ ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┘åÏ┤ÏÀÏ® Ï¿Ï╣Ï».",
+  "activePromotionsStat": "Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘ä┘åÏ┤ÏÀÏ®",
+  "buyingGroupsStat": "┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí",
+  "participatingBuyersStat": "Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å",
+  "viewPromotions": "Ï╣Ï▒ÏÂ Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "viewGroupsAction": "Ï╣Ï▒ÏÂ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "navSaved": "Ïº┘ä┘àÏ¡┘ü┘êÏ©Ï®",
+  "changeRole": "Ï¬Ï║┘è┘èÏ▒",
+  "accountRoleLabel": "Ï¡Ï│ÏºÏ¿ {role}",
   "@accountRoleLabel": {
     "placeholders": {
       "role": {
@@ -1562,12 +1562,12 @@
       }
     }
   },
-  "signInHeading": "مرحباً بعودتك.",
-  "signInSupportingText": "سجّل الدخول لمواصلة اكتشاف العروض الرائعة.",
-  "newToCodealSignUp": "جديد في CoDeal؟ أنشئ حساباً",
-  "signInErrorTitle": "تحقق من بياناتك",
-  "signInErrorDescription": "أدخل بريداً إلكترونياً صالحاً وكلمة المرور للمتابعة.",
-  "fieldErrorPrefix": "خطأ: {message}",
+  "signInHeading": "┘àÏ▒Ï¡Ï¿Ïº┘ï Ï¿Ï╣┘êÏ»Ï¬┘â.",
+  "signInSupportingText": "Ï│Ï¼┘æ┘ä Ïº┘äÏ»Ï«┘ê┘ä ┘ä┘à┘êÏºÏÁ┘äÏ® Ïº┘âÏ¬Ï┤Ïº┘ü Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘äÏ▒ÏºÏªÏ╣Ï®.",
+  "newToCodealSignUp": "Ï¼Ï»┘èÏ» ┘ü┘è CoDealÏƒ Ïú┘åÏ┤Ïª Ï¡Ï│ÏºÏ¿Ïº┘ï",
+  "signInErrorTitle": "Ï¬Ï¡┘é┘é ┘à┘å Ï¿┘èÏº┘åÏºÏ¬┘â",
+  "signInErrorDescription": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»Ïº┘ï ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘èÏº┘ï ÏÁÏº┘äÏ¡Ïº┘ï ┘ê┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ ┘ä┘ä┘àÏ¬ÏºÏ¿Ï╣Ï®.",
+  "fieldErrorPrefix": "Ï«ÏÀÏú: {message}",
   "@fieldErrorPrefix": {
     "placeholders": {
       "message": {
@@ -1575,79 +1575,79 @@
       }
     }
   },
-  "showPassword": "إظهار كلمة المرور",
-  "hidePassword": "إخفاء كلمة المرور",
-  "communitySecurityTitle": "حسابك ومجتمعك.",
-  "communitySecurityDescription": "يسجّل المشترون والبائعون الدخول من هنا. يحدد الدور الذي اخترته مساحة العمل المناسبة لك.",
-  "createAccountHeading": "أنشئ حسابك",
-  "createAccountSupportingText": "انضم إلى CoDeal وابدأ بالتوفير معاً.",
-  "alreadyHaveAccount": "لديك حساب بالفعل؟",
-  "fullNameLabel": "الاسم الكامل",
-  "fullNameHint": "أدخل اسمك الكامل",
-  "emailAddressHint": "أدخل بريدك الإلكتروني",
+  "showPassword": "ÏÑÏ©┘çÏºÏ▒ ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "hidePassword": "ÏÑÏ«┘üÏºÏí ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "communitySecurityTitle": "Ï¡Ï│ÏºÏ¿┘â ┘ê┘àÏ¼Ï¬┘àÏ╣┘â.",
+  "communitySecurityDescription": "┘èÏ│Ï¼┘æ┘ä Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å ┘êÏº┘äÏ¿ÏºÏªÏ╣┘ê┘å Ïº┘äÏ»Ï«┘ê┘ä ┘à┘å ┘ç┘åÏº. ┘èÏ¡Ï»Ï» Ïº┘äÏ»┘êÏ▒ Ïº┘äÏ░┘è ÏºÏ«Ï¬Ï▒Ï¬┘ç ┘àÏ│ÏºÏ¡Ï® Ïº┘äÏ╣┘à┘ä Ïº┘ä┘à┘åÏºÏ│Ï¿Ï® ┘ä┘â.",
+  "createAccountHeading": "Ïú┘åÏ┤Ïª Ï¡Ï│ÏºÏ¿┘â",
+  "createAccountSupportingText": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë CoDeal ┘êÏºÏ¿Ï»Ïú Ï¿Ïº┘äÏ¬┘ê┘ü┘èÏ▒ ┘àÏ╣Ïº┘ï.",
+  "alreadyHaveAccount": "┘äÏ»┘è┘â Ï¡Ï│ÏºÏ¿ Ï¿Ïº┘ä┘üÏ╣┘äÏƒ",
+  "fullNameLabel": "Ïº┘äÏºÏ│┘à Ïº┘ä┘âÏº┘à┘ä",
+  "fullNameHint": "ÏúÏ»Ï«┘ä ÏºÏ│┘à┘â Ïº┘ä┘âÏº┘à┘ä",
+  "emailAddressHint": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»┘â Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
   "phoneNumberHint": "555 123 456",
-  "phoneNumberValidationError": "أدخل 9 أرقام تبدأ بـ 5 أو 6 أو 7.",
-  "createPasswordHint": "أنشئ كلمة مرور",
-  "confirmPasswordLabel": "تأكيد كلمة المرور",
-  "confirmPasswordHint": "أعد إدخال كلمة المرور",
-  "passwordMinLengthRequirement": "8 أحرف على الأقل",
-  "passwordUppercaseRequirement": "حرف كبير واحد على الأقل",
-  "passwordLowercaseRequirement": "حرف صغير واحد على الأقل",
-  "passwordNumberRequirement": "رقم واحد على الأقل",
-  "passwordMismatchError": "كلمتا المرور غير متطابقتين.",
-  "agreeToTermsPrefix": "أوافق على ",
-  "termsOfService": "شروط الخدمة",
-  "andSeparator": " و",
-  "privacyPolicy": "سياسة الخصوصية.",
-  "forgotPasswordIntro": "لنستعد إمكانية دخولك.",
-  "forgotPasswordDescription": "أدخل البريد الإلكتروني المستخدم في CoDeal لمساعدتك على إعادة تعيين كلمة المرور.",
-  "emailShortLabel": "البريد الإلكتروني",
-  "emailFormatError": "خطأ: أدخل بريداً إلكترونياً صالحاً مثل name@example.com.",
-  "sendResetLink": "إرسال رابط إعادة التعيين",
-  "privacyAccountTitle": "بيانات حسابك تبقى خاصة",
-  "checkInboxTitle": "تحقق من بريدك الوارد",
-  "resetPrivacyMessage": "إذا كان هناك حساب مرتبط بهذا البريد، فستتلقى رابط إعادة تعيين. يساعد ذلك في الحفاظ على خصوصية بيانات حسابك.",
-  "resetLinkSentMessage": "إذا كان هناك حساب مرتبط بهذا البريد، فستتلقى رابط إعادة تعيين جديداً.",
-  "checkSpamTitle": "لم يصلك البريد؟",
-  "checkSpamDescription": "تحقق من مجلد الرسائل غير المرغوب فيها أو أعد الإرسال. يمكنك أيضاً الرجوع والتحقق من البريد الذي أدخلته.",
-  "resendResetLink": "إعادة إرسال رابط التعيين",
-  "backToSignIn": "العودة إلى تسجيل الدخول",
-  "useDifferentEmail": "استخدام بريد إلكتروني آخر",
-  "resetPasswordTitle": "إعادة تعيين كلمة المرور",
-  "almostThereTitle": "شارفت على الانتهاء.",
-  "completeProfileDescription": "أكمل ملفك الشخصي للاستمتاع بعروض أفضل معاً.",
-  "completeProfileButton": "إكمال الملف الشخصي",
-  "cancelAndSignOut": "إلغاء وتسجيل الخروج",
-  "connectedWithGoogle": "متصل عبر Google",
-  "invalidEmailAddressError": "أدخل بريداً إلكترونياً صالحاً.",
-  "enterPasswordError": "يرجى إدخال كلمة المرور.",
-  "enterFullNameError": "يرجى إدخال اسمك الكامل.",
-  "validAccountTypeError": "يرجى اختيار نوع حساب صالح.",
-  "termsRequiredError": "يجب الموافقة على الشروط وسياسة الخصوصية.",
-  "algerianPhoneError": "أدخل رقم هاتف جزائرياً صالحاً.",
-  "passwordEightCharsError": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
-  "passwordUppercaseError": "يجب أن تحتوي كلمة المرور على حرف كبير.",
-  "passwordLowercaseError": "يجب أن تحتوي كلمة المرور على حرف صغير.",
-  "passwordNumberError": "يجب أن تحتوي كلمة المرور على رقم.",
-  "accountAlreadyExistsError": "يوجد حساب بهذا البريد الإلكتروني بالفعل.",
-  "invalidCredentialsError": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-  "accountDisabledError": "تم تعطيل هذا الحساب.",
-  "tooManyAttemptsError": "محاولات كثيرة. حاول مرة أخرى لاحقاً.",
-  "authMethodDisabledError": "طريقة المصادقة هذه غير مفعّلة.",
-  "authenticationFailedError": "فشل تسجيل الدخول. حاول مرة أخرى.",
-  "googleAuthComingSoonError": "تسجيل الدخول عبر Google سيتوفر قريباً.",
-  "permissionDeniedError": "ليس لديك صلاحية للوصول إلى هذه البيانات.",
-  "unexpectedError": "حدث خطأ غير متوقع.",
-  "noAuthenticatedUserError": "لا يوجد مستخدم مسجّل دخوله.",
-  "networkConnectionError": "تحقق من اتصالك بالإنترنت.",
-  "weakPasswordError": "كلمة المرور ضعيفة جداً.",
-  "joinThisGroup": "الانضمام إلى هذه المجموعة",
-  "reviewCommitment": "مراجعة الالتزام",
-  "buyerWorkspace": "مساحة عمل المشتري",
-  "defaultSellerName": "سوق فيردانت",
-  "theSeller": "البائع",
-  "groupNoUnitsAvailable": "لم تعد هناك وحدات متاحة للانضمام إلى هذه المجموعة.",
-  "joinedGroupSuccess": "انضممت بنجاح إلى {group} لشراء {quantity} وحدات!",
+  "phoneNumberValidationError": "ÏúÏ»Ï«┘ä 9 ÏúÏ▒┘éÏº┘à Ï¬Ï¿Ï»Ïú Ï¿┘Ç 5 Ïú┘ê 6 Ïú┘ê 7.",
+  "createPasswordHint": "Ïú┘åÏ┤Ïª ┘â┘ä┘àÏ® ┘àÏ▒┘êÏ▒",
+  "confirmPasswordLabel": "Ï¬Ïú┘â┘èÏ» ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "confirmPasswordHint": "ÏúÏ╣Ï» ÏÑÏ»Ï«Ïº┘ä ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "passwordMinLengthRequirement": "8 ÏúÏ¡Ï▒┘ü Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä",
+  "passwordUppercaseRequirement": "Ï¡Ï▒┘ü ┘âÏ¿┘èÏ▒ ┘êÏºÏ¡Ï» Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä",
+  "passwordLowercaseRequirement": "Ï¡Ï▒┘ü ÏÁÏ║┘èÏ▒ ┘êÏºÏ¡Ï» Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä",
+  "passwordNumberRequirement": "Ï▒┘é┘à ┘êÏºÏ¡Ï» Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä",
+  "passwordMismatchError": "┘â┘ä┘àÏ¬Ïº Ïº┘ä┘àÏ▒┘êÏ▒ Ï║┘èÏ▒ ┘àÏ¬ÏÀÏºÏ¿┘éÏ¬┘è┘å.",
+  "agreeToTermsPrefix": "Ïú┘êÏº┘ü┘é Ï╣┘ä┘ë ",
+  "termsOfService": "Ï┤Ï▒┘êÏÀ Ïº┘äÏ«Ï»┘àÏ®",
+  "andSeparator": " ┘ê",
+  "privacyPolicy": "Ï│┘èÏºÏ│Ï® Ïº┘äÏ«ÏÁ┘êÏÁ┘èÏ®.",
+  "forgotPasswordIntro": "┘ä┘åÏ│Ï¬Ï╣Ï» ÏÑ┘à┘âÏº┘å┘èÏ® Ï»Ï«┘ê┘ä┘â.",
+  "forgotPasswordDescription": "ÏúÏ»Ï«┘ä Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è Ïº┘ä┘àÏ│Ï¬Ï«Ï»┘à ┘ü┘è CoDeal ┘ä┘àÏ│ÏºÏ╣Ï»Ï¬┘â Ï╣┘ä┘ë ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒.",
+  "emailShortLabel": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "emailFormatError": "Ï«ÏÀÏú: ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»Ïº┘ï ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘èÏº┘ï ÏÁÏº┘äÏ¡Ïº┘ï ┘àÏ½┘ä name@example.com.",
+  "sendResetLink": "ÏÑÏ▒Ï│Ïº┘ä Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ïº┘äÏ¬Ï╣┘è┘è┘å",
+  "privacyAccountTitle": "Ï¿┘èÏº┘åÏºÏ¬ Ï¡Ï│ÏºÏ¿┘â Ï¬Ï¿┘é┘ë Ï«ÏºÏÁÏ®",
+  "checkInboxTitle": "Ï¬Ï¡┘é┘é ┘à┘å Ï¿Ï▒┘èÏ»┘â Ïº┘ä┘êÏºÏ▒Ï»",
+  "resetPrivacyMessage": "ÏÑÏ░Ïº ┘âÏº┘å ┘ç┘åÏº┘â Ï¡Ï│ÏºÏ¿ ┘àÏ▒Ï¬Ï¿ÏÀ Ï¿┘çÏ░Ïº Ïº┘äÏ¿Ï▒┘èÏ»Ïî ┘üÏ│Ï¬Ï¬┘ä┘é┘ë Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å. ┘èÏ│ÏºÏ╣Ï» Ï░┘ä┘â ┘ü┘è Ïº┘äÏ¡┘üÏºÏ© Ï╣┘ä┘ë Ï«ÏÁ┘êÏÁ┘èÏ® Ï¿┘èÏº┘åÏºÏ¬ Ï¡Ï│ÏºÏ¿┘â.",
+  "resetLinkSentMessage": "ÏÑÏ░Ïº ┘âÏº┘å ┘ç┘åÏº┘â Ï¡Ï│ÏºÏ¿ ┘àÏ▒Ï¬Ï¿ÏÀ Ï¿┘çÏ░Ïº Ïº┘äÏ¿Ï▒┘èÏ»Ïî ┘üÏ│Ï¬Ï¬┘ä┘é┘ë Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å Ï¼Ï»┘èÏ»Ïº┘ï.",
+  "checkSpamTitle": "┘ä┘à ┘èÏÁ┘ä┘â Ïº┘äÏ¿Ï▒┘èÏ»Ïƒ",
+  "checkSpamDescription": "Ï¬Ï¡┘é┘é ┘à┘å ┘àÏ¼┘äÏ» Ïº┘äÏ▒Ï│ÏºÏª┘ä Ï║┘èÏ▒ Ïº┘ä┘àÏ▒Ï║┘êÏ¿ ┘ü┘è┘çÏº Ïú┘ê ÏúÏ╣Ï» Ïº┘äÏÑÏ▒Ï│Ïº┘ä. ┘è┘à┘â┘å┘â Ïú┘èÏÂÏº┘ï Ïº┘äÏ▒Ï¼┘êÏ╣ ┘êÏº┘äÏ¬Ï¡┘é┘é ┘à┘å Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏ░┘è ÏúÏ»Ï«┘äÏ¬┘ç.",
+  "resendResetLink": "ÏÑÏ╣ÏºÏ»Ï® ÏÑÏ▒Ï│Ïº┘ä Ï▒ÏºÏ¿ÏÀ Ïº┘äÏ¬Ï╣┘è┘è┘å",
+  "backToSignIn": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä",
+  "useDifferentEmail": "ÏºÏ│Ï¬Ï«Ï»Ïº┘à Ï¿Ï▒┘èÏ» ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è ÏóÏ«Ï▒",
+  "resetPasswordTitle": "ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "almostThereTitle": "Ï┤ÏºÏ▒┘üÏ¬ Ï╣┘ä┘ë Ïº┘äÏº┘åÏ¬┘çÏºÏí.",
+  "completeProfileDescription": "Ïú┘â┘à┘ä ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è ┘ä┘äÏºÏ│Ï¬┘àÏ¬ÏºÏ╣ Ï¿Ï╣Ï▒┘êÏÂ Ïú┘üÏÂ┘ä ┘àÏ╣Ïº┘ï.",
+  "completeProfileButton": "ÏÑ┘â┘àÏº┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "cancelAndSignOut": "ÏÑ┘äÏ║ÏºÏí ┘êÏ¬Ï│Ï¼┘è┘ä Ïº┘äÏ«Ï▒┘êÏ¼",
+  "connectedWithGoogle": "┘àÏ¬ÏÁ┘ä Ï╣Ï¿Ï▒ Google",
+  "invalidEmailAddressError": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»Ïº┘ï ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘èÏº┘ï ÏÁÏº┘äÏ¡Ïº┘ï.",
+  "enterPasswordError": "┘èÏ▒Ï¼┘ë ÏÑÏ»Ï«Ïº┘ä ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒.",
+  "enterFullNameError": "┘èÏ▒Ï¼┘ë ÏÑÏ»Ï«Ïº┘ä ÏºÏ│┘à┘â Ïº┘ä┘âÏº┘à┘ä.",
+  "validAccountTypeError": "┘èÏ▒Ï¼┘ë ÏºÏ«Ï¬┘èÏºÏ▒ ┘å┘êÏ╣ Ï¡Ï│ÏºÏ¿ ÏÁÏº┘äÏ¡.",
+  "termsRequiredError": "┘èÏ¼Ï¿ Ïº┘ä┘à┘êÏº┘ü┘éÏ® Ï╣┘ä┘ë Ïº┘äÏ┤Ï▒┘êÏÀ ┘êÏ│┘èÏºÏ│Ï® Ïº┘äÏ«ÏÁ┘êÏÁ┘èÏ®.",
+  "algerianPhoneError": "ÏúÏ»Ï«┘ä Ï▒┘é┘à ┘çÏºÏ¬┘ü Ï¼Ï▓ÏºÏªÏ▒┘èÏº┘ï ÏÁÏº┘äÏ¡Ïº┘ï.",
+  "passwordEightCharsError": "┘èÏ¼Ï¿ Ïú┘å Ï¬Ï¬┘â┘ê┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ ┘à┘å 8 ÏúÏ¡Ï▒┘ü Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä.",
+  "passwordUppercaseError": "┘èÏ¼Ï¿ Ïú┘å Ï¬Ï¡Ï¬┘ê┘è ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ï╣┘ä┘ë Ï¡Ï▒┘ü ┘âÏ¿┘èÏ▒.",
+  "passwordLowercaseError": "┘èÏ¼Ï¿ Ïú┘å Ï¬Ï¡Ï¬┘ê┘è ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ï╣┘ä┘ë Ï¡Ï▒┘ü ÏÁÏ║┘èÏ▒.",
+  "passwordNumberError": "┘èÏ¼Ï¿ Ïú┘å Ï¬Ï¡Ï¬┘ê┘è ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ï╣┘ä┘ë Ï▒┘é┘à.",
+  "accountAlreadyExistsError": "┘è┘êÏ¼Ï» Ï¡Ï│ÏºÏ¿ Ï¿┘çÏ░Ïº Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è Ï¿Ïº┘ä┘üÏ╣┘ä.",
+  "invalidCredentialsError": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è Ïú┘ê ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ï║┘èÏ▒ ÏÁÏ¡┘èÏ¡Ï®.",
+  "accountDisabledError": "Ï¬┘à Ï¬Ï╣ÏÀ┘è┘ä ┘çÏ░Ïº Ïº┘äÏ¡Ï│ÏºÏ¿.",
+  "tooManyAttemptsError": "┘àÏ¡Ïº┘ê┘äÏºÏ¬ ┘âÏ½┘èÏ▒Ï®. Ï¡Ïº┘ê┘ä ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë ┘äÏºÏ¡┘éÏº┘ï.",
+  "authMethodDisabledError": "ÏÀÏ▒┘è┘éÏ® Ïº┘ä┘àÏÁÏºÏ»┘éÏ® ┘çÏ░┘ç Ï║┘èÏ▒ ┘à┘üÏ╣┘æ┘äÏ®.",
+  "authenticationFailedError": "┘üÏ┤┘ä Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä. Ï¡Ïº┘ê┘ä ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë.",
+  "googleAuthComingSoonError": "Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä Ï╣Ï¿Ï▒ Google Ï│┘èÏ¬┘ê┘üÏ▒ ┘éÏ▒┘èÏ¿Ïº┘ï.",
+  "permissionDeniedError": "┘ä┘èÏ│ ┘äÏ»┘è┘â ÏÁ┘äÏºÏ¡┘èÏ® ┘ä┘ä┘êÏÁ┘ê┘ä ÏÑ┘ä┘ë ┘çÏ░┘ç Ïº┘äÏ¿┘èÏº┘åÏºÏ¬.",
+  "unexpectedError": "Ï¡Ï»Ï½ Ï«ÏÀÏú Ï║┘èÏ▒ ┘àÏ¬┘ê┘éÏ╣.",
+  "noAuthenticatedUserError": "┘äÏº ┘è┘êÏ¼Ï» ┘àÏ│Ï¬Ï«Ï»┘à ┘àÏ│Ï¼┘æ┘ä Ï»Ï«┘ê┘ä┘ç.",
+  "networkConnectionError": "Ï¬Ï¡┘é┘é ┘à┘å ÏºÏ¬ÏÁÏº┘ä┘â Ï¿Ïº┘äÏÑ┘åÏ¬Ï▒┘åÏ¬.",
+  "weakPasswordError": "┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ ÏÂÏ╣┘è┘üÏ® Ï¼Ï»Ïº┘ï.",
+  "joinThisGroup": "Ïº┘äÏº┘åÏÂ┘àÏº┘à ÏÑ┘ä┘ë ┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "reviewCommitment": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à",
+  "buyerWorkspace": "┘àÏ│ÏºÏ¡Ï® Ï╣┘à┘ä Ïº┘ä┘àÏ┤Ï¬Ï▒┘è",
+  "defaultSellerName": "Ï│┘ê┘é ┘ü┘èÏ▒Ï»Ïº┘åÏ¬",
+  "theSeller": "Ïº┘äÏ¿ÏºÏªÏ╣",
+  "groupNoUnitsAvailable": "┘ä┘à Ï¬Ï╣Ï» ┘ç┘åÏº┘â ┘êÏ¡Ï»ÏºÏ¬ ┘àÏ¬ÏºÏ¡Ï® ┘ä┘äÏº┘åÏÂ┘àÏº┘à ÏÑ┘ä┘ë ┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
+  "joinedGroupSuccess": "Ïº┘åÏÂ┘à┘àÏ¬ Ï¿┘åÏ¼ÏºÏ¡ ÏÑ┘ä┘ë {group} ┘äÏ┤Ï▒ÏºÏí {quantity} ┘êÏ¡Ï»ÏºÏ¬!",
   "@joinedGroupSuccess": {
     "placeholders": {
       "group": {
@@ -1658,7 +1658,7 @@
       }
     }
   },
-  "targetQuantityPrice": "الهدف: {quantity} وحدات · {price} دج للوحدة",
+  "targetQuantityPrice": "Ïº┘ä┘çÏ»┘ü: {quantity} ┘êÏ¡Ï»ÏºÏ¬ ┬À {price} Ï»Ï¼ ┘ä┘ä┘êÏ¡Ï»Ï®",
   "@targetQuantityPrice": {
     "placeholders": {
       "quantity": {
@@ -1669,7 +1669,7 @@
       }
     }
   },
-  "groupParticipationSummary": "{participants} مشاركين · السعة {capacity} · تم الالتزام بـ {committed}/{target} وحدة",
+  "groupParticipationSummary": "{participants} ┘àÏ┤ÏºÏ▒┘â┘è┘å ┬À Ïº┘äÏ│Ï╣Ï® {capacity} ┬À Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç {committed}/{target} ┘êÏ¡Ï»Ï®",
   "@groupParticipationSummary": {
     "placeholders": {
       "participants": {
@@ -1686,14 +1686,14 @@
       }
     }
   },
-  "deliveryAndPickupAvailable": "التوصيل متاح · الاستلام متاح أيضاً",
-  "deliveryUnavailablePickupOnly": "التوصيل غير متاح · الاستلام فقط",
-  "chooseGroupLocation": "اختر موقعاً لهذه المجموعة",
-  "receiveOrderLocationHelp": "اختر المكان الذي ستستلم فيه هذا الطلب.",
-  "groupWilayaLabel": "الولاية لهذه المجموعة",
-  "groupCityLabel": "المدينة / البلدية لهذه المجموعة",
-  "yourQuantityUnits": "الكمية المطلوبة · وحدات",
-  "unitCount": "{count} وحدات",
+  "deliveryAndPickupAvailable": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘àÏ¬ÏºÏ¡ ┬À Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘àÏ¬ÏºÏ¡ Ïú┘èÏÂÏº┘ï",
+  "deliveryUnavailablePickupOnly": "Ïº┘äÏ¬┘êÏÁ┘è┘ä Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡ ┬À Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘ü┘éÏÀ",
+  "chooseGroupLocation": "ÏºÏ«Ï¬Ï▒ ┘à┘ê┘éÏ╣Ïº┘ï ┘ä┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "receiveOrderLocationHelp": "ÏºÏ«Ï¬Ï▒ Ïº┘ä┘à┘âÏº┘å Ïº┘äÏ░┘è Ï│Ï¬Ï│Ï¬┘ä┘à ┘ü┘è┘ç ┘çÏ░Ïº Ïº┘äÏÀ┘äÏ¿.",
+  "groupWilayaLabel": "Ïº┘ä┘ê┘äÏº┘èÏ® ┘ä┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "groupCityLabel": "Ïº┘ä┘àÏ»┘è┘åÏ® / Ïº┘äÏ¿┘äÏ»┘èÏ® ┘ä┘çÏ░┘ç Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "yourQuantityUnits": "Ïº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏÀ┘ä┘êÏ¿Ï® ┬À ┘êÏ¡Ï»ÏºÏ¬",
+  "unitCount": "{count} ┘êÏ¡Ï»ÏºÏ¬",
   "@unitCount": {
     "placeholders": {
       "count": {
@@ -1701,7 +1701,7 @@
       }
     }
   },
-  "joinCommitmentSummary": "{quantity} × {unitPrice} دج = {subtotal} دج. بعد الانضمام: {participants}/{participantTarget} مشاركين و{committed}/{unitTarget} وحدة. سعة المشاركين حد أقصى؛ وهدف الوحدات هو ما يحدد اكتمال المجموعة.",
+  "joinCommitmentSummary": "{quantity} ├ù {unitPrice} Ï»Ï¼ = {subtotal} Ï»Ï¼. Ï¿Ï╣Ï» Ïº┘äÏº┘åÏÂ┘àÏº┘à: {participants}/{participantTarget} ┘àÏ┤ÏºÏ▒┘â┘è┘å ┘ê{committed}/{unitTarget} ┘êÏ¡Ï»Ï®. Ï│Ï╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å Ï¡Ï» Ïú┘éÏÁ┘ëÏø ┘ê┘çÏ»┘ü Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ ┘ç┘ê ┘àÏº ┘èÏ¡Ï»Ï» Ïº┘âÏ¬┘àÏº┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®.",
   "@joinCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -1727,10 +1727,10 @@
       }
     }
   },
-  "noUnitsAvailableToJoin": "لا توجد وحدات متاحة للانضمام",
-  "reviewCommitmentAction": "مراجعة الالتزام",
-  "reviewYourCommitment": "راجع التزامك",
-  "groupCapacitySummary": "{group} · السعة: {capacity} مشاركين",
+  "noUnitsAvailableToJoin": "┘äÏº Ï¬┘êÏ¼Ï» ┘êÏ¡Ï»ÏºÏ¬ ┘àÏ¬ÏºÏ¡Ï® ┘ä┘äÏº┘åÏÂ┘àÏº┘à",
+  "reviewCommitmentAction": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à",
+  "reviewYourCommitment": "Ï▒ÏºÏ¼Ï╣ Ïº┘äÏ¬Ï▓Ïº┘à┘â",
+  "groupCapacitySummary": "{group} ┬À Ïº┘äÏ│Ï╣Ï®: {capacity} ┘àÏ┤ÏºÏ▒┘â┘è┘å",
   "@groupCapacitySummary": {
     "placeholders": {
       "group": {
@@ -1741,7 +1741,7 @@
       }
     }
   },
-  "yourLocationSummary": "موقعك: {city}، {wilaya}",
+  "yourLocationSummary": "┘à┘ê┘éÏ╣┘â: {city}Ïî {wilaya}",
   "@yourLocationSummary": {
     "placeholders": {
       "city": {
@@ -1752,7 +1752,7 @@
       }
     }
   },
-  "yourCommitmentSummary": "التزامك: {quantity} وحدات",
+  "yourCommitmentSummary": "Ïº┘äÏ¬Ï▓Ïº┘à┘â: {quantity} ┘êÏ¡Ï»ÏºÏ¬",
   "@yourCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -1760,7 +1760,7 @@
       }
     }
   },
-  "targetUnitPriceSummary": "سعر الوحدة المستهدف: {price} دج",
+  "targetUnitPriceSummary": "Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü: {price} Ï»Ï¼",
   "@targetUnitPriceSummary": {
     "placeholders": {
       "price": {
@@ -1768,7 +1768,7 @@
       }
     }
   },
-  "targetSubtotalSummary": "المجموع المستهدف: {subtotal} دج",
+  "targetSubtotalSummary": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü: {subtotal} Ï»Ï¼",
   "@targetSubtotalSummary": {
     "placeholders": {
       "subtotal": {
@@ -1776,7 +1776,7 @@
       }
     }
   },
-  "deliveryToCityOrPickup": "التوصيل إلى {city} أو الاستلام من {seller}.",
+  "deliveryToCityOrPickup": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ÏÑ┘ä┘ë {city} Ïú┘ê Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘à┘å {seller}.",
   "@deliveryToCityOrPickup": {
     "placeholders": {
       "city": {
@@ -1787,7 +1787,7 @@
       }
     }
   },
-  "noDeliveryCoordinatePickup": "التوصيل غير متاح. نسّق الاستلام في {location}.",
+  "noDeliveryCoordinatePickup": "Ïº┘äÏ¬┘êÏÁ┘è┘ä Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡. ┘åÏ│┘æ┘é Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘ü┘è {location}.",
   "@noDeliveryCoordinatePickup": {
     "placeholders": {
       "location": {
@@ -1795,7 +1795,7 @@
       }
     }
   },
-  "afterJoiningSummary": "بعد الانضمام: {participants} مشاركين · السعة {capacity} · {committed}/{target} وحدة",
+  "afterJoiningSummary": "Ï¿Ï╣Ï» Ïº┘äÏº┘åÏÂ┘àÏº┘à: {participants} ┘àÏ┤ÏºÏ▒┘â┘è┘å ┬À Ïº┘äÏ│Ï╣Ï® {capacity} ┬À {committed}/{target} ┘êÏ¡Ï»Ï®",
   "@afterJoiningSummary": {
     "placeholders": {
       "participants": {
@@ -1812,10 +1812,10 @@
       }
     }
   },
-  "joinPolicyNote": "يمكنك الانضمام مرة واحدة لكل حساب. سيتم حجز الكمية والسعر المتفق عليه. يؤدي قبول البائع إلى إنشاء الطلب تلقائياً، دون دفع داخل التطبيق.",
-  "confirmAndJoinGroup": "تأكيد والانضمام إلى المجموعة",
-  "editLocationOrQuantity": "تعديل الموقع أو الكمية",
-  "unitsAvailableCount": "{count} وحدات متاحة",
+  "joinPolicyNote": "┘è┘à┘â┘å┘â Ïº┘äÏº┘åÏÂ┘àÏº┘à ┘àÏ▒Ï® ┘êÏºÏ¡Ï»Ï® ┘ä┘â┘ä Ï¡Ï│ÏºÏ¿. Ï│┘èÏ¬┘à Ï¡Ï¼Ï▓ Ïº┘ä┘â┘à┘èÏ® ┘êÏº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ¬┘ü┘é Ï╣┘ä┘è┘ç. ┘èÏñÏ»┘è ┘éÏ¿┘ê┘ä Ïº┘äÏ¿ÏºÏªÏ╣ ÏÑ┘ä┘ë ÏÑ┘åÏ┤ÏºÏí Ïº┘äÏÀ┘äÏ¿ Ï¬┘ä┘éÏºÏª┘èÏº┘ïÏî Ï»┘ê┘å Ï»┘üÏ╣ Ï»ÏºÏ«┘ä Ïº┘äÏ¬ÏÀÏ¿┘è┘é.",
+  "confirmAndJoinGroup": "Ï¬Ïú┘â┘èÏ» ┘êÏº┘äÏº┘åÏÂ┘àÏº┘à ÏÑ┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "editLocationOrQuantity": "Ï¬Ï╣Ï»┘è┘ä Ïº┘ä┘à┘ê┘éÏ╣ Ïú┘ê Ïº┘ä┘â┘à┘èÏ®",
+  "unitsAvailableCount": "{count} ┘êÏ¡Ï»ÏºÏ¬ ┘àÏ¬ÏºÏ¡Ï®",
   "@unitsAvailableCount": {
     "placeholders": {
       "count": {
@@ -1823,18 +1823,18 @@
       }
     }
   },
-  "totalGroupQuantity": "إجمالي كمية المجموعة",
-  "unitSingular": "وحدة",
-  "unitPlural": "وحدات",
-  "savingsPerUnit": "التوفير لكل وحدة",
-  "noSavings": "لا يوجد توفير",
-  "unitPrice": "سعر الوحدة",
-  "unavailable": "غير متاح",
-  "chooseThisDeal": "اختر هذا العرض",
-  "promotionExpiredMessage": "انتهت صلاحية هذا العرض.",
-  "outOfStockMessage": "نفد المخزون حالياً.",
-  "noProductPhotoSelected": "لم يتم اختيار صورة للمنتج",
-  "chooseAssetPhoto": "اختر صورة {asset}",
+  "totalGroupQuantity": "ÏÑÏ¼┘àÏº┘ä┘è ┘â┘à┘èÏ® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "unitSingular": "┘êÏ¡Ï»Ï®",
+  "unitPlural": "┘êÏ¡Ï»ÏºÏ¬",
+  "savingsPerUnit": "Ïº┘äÏ¬┘ê┘ü┘èÏ▒ ┘ä┘â┘ä ┘êÏ¡Ï»Ï®",
+  "noSavings": "┘äÏº ┘è┘êÏ¼Ï» Ï¬┘ê┘ü┘èÏ▒",
+  "unitPrice": "Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï®",
+  "unavailable": "Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡",
+  "chooseThisDeal": "ÏºÏ«Ï¬Ï▒ ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
+  "promotionExpiredMessage": "Ïº┘åÏ¬┘çÏ¬ ÏÁ┘äÏºÏ¡┘èÏ® ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ.",
+  "outOfStockMessage": "┘å┘üÏ» Ïº┘ä┘àÏ«Ï▓┘ê┘å Ï¡Ïº┘ä┘èÏº┘ï.",
+  "noProductPhotoSelected": "┘ä┘à ┘èÏ¬┘à ÏºÏ«Ï¬┘èÏºÏ▒ ÏÁ┘êÏ▒Ï® ┘ä┘ä┘à┘åÏ¬Ï¼",
+  "chooseAssetPhoto": "ÏºÏ«Ï¬Ï▒ ÏÁ┘êÏ▒Ï® {asset}",
   "@chooseAssetPhoto": {
     "placeholders": {
       "asset": {
@@ -1842,27 +1842,27 @@
       }
     }
   },
-  "optionalBundledImageHelp": "اختياري · اختر صورة مضمّنة. لا حاجة إلى رفع الملفات أو إعداد التخزين.",
-  "assetAdjustableDumbbell": "دمبل قابل للتعديل",
-  "assetBag": "حقيبة",
-  "assetBottle": "قارورة",
-  "assetCasualBackpack": "حقيبة ظهر يومية",
-  "assetCoffeeMug": "كوب قهوة سيراميك",
-  "assetSunglasses": "نظارات شمسية كلاسيكية",
-  "assetWristwatch": "ساعة يد كلاسيكية",
-  "assetWoodenChair": "كرسي خشبي",
-  "assetHeadphones": "سماعات رأس",
-  "assetCoffee": "قهوة",
-  "assetSilverRing": "خاتم فضي أنيق",
-  "assetHoneyJar": "مرطبان عسل",
-  "assetPhone": "آيفون 13",
-  "assetTableLamp": "مصباح طاولة عصري",
-  "assetSneakers": "حذاء رياضي",
-  "assetToteBag": "حقيبة قماشية",
-  "assetSerum": "مصل",
-  "assetWhiteShirt": "قميص أبيض",
-  "assetGamingController": "وحدة تحكم لاسلكية للألعاب",
-  "groupUnitsLabel": "{count}+ وحدات للمجموعة",
+  "optionalBundledImageHelp": "ÏºÏ«Ï¬┘èÏºÏ▒┘è ┬À ÏºÏ«Ï¬Ï▒ ÏÁ┘êÏ▒Ï® ┘àÏÂ┘à┘æ┘åÏ®. ┘äÏº Ï¡ÏºÏ¼Ï® ÏÑ┘ä┘ë Ï▒┘üÏ╣ Ïº┘ä┘à┘ä┘üÏºÏ¬ Ïú┘ê ÏÑÏ╣Ï»ÏºÏ» Ïº┘äÏ¬Ï«Ï▓┘è┘å.",
+  "assetAdjustableDumbbell": "Ï»┘àÏ¿┘ä ┘éÏºÏ¿┘ä ┘ä┘äÏ¬Ï╣Ï»┘è┘ä",
+  "assetBag": "Ï¡┘é┘èÏ¿Ï®",
+  "assetBottle": "┘éÏºÏ▒┘êÏ▒Ï®",
+  "assetCasualBackpack": "Ï¡┘é┘èÏ¿Ï® Ï©┘çÏ▒ ┘è┘ê┘à┘èÏ®",
+  "assetCoffeeMug": "┘â┘êÏ¿ ┘é┘ç┘êÏ® Ï│┘èÏ▒Ïº┘à┘è┘â",
+  "assetSunglasses": "┘åÏ©ÏºÏ▒ÏºÏ¬ Ï┤┘àÏ│┘èÏ® ┘â┘äÏºÏ│┘è┘â┘èÏ®",
+  "assetWristwatch": "Ï│ÏºÏ╣Ï® ┘èÏ» ┘â┘äÏºÏ│┘è┘â┘èÏ®",
+  "assetWoodenChair": "┘âÏ▒Ï│┘è Ï«Ï┤Ï¿┘è",
+  "assetHeadphones": "Ï│┘àÏºÏ╣ÏºÏ¬ Ï▒ÏúÏ│",
+  "assetCoffee": "┘é┘ç┘êÏ®",
+  "assetSilverRing": "Ï«ÏºÏ¬┘à ┘üÏÂ┘è Ïú┘å┘è┘é",
+  "assetHoneyJar": "┘àÏ▒ÏÀÏ¿Ïº┘å Ï╣Ï│┘ä",
+  "assetPhone": "Ïó┘è┘ü┘ê┘å 13",
+  "assetTableLamp": "┘àÏÁÏ¿ÏºÏ¡ ÏÀÏº┘ê┘äÏ® Ï╣ÏÁÏ▒┘è",
+  "assetSneakers": "Ï¡Ï░ÏºÏí Ï▒┘èÏºÏÂ┘è",
+  "assetToteBag": "Ï¡┘é┘èÏ¿Ï® ┘é┘àÏºÏ┤┘èÏ®",
+  "assetSerum": "┘àÏÁ┘ä",
+  "assetWhiteShirt": "┘é┘à┘èÏÁ ÏúÏ¿┘èÏÂ",
+  "assetGamingController": "┘êÏ¡Ï»Ï® Ï¬Ï¡┘â┘à ┘äÏºÏ│┘ä┘â┘èÏ® ┘ä┘äÏú┘äÏ╣ÏºÏ¿",
+  "groupUnitsLabel": "{count}+ ┘êÏ¡Ï»ÏºÏ¬ ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®",
   "@groupUnitsLabel": {
     "placeholders": {
       "count": {
@@ -1870,16 +1870,16 @@
       }
     }
   },
-  "chooseGroupBuyingOption": "اختر خيار الشراء الجماعي",
-  "largerQuantityLowerPrice": "كلما زادت كمية المجموعة، انخفض السعر المحتمل.",
-  "promotionUnavailable": "هذا العرض غير متاح حاليًا.",
-  "groupPriceDependsOnQuantity": "تعتمد أسعار المجموعة على بلوغ الكمية المطلوبة.",
-  "createGroupWithPromotion": "أنشئ مجموعة باستخدام هذا العرض",
-  "noGroupQuantityTiers": "لا يحتوي هذا العرض على مستويات كمية للمجموعات.",
-  "promotionUnavailableForGroupCreation": "هذا العرض غير متاح حاليًا لإنشاء مجموعة.",
-  "viewGroupActivity": "عرض نشاط المجموعة",
-  "buyingGroupsForPromotion": "مجموعات الشراء لهذا العرض",
-  "seeAllCount": "عرض الكل ({count})",
+  "chooseGroupBuyingOption": "ÏºÏ«Ï¬Ï▒ Ï«┘èÏºÏ▒ Ïº┘äÏ┤Ï▒ÏºÏí Ïº┘äÏ¼┘àÏºÏ╣┘è",
+  "largerQuantityLowerPrice": "┘â┘ä┘àÏº Ï▓ÏºÏ»Ï¬ ┘â┘à┘èÏ® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®Ïî Ïº┘åÏ«┘üÏÂ Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ¡Ï¬┘à┘ä.",
+  "promotionUnavailable": "┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡ Ï¡Ïº┘ä┘è┘ïÏº.",
+  "groupPriceDependsOnQuantity": "Ï¬Ï╣Ï¬┘àÏ» ÏúÏ│Ï╣ÏºÏ▒ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ï╣┘ä┘ë Ï¿┘ä┘êÏ║ Ïº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏÀ┘ä┘êÏ¿Ï®.",
+  "createGroupWithPromotion": "Ïú┘åÏ┤Ïª ┘àÏ¼┘à┘êÏ╣Ï® Ï¿ÏºÏ│Ï¬Ï«Ï»Ïº┘à ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
+  "noGroupQuantityTiers": "┘äÏº ┘èÏ¡Ï¬┘ê┘è ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ Ï╣┘ä┘ë ┘àÏ│Ï¬┘ê┘èÏºÏ¬ ┘â┘à┘èÏ® ┘ä┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬.",
+  "promotionUnavailableForGroupCreation": "┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡ Ï¡Ïº┘ä┘è┘ïÏº ┘äÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï®.",
+  "viewGroupActivity": "Ï╣Ï▒ÏÂ ┘åÏ┤ÏºÏÀ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "buyingGroupsForPromotion": "┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí ┘ä┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
+  "seeAllCount": "Ï╣Ï▒ÏÂ Ïº┘ä┘â┘ä ({count})",
   "@seeAllCount": {
     "placeholders": {
       "count": {
@@ -1887,9 +1887,9 @@
       }
     }
   },
-  "noGroupsStartedForPromotion": "لم تبدأ أي مجموعات لهذا العرض بعد.",
-  "pleaseSignInSavePromotions": "يرجى تسجيل الدخول لحفظ العروض.",
-  "unableToSavePromotion": "تعذر حفظ العرض: {error}",
+  "noGroupsStartedForPromotion": "┘ä┘à Ï¬Ï¿Ï»Ïú Ïú┘è ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┘ä┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ Ï¿Ï╣Ï».",
+  "pleaseSignInSavePromotions": "┘èÏ▒Ï¼┘ë Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä ┘äÏ¡┘üÏ© Ïº┘äÏ╣Ï▒┘êÏÂ.",
+  "unableToSavePromotion": "Ï¬Ï╣Ï░Ï▒ Ï¡┘üÏ© Ïº┘äÏ╣Ï▒ÏÂ: {error}",
   "@unableToSavePromotion": {
     "placeholders": {
       "error": {
@@ -1897,9 +1897,9 @@
       }
     }
   },
-  "promotionSavedSuccessfully": "تم حفظ العرض بنجاح!",
-  "savePromotion": "حفظ العرض",
-  "saveUpToPercent": "وفّر حتى {percent}% عند الشراء معًا.",
+  "promotionSavedSuccessfully": "Ï¬┘à Ï¡┘üÏ© Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡!",
+  "savePromotion": "Ï¡┘üÏ© Ïº┘äÏ╣Ï▒ÏÂ",
+  "saveUpToPercent": "┘ê┘ü┘æÏ▒ Ï¡Ï¬┘ë {percent}% Ï╣┘åÏ» Ïº┘äÏ┤Ï▒ÏºÏí ┘àÏ╣┘ïÏº.",
   "@saveUpToPercent": {
     "placeholders": {
       "percent": {
@@ -1907,30 +1907,30 @@
       }
     }
   },
-  "aboutThisProduct": "حول هذا المنتج",
-  "noDescriptionAvailable": "لا يوجد وصف متاح.",
-  "conditionLabel": "الحالة",
-  "stockLabel": "المخزون",
-  "deliveryLabel": "التوصيل",
-  "promotionDeadline": "الموعد النهائي للعرض",
-  "clearAll": "مسح الكل",
-  "emptyDealsTitle": "لم يتم العثور على عروض",
-  "changeSearchOrFilters": "جرّب بحثًا آخر أو غيّر عوامل التصفية.",
-  "createPromotion": "إنشاء عرض",
-  "myPromotions": "عروضي",
-  "manageProductsGroupOffers": "إدارة منتجاتك وعروض المجموعات",
-  "total": "الإجمالي",
-  "active": "نشط",
-  "paused": "متوقف مؤقتًا",
-  "expired": "منتهي",
-  "outOfStock": "نفد المخزون",
-  "unableToLoadPromotions": "تعذر تحميل العروض",
-  "checkConnectionTryAgain": "تحقق من اتصالك وحاول مرة أخرى.",
-  "noMatchingPromotions": "لا توجد عروض مطابقة",
-  "noPromotionsYet": "لا توجد عروض بعد",
-  "tryAnotherSearchOrFilter": "جرّب بحثًا أو عامل تصفية آخر.",
-  "createFirstPromotion": "أنشئ عرضك الأول للبدء.",
-  "fromPricePerUnit": "ابتداءً من {price} / الوحدة",
+  "aboutThisProduct": "Ï¡┘ê┘ä ┘çÏ░Ïº Ïº┘ä┘à┘åÏ¬Ï¼",
+  "noDescriptionAvailable": "┘äÏº ┘è┘êÏ¼Ï» ┘êÏÁ┘ü ┘àÏ¬ÏºÏ¡.",
+  "conditionLabel": "Ïº┘äÏ¡Ïº┘äÏ®",
+  "stockLabel": "Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "deliveryLabel": "Ïº┘äÏ¬┘êÏÁ┘è┘ä",
+  "promotionDeadline": "Ïº┘ä┘à┘êÏ╣Ï» Ïº┘ä┘å┘çÏºÏª┘è ┘ä┘äÏ╣Ï▒ÏÂ",
+  "clearAll": "┘àÏ│Ï¡ Ïº┘ä┘â┘ä",
+  "emptyDealsTitle": "┘ä┘à ┘èÏ¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë Ï╣Ï▒┘êÏÂ",
+  "changeSearchOrFilters": "Ï¼Ï▒┘æÏ¿ Ï¿Ï¡Ï½┘ïÏº ÏóÏ«Ï▒ Ïú┘ê Ï║┘è┘æÏ▒ Ï╣┘êÏº┘à┘ä Ïº┘äÏ¬ÏÁ┘ü┘èÏ®.",
+  "createPromotion": "ÏÑ┘åÏ┤ÏºÏí Ï╣Ï▒ÏÂ",
+  "myPromotions": "Ï╣Ï▒┘êÏÂ┘è",
+  "manageProductsGroupOffers": "ÏÑÏ»ÏºÏ▒Ï® ┘à┘åÏ¬Ï¼ÏºÏ¬┘â ┘êÏ╣Ï▒┘êÏÂ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "total": "Ïº┘äÏÑÏ¼┘àÏº┘ä┘è",
+  "active": "┘åÏ┤ÏÀ",
+  "paused": "┘àÏ¬┘ê┘é┘ü ┘àÏñ┘éÏ¬┘ïÏº",
+  "expired": "┘à┘åÏ¬┘ç┘è",
+  "outOfStock": "┘å┘üÏ» Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "unableToLoadPromotions": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "checkConnectionTryAgain": "Ï¬Ï¡┘é┘é ┘à┘å ÏºÏ¬ÏÁÏº┘ä┘â ┘êÏ¡Ïº┘ê┘ä ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë.",
+  "noMatchingPromotions": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ ┘àÏÀÏºÏ¿┘éÏ®",
+  "noPromotionsYet": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ Ï¿Ï╣Ï»",
+  "tryAnotherSearchOrFilter": "Ï¼Ï▒┘æÏ¿ Ï¿Ï¡Ï½┘ïÏº Ïú┘ê Ï╣Ïº┘à┘ä Ï¬ÏÁ┘ü┘èÏ® ÏóÏ«Ï▒.",
+  "createFirstPromotion": "Ïú┘åÏ┤Ïª Ï╣Ï▒ÏÂ┘â Ïº┘äÏú┘ê┘ä ┘ä┘äÏ¿Ï»Ïí.",
+  "fromPricePerUnit": "ÏºÏ¿Ï¬Ï»ÏºÏí┘ï ┘à┘å {price} / Ïº┘ä┘êÏ¡Ï»Ï®",
   "@fromPricePerUnit": {
     "placeholders": {
       "price": {
@@ -1938,7 +1938,7 @@
       }
     }
   },
-  "stockAvailabilitySummary": "{available} / {total} متاح",
+  "stockAvailabilitySummary": "{available} / {total} ┘àÏ¬ÏºÏ¡",
   "@stockAvailabilitySummary": {
     "placeholders": {
       "available": {
@@ -1949,13 +1949,13 @@
       }
     }
   },
-  "manage": "إدارة",
-  "editPromotion": "تعديل العرض",
-  "pausePromotion": "إيقاف العرض مؤقتًا",
-  "reactivatePromotion": "إعادة تفعيل العرض",
-  "deletePromotion": "حذف العرض",
-  "deletePromotionQuestion": "حذف العرض؟",
-  "confirmDeletePromotion": "هل أنت متأكد من حذف \"{title}\"؟",
+  "manage": "ÏÑÏ»ÏºÏ▒Ï®",
+  "editPromotion": "Ï¬Ï╣Ï»┘è┘ä Ïº┘äÏ╣Ï▒ÏÂ",
+  "pausePromotion": "ÏÑ┘è┘éÏº┘ü Ïº┘äÏ╣Ï▒ÏÂ ┘àÏñ┘éÏ¬┘ïÏº",
+  "reactivatePromotion": "ÏÑÏ╣ÏºÏ»Ï® Ï¬┘üÏ╣┘è┘ä Ïº┘äÏ╣Ï▒ÏÂ",
+  "deletePromotion": "Ï¡Ï░┘ü Ïº┘äÏ╣Ï▒ÏÂ",
+  "deletePromotionQuestion": "Ï¡Ï░┘ü Ïº┘äÏ╣Ï▒ÏÂÏƒ",
+  "confirmDeletePromotion": "┘ç┘ä Ïú┘åÏ¬ ┘àÏ¬Ïú┘âÏ» ┘à┘å Ï¡Ï░┘ü \"{title}\"Ïƒ",
   "@confirmDeletePromotion": {
     "placeholders": {
       "title": {
@@ -1963,18 +1963,18 @@
       }
     }
   },
-  "delete": "حذف",
-  "promotionPublishedSuccessfully": "تم نشر العرض بنجاح.",
-  "promotionUpdatedSuccessfully": "تم تحديث العرض بنجاح.",
-  "promotionReactivatedSuccessfully": "تمت إعادة تفعيل العرض بنجاح.",
-  "promotionPausedSuccessfully": "تم إيقاف العرض مؤقتًا بنجاح.",
-  "promotionDeletedSuccessfully": "تم حذف العرض بنجاح.",
-  "invalidSellerAccount": "حساب البائع غير صالح.",
-  "invalidPromotionOwnership": "ملكية العرض غير صالحة.",
-  "clearFilters": "مسح عوامل التصفية",
-  "allLocationsTitle": "جميع المواقع",
-  "savedPromotionsTitle": "العروض المحفوظة",
-  "errorWithDetails": "خطأ: {message}",
+  "delete": "Ï¡Ï░┘ü",
+  "promotionPublishedSuccessfully": "Ï¬┘à ┘åÏ┤Ï▒ Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡.",
+  "promotionUpdatedSuccessfully": "Ï¬┘à Ï¬Ï¡Ï»┘èÏ½ Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡.",
+  "promotionReactivatedSuccessfully": "Ï¬┘àÏ¬ ÏÑÏ╣ÏºÏ»Ï® Ï¬┘üÏ╣┘è┘ä Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡.",
+  "promotionPausedSuccessfully": "Ï¬┘à ÏÑ┘è┘éÏº┘ü Ïº┘äÏ╣Ï▒ÏÂ ┘àÏñ┘éÏ¬┘ïÏº Ï¿┘åÏ¼ÏºÏ¡.",
+  "promotionDeletedSuccessfully": "Ï¬┘à Ï¡Ï░┘ü Ïº┘äÏ╣Ï▒ÏÂ Ï¿┘åÏ¼ÏºÏ¡.",
+  "invalidSellerAccount": "Ï¡Ï│ÏºÏ¿ Ïº┘äÏ¿ÏºÏªÏ╣ Ï║┘èÏ▒ ÏÁÏº┘äÏ¡.",
+  "invalidPromotionOwnership": "┘à┘ä┘â┘èÏ® Ïº┘äÏ╣Ï▒ÏÂ Ï║┘èÏ▒ ÏÁÏº┘äÏ¡Ï®.",
+  "clearFilters": "┘àÏ│Ï¡ Ï╣┘êÏº┘à┘ä Ïº┘äÏ¬ÏÁ┘ü┘èÏ®",
+  "allLocationsTitle": "Ï¼┘à┘èÏ╣ Ïº┘ä┘à┘êÏº┘éÏ╣",
+  "savedPromotionsTitle": "Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘ä┘àÏ¡┘ü┘êÏ©Ï®",
+  "errorWithDetails": "Ï«ÏÀÏú: {message}",
   "@errorWithDetails": {
     "placeholders": {
       "message": {
@@ -1982,10 +1982,10 @@
       }
     }
   },
-  "noSavedPromotions": "لا توجد عروض محفوظة بعد.",
-  "thisPromotionFallback": "هذا العرض",
-  "removeSavedPromotionTitle": "إزالة العرض المحفوظ؟",
-  "removeSavedPromotionMessage": "سيتم إزالة {title} من قائمتك المحفوظة.",
+  "noSavedPromotions": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ ┘àÏ¡┘ü┘êÏ©Ï® Ï¿Ï╣Ï».",
+  "thisPromotionFallback": "┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
+  "removeSavedPromotionTitle": "ÏÑÏ▓Ïº┘äÏ® Ïº┘äÏ╣Ï▒ÏÂ Ïº┘ä┘àÏ¡┘ü┘êÏ©Ïƒ",
+  "removeSavedPromotionMessage": "Ï│┘èÏ¬┘à ÏÑÏ▓Ïº┘äÏ® {title} ┘à┘å ┘éÏºÏª┘àÏ¬┘â Ïº┘ä┘àÏ¡┘ü┘êÏ©Ï®.",
   "@removeSavedPromotionMessage": {
     "placeholders": {
       "title": {
@@ -1993,35 +1993,35 @@
       }
     }
   },
-  "removeAction": "إزالة",
-  "chooseDeadlineInFuture": "اختر موعداً نهائياً في المستقبل.",
-  "deadlineOptional": "الموعد النهائي (اختياري)",
-  "pickDateTime": "اختر التاريخ والوقت",
-  "noDeadline": "بدون موعد نهائي",
-  "enterProductNameError": "يرجى إدخال اسم المنتج.",
-  "publishBuyerRequestTitle": "نشر طلب شراء",
-  "buyerRequestSubtitle": "أخبر البائعين بما تريد مجموعتك شراءه.",
-  "productDetailsStep": "تفاصيل المنتج",
-  "groupGoalStep": "هدف المجموعة",
-  "reviewPublishStep": "المراجعة والنشر",
-  "productNameLabel": "اسم المنتج",
-  "descriptionLabel": "الوصف",
-  "participantGoalLabel": "عدد المشاركين المستهدف",
-  "yourQuantityLabel": "كميتك",
-  "targetGroupQuantityLabel": "الكمية المستهدفة للمجموعة",
-  "wilayaLabel": "الولاية",
-  "cityCommuneLabel": "المدينة / البلدية",
-  "deliveryPreferred": "يفضّل التوصيل",
-  "publishRequestAction": "نشر طلب الشراء",
-  "requestPublishedTitle": "تم نشر طلب الشراء",
-  "requestPublishedSubtitle": "طلبك متاح الآن للبائعين والمشترين في المجتمع.",
-  "signedInAs": "تم تسجيل الدخول باسم",
-  "roleLabel": "الدور",
-  "accountPendingSetup": "تم تسجيل دخولك، ولكن لم يتم التعرف على نوع الحساب بعد.",
-  "setGroupDeadline": "تحديد موعد نهائي للمجموعة",
-  "optionalOffNoDeadline": "اختياري · الإيقاف يعني بدون موعد نهائي",
-  "deadlineDateTime": "تاريخ ووقت الموعد النهائي",
-  "deadlineWithDate": "الموعد النهائي · {date}",
+  "removeAction": "ÏÑÏ▓Ïº┘äÏ®",
+  "chooseDeadlineInFuture": "ÏºÏ«Ï¬Ï▒ ┘à┘êÏ╣Ï»Ïº┘ï ┘å┘çÏºÏª┘èÏº┘ï ┘ü┘è Ïº┘ä┘àÏ│Ï¬┘éÏ¿┘ä.",
+  "deadlineOptional": "Ïº┘ä┘à┘êÏ╣Ï» Ïº┘ä┘å┘çÏºÏª┘è (ÏºÏ«Ï¬┘èÏºÏ▒┘è)",
+  "pickDateTime": "ÏºÏ«Ï¬Ï▒ Ïº┘äÏ¬ÏºÏ▒┘èÏ« ┘êÏº┘ä┘ê┘éÏ¬",
+  "noDeadline": "Ï¿Ï»┘ê┘å ┘à┘êÏ╣Ï» ┘å┘çÏºÏª┘è",
+  "enterProductNameError": "┘èÏ▒Ï¼┘ë ÏÑÏ»Ï«Ïº┘ä ÏºÏ│┘à Ïº┘ä┘à┘åÏ¬Ï¼.",
+  "publishBuyerRequestTitle": "┘åÏ┤Ï▒ ÏÀ┘äÏ¿ Ï┤Ï▒ÏºÏí",
+  "buyerRequestSubtitle": "ÏúÏ«Ï¿Ï▒ Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å Ï¿┘àÏº Ï¬Ï▒┘èÏ» ┘àÏ¼┘à┘êÏ╣Ï¬┘â Ï┤Ï▒ÏºÏí┘ç.",
+  "productDetailsStep": "Ï¬┘üÏºÏÁ┘è┘ä Ïº┘ä┘à┘åÏ¬Ï¼",
+  "groupGoalStep": "┘çÏ»┘ü Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "reviewPublishStep": "Ïº┘ä┘àÏ▒ÏºÏ¼Ï╣Ï® ┘êÏº┘ä┘åÏ┤Ï▒",
+  "productNameLabel": "ÏºÏ│┘à Ïº┘ä┘à┘åÏ¬Ï¼",
+  "descriptionLabel": "Ïº┘ä┘êÏÁ┘ü",
+  "participantGoalLabel": "Ï╣Ï»Ï» Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å Ïº┘ä┘àÏ│Ï¬┘çÏ»┘ü",
+  "yourQuantityLabel": "┘â┘à┘èÏ¬┘â",
+  "targetGroupQuantityLabel": "Ïº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ® ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "wilayaLabel": "Ïº┘ä┘ê┘äÏº┘èÏ®",
+  "cityCommuneLabel": "Ïº┘ä┘àÏ»┘è┘åÏ® / Ïº┘äÏ¿┘äÏ»┘èÏ®",
+  "deliveryPreferred": "┘è┘üÏÂ┘æ┘ä Ïº┘äÏ¬┘êÏÁ┘è┘ä",
+  "publishRequestAction": "┘åÏ┤Ï▒ ÏÀ┘äÏ¿ Ïº┘äÏ┤Ï▒ÏºÏí",
+  "requestPublishedTitle": "Ï¬┘à ┘åÏ┤Ï▒ ÏÀ┘äÏ¿ Ïº┘äÏ┤Ï▒ÏºÏí",
+  "requestPublishedSubtitle": "ÏÀ┘äÏ¿┘â ┘àÏ¬ÏºÏ¡ Ïº┘äÏó┘å ┘ä┘äÏ¿ÏºÏªÏ╣┘è┘å ┘êÏº┘ä┘àÏ┤Ï¬Ï▒┘è┘å ┘ü┘è Ïº┘ä┘àÏ¼Ï¬┘àÏ╣.",
+  "signedInAs": "Ï¬┘à Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä Ï¿ÏºÏ│┘à",
+  "roleLabel": "Ïº┘äÏ»┘êÏ▒",
+  "accountPendingSetup": "Ï¬┘à Ï¬Ï│Ï¼┘è┘ä Ï»Ï«┘ê┘ä┘âÏî ┘ê┘ä┘â┘å ┘ä┘à ┘èÏ¬┘à Ïº┘äÏ¬Ï╣Ï▒┘ü Ï╣┘ä┘ë ┘å┘êÏ╣ Ïº┘äÏ¡Ï│ÏºÏ¿ Ï¿Ï╣Ï».",
+  "setGroupDeadline": "Ï¬Ï¡Ï»┘èÏ» ┘à┘êÏ╣Ï» ┘å┘çÏºÏª┘è ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "optionalOffNoDeadline": "ÏºÏ«Ï¬┘èÏºÏ▒┘è ┬À Ïº┘äÏÑ┘è┘éÏº┘ü ┘èÏ╣┘å┘è Ï¿Ï»┘ê┘å ┘à┘êÏ╣Ï» ┘å┘çÏºÏª┘è",
+  "deadlineDateTime": "Ï¬ÏºÏ▒┘èÏ« ┘ê┘ê┘éÏ¬ Ïº┘ä┘à┘êÏ╣Ï» Ïº┘ä┘å┘çÏºÏª┘è",
+  "deadlineWithDate": "Ïº┘ä┘à┘êÏ╣Ï» Ïº┘ä┘å┘çÏºÏª┘è ┬À {date}",
   "@deadlineWithDate": {
     "placeholders": {
       "date": {
@@ -2029,9 +2029,9 @@
       }
     }
   },
-  "statusFormingLabel": "قيد التشكيل",
-  "statusTargetReachedLabel": "تم بلوغ الهدف",
-  "participantsProgress": "المشاركون · {current}/{target}",
+  "statusFormingLabel": "┘é┘èÏ» Ïº┘äÏ¬Ï┤┘â┘è┘ä",
+  "statusTargetReachedLabel": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü",
+  "participantsProgress": "Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å ┬À {current}/{target}",
   "@participantsProgress": {
     "placeholders": {
       "current": {
@@ -2042,7 +2042,7 @@
       }
     }
   },
-  "committedUnitsProgress": "الوحدات المحجوزة · {current}/{target}",
+  "committedUnitsProgress": "Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï® ┬À {current}/{target}",
   "@committedUnitsProgress": {
     "placeholders": {
       "current": {
@@ -2053,7 +2053,7 @@
       }
     }
   },
-  "stepOfThree": "{step} من 3",
+  "stepOfThree": "{step} ┘à┘å 3",
   "@stepOfThree": {
     "placeholders": {
       "step": {
@@ -2061,13 +2061,13 @@
       }
     }
   },
-  "discoverDealsTitle": "اكتشف العروض",
-  "discoverDealsSubtitle": "اعثر على منتجاتك المفضلة من البائعين المحليين. استكشف حسب الموقع والفئة وما تحب.",
-  "onboarding2Subtitle": "اختر هدف مجموعة البائع وكميتك الخاصة بشكل منفصل. مجموع الوحدات المحجوزة من الأعضاء يفتح نفس السعر المخفّض للجميع.",
-  "trackGroupOrdersTitle": "تتبع طلبات المجموعة",
-  "trackGroupOrdersSubtitle": "تابع كل طلب جماعي، من تأكيد البائع إلى التوصيل أو الاستلام. اعرف حالة طلبك في مكان واحد.",
-  "sellerBannerTag": "نشاطك التجاري ينمو معاً",
-  "welcomeBackUser": "مرحباً بعودتك، {name}",
+  "discoverDealsTitle": "Ïº┘âÏ¬Ï┤┘ü Ïº┘äÏ╣Ï▒┘êÏÂ",
+  "discoverDealsSubtitle": "ÏºÏ╣Ï½Ï▒ Ï╣┘ä┘ë ┘à┘åÏ¬Ï¼ÏºÏ¬┘â Ïº┘ä┘à┘üÏÂ┘äÏ® ┘à┘å Ïº┘äÏ¿ÏºÏªÏ╣┘è┘å Ïº┘ä┘àÏ¡┘ä┘è┘è┘å. ÏºÏ│Ï¬┘âÏ┤┘ü Ï¡Ï│Ï¿ Ïº┘ä┘à┘ê┘éÏ╣ ┘êÏº┘ä┘üÏªÏ® ┘ê┘àÏº Ï¬Ï¡Ï¿.",
+  "onboarding2Subtitle": "ÏºÏ«Ï¬Ï▒ ┘çÏ»┘ü ┘àÏ¼┘à┘êÏ╣Ï® Ïº┘äÏ¿ÏºÏªÏ╣ ┘ê┘â┘à┘èÏ¬┘â Ïº┘äÏ«ÏºÏÁÏ® Ï¿Ï┤┘â┘ä ┘à┘å┘üÏÁ┘ä. ┘àÏ¼┘à┘êÏ╣ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï® ┘à┘å Ïº┘äÏúÏ╣ÏÂÏºÏí ┘è┘üÏ¬Ï¡ ┘å┘üÏ│ Ïº┘äÏ│Ï╣Ï▒ Ïº┘ä┘àÏ«┘ü┘æÏÂ ┘ä┘äÏ¼┘à┘èÏ╣.",
+  "trackGroupOrdersTitle": "Ï¬Ï¬Ï¿Ï╣ ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "trackGroupOrdersSubtitle": "Ï¬ÏºÏ¿Ï╣ ┘â┘ä ÏÀ┘äÏ¿ Ï¼┘àÏºÏ╣┘èÏî ┘à┘å Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¿ÏºÏªÏ╣ ÏÑ┘ä┘ë Ïº┘äÏ¬┘êÏÁ┘è┘ä Ïú┘ê Ïº┘äÏºÏ│Ï¬┘äÏº┘à. ÏºÏ╣Ï▒┘ü Ï¡Ïº┘äÏ® ÏÀ┘äÏ¿┘â ┘ü┘è ┘à┘âÏº┘å ┘êÏºÏ¡Ï».",
+  "sellerBannerTag": "┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è ┘è┘å┘à┘ê ┘àÏ╣Ïº┘ï",
+  "welcomeBackUser": "┘àÏ▒Ï¡Ï¿Ïº┘ï Ï¿Ï╣┘êÏ»Ï¬┘âÏî {name}",
   "@welcomeBackUser": {
     "placeholders": {
       "name": {
@@ -2075,12 +2075,12 @@
       }
     }
   },
-  "sellerDashboardSubtitle": "تابع عروضك ومجموعات الشراء في مكان واحد.",
-  "yourPromotionsHeading": "عروضك",
-  "noSellerPromotions": "لم يتم العثور على عروض لحساب البائع هذا.",
-  "noSellerPromotionsSubtitle": "ستظهر العروض المنشورة المرتبطة بهذا الحساب هنا.",
-  "reviewBuyingGroupsPrompt": "راجع مجموعات الشراء ونشاط المشاركين",
-  "availableStatusLabel": "{count} متاح · {status}",
+  "sellerDashboardSubtitle": "Ï¬ÏºÏ¿Ï╣ Ï╣Ï▒┘êÏÂ┘â ┘ê┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí ┘ü┘è ┘à┘âÏº┘å ┘êÏºÏ¡Ï».",
+  "yourPromotionsHeading": "Ï╣Ï▒┘êÏÂ┘â",
+  "noSellerPromotions": "┘ä┘à ┘èÏ¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë Ï╣Ï▒┘êÏÂ ┘äÏ¡Ï│ÏºÏ¿ Ïº┘äÏ¿ÏºÏªÏ╣ ┘çÏ░Ïº.",
+  "noSellerPromotionsSubtitle": "Ï│Ï¬Ï©┘çÏ▒ Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘ä┘à┘åÏ┤┘êÏ▒Ï® Ïº┘ä┘àÏ▒Ï¬Ï¿ÏÀÏ® Ï¿┘çÏ░Ïº Ïº┘äÏ¡Ï│ÏºÏ¿ ┘ç┘åÏº.",
+  "reviewBuyingGroupsPrompt": "Ï▒ÏºÏ¼Ï╣ ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí ┘ê┘åÏ┤ÏºÏÀ Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å",
+  "availableStatusLabel": "{count} ┘àÏ¬ÏºÏ¡ ┬À {status}",
   "@availableStatusLabel": {
     "placeholders": {
       "count": {
@@ -2091,30 +2091,30 @@
       }
     }
   },
-  "buyerWorkspaceHeader": "مساحة عمل المشتري",
-  "publishRequestHeader": "نشر طلب",
-  "groupSetupHeader": "إعداد المجموعة",
-  "reviewRequestHeader": "مراجعة الطلب",
-  "step1ProductDetails": "1 من 3 · تفاصيل المنتج",
-  "bringBuyersTogether": "اجمع المشترين معاً.",
-  "buyerRequestDesc": "انشر طلب شراء، وليس عرض بائع. نسّق الطلب؛ والبائع يحدد الأسعار حسب الكمية.",
-  "enterProductNameHint": "أدخل اسم المنتج",
-  "describeLookingForHint": "صف ما تبحث عنه...",
-  "orderManagementTitle": "إدارة الطلبات",
-  "ordersWithoutCheckout": "طلباتك، بدون دفع إلكتروني",
-  "noGroupsAwaitingApproval": "لا توجد مجموعات بانتظار موافقة البائع.",
-  "noOrdersInStatus": "لا توجد طلبات في هذه الحالة حالياً.",
-  "groupRejectedReleased": "تم رفض المجموعة وتحرير جميع الالتزامات.",
-  "approveGroupTitle": "الموافقة على المجموعة",
-  "prepareOrderTitle": "تجهيز الطلب",
-  "orderNotFound": "الطلب غير موجود.",
-  "handoverConfirmed": "تم تأكيد التسليم! تم وضع علامة مكتمل على الطلب.",
-  "orderCancelledReleased": "تم إلغاء الطلب وتحرير الوحدات المحجوزة.",
-  "buyerNotifiedPickup": "تم إشعار المشتري: الطلب جاهز للاستلام!",
-  "validStockNumber": "أدخل رقمًا صالحًا للمخزون.",
-  "inventoryStockSaved": "تم حفظ مخزون المنتج!",
-  "editBuyAlonePrice": "تعديل سعر الشراء المنفرد",
-  "editQuantityTierPrice": "تعديل سعر {quantity}+ وحدات",
+  "buyerWorkspaceHeader": "┘àÏ│ÏºÏ¡Ï® Ï╣┘à┘ä Ïº┘ä┘àÏ┤Ï¬Ï▒┘è",
+  "publishRequestHeader": "┘åÏ┤Ï▒ ÏÀ┘äÏ¿",
+  "groupSetupHeader": "ÏÑÏ╣Ï»ÏºÏ» Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "reviewRequestHeader": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘äÏÀ┘äÏ¿",
+  "step1ProductDetails": "1 ┘à┘å 3 ┬À Ï¬┘üÏºÏÁ┘è┘ä Ïº┘ä┘à┘åÏ¬Ï¼",
+  "bringBuyersTogether": "ÏºÏ¼┘àÏ╣ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å ┘àÏ╣Ïº┘ï.",
+  "buyerRequestDesc": "Ïº┘åÏ┤Ï▒ ÏÀ┘äÏ¿ Ï┤Ï▒ÏºÏíÏî ┘ê┘ä┘èÏ│ Ï╣Ï▒ÏÂ Ï¿ÏºÏªÏ╣. ┘åÏ│┘æ┘é Ïº┘äÏÀ┘äÏ¿Ïø ┘êÏº┘äÏ¿ÏºÏªÏ╣ ┘èÏ¡Ï»Ï» Ïº┘äÏúÏ│Ï╣ÏºÏ▒ Ï¡Ï│Ï¿ Ïº┘ä┘â┘à┘èÏ®.",
+  "enterProductNameHint": "ÏúÏ»Ï«┘ä ÏºÏ│┘à Ïº┘ä┘à┘åÏ¬Ï¼",
+  "describeLookingForHint": "ÏÁ┘ü ┘àÏº Ï¬Ï¿Ï¡Ï½ Ï╣┘å┘ç...",
+  "orderManagementTitle": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏÀ┘äÏ¿ÏºÏ¬",
+  "ordersWithoutCheckout": "ÏÀ┘äÏ¿ÏºÏ¬┘âÏî Ï¿Ï»┘ê┘å Ï»┘üÏ╣ ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "noGroupsAwaitingApproval": "┘äÏº Ï¬┘êÏ¼Ï» ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ ┘à┘êÏº┘ü┘éÏ® Ïº┘äÏ¿ÏºÏªÏ╣.",
+  "noOrdersInStatus": "┘äÏº Ï¬┘êÏ¼Ï» ÏÀ┘äÏ¿ÏºÏ¬ ┘ü┘è ┘çÏ░┘ç Ïº┘äÏ¡Ïº┘äÏ® Ï¡Ïº┘ä┘èÏº┘ï.",
+  "groupRejectedReleased": "Ï¬┘à Ï▒┘üÏÂ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘êÏ¬Ï¡Ï▒┘èÏ▒ Ï¼┘à┘èÏ╣ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬.",
+  "approveGroupTitle": "Ïº┘ä┘à┘êÏº┘ü┘éÏ® Ï╣┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "prepareOrderTitle": "Ï¬Ï¼┘ç┘èÏ▓ Ïº┘äÏÀ┘äÏ¿",
+  "orderNotFound": "Ïº┘äÏÀ┘äÏ¿ Ï║┘èÏ▒ ┘à┘êÏ¼┘êÏ».",
+  "handoverConfirmed": "Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¬Ï│┘ä┘è┘à! Ï¬┘à ┘êÏÂÏ╣ Ï╣┘äÏº┘àÏ® ┘à┘âÏ¬┘à┘ä Ï╣┘ä┘ë Ïº┘äÏÀ┘äÏ¿.",
+  "orderCancelledReleased": "Ï¬┘à ÏÑ┘äÏ║ÏºÏí Ïº┘äÏÀ┘äÏ¿ ┘êÏ¬Ï¡Ï▒┘èÏ▒ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï®.",
+  "buyerNotifiedPickup": "Ï¬┘à ÏÑÏ┤Ï╣ÏºÏ▒ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è: Ïº┘äÏÀ┘äÏ¿ Ï¼Ïº┘çÏ▓ ┘ä┘äÏºÏ│Ï¬┘äÏº┘à!",
+  "validStockNumber": "ÏúÏ»Ï«┘ä Ï▒┘é┘à┘ïÏº ÏÁÏº┘äÏ¡┘ïÏº ┘ä┘ä┘àÏ«Ï▓┘ê┘å.",
+  "inventoryStockSaved": "Ï¬┘à Ï¡┘üÏ© ┘àÏ«Ï▓┘ê┘å Ïº┘ä┘à┘åÏ¬Ï¼!",
+  "editBuyAlonePrice": "Ï¬Ï╣Ï»┘è┘ä Ï│Ï╣Ï▒ Ïº┘äÏ┤Ï▒ÏºÏí Ïº┘ä┘à┘å┘üÏ▒Ï»",
+  "editQuantityTierPrice": "Ï¬Ï╣Ï»┘è┘ä Ï│Ï╣Ï▒ {quantity}+ ┘êÏ¡Ï»ÏºÏ¬",
   "@editQuantityTierPrice": {
     "placeholders": {
       "quantity": {
@@ -2122,19 +2122,19 @@
       }
     }
   },
-  "updateTier": "تحديث الشريحة",
-  "priceTierUpdatedForFutureGroups": "تم تحديث شريحة السعر للمجموعات المستقبلية.",
-  "promotionSettings": "إعدادات العرض",
-  "freeDeliveryAvailable": "التوصيل المجاني متاح",
-  "promotionStatusLabel": "حالة العرض",
-  "draftStatus": "مسودة",
-  "endedStatus": "منتهٍ",
-  "saveSettings": "حفظ الإعدادات",
-  "createGroupForPromotionTitle": "إنشاء مجموعة لهذا العرض",
-  "createdGroupForPromotion": "تم إنشاء مجموعة لهذا العرض!",
-  "promotionNotFound": "لم يتم العثور على العرض.",
-  "managePromotionTitle": "إدارة العرض",
-  "sellerPromotionTag": "{seller} · بائع",
+  "updateTier": "Ï¬Ï¡Ï»┘èÏ½ Ïº┘äÏ┤Ï▒┘èÏ¡Ï®",
+  "priceTierUpdatedForFutureGroups": "Ï¬┘à Ï¬Ï¡Ï»┘èÏ½ Ï┤Ï▒┘èÏ¡Ï® Ïº┘äÏ│Ï╣Ï▒ ┘ä┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘ä┘àÏ│Ï¬┘éÏ¿┘ä┘èÏ®.",
+  "promotionSettings": "ÏÑÏ╣Ï»ÏºÏ»ÏºÏ¬ Ïº┘äÏ╣Ï▒ÏÂ",
+  "freeDeliveryAvailable": "Ïº┘äÏ¬┘êÏÁ┘è┘ä Ïº┘ä┘àÏ¼Ïº┘å┘è ┘àÏ¬ÏºÏ¡",
+  "promotionStatusLabel": "Ï¡Ïº┘äÏ® Ïº┘äÏ╣Ï▒ÏÂ",
+  "draftStatus": "┘àÏ│┘êÏ»Ï®",
+  "endedStatus": "┘à┘åÏ¬┘ç┘ì",
+  "saveSettings": "Ï¡┘üÏ© Ïº┘äÏÑÏ╣Ï»ÏºÏ»ÏºÏ¬",
+  "createGroupForPromotionTitle": "ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï® ┘ä┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
+  "createdGroupForPromotion": "Ï¬┘à ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï® ┘ä┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ!",
+  "promotionNotFound": "┘ä┘à ┘èÏ¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë Ïº┘äÏ╣Ï▒ÏÂ.",
+  "managePromotionTitle": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ╣Ï▒ÏÂ",
+  "sellerPromotionTag": "{seller} ┬À Ï¿ÏºÏªÏ╣",
   "@sellerPromotionTag": {
     "placeholders": {
       "seller": {
@@ -2142,9 +2142,9 @@
       }
     }
   },
-  "managingBusinessPromotion": "أنت تدير عرض نشاطك التجاري.",
-  "groupTierBuyAlone": "شراء منفرد",
-  "groupTierQuantityUnits": "{quantity}+ وحدات للمجموعة",
+  "managingBusinessPromotion": "Ïú┘åÏ¬ Ï¬Ï»┘èÏ▒ Ï╣Ï▒ÏÂ ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è.",
+  "groupTierBuyAlone": "Ï┤Ï▒ÏºÏí ┘à┘å┘üÏ▒Ï»",
+  "groupTierQuantityUnits": "{quantity}+ ┘êÏ¡Ï»ÏºÏ¬ ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®",
   "@groupTierQuantityUnits": {
     "placeholders": {
       "quantity": {
@@ -2152,10 +2152,10 @@
       }
     }
   },
-  "unitPriceLabel": "سعر الوحدة",
-  "oneUnitLabel": "وحدة واحدة",
-  "totalGroupQuantityLabel": "إجمالي كمية المجموعة",
-  "saveTierAmount": "وفّر {amount}",
+  "unitPriceLabel": "Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï®",
+  "oneUnitLabel": "┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï®",
+  "totalGroupQuantityLabel": "ÏÑÏ¼┘àÏº┘ä┘è ┘â┘à┘èÏ® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "saveTierAmount": "┘ê┘ü┘æÏ▒ {amount}",
   "@saveTierAmount": {
     "placeholders": {
       "amount": {
@@ -2163,12 +2163,12 @@
       }
     }
   },
-  "manageSettingsAction": "إدارة الإعدادات",
-  "associatedGroupsTitle": "المجموعات المرتبطة",
-  "inventoryStockTitle": "المخزون والكميات",
-  "conditionTitle": "الحالة",
-  "fixedStatus": "ثابت",
-  "committedUnitsCount": "الوحدات الملتزم بها: {quantity} وحدة",
+  "manageSettingsAction": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏÑÏ╣Ï»ÏºÏ»ÏºÏ¬",
+  "associatedGroupsTitle": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘ä┘àÏ▒Ï¬Ï¿ÏÀÏ®",
+  "inventoryStockTitle": "Ïº┘ä┘àÏ«Ï▓┘ê┘å ┘êÏº┘ä┘â┘à┘èÏºÏ¬",
+  "conditionTitle": "Ïº┘äÏ¡Ïº┘äÏ®",
+  "fixedStatus": "Ï½ÏºÏ¿Ï¬",
+  "committedUnitsCount": "Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº: {quantity} ┘êÏ¡Ï»Ï®",
   "@committedUnitsCount": {
     "placeholders": {
       "quantity": {
@@ -2176,8 +2176,8 @@
       }
     }
   },
-  "reservedStatus": "محجوز",
-  "availableUnitsCount": "الوحدات المتاحة: {quantity} وحدة",
+  "reservedStatus": "┘àÏ¡Ï¼┘êÏ▓",
+  "availableUnitsCount": "Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¬ÏºÏ¡Ï®: {quantity} ┘êÏ¡Ï»Ï®",
   "@availableUnitsCount": {
     "placeholders": {
       "quantity": {
@@ -2185,8 +2185,8 @@
       }
     }
   },
-  "liveStatus": "مباشر",
-  "stockCannotBeReducedBelowCommitted": "لا يمكن خفض المخزون عن {quantity} وحدة ملتزم بها.",
+  "liveStatus": "┘àÏ¿ÏºÏ┤Ï▒",
+  "stockCannotBeReducedBelowCommitted": "┘äÏº ┘è┘à┘â┘å Ï«┘üÏÂ Ïº┘ä┘àÏ«Ï▓┘ê┘å Ï╣┘å {quantity} ┘êÏ¡Ï»Ï® ┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº.",
   "@stockCannotBeReducedBelowCommitted": {
     "placeholders": {
       "quantity": {
@@ -2194,10 +2194,10 @@
       }
     }
   },
-  "saveStock": "حفظ المخزون",
-  "locationAndFulfilment": "الموقع والتنفيذ",
-  "conditionsAndGroupSettings": "الشروط وإعدادات المجموعة",
-  "groupQuantityBounds": "• من {minimum} إلى {maximum} وحدة لكل مجموعة",
+  "saveStock": "Ï¡┘üÏ© Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "locationAndFulfilment": "Ïº┘ä┘à┘ê┘éÏ╣ ┘êÏº┘äÏ¬┘å┘ü┘èÏ░",
+  "conditionsAndGroupSettings": "Ïº┘äÏ┤Ï▒┘êÏÀ ┘êÏÑÏ╣Ï»ÏºÏ»ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "groupQuantityBounds": "ÔÇó ┘à┘å {minimum} ÏÑ┘ä┘ë {maximum} ┘êÏ¡Ï»Ï® ┘ä┘â┘ä ┘àÏ¼┘à┘êÏ╣Ï®",
   "@groupQuantityBounds": {
     "placeholders": {
       "minimum": {
@@ -2208,11 +2208,11 @@
       }
     }
   },
-  "freeDeliveryIncluded": "• التوصيل المجاني مشمول",
-  "bothTargetsRequiredBullet": "• يجب بلوغ هدفي المشاركين والكمية المحددين بدقة",
-  "buyersCanCreateUnitGroups": "• يمكن للمشترين إنشاء مجموعات حسب الكمية",
-  "sellerCreatesGroups": "• ينشئ البائع المجموعات",
-  "createdByUser": "أنشأها {creator}",
+  "freeDeliveryIncluded": "ÔÇó Ïº┘äÏ¬┘êÏÁ┘è┘ä Ïº┘ä┘àÏ¼Ïº┘å┘è ┘àÏ┤┘à┘ê┘ä",
+  "bothTargetsRequiredBullet": "ÔÇó ┘èÏ¼Ï¿ Ï¿┘ä┘êÏ║ ┘çÏ»┘ü┘è Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å ┘êÏº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ¡Ï»Ï»┘è┘å Ï¿Ï»┘éÏ®",
+  "buyersCanCreateUnitGroups": "ÔÇó ┘è┘à┘â┘å ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ï¡Ï│Ï¿ Ïº┘ä┘â┘à┘èÏ®",
+  "sellerCreatesGroups": "ÔÇó ┘è┘åÏ┤Ïª Ïº┘äÏ¿ÏºÏªÏ╣ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "createdByUser": "Ïú┘åÏ┤Ïú┘çÏº {creator}",
   "@createdByUser": {
     "placeholders": {
       "creator": {
@@ -2220,14 +2220,14 @@
       }
     }
   },
-  "manageGroupAction": "إدارة المجموعة",
-  "multiUnitPurchasing": "الشراء بكميات متعددة",
-  "sellerStatusAwaitingAcceptance": "بانتظار البائع",
-  "sellerStatusOrderConfirmed": "تم تأكيد الطلب",
-  "sellerStatusPreparing": "قيد التجهيز",
-  "sellerStatusDeliveredCollected": "تم التوصيل / الاستلام",
-  "sellerStatusCompleted": "مكتمل",
-  "sellerStatusGroupLabel": "{status} · {group}",
+  "manageGroupAction": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "multiUnitPurchasing": "Ïº┘äÏ┤Ï▒ÏºÏí Ï¿┘â┘à┘èÏºÏ¬ ┘àÏ¬Ï╣Ï»Ï»Ï®",
+  "sellerStatusAwaitingAcceptance": "Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "sellerStatusOrderConfirmed": "Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏÀ┘äÏ¿",
+  "sellerStatusPreparing": "┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓",
+  "sellerStatusDeliveredCollected": "Ï¬┘à Ïº┘äÏ¬┘êÏÁ┘è┘ä / Ïº┘äÏºÏ│Ï¬┘äÏº┘à",
+  "sellerStatusCompleted": "┘à┘âÏ¬┘à┘ä",
+  "sellerStatusGroupLabel": "{status} ┬À {group}",
   "@sellerStatusGroupLabel": {
     "placeholders": {
       "status": {
@@ -2238,7 +2238,7 @@
       }
     }
   },
-  "sellerStatusCountLabel": "{status} · {count}",
+  "sellerStatusCountLabel": "{status} ┬À {count}",
   "@sellerStatusCountLabel": {
     "placeholders": {
       "status": {
@@ -2249,7 +2249,7 @@
       }
     }
   },
-  "cancelledRejectedGroupsCount": "المجموعات الملغاة / المرفوضة ({count})",
+  "cancelledRejectedGroupsCount": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘ä┘à┘äÏ║ÏºÏ® / Ïº┘ä┘àÏ▒┘ü┘êÏÂÏ® ({count})",
   "@cancelledRejectedGroupsCount": {
     "placeholders": {
       "count": {
@@ -2257,7 +2257,7 @@
       }
     }
   },
-  "closedGroupsHistoryCount": "{count} مجموعة مغلقة في السجل.",
+  "closedGroupsHistoryCount": "{count} ┘àÏ¼┘à┘êÏ╣Ï® ┘àÏ║┘ä┘éÏ® ┘ü┘è Ïº┘äÏ│Ï¼┘ä.",
   "@closedGroupsHistoryCount": {
     "placeholders": {
       "count": {
@@ -2265,13 +2265,13 @@
       }
     }
   },
-  "committedStockReservedTitle": "المخزون الملتزم به يبقى محجوزًا",
-  "committedStockReservedDescription": "يتطلب قبول المجموعة توفر مخزون لجميع أعضائها. لا يمكن أن يقل المخزون عن الكمية المحجوزة. تؤثر تعديلات الأسعار على المجموعات المستقبلية فقط.",
-  "backToDashboard": "العودة إلى لوحة التحكم",
-  "sellerUpToDateTitle": "أنت على اطلاع",
-  "refreshAvailabilityDescription": "حدّث للتحقق من التوفر الحالي. تبقى الالتزامات المحفوظة محمية.",
-  "refreshLatestUpdates": "تحديث آخر المستجدات",
-  "acceptedGroupOrders": "تم قبول {group} وإنشاء {count} طلبات للمشترين.",
+  "committedStockReservedTitle": "Ïº┘ä┘àÏ«Ï▓┘ê┘å Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘ç ┘èÏ¿┘é┘ë ┘àÏ¡Ï¼┘êÏ▓┘ïÏº",
+  "committedStockReservedDescription": "┘èÏ¬ÏÀ┘äÏ¿ ┘éÏ¿┘ê┘ä Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ï¬┘ê┘üÏ▒ ┘àÏ«Ï▓┘ê┘å ┘äÏ¼┘à┘èÏ╣ ÏúÏ╣ÏÂÏºÏª┘çÏº. ┘äÏº ┘è┘à┘â┘å Ïú┘å ┘è┘é┘ä Ïº┘ä┘àÏ«Ï▓┘ê┘å Ï╣┘å Ïº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï®. Ï¬ÏñÏ½Ï▒ Ï¬Ï╣Ï»┘è┘äÏºÏ¬ Ïº┘äÏúÏ│Ï╣ÏºÏ▒ Ï╣┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘ä┘àÏ│Ï¬┘éÏ¿┘ä┘èÏ® ┘ü┘éÏÀ.",
+  "backToDashboard": "Ïº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘ä┘êÏ¡Ï® Ïº┘äÏ¬Ï¡┘â┘à",
+  "sellerUpToDateTitle": "Ïú┘åÏ¬ Ï╣┘ä┘ë ÏºÏÀ┘äÏºÏ╣",
+  "refreshAvailabilityDescription": "Ï¡Ï»┘æÏ½ ┘ä┘äÏ¬Ï¡┘é┘é ┘à┘å Ïº┘äÏ¬┘ê┘üÏ▒ Ïº┘äÏ¡Ïº┘ä┘è. Ï¬Ï¿┘é┘ë Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬ Ïº┘ä┘àÏ¡┘ü┘êÏ©Ï® ┘àÏ¡┘à┘èÏ®.",
+  "refreshLatestUpdates": "Ï¬Ï¡Ï»┘èÏ½ ÏóÏ«Ï▒ Ïº┘ä┘àÏ│Ï¬Ï¼Ï»ÏºÏ¬",
+  "acceptedGroupOrders": "Ï¬┘à ┘éÏ¿┘ê┘ä {group} ┘êÏÑ┘åÏ┤ÏºÏí {count} ÏÀ┘äÏ¿ÏºÏ¬ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å.",
   "@acceptedGroupOrders": {
     "placeholders": {
       "group": {
@@ -2282,9 +2282,9 @@
       }
     }
   },
-  "groupRejectedCommitmentsReleased": "تم رفض المجموعة وتحرير جميع الالتزامات.",
-  "awaitingSellerReviewGroup": "بانتظار البائع · مراجعة المجموعة",
-  "exactParticipantsProgress": "المشاركون المحددون {current}/{target} · الكمية {quantity}/{quantityTarget}",
+  "groupRejectedCommitmentsReleased": "Ï¬┘à Ï▒┘üÏÂ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® ┘êÏ¬Ï¡Ï▒┘èÏ▒ Ï¼┘à┘èÏ╣ Ïº┘äÏº┘äÏ¬Ï▓Ïº┘àÏºÏ¬.",
+  "awaitingSellerReviewGroup": "Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘äÏ¿ÏºÏªÏ╣ ┬À ┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "exactParticipantsProgress": "Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘ê┘å Ïº┘ä┘àÏ¡Ï»Ï»┘ê┘å {current}/{target} ┬À Ïº┘ä┘â┘à┘èÏ® {quantity}/{quantityTarget}",
   "@exactParticipantsProgress": {
     "placeholders": {
       "current": {
@@ -2301,9 +2301,9 @@
       }
     }
   },
-  "bothTargetsReachedJoiningLocked": "تم بلوغ الهدفين · تم إيقاف الانضمام",
-  "stockAndProtectedPricing": "المخزون والأسعار المحمية",
-  "groupProductQuantityPrice": "{product} · {quantity} × {price}",
+  "bothTargetsReachedJoiningLocked": "Ï¬┘à Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å ┬À Ï¬┘à ÏÑ┘è┘éÏº┘ü Ïº┘äÏº┘åÏÂ┘àÏº┘à",
+  "stockAndProtectedPricing": "Ïº┘ä┘àÏ«Ï▓┘ê┘å ┘êÏº┘äÏúÏ│Ï╣ÏºÏ▒ Ïº┘ä┘àÏ¡┘à┘èÏ®",
+  "groupProductQuantityPrice": "{product} ┬À {quantity} ├ù {price}",
   "@groupProductQuantityPrice": {
     "placeholders": {
       "product": {
@@ -2317,7 +2317,7 @@
       }
     }
   },
-  "groupOrderValueAmount": "قيمة طلب المجموعة: {amount}",
+  "groupOrderValueAmount": "┘é┘è┘àÏ® ÏÀ┘äÏ¿ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®: {amount}",
   "@groupOrderValueAmount": {
     "placeholders": {
       "amount": {
@@ -2325,7 +2325,7 @@
       }
     }
   },
-  "unitsReservedFromStock": "تم حجز {quantity} وحدة من مخزون قدره {stock} وحدة",
+  "unitsReservedFromStock": "Ï¬┘à Ï¡Ï¼Ï▓ {quantity} ┘êÏ¡Ï»Ï® ┘à┘å ┘àÏ«Ï▓┘ê┘å ┘éÏ»Ï▒┘ç {stock} ┘êÏ¡Ï»Ï®",
   "@unitsReservedFromStock": {
     "placeholders": {
       "quantity": {
@@ -2336,9 +2336,9 @@
       }
     }
   },
-  "committedPricesCannotBeRaised": "لا يمكن رفع الأسعار الملتزم بها.",
-  "buyerCommitmentsTitle": "التزامات المشترين",
-  "buyerQuantityPrice": "{buyer} · {quantity} وحدة · {amount}",
+  "committedPricesCannotBeRaised": "┘äÏº ┘è┘à┘â┘å Ï▒┘üÏ╣ Ïº┘äÏúÏ│Ï╣ÏºÏ▒ Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº.",
+  "buyerCommitmentsTitle": "Ïº┘äÏ¬Ï▓Ïº┘àÏºÏ¬ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å",
+  "buyerQuantityPrice": "{buyer} ┬À {quantity} ┘êÏ¡Ï»Ï® ┬À {amount}",
   "@buyerQuantityPrice": {
     "placeholders": {
       "buyer": {
@@ -2352,8 +2352,8 @@
       }
     }
   },
-  "confirmFulfilmentTitle": "تأكيد تنفيذ الطلب",
-  "acceptanceCreatesBuyerOrders": "ينشئ القبول تلقائيًا {count} طلبات للمشترين.",
+  "confirmFulfilmentTitle": "Ï¬Ïú┘â┘èÏ» Ï¬┘å┘ü┘èÏ░ Ïº┘äÏÀ┘äÏ¿",
+  "acceptanceCreatesBuyerOrders": "┘è┘åÏ┤Ïª Ïº┘ä┘éÏ¿┘ê┘ä Ï¬┘ä┘éÏºÏª┘è┘ïÏº {count} ÏÀ┘äÏ¿ÏºÏ¬ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å.",
   "@acceptanceCreatesBuyerOrders": {
     "placeholders": {
       "count": {
@@ -2361,8 +2361,8 @@
       }
     }
   },
-  "coDealDoesNotProcessPayments": "لا تعالج CoDeal المدفوعات مطلقًا.",
-  "theoreticalCommissionNotCollected": "العمولة النظرية 5٪: {amount}. ليست إيرادًا محصلًا.",
+  "coDealDoesNotProcessPayments": "┘äÏº Ï¬Ï╣Ïº┘äÏ¼ CoDeal Ïº┘ä┘àÏ»┘ü┘êÏ╣ÏºÏ¬ ┘àÏÀ┘ä┘é┘ïÏº.",
+  "theoreticalCommissionNotCollected": "Ïº┘äÏ╣┘à┘ê┘äÏ® Ïº┘ä┘åÏ©Ï▒┘èÏ® 5┘¬: {amount}. ┘ä┘èÏ│Ï¬ ÏÑ┘èÏ▒ÏºÏ»┘ïÏº ┘àÏ¡ÏÁ┘ä┘ïÏº.",
   "@theoreticalCommissionNotCollected": {
     "placeholders": {
       "amount": {
@@ -2370,12 +2370,12 @@
       }
     }
   },
-  "acceptCreateBuyerOrders": "قبول وإنشاء طلبات المشترين",
-  "rejectStockUnavailable": "رفض · المخزون غير متاح",
-  "reviewStockConflict": "مراجعة تعارض المخزون",
-  "handoverConfirmedOrderCompleted": "تم تأكيد التسليم! تم وضع علامة مكتمل على الطلب.",
-  "orderCancelledReservedUnitsReleased": "تم إلغاء الطلب وتحرير الوحدات المحجوزة.",
-  "sellerCompletedOrderRef": "مكتمل · {order}",
+  "acceptCreateBuyerOrders": "┘éÏ¿┘ê┘ä ┘êÏÑ┘åÏ┤ÏºÏí ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è┘å",
+  "rejectStockUnavailable": "Ï▒┘üÏÂ ┬À Ïº┘ä┘àÏ«Ï▓┘ê┘å Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡",
+  "reviewStockConflict": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ï¬Ï╣ÏºÏ▒ÏÂ Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "handoverConfirmedOrderCompleted": "Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¬Ï│┘ä┘è┘à! Ï¬┘à ┘êÏÂÏ╣ Ï╣┘äÏº┘àÏ® ┘à┘âÏ¬┘à┘ä Ï╣┘ä┘ë Ïº┘äÏÀ┘äÏ¿.",
+  "orderCancelledReservedUnitsReleased": "Ï¬┘à ÏÑ┘äÏ║ÏºÏí Ïº┘äÏÀ┘äÏ¿ ┘êÏ¬Ï¡Ï▒┘èÏ▒ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï®.",
+  "sellerCompletedOrderRef": "┘à┘âÏ¬┘à┘ä ┬À {order}",
   "@sellerCompletedOrderRef": {
     "placeholders": {
       "order": {
@@ -2383,7 +2383,7 @@
       }
     }
   },
-  "sellerPreparingOrderRef": "قيد التجهيز · {order}",
+  "sellerPreparingOrderRef": "┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓ ┬À {order}",
   "@sellerPreparingOrderRef": {
     "placeholders": {
       "order": {
@@ -2391,7 +2391,7 @@
       }
     }
   },
-  "protectedOrderQuantityPrice": "{buyer} · {quantity} × {price}",
+  "protectedOrderQuantityPrice": "{buyer} ┬À {quantity} ├ù {price}",
   "@protectedOrderQuantityPrice": {
     "placeholders": {
       "buyer": {
@@ -2405,7 +2405,7 @@
       }
     }
   },
-  "protectedOrderTotal": "إجمالي الطلب المحمي {amount}",
+  "protectedOrderTotal": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘äÏÀ┘äÏ¿ Ïº┘ä┘àÏ¡┘à┘è {amount}",
   "@protectedOrderTotal": {
     "placeholders": {
       "amount": {
@@ -2413,7 +2413,7 @@
       }
     }
   },
-  "orderPhaseProgression": "تم تأكيد البائع ← تم تأكيد الطلب ← قيد التجهيز{completed}",
+  "orderPhaseProgression": "Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¿ÏºÏªÏ╣ ÔåÉ Ï¬┘à Ï¬Ïú┘â┘èÏ» Ïº┘äÏÀ┘äÏ¿ ÔåÉ ┘é┘èÏ» Ïº┘äÏ¬Ï¼┘ç┘èÏ▓{completed}",
   "@orderPhaseProgression": {
     "placeholders": {
       "completed": {
@@ -2421,8 +2421,8 @@
       }
     }
   },
-  "fulfilmentChoiceTitle": "طريقة الاستلام",
-  "pickupAtSellerLocation": "الاستلام · {seller}، {location}",
+  "fulfilmentChoiceTitle": "ÏÀÏ▒┘è┘éÏ® Ïº┘äÏºÏ│Ï¬┘äÏº┘à",
+  "pickupAtSellerLocation": "Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┬À {seller}Ïî {location}",
   "@pickupAtSellerLocation": {
     "placeholders": {
       "seller": {
@@ -2433,7 +2433,7 @@
       }
     }
   },
-  "openingHoursValue": "ساعات العمل · {hours}",
+  "openingHoursValue": "Ï│ÏºÏ╣ÏºÏ¬ Ïº┘äÏ╣┘à┘ä ┬À {hours}",
   "@openingHoursValue": {
     "placeholders": {
       "hours": {
@@ -2441,7 +2441,7 @@
       }
     }
   },
-  "verifyHandoverCode": "تحقق من الرمز {code} عند التسليم.",
+  "verifyHandoverCode": "Ï¬Ï¡┘é┘é ┘à┘å Ïº┘äÏ▒┘àÏ▓ {code} Ï╣┘åÏ» Ïº┘äÏ¬Ï│┘ä┘è┘à.",
   "@verifyHandoverCode": {
     "placeholders": {
       "code": {
@@ -2449,17 +2449,17 @@
       }
     }
   },
-  "deliveryOptionalAgreeWithBuyer": "التوصيل اختياري؛ اتفق عليه مع المشتري.",
-  "buyerPickupReadyNotification": "تم إشعار المشتري: الطلب جاهز للاستلام!",
-  "pickupNotificationSent": "تم إرسال إشعار الاستلام ✓",
-  "readyForPickupNotifyBuyer": "جاهز للاستلام · إشعار المشتري",
-  "handoverCompletedCheck": "اكتمل التسليم ✓",
-  "confirmHandoverAndComplete": "تأكيد التسليم والإكمال",
-  "contactBuyerAction": "التواصل مع المشتري",
-  "cancellationAndStockIssues": "الإلغاء ومشكلات المخزون",
-  "cancellationBeforeFulfilmentDescription": "سجّل سببًا قبل تنفيذ الطلب. أبلغ المشتري وحرر الوحدات المحجوزة مرة واحدة. ترتيبات التسوية خارج CoDeal.",
-  "cancelUnableToFulfil": "إلغاء · تعذر التنفيذ",
-  "sellerOrdersSummary": "{groups} مجموعة بانتظار القبول · {orders} طلبات للمشترين\nصفِّ حسب حالة التنفيذ أدناه.",
+  "deliveryOptionalAgreeWithBuyer": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ÏºÏ«Ï¬┘èÏºÏ▒┘èÏø ÏºÏ¬┘ü┘é Ï╣┘ä┘è┘ç ┘àÏ╣ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è.",
+  "buyerPickupReadyNotification": "Ï¬┘à ÏÑÏ┤Ï╣ÏºÏ▒ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è: Ïº┘äÏÀ┘äÏ¿ Ï¼Ïº┘çÏ▓ ┘ä┘äÏºÏ│Ï¬┘äÏº┘à!",
+  "pickupNotificationSent": "Ï¬┘à ÏÑÏ▒Ï│Ïº┘ä ÏÑÏ┤Ï╣ÏºÏ▒ Ïº┘äÏºÏ│Ï¬┘äÏº┘à Ô£ô",
+  "readyForPickupNotifyBuyer": "Ï¼Ïº┘çÏ▓ ┘ä┘äÏºÏ│Ï¬┘äÏº┘à ┬À ÏÑÏ┤Ï╣ÏºÏ▒ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è",
+  "handoverCompletedCheck": "Ïº┘âÏ¬┘à┘ä Ïº┘äÏ¬Ï│┘ä┘è┘à Ô£ô",
+  "confirmHandoverAndComplete": "Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¬Ï│┘ä┘è┘à ┘êÏº┘äÏÑ┘â┘àÏº┘ä",
+  "contactBuyerAction": "Ïº┘äÏ¬┘êÏºÏÁ┘ä ┘àÏ╣ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è",
+  "cancellationAndStockIssues": "Ïº┘äÏÑ┘äÏ║ÏºÏí ┘ê┘àÏ┤┘â┘äÏºÏ¬ Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "cancellationBeforeFulfilmentDescription": "Ï│Ï¼┘æ┘ä Ï│Ï¿Ï¿┘ïÏº ┘éÏ¿┘ä Ï¬┘å┘ü┘èÏ░ Ïº┘äÏÀ┘äÏ¿. ÏúÏ¿┘äÏ║ Ïº┘ä┘àÏ┤Ï¬Ï▒┘è ┘êÏ¡Ï▒Ï▒ Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¡Ï¼┘êÏ▓Ï® ┘àÏ▒Ï® ┘êÏºÏ¡Ï»Ï®. Ï¬Ï▒Ï¬┘èÏ¿ÏºÏ¬ Ïº┘äÏ¬Ï│┘ê┘èÏ® Ï«ÏºÏ▒Ï¼ CoDeal.",
+  "cancelUnableToFulfil": "ÏÑ┘äÏ║ÏºÏí ┬À Ï¬Ï╣Ï░Ï▒ Ïº┘äÏ¬┘å┘ü┘èÏ░",
+  "sellerOrdersSummary": "{groups} ┘àÏ¼┘à┘êÏ╣Ï® Ï¿Ïº┘åÏ¬Ï©ÏºÏ▒ Ïº┘ä┘éÏ¿┘ê┘ä ┬À {orders} ÏÀ┘äÏ¿ÏºÏ¬ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å\nÏÁ┘ü┘æ┘É Ï¡Ï│Ï¿ Ï¡Ïº┘äÏ® Ïº┘äÏ¬┘å┘ü┘èÏ░ ÏúÏ»┘åÏº┘ç.",
   "@sellerOrdersSummary": {
     "placeholders": {
       "groups": {
@@ -2470,8 +2470,8 @@
       }
     }
   },
-  "allPromotionsFilter": "الكل",
-  "noPromotionsForStatus": "لا توجد عروض بحالة {status} بعد.",
+  "allPromotionsFilter": "Ïº┘ä┘â┘ä",
+  "noPromotionsForStatus": "┘äÏº Ï¬┘êÏ¼Ï» Ï╣Ï▒┘êÏÂ Ï¿Ï¡Ïº┘äÏ® {status} Ï¿Ï╣Ï».",
   "@noPromotionsForStatus": {
     "placeholders": {
       "status": {
@@ -2479,7 +2479,7 @@
       }
     }
   },
-  "promotionsOwnedByStore": "تُعرض فقط العروض المملوكة لـ {store}.",
+  "promotionsOwnedByStore": "Ï¬┘ÅÏ╣Ï▒ÏÂ ┘ü┘éÏÀ Ïº┘äÏ╣Ï▒┘êÏÂ Ïº┘ä┘à┘à┘ä┘ê┘âÏ® ┘ä┘Ç {store}.",
   "@promotionsOwnedByStore": {
     "placeholders": {
       "store": {
@@ -2487,7 +2487,7 @@
       }
     }
   },
-  "associatedGroupsCount": "{count} مجموعة مرتبطة",
+  "associatedGroupsCount": "{count} ┘àÏ¼┘à┘êÏ╣Ï® ┘àÏ▒Ï¬Ï¿ÏÀÏ®",
   "@associatedGroupsCount": {
     "placeholders": {
       "count": {
@@ -2495,9 +2495,9 @@
       }
     }
   },
-  "manageTierAction": "إدارة الشريحة",
-  "tierEditorFirstTitle": "تعديل الشريحة ١ · اشترِ منفردًا",
-  "tierEditorTitle": "تعديل الشريحة {tier}",
+  "manageTierAction": "ÏÑÏ»ÏºÏ▒Ï® Ïº┘äÏ┤Ï▒┘èÏ¡Ï®",
+  "tierEditorFirstTitle": "Ï¬Ï╣Ï»┘è┘ä Ïº┘äÏ┤Ï▒┘èÏ¡Ï® ┘í ┬À ÏºÏ┤Ï¬Ï▒┘É ┘à┘å┘üÏ▒Ï»┘ïÏº",
+  "tierEditorTitle": "Ï¬Ï╣Ï»┘è┘ä Ïº┘äÏ┤Ï▒┘èÏ¡Ï® {tier}",
   "@tierEditorTitle": {
     "placeholders": {
       "tier": {
@@ -2505,25 +2505,25 @@
       }
     }
   },
-  "minimumGroupUnits": "الحد الأدنى لوحدات المجموعة",
-  "unitPriceCurrencyLabel": "سعر الوحدة (دج)",
-  "saveTier": "حفظ الشريحة",
-  "positiveTierPriceError": "حدّد سعرًا موجبًا لكل شريحة سعرية.",
-  "baseAndGroupTierError": "حدّد سعرًا أساسيًا وشريحة مجموعة واحدة على الأقل بسعر أقل.",
-  "promotionDraftSaved": "تم حفظ العرض كمسودة.",
-  "sellerPromotionEditTitle": "تعديل العرض",
-  "sellerPromotionCreateTitle": "إنشاء عرض",
-  "saveDraft": "حفظ كمسودة",
-  "goodDealStartsHere": "الصفقة الجيدة تبدأ من هنا.",
-  "sellerPromotionSetupDescription": "أضف منتجك واضبط أسعار المجموعة حسب الكمية والمخزون والحالة وخيارات التوصيل.",
-  "totalStockLabel": "إجمالي المخزون",
-  "positiveStockValidation": "أدخل وحدة واحدة على الأقل",
-  "stockIntegerInstructions": "أدخل عددًا صحيحًا غير سالب. يجب ألا تتجاوز أهداف المجموعة المخزون المتاح.",
-  "productPhotoOptional": "صورة المنتج (اختيارية)",
-  "makeItWorthSharing": "اجعل العرض جديرًا بالمشاركة",
-  "groupTierInstructions": "شرائح أسعار الشراء الجماعي · يختار المشترون كميتهم الشخصية بشكل منفصل. حدّد إجمالي كمية المجموعة المطلوبة لكل شريحة.",
-  "tierOneBuyAlone": "الشريحة ١ · شراء منفرد",
-  "tierNumberGroupUnits": "الشريحة {tier} · إجمالي {quantity}+ وحدة للمجموعة",
+  "minimumGroupUnits": "Ïº┘äÏ¡Ï» Ïº┘äÏúÏ»┘å┘ë ┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "unitPriceCurrencyLabel": "Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï® (Ï»Ï¼)",
+  "saveTier": "Ï¡┘üÏ© Ïº┘äÏ┤Ï▒┘èÏ¡Ï®",
+  "positiveTierPriceError": "Ï¡Ï»┘æÏ» Ï│Ï╣Ï▒┘ïÏº ┘à┘êÏ¼Ï¿┘ïÏº ┘ä┘â┘ä Ï┤Ï▒┘èÏ¡Ï® Ï│Ï╣Ï▒┘èÏ®.",
+  "baseAndGroupTierError": "Ï¡Ï»┘æÏ» Ï│Ï╣Ï▒┘ïÏº ÏúÏ│ÏºÏ│┘è┘ïÏº ┘êÏ┤Ï▒┘èÏ¡Ï® ┘àÏ¼┘à┘êÏ╣Ï® ┘êÏºÏ¡Ï»Ï® Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä Ï¿Ï│Ï╣Ï▒ Ïú┘é┘ä.",
+  "promotionDraftSaved": "Ï¬┘à Ï¡┘üÏ© Ïº┘äÏ╣Ï▒ÏÂ ┘â┘àÏ│┘êÏ»Ï®.",
+  "sellerPromotionEditTitle": "Ï¬Ï╣Ï»┘è┘ä Ïº┘äÏ╣Ï▒ÏÂ",
+  "sellerPromotionCreateTitle": "ÏÑ┘åÏ┤ÏºÏí Ï╣Ï▒ÏÂ",
+  "saveDraft": "Ï¡┘üÏ© ┘â┘àÏ│┘êÏ»Ï®",
+  "goodDealStartsHere": "Ïº┘äÏÁ┘ü┘éÏ® Ïº┘äÏ¼┘èÏ»Ï® Ï¬Ï¿Ï»Ïú ┘à┘å ┘ç┘åÏº.",
+  "sellerPromotionSetupDescription": "ÏúÏÂ┘ü ┘à┘åÏ¬Ï¼┘â ┘êÏºÏÂÏ¿ÏÀ ÏúÏ│Ï╣ÏºÏ▒ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ï¡Ï│Ï¿ Ïº┘ä┘â┘à┘èÏ® ┘êÏº┘ä┘àÏ«Ï▓┘ê┘å ┘êÏº┘äÏ¡Ïº┘äÏ® ┘êÏ«┘èÏºÏ▒ÏºÏ¬ Ïº┘äÏ¬┘êÏÁ┘è┘ä.",
+  "totalStockLabel": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ«Ï▓┘ê┘å",
+  "positiveStockValidation": "ÏúÏ»Ï«┘ä ┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï® Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä",
+  "stockIntegerInstructions": "ÏúÏ»Ï«┘ä Ï╣Ï»Ï»┘ïÏº ÏÁÏ¡┘èÏ¡┘ïÏº Ï║┘èÏ▒ Ï│Ïº┘äÏ¿. ┘èÏ¼Ï¿ Ïú┘äÏº Ï¬Ï¬Ï¼Ïº┘êÏ▓ Ïú┘çÏ»Ïº┘ü Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘ä┘àÏ«Ï▓┘ê┘å Ïº┘ä┘àÏ¬ÏºÏ¡.",
+  "productPhotoOptional": "ÏÁ┘êÏ▒Ï® Ïº┘ä┘à┘åÏ¬Ï¼ (ÏºÏ«Ï¬┘èÏºÏ▒┘èÏ®)",
+  "makeItWorthSharing": "ÏºÏ¼Ï╣┘ä Ïº┘äÏ╣Ï▒ÏÂ Ï¼Ï»┘èÏ▒┘ïÏº Ï¿Ïº┘ä┘àÏ┤ÏºÏ▒┘âÏ®",
+  "groupTierInstructions": "Ï┤Ï▒ÏºÏªÏ¡ ÏúÏ│Ï╣ÏºÏ▒ Ïº┘äÏ┤Ï▒ÏºÏí Ïº┘äÏ¼┘àÏºÏ╣┘è ┬À ┘èÏ«Ï¬ÏºÏ▒ Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å ┘â┘à┘èÏ¬┘ç┘à Ïº┘äÏ┤Ï«ÏÁ┘èÏ® Ï¿Ï┤┘â┘ä ┘à┘å┘üÏÁ┘ä. Ï¡Ï»┘æÏ» ÏÑÏ¼┘àÏº┘ä┘è ┘â┘à┘èÏ® Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘ä┘àÏÀ┘ä┘êÏ¿Ï® ┘ä┘â┘ä Ï┤Ï▒┘èÏ¡Ï®.",
+  "tierOneBuyAlone": "Ïº┘äÏ┤Ï▒┘èÏ¡Ï® ┘í ┬À Ï┤Ï▒ÏºÏí ┘à┘å┘üÏ▒Ï»",
+  "tierNumberGroupUnits": "Ïº┘äÏ┤Ï▒┘èÏ¡Ï® {tier} ┬À ÏÑÏ¼┘àÏº┘ä┘è {quantity}+ ┘êÏ¡Ï»Ï® ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï®",
   "@tierNumberGroupUnits": {
     "placeholders": {
       "tier": {
@@ -2534,8 +2534,8 @@
       }
     }
   },
-  "noGroupRequired": "لا حاجة إلى مجموعة",
-  "tierSavingsPerUnit": "وفّر {savings} لكل وحدة",
+  "noGroupRequired": "┘äÏº Ï¡ÏºÏ¼Ï® ÏÑ┘ä┘ë ┘àÏ¼┘à┘êÏ╣Ï®",
+  "tierSavingsPerUnit": "┘ê┘ü┘æÏ▒ {savings} ┘ä┘â┘ä ┘êÏ¡Ï»Ï®",
   "@tierSavingsPerUnit": {
     "placeholders": {
       "savings": {
@@ -2543,26 +2543,26 @@
       }
     }
   },
-  "removeTierTooltip": "إزالة الشريحة",
-  "editTierAction": "تعديل الشريحة",
-  "addPriceTier": "إضافة شريحة سعرية",
-  "groundRulesHeading": "حدّد القواعد الأساسية",
-  "promotionConditionsHeading": "شروط العرض",
-  "promotionConditionsDescription": "حدّد سعة المشاركين والكمية المستهدفة بدقة. يجب بلوغ الهدفين. تنطبق تعديلات السعر على المجموعات المستقبلية فقط؛ الأسعار الملتزم بها محمية.",
-  "allowBuyerCreatedGroups": "السماح للمشترين بإنشاء مجموعات",
-  "eligibleBuyersChooseTarget": "يمكن للمشترين المؤهلين اختيار هدف ضمن الحدود التي تحددها.",
-  "setPromotionDeadline": "تحديد موعد نهائي للعرض",
-  "optionalPromotionEndDate": "اختياري · إيقافه يعني عدم تحديد موعد لانتهاء العرض",
-  "sellerLocationLabel": "موقع البائع",
-  "optionalDeliveryPerPublication": "التوصيل · اختياري لكل إعلان",
-  "deliveryPickupAvailable": "متاح · توصيل مجاني أو استلام",
-  "deliveryNotAvailablePickupOnly": "غير متاح · الاستلام فقط",
-  "createInitialGroup": "إنشاء مجموعة أولية",
-  "publishWithoutSellerGroup": "اختياري · عند الإيقاف يُنشر العرض دون مجموعة خاصة بالبائع.",
-  "initialGroupNameLabel": "اسم المجموعة الأولية",
-  "initialGroupNameHint": "مثال: فريق إطلاق المتجر",
-  "initialUnitsLabel": "الوحدات الأولية:",
-  "promotionOwnedByBusiness": "هذا العرض تابع لـ {store}. لا يمكن تعديله أو إدارته إلا من نشاطك التجاري.",
+  "removeTierTooltip": "ÏÑÏ▓Ïº┘äÏ® Ïº┘äÏ┤Ï▒┘èÏ¡Ï®",
+  "editTierAction": "Ï¬Ï╣Ï»┘è┘ä Ïº┘äÏ┤Ï▒┘èÏ¡Ï®",
+  "addPriceTier": "ÏÑÏÂÏº┘üÏ® Ï┤Ï▒┘èÏ¡Ï® Ï│Ï╣Ï▒┘èÏ®",
+  "groundRulesHeading": "Ï¡Ï»┘æÏ» Ïº┘ä┘é┘êÏºÏ╣Ï» Ïº┘äÏúÏ│ÏºÏ│┘èÏ®",
+  "promotionConditionsHeading": "Ï┤Ï▒┘êÏÀ Ïº┘äÏ╣Ï▒ÏÂ",
+  "promotionConditionsDescription": "Ï¡Ï»┘æÏ» Ï│Ï╣Ï® Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å ┘êÏº┘ä┘â┘à┘èÏ® Ïº┘ä┘àÏ│Ï¬┘çÏ»┘üÏ® Ï¿Ï»┘éÏ®. ┘èÏ¼Ï¿ Ï¿┘ä┘êÏ║ Ïº┘ä┘çÏ»┘ü┘è┘å. Ï¬┘åÏÀÏ¿┘é Ï¬Ï╣Ï»┘è┘äÏºÏ¬ Ïº┘äÏ│Ï╣Ï▒ Ï╣┘ä┘ë Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘ä┘àÏ│Ï¬┘éÏ¿┘ä┘èÏ® ┘ü┘éÏÀÏø Ïº┘äÏúÏ│Ï╣ÏºÏ▒ Ïº┘ä┘à┘äÏ¬Ï▓┘à Ï¿┘çÏº ┘àÏ¡┘à┘èÏ®.",
+  "allowBuyerCreatedGroups": "Ïº┘äÏ│┘àÏºÏ¡ ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å Ï¿ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "eligibleBuyersChooseTarget": "┘è┘à┘â┘å ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å Ïº┘ä┘àÏñ┘ç┘ä┘è┘å ÏºÏ«Ï¬┘èÏºÏ▒ ┘çÏ»┘ü ÏÂ┘à┘å Ïº┘äÏ¡Ï»┘êÏ» Ïº┘äÏ¬┘è Ï¬Ï¡Ï»Ï»┘çÏº.",
+  "setPromotionDeadline": "Ï¬Ï¡Ï»┘èÏ» ┘à┘êÏ╣Ï» ┘å┘çÏºÏª┘è ┘ä┘äÏ╣Ï▒ÏÂ",
+  "optionalPromotionEndDate": "ÏºÏ«Ï¬┘èÏºÏ▒┘è ┬À ÏÑ┘è┘éÏº┘ü┘ç ┘èÏ╣┘å┘è Ï╣Ï»┘à Ï¬Ï¡Ï»┘èÏ» ┘à┘êÏ╣Ï» ┘äÏº┘åÏ¬┘çÏºÏí Ïº┘äÏ╣Ï▒ÏÂ",
+  "sellerLocationLabel": "┘à┘ê┘éÏ╣ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "optionalDeliveryPerPublication": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ┬À ÏºÏ«Ï¬┘èÏºÏ▒┘è ┘ä┘â┘ä ÏÑÏ╣┘äÏº┘å",
+  "deliveryPickupAvailable": "┘àÏ¬ÏºÏ¡ ┬À Ï¬┘êÏÁ┘è┘ä ┘àÏ¼Ïº┘å┘è Ïú┘ê ÏºÏ│Ï¬┘äÏº┘à",
+  "deliveryNotAvailablePickupOnly": "Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡ ┬À Ïº┘äÏºÏ│Ï¬┘äÏº┘à ┘ü┘éÏÀ",
+  "createInitialGroup": "ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï® Ïú┘ê┘ä┘èÏ®",
+  "publishWithoutSellerGroup": "ÏºÏ«Ï¬┘èÏºÏ▒┘è ┬À Ï╣┘åÏ» Ïº┘äÏÑ┘è┘éÏº┘ü ┘è┘Å┘åÏ┤Ï▒ Ïº┘äÏ╣Ï▒ÏÂ Ï»┘ê┘å ┘àÏ¼┘à┘êÏ╣Ï® Ï«ÏºÏÁÏ® Ï¿Ïº┘äÏ¿ÏºÏªÏ╣.",
+  "initialGroupNameLabel": "ÏºÏ│┘à Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® Ïº┘äÏú┘ê┘ä┘èÏ®",
+  "initialGroupNameHint": "┘àÏ½Ïº┘ä: ┘üÏ▒┘è┘é ÏÑÏÀ┘äÏº┘é Ïº┘ä┘àÏ¬Ï¼Ï▒",
+  "initialUnitsLabel": "Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘äÏú┘ê┘ä┘èÏ®:",
+  "promotionOwnedByBusiness": "┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ Ï¬ÏºÏ¿Ï╣ ┘ä┘Ç {store}. ┘äÏº ┘è┘à┘â┘å Ï¬Ï╣Ï»┘è┘ä┘ç Ïú┘ê ÏÑÏ»ÏºÏ▒Ï¬┘ç ÏÑ┘äÏº ┘à┘å ┘åÏ┤ÏºÏÀ┘â Ïº┘äÏ¬Ï¼ÏºÏ▒┘è.",
   "@promotionOwnedByBusiness": {
     "placeholders": {
       "store": {
@@ -2570,11 +2570,11 @@
       }
     }
   },
-  "reviewPromotionChanges": "مراجعة تعديلات العرض",
-  "reviewSellerPromotion": "مراجعة عرض البائع",
-  "savePromotionAsDraft": "حفظ كمسودة",
-  "reviewPromotionTitle": "مراجعة العرض",
-  "sellerPromotionStoreLabel": "عرض البائع · {store}",
+  "reviewPromotionChanges": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ï¬Ï╣Ï»┘è┘äÏºÏ¬ Ïº┘äÏ╣Ï▒ÏÂ",
+  "reviewSellerPromotion": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ï╣Ï▒ÏÂ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "savePromotionAsDraft": "Ï¡┘üÏ© ┘â┘àÏ│┘êÏ»Ï®",
+  "reviewPromotionTitle": "┘àÏ▒ÏºÏ¼Ï╣Ï® Ïº┘äÏ╣Ï▒ÏÂ",
+  "sellerPromotionStoreLabel": "Ï╣Ï▒ÏÂ Ïº┘äÏ¿ÏºÏªÏ╣ ┬À {store}",
   "@sellerPromotionStoreLabel": {
     "placeholders": {
       "store": {
@@ -2582,8 +2582,8 @@
       }
     }
   },
-  "reviewProductOffer": "راجع عرض المنتج",
-  "basePricePerUnit": "السعر الأساسي: {price} / وحدة",
+  "reviewProductOffer": "Ï▒ÏºÏ¼Ï╣ Ï╣Ï▒ÏÂ Ïº┘ä┘à┘åÏ¬Ï¼",
+  "basePricePerUnit": "Ïº┘äÏ│Ï╣Ï▒ Ïº┘äÏúÏ│ÏºÏ│┘è: {price} / ┘êÏ¡Ï»Ï®",
   "@basePricePerUnit": {
     "placeholders": {
       "price": {
@@ -2591,7 +2591,7 @@
       }
     }
   },
-  "conditionCategoryStockSummary": "{condition} · {category} · {stock} وحدات في المخزون",
+  "conditionCategoryStockSummary": "{condition} ┬À {category} ┬À {stock} ┘êÏ¡Ï»ÏºÏ¬ ┘ü┘è Ïº┘ä┘àÏ«Ï▓┘ê┘å",
   "@conditionCategoryStockSummary": {
     "placeholders": {
       "condition": {
@@ -2605,8 +2605,8 @@
       }
     }
   },
-  "quantityBasedPriceTiers": "شرائح الأسعار حسب الكمية",
-  "buyAloneUnitPrice": "وحدة واحدة: {price} لكل منها",
+  "quantityBasedPriceTiers": "Ï┤Ï▒ÏºÏªÏ¡ Ïº┘äÏúÏ│Ï╣ÏºÏ▒ Ï¡Ï│Ï¿ Ïº┘ä┘â┘à┘èÏ®",
+  "buyAloneUnitPrice": "┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï®: {price} ┘ä┘â┘ä ┘à┘å┘çÏº",
   "@buyAloneUnitPrice": {
     "placeholders": {
       "price": {
@@ -2614,7 +2614,7 @@
       }
     }
   },
-  "groupTierUnitPrice": "{quantity}+ وحدات: {price} لكل وحدة (توفير {savings})",
+  "groupTierUnitPrice": "{quantity}+ ┘êÏ¡Ï»ÏºÏ¬: {price} ┘ä┘â┘ä ┘êÏ¡Ï»Ï® (Ï¬┘ê┘ü┘èÏ▒ {savings})",
   "@groupTierUnitPrice": {
     "placeholders": {
       "quantity": {
@@ -2628,7 +2628,7 @@
       }
     }
   },
-  "sellerLocationValue": "موقع البائع: {location}",
+  "sellerLocationValue": "┘à┘ê┘éÏ╣ Ïº┘äÏ¿ÏºÏªÏ╣: {location}",
   "@sellerLocationValue": {
     "placeholders": {
       "location": {
@@ -2636,12 +2636,12 @@
       }
     }
   },
-  "deliveryOrPickupAvailable": "التوصيل متاح · توصيل مجاني أو استلام",
-  "buyerCreatedGroupsAllowed": "يُسمح بمجموعات ينشئها المشترون",
-  "sellerManagedGroupsOnly": "المجموعات التي يديرها البائع فقط",
-  "initialSellerGroupIncluded": "تتضمن مجموعة أولية للبائع",
-  "noInitialSellerGroup": "لا تتضمن مجموعة أولية للبائع",
-  "initialGroupAndDeadline": "{groupStatus} · {deadline}",
+  "deliveryOrPickupAvailable": "Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘àÏ¬ÏºÏ¡ ┬À Ï¬┘êÏÁ┘è┘ä ┘àÏ¼Ïº┘å┘è Ïú┘ê ÏºÏ│Ï¬┘äÏº┘à",
+  "buyerCreatedGroupsAllowed": "┘è┘ÅÏ│┘àÏ¡ Ï¿┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┘è┘åÏ┤Ïª┘çÏº Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å",
+  "sellerManagedGroupsOnly": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ¬┘è ┘èÏ»┘èÏ▒┘çÏº Ïº┘äÏ¿ÏºÏªÏ╣ ┘ü┘éÏÀ",
+  "initialSellerGroupIncluded": "Ï¬Ï¬ÏÂ┘à┘å ┘àÏ¼┘à┘êÏ╣Ï® Ïú┘ê┘ä┘èÏ® ┘ä┘äÏ¿ÏºÏªÏ╣",
+  "noInitialSellerGroup": "┘äÏº Ï¬Ï¬ÏÂ┘à┘å ┘àÏ¼┘à┘êÏ╣Ï® Ïú┘ê┘ä┘èÏ® ┘ä┘äÏ¿ÏºÏªÏ╣",
+  "initialGroupAndDeadline": "{groupStatus} ┬À {deadline}",
   "@initialGroupAndDeadline": {
     "placeholders": {
       "groupStatus": {
@@ -2652,14 +2652,14 @@
       }
     }
   },
-  "sellerPromotionPolicy": "أنت تنشر عرض منتج من بائع وليس طلب مشتري. ينسق المشترون المشاركين والكميات؛ وأنت تحدد المخزون والتوصيل وشرائح الأسعار.",
-  "savePromotionChanges": "حفظ تعديلات العرض",
-  "publishSellerPromotion": "نشر عرض البائع",
-  "editPromotionAction": "تعديل العرض",
-  "promotionPublishedTitle": "تم نشر العرض",
-  "sellerPromotionLiveLabel": "عرض البائع · مباشر",
-  "yourPromotionIsLive": "عرضك متاح الآن.",
-  "promotionUnitsAndLowestPrice": "{quantity}+ وحدة إجمالًا · {price} / وحدة",
+  "sellerPromotionPolicy": "Ïú┘åÏ¬ Ï¬┘åÏ┤Ï▒ Ï╣Ï▒ÏÂ ┘à┘åÏ¬Ï¼ ┘à┘å Ï¿ÏºÏªÏ╣ ┘ê┘ä┘èÏ│ ÏÀ┘äÏ¿ ┘àÏ┤Ï¬Ï▒┘è. ┘è┘åÏ│┘é Ïº┘ä┘àÏ┤Ï¬Ï▒┘ê┘å Ïº┘ä┘àÏ┤ÏºÏ▒┘â┘è┘å ┘êÏº┘ä┘â┘à┘èÏºÏ¬Ïø ┘êÏú┘åÏ¬ Ï¬Ï¡Ï»Ï» Ïº┘ä┘àÏ«Ï▓┘ê┘å ┘êÏº┘äÏ¬┘êÏÁ┘è┘ä ┘êÏ┤Ï▒ÏºÏªÏ¡ Ïº┘äÏúÏ│Ï╣ÏºÏ▒.",
+  "savePromotionChanges": "Ï¡┘üÏ© Ï¬Ï╣Ï»┘è┘äÏºÏ¬ Ïº┘äÏ╣Ï▒ÏÂ",
+  "publishSellerPromotion": "┘åÏ┤Ï▒ Ï╣Ï▒ÏÂ Ïº┘äÏ¿ÏºÏªÏ╣",
+  "editPromotionAction": "Ï¬Ï╣Ï»┘è┘ä Ïº┘äÏ╣Ï▒ÏÂ",
+  "promotionPublishedTitle": "Ï¬┘à ┘åÏ┤Ï▒ Ïº┘äÏ╣Ï▒ÏÂ",
+  "sellerPromotionLiveLabel": "Ï╣Ï▒ÏÂ Ïº┘äÏ¿ÏºÏªÏ╣ ┬À ┘àÏ¿ÏºÏ┤Ï▒",
+  "yourPromotionIsLive": "Ï╣Ï▒ÏÂ┘â ┘àÏ¬ÏºÏ¡ Ïº┘äÏó┘å.",
+  "promotionUnitsAndLowestPrice": "{quantity}+ ┘êÏ¡Ï»Ï® ÏÑÏ¼┘àÏº┘ä┘ïÏº ┬À {price} / ┘êÏ¡Ï»Ï®",
   "@promotionUnitsAndLowestPrice": {
     "placeholders": {
       "quantity": {
@@ -2670,7 +2670,7 @@
       }
     }
   },
-  "publishedPromotionDetails": "سيظهر مخزونك وشرائح الكمية وخيار التوصيل للمشترين. {initialGroupStatus}",
+  "publishedPromotionDetails": "Ï│┘èÏ©┘çÏ▒ ┘àÏ«Ï▓┘ê┘å┘â ┘êÏ┤Ï▒ÏºÏªÏ¡ Ïº┘ä┘â┘à┘èÏ® ┘êÏ«┘èÏºÏ▒ Ïº┘äÏ¬┘êÏÁ┘è┘ä ┘ä┘ä┘àÏ┤Ï¬Ï▒┘è┘å. {initialGroupStatus}",
   "@publishedPromotionDetails": {
     "placeholders": {
       "initialGroupStatus": {
@@ -2678,88 +2678,88 @@
       }
     }
   },
-  "initialGroupCreated": "تم إنشاء مجموعة أولية.",
-  "initialGroupNotCreated": "لم يتم إنشاء مجموعة أولية.",
-  "manageThisPromotion": "إدارة هذا العرض",
-  "doneReturnWorkspace": "إنهاء والعودة إلى مساحة العمل",
-  "profileSavedMessage": "تم حفظ ملفك الشخصي.",
-  "unableToLoadProfile": "تعذر تحميل الملف الشخصي.",
-  "customerAccountUpper": "حساب زبون",
-  "sellerAccountUpper": "حساب بائع",
-  "enterFullNameHint": "أدخل اسمك الكامل",
-  "fullNameRequired": "الاسم الكامل مطلوب.",
-  "emailAddressLabel": "البريد الإلكتروني",
-  "phoneNumberOptionalLabel": "رقم الهاتف (اختياري)",
-  "enterValidAlgerianPhone": "أدخل رقم هاتف جزائري صالحًا.",
-  "selectBothWilayaAndCommune": "يرجى اختيار الولاية والبلدية معًا.",
-  "pleaseLoadProfileFirst": "يرجى تحميل ملفك الشخصي أولًا.",
-  "sellerActionOnly": "هذا الإجراء متاح للبائعين فقط.",
-  "storeNameRequiredMsg": "اسم المتجر مطلوب.",
-  "storeCategoryRequiredMsg": "يرجى اختيار فئة المتجر.",
-  "storeLocationRequiredMsg": "يرجى اختيار موقع المتجر.",
-  "passwordAuthNotAvailable": "حسابك لا يستخدم مصادقة كلمة المرور.",
-  "currentPasswordRequired": "أدخل كلمة المرور الحالية.",
-  "passwordRequirementsMsg": "يجب أن تحتوي كلمة المرور على 8 أحرف على الأقل، وحرف كبير، وحرف صغير، ورقم.",
-  "passwordsDoNotMatchMsg": "كلمتا المرور غير متطابقتين.",
-  "chooseDifferentPassword": "اختر كلمة مرور مختلفة.",
-  "currentPasswordIncorrect": "كلمة المرور الحالية غير صحيحة.",
-  "chooseStrongerPassword": "يرجى اختيار كلمة مرور أقوى.",
-  "checkInternetConnectionMsg": "تحقق من اتصالك بالإنترنت.",
-  "tooManyRequestsMsg": "طلبات كثيرة جدًا. يرجى المحاولة لاحقًا.",
-  "userAccountNotFound": "لم يتم العثور على حساب المستخدم.",
-  "accountDisabledMsg": "تم تعطيل هذا الحساب.",
-  "signInAgainToContinue": "يرجى تسجيل الدخول مرة أخرى للمتابعة.",
-  "sessionChangedMsg": "لقد تغيرت جلسة حسابك.",
-  "noPermissionAction": "ليس لديك إذن لتنفيذ هذا الإجراء.",
-  "serviceUnavailableMsg": "الخدمة غير متاحة. يرجى المحاولة مرة أخرى.",
-  "profileNotFoundMsg": "تعذر العثور على ملفك الشخصي.",
-  "unableToAccessProfile": "تعذر الوصول إلى ملفك الشخصي.",
-  "completeYourProfile": "أكمل ملفك الشخصي",
-  "loadingYourAccount": "جارٍ تحميل حسابك...",
-  "unableToLoadYourAccount": "تعذر تحميل حسابك",
-  "onboardingSearchHint": "ابحث عن صفقتك الرائعة القادمة",
-  "onboardingDiscoverDealsTitle": "اكتشف الصفقات",
-  "onboardingDiscoverDealsSubtitle": "اعثر على منتجاتك المفضلة من بائعين محليين. تصفح حسب الموقع والفئة وما تحبه.",
-  "onboardingBuyTogetherTitle": "اشتروا معًا لتوفير أكثر",
-  "onboardingBuyTogetherSubtitle": "اختر هدف مجموعة البائع وكميتك الخاصة بشكل منفصل. الوحدات المجمعة التي يلتزم بها جميع الأعضاء تفتح نفس سعر الوحدة للجميع.",
-  "onboardingTrackOrdersTitle": "تتبع طلبات المجموعة",
-  "onboardingTrackOrdersSubtitle": "تابع كل طلب مجموعة في مكان واحد، من تأكيد البائع إلى التوصيل أو الاستلام. اعرف أين وصل طلبك دائمًا.",
-  "onboardingOneOfThree": "1 من 3",
-  "onboardingTwoOfThree": "2 من 3",
-  "onboardingThreeOfThree": "3 من 3",
-  "onboardingDemoProductHeadphones": "سماعات Soundcore Q45",
-  "onboardingDemoSellerLocation": "Verdant Market · الجزائر الوسطى، الجزائر",
-  "onboardingDemoTier1Unit": "وحدة واحدة",
-  "onboardingDemoTier5Units": "5+ وحدات",
-  "onboardingDemoTier8Units": "8+ وحدات",
-  "onboardingDemoTier10Units": "10+ وحدات",
-  "onboardingDemoTier4Units": "4 وحدات",
-  "onboardingDemoTier6Units": "6+ وحدات",
-  "onboardingDemoDetails1": "إجمالي المجموعة 1 · الوحدة $149.99 · توفير $0",
-  "onboardingDemoDetails5": "إجمالي المجموعة 5 · الوحدة $129.99 · توفير $20",
-  "onboardingDemoDetails8": "إجمالي المجموعة 8 · الوحدة $114.99 · توفير $35",
-  "onboardingDemoDetails10": "إجمالي المجموعة 10 · الوحدة $99.99 · توفير $50",
-  "onboardingDemoDetailsBag1": "إجمالي المجموعة 1 · الوحدة $40.00 · توفير $0",
-  "onboardingDemoDetailsBag4": "إجمالي المجموعة 4 · الوحدة $32.00 · توفير $8",
-  "onboardingDemoDetailsBag6": "إجمالي المجموعة 6 · الوحدة $28.00 · توفير $12",
-  "onboardingDemoDetailsBag10": "إجمالي المجموعة 10 · الوحدة $24.00 · توفير $16",
-  "onboardingDemoToteName": "حقيبة قماش يومية",
-  "onboardingDemoToteOffer": "6+ وحدات للمجموعة · $28 / وحدة",
-  "onboardingDemoToteMembers": "4 أعضاء · 6/6 وحدات",
-  "onboardingDemoToteHint": "تشتري وحدة واحدة. معًا، 6 وحدات تفتح سعر $28 للوحدة للجميع.",
-  "onboardingMorePeopleLessPay": "كلما زاد العدد، قلّ السعر.",
-  "onboardingDemoWeekendToteCircle": "مجموعة حقيبة عطلة نهاية الأسبوع",
-  "onboardingGroupTargetReachedSubtitle": "تم الالتزام بـ 6 من 6 وحدات",
-  "onboardingSellerConfirmedSubtitle": "طلبك قيد التحضير",
-  "onboardingOutForDeliverySubtitle": "تابع طلبك في مجموعاتي",
-  "roleJoinCoDeal": "انضم إلى CoDeal",
-  "roleHowWillYouUse": "كيف ستستخدم CoDeal؟",
-  "roleChooseRoleSubtitle": "اختر دورك للبدء. كلا الدورين يستخدمان نفس تسجيل الدخول الآمن.",
-  "roleCustomer": "زبون",
-  "roleSeller": "بائع",
-  "roleCustomerDescription": "اكتشف الصفقات، واشترِ عدة وحدات ووفر مع مجموعات الشراء.",
-  "roleSellerDescription": "أنشئ العروض، وأدر متجرك، ونفّذ طلبات المجموعات.",
-  "continueAsRole": "المتابعة كـ {role}",
+  "initialGroupCreated": "Ï¬┘à ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï® Ïú┘ê┘ä┘èÏ®.",
+  "initialGroupNotCreated": "┘ä┘à ┘èÏ¬┘à ÏÑ┘åÏ┤ÏºÏí ┘àÏ¼┘à┘êÏ╣Ï® Ïú┘ê┘ä┘èÏ®.",
+  "manageThisPromotion": "ÏÑÏ»ÏºÏ▒Ï® ┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ",
+  "doneReturnWorkspace": "ÏÑ┘å┘çÏºÏí ┘êÏº┘äÏ╣┘êÏ»Ï® ÏÑ┘ä┘ë ┘àÏ│ÏºÏ¡Ï® Ïº┘äÏ╣┘à┘ä",
+  "profileSavedMessage": "Ï¬┘à Ï¡┘üÏ© ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "unableToLoadProfile": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "customerAccountUpper": "Ï¡Ï│ÏºÏ¿ Ï▓Ï¿┘ê┘å",
+  "sellerAccountUpper": "Ï¡Ï│ÏºÏ¿ Ï¿ÏºÏªÏ╣",
+  "enterFullNameHint": "ÏúÏ»Ï«┘ä ÏºÏ│┘à┘â Ïº┘ä┘âÏº┘à┘ä",
+  "fullNameRequired": "Ïº┘äÏºÏ│┘à Ïº┘ä┘âÏº┘à┘ä ┘àÏÀ┘ä┘êÏ¿.",
+  "emailAddressLabel": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "phoneNumberOptionalLabel": "Ï▒┘é┘à Ïº┘ä┘çÏºÏ¬┘ü (ÏºÏ«Ï¬┘èÏºÏ▒┘è)",
+  "enterValidAlgerianPhone": "ÏúÏ»Ï«┘ä Ï▒┘é┘à ┘çÏºÏ¬┘ü Ï¼Ï▓ÏºÏªÏ▒┘è ÏÁÏº┘äÏ¡┘ïÏº.",
+  "selectBothWilayaAndCommune": "┘èÏ▒Ï¼┘ë ÏºÏ«Ï¬┘èÏºÏ▒ Ïº┘ä┘ê┘äÏº┘èÏ® ┘êÏº┘äÏ¿┘äÏ»┘èÏ® ┘àÏ╣┘ïÏº.",
+  "pleaseLoadProfileFirst": "┘èÏ▒Ï¼┘ë Ï¬Ï¡┘à┘è┘ä ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è Ïú┘ê┘ä┘ïÏº.",
+  "sellerActionOnly": "┘çÏ░Ïº Ïº┘äÏÑÏ¼Ï▒ÏºÏí ┘àÏ¬ÏºÏ¡ ┘ä┘äÏ¿ÏºÏªÏ╣┘è┘å ┘ü┘éÏÀ.",
+  "storeNameRequiredMsg": "ÏºÏ│┘à Ïº┘ä┘àÏ¬Ï¼Ï▒ ┘àÏÀ┘ä┘êÏ¿.",
+  "storeCategoryRequiredMsg": "┘èÏ▒Ï¼┘ë ÏºÏ«Ï¬┘èÏºÏ▒ ┘üÏªÏ® Ïº┘ä┘àÏ¬Ï¼Ï▒.",
+  "storeLocationRequiredMsg": "┘èÏ▒Ï¼┘ë ÏºÏ«Ï¬┘èÏºÏ▒ ┘à┘ê┘éÏ╣ Ïº┘ä┘àÏ¬Ï¼Ï▒.",
+  "passwordAuthNotAvailable": "Ï¡Ï│ÏºÏ¿┘â ┘äÏº ┘èÏ│Ï¬Ï«Ï»┘à ┘àÏÁÏºÏ»┘éÏ® ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒.",
+  "currentPasswordRequired": "ÏúÏ»Ï«┘ä ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ïº┘äÏ¡Ïº┘ä┘èÏ®.",
+  "passwordRequirementsMsg": "┘èÏ¼Ï¿ Ïú┘å Ï¬Ï¡Ï¬┘ê┘è ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ï╣┘ä┘ë 8 ÏúÏ¡Ï▒┘ü Ï╣┘ä┘ë Ïº┘äÏú┘é┘äÏî ┘êÏ¡Ï▒┘ü ┘âÏ¿┘èÏ▒Ïî ┘êÏ¡Ï▒┘ü ÏÁÏ║┘èÏ▒Ïî ┘êÏ▒┘é┘à.",
+  "passwordsDoNotMatchMsg": "┘â┘ä┘àÏ¬Ïº Ïº┘ä┘àÏ▒┘êÏ▒ Ï║┘èÏ▒ ┘àÏ¬ÏÀÏºÏ¿┘éÏ¬┘è┘å.",
+  "chooseDifferentPassword": "ÏºÏ«Ï¬Ï▒ ┘â┘ä┘àÏ® ┘àÏ▒┘êÏ▒ ┘àÏ«Ï¬┘ä┘üÏ®.",
+  "currentPasswordIncorrect": "┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ïº┘äÏ¡Ïº┘ä┘èÏ® Ï║┘èÏ▒ ÏÁÏ¡┘èÏ¡Ï®.",
+  "chooseStrongerPassword": "┘èÏ▒Ï¼┘ë ÏºÏ«Ï¬┘èÏºÏ▒ ┘â┘ä┘àÏ® ┘àÏ▒┘êÏ▒ Ïú┘é┘ê┘ë.",
+  "checkInternetConnectionMsg": "Ï¬Ï¡┘é┘é ┘à┘å ÏºÏ¬ÏÁÏº┘ä┘â Ï¿Ïº┘äÏÑ┘åÏ¬Ï▒┘åÏ¬.",
+  "tooManyRequestsMsg": "ÏÀ┘äÏ¿ÏºÏ¬ ┘âÏ½┘èÏ▒Ï® Ï¼Ï»┘ïÏº. ┘èÏ▒Ï¼┘ë Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ┘äÏºÏ¡┘é┘ïÏº.",
+  "userAccountNotFound": "┘ä┘à ┘èÏ¬┘à Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë Ï¡Ï│ÏºÏ¿ Ïº┘ä┘àÏ│Ï¬Ï«Ï»┘à.",
+  "accountDisabledMsg": "Ï¬┘à Ï¬Ï╣ÏÀ┘è┘ä ┘çÏ░Ïº Ïº┘äÏ¡Ï│ÏºÏ¿.",
+  "signInAgainToContinue": "┘èÏ▒Ï¼┘ë Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë ┘ä┘ä┘àÏ¬ÏºÏ¿Ï╣Ï®.",
+  "sessionChangedMsg": "┘ä┘éÏ» Ï¬Ï║┘èÏ▒Ï¬ Ï¼┘äÏ│Ï® Ï¡Ï│ÏºÏ¿┘â.",
+  "noPermissionAction": "┘ä┘èÏ│ ┘äÏ»┘è┘â ÏÑÏ░┘å ┘äÏ¬┘å┘ü┘èÏ░ ┘çÏ░Ïº Ïº┘äÏÑÏ¼Ï▒ÏºÏí.",
+  "serviceUnavailableMsg": "Ïº┘äÏ«Ï»┘àÏ® Ï║┘èÏ▒ ┘àÏ¬ÏºÏ¡Ï®. ┘èÏ▒Ï¼┘ë Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë.",
+  "profileNotFoundMsg": "Ï¬Ï╣Ï░Ï▒ Ïº┘äÏ╣Ï½┘êÏ▒ Ï╣┘ä┘ë ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "unableToAccessProfile": "Ï¬Ï╣Ï░Ï▒ Ïº┘ä┘êÏÁ┘ê┘ä ÏÑ┘ä┘ë ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "completeYourProfile": "Ïú┘â┘à┘ä ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "loadingYourAccount": "Ï¼ÏºÏ▒┘ì Ï¬Ï¡┘à┘è┘ä Ï¡Ï│ÏºÏ¿┘â...",
+  "unableToLoadYourAccount": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï¡┘à┘è┘ä Ï¡Ï│ÏºÏ¿┘â",
+  "onboardingSearchHint": "ÏºÏ¿Ï¡Ï½ Ï╣┘å ÏÁ┘ü┘éÏ¬┘â Ïº┘äÏ▒ÏºÏªÏ╣Ï® Ïº┘ä┘éÏºÏ»┘àÏ®",
+  "onboardingDiscoverDealsTitle": "Ïº┘âÏ¬Ï┤┘ü Ïº┘äÏÁ┘ü┘éÏºÏ¬",
+  "onboardingDiscoverDealsSubtitle": "ÏºÏ╣Ï½Ï▒ Ï╣┘ä┘ë ┘à┘åÏ¬Ï¼ÏºÏ¬┘â Ïº┘ä┘à┘üÏÂ┘äÏ® ┘à┘å Ï¿ÏºÏªÏ╣┘è┘å ┘àÏ¡┘ä┘è┘è┘å. Ï¬ÏÁ┘üÏ¡ Ï¡Ï│Ï¿ Ïº┘ä┘à┘ê┘éÏ╣ ┘êÏº┘ä┘üÏªÏ® ┘ê┘àÏº Ï¬Ï¡Ï¿┘ç.",
+  "onboardingBuyTogetherTitle": "ÏºÏ┤Ï¬Ï▒┘êÏº ┘àÏ╣┘ïÏº ┘äÏ¬┘ê┘ü┘èÏ▒ Ïú┘âÏ½Ï▒",
+  "onboardingBuyTogetherSubtitle": "ÏºÏ«Ï¬Ï▒ ┘çÏ»┘ü ┘àÏ¼┘à┘êÏ╣Ï® Ïº┘äÏ¿ÏºÏªÏ╣ ┘ê┘â┘à┘èÏ¬┘â Ïº┘äÏ«ÏºÏÁÏ® Ï¿Ï┤┘â┘ä ┘à┘å┘üÏÁ┘ä. Ïº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¼┘àÏ╣Ï® Ïº┘äÏ¬┘è ┘è┘äÏ¬Ï▓┘à Ï¿┘çÏº Ï¼┘à┘èÏ╣ Ïº┘äÏúÏ╣ÏÂÏºÏí Ï¬┘üÏ¬Ï¡ ┘å┘üÏ│ Ï│Ï╣Ï▒ Ïº┘ä┘êÏ¡Ï»Ï® ┘ä┘äÏ¼┘à┘èÏ╣.",
+  "onboardingTrackOrdersTitle": "Ï¬Ï¬Ï¿Ï╣ ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "onboardingTrackOrdersSubtitle": "Ï¬ÏºÏ¿Ï╣ ┘â┘ä ÏÀ┘äÏ¿ ┘àÏ¼┘à┘êÏ╣Ï® ┘ü┘è ┘à┘âÏº┘å ┘êÏºÏ¡Ï»Ïî ┘à┘å Ï¬Ïú┘â┘èÏ» Ïº┘äÏ¿ÏºÏªÏ╣ ÏÑ┘ä┘ë Ïº┘äÏ¬┘êÏÁ┘è┘ä Ïú┘ê Ïº┘äÏºÏ│Ï¬┘äÏº┘à. ÏºÏ╣Ï▒┘ü Ïú┘è┘å ┘êÏÁ┘ä ÏÀ┘äÏ¿┘â Ï»ÏºÏª┘à┘ïÏº.",
+  "onboardingOneOfThree": "1 ┘à┘å 3",
+  "onboardingTwoOfThree": "2 ┘à┘å 3",
+  "onboardingThreeOfThree": "3 ┘à┘å 3",
+  "onboardingDemoProductHeadphones": "Ï│┘àÏºÏ╣ÏºÏ¬ Soundcore Q45",
+  "onboardingDemoSellerLocation": "Verdant Market ┬À Ïº┘äÏ¼Ï▓ÏºÏªÏ▒ Ïº┘ä┘êÏ│ÏÀ┘ëÏî Ïº┘äÏ¼Ï▓ÏºÏªÏ▒",
+  "onboardingDemoTier1Unit": "┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï®",
+  "onboardingDemoTier5Units": "5+ ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingDemoTier8Units": "8+ ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingDemoTier10Units": "10+ ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingDemoTier4Units": "4 ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingDemoTier6Units": "6+ ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingDemoDetails1": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 1 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $149.99 ┬À Ï¬┘ê┘ü┘èÏ▒ $0",
+  "onboardingDemoDetails5": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 5 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $129.99 ┬À Ï¬┘ê┘ü┘èÏ▒ $20",
+  "onboardingDemoDetails8": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 8 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $114.99 ┬À Ï¬┘ê┘ü┘èÏ▒ $35",
+  "onboardingDemoDetails10": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 10 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $99.99 ┬À Ï¬┘ê┘ü┘èÏ▒ $50",
+  "onboardingDemoDetailsBag1": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 1 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $40.00 ┬À Ï¬┘ê┘ü┘èÏ▒ $0",
+  "onboardingDemoDetailsBag4": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 4 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $32.00 ┬À Ï¬┘ê┘ü┘èÏ▒ $8",
+  "onboardingDemoDetailsBag6": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 6 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $28.00 ┬À Ï¬┘ê┘ü┘èÏ▒ $12",
+  "onboardingDemoDetailsBag10": "ÏÑÏ¼┘àÏº┘ä┘è Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï® 10 ┬À Ïº┘ä┘êÏ¡Ï»Ï® $24.00 ┬À Ï¬┘ê┘ü┘èÏ▒ $16",
+  "onboardingDemoToteName": "Ï¡┘é┘èÏ¿Ï® ┘é┘àÏºÏ┤ ┘è┘ê┘à┘èÏ®",
+  "onboardingDemoToteOffer": "6+ ┘êÏ¡Ï»ÏºÏ¬ ┘ä┘ä┘àÏ¼┘à┘êÏ╣Ï® ┬À $28 / ┘êÏ¡Ï»Ï®",
+  "onboardingDemoToteMembers": "4 ÏúÏ╣ÏÂÏºÏí ┬À 6/6 ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingDemoToteHint": "Ï¬Ï┤Ï¬Ï▒┘è ┘êÏ¡Ï»Ï® ┘êÏºÏ¡Ï»Ï®. ┘àÏ╣┘ïÏºÏî 6 ┘êÏ¡Ï»ÏºÏ¬ Ï¬┘üÏ¬Ï¡ Ï│Ï╣Ï▒ $28 ┘ä┘ä┘êÏ¡Ï»Ï® ┘ä┘äÏ¼┘à┘èÏ╣.",
+  "onboardingMorePeopleLessPay": "┘â┘ä┘àÏº Ï▓ÏºÏ» Ïº┘äÏ╣Ï»Ï»Ïî ┘é┘ä┘æ Ïº┘äÏ│Ï╣Ï▒.",
+  "onboardingDemoWeekendToteCircle": "┘àÏ¼┘à┘êÏ╣Ï® Ï¡┘é┘èÏ¿Ï® Ï╣ÏÀ┘äÏ® ┘å┘çÏº┘èÏ® Ïº┘äÏúÏ│Ï¿┘êÏ╣",
+  "onboardingGroupTargetReachedSubtitle": "Ï¬┘à Ïº┘äÏº┘äÏ¬Ï▓Ïº┘à Ï¿┘Ç 6 ┘à┘å 6 ┘êÏ¡Ï»ÏºÏ¬",
+  "onboardingSellerConfirmedSubtitle": "ÏÀ┘äÏ¿┘â ┘é┘èÏ» Ïº┘äÏ¬Ï¡ÏÂ┘èÏ▒",
+  "onboardingOutForDeliverySubtitle": "Ï¬ÏºÏ¿Ï╣ ÏÀ┘äÏ¿┘â ┘ü┘è ┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘è",
+  "roleJoinCoDeal": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë CoDeal",
+  "roleHowWillYouUse": "┘â┘è┘ü Ï│Ï¬Ï│Ï¬Ï«Ï»┘à CoDealÏƒ",
+  "roleChooseRoleSubtitle": "ÏºÏ«Ï¬Ï▒ Ï»┘êÏ▒┘â ┘ä┘äÏ¿Ï»Ïí. ┘â┘äÏº Ïº┘äÏ»┘êÏ▒┘è┘å ┘èÏ│Ï¬Ï«Ï»┘àÏº┘å ┘å┘üÏ│ Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä Ïº┘äÏó┘à┘å.",
+  "roleCustomer": "Ï▓Ï¿┘ê┘å",
+  "roleSeller": "Ï¿ÏºÏªÏ╣",
+  "roleCustomerDescription": "Ïº┘âÏ¬Ï┤┘ü Ïº┘äÏÁ┘ü┘éÏºÏ¬Ïî ┘êÏºÏ┤Ï¬Ï▒┘É Ï╣Ï»Ï® ┘êÏ¡Ï»ÏºÏ¬ ┘ê┘ê┘üÏ▒ ┘àÏ╣ ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘äÏ┤Ï▒ÏºÏí.",
+  "roleSellerDescription": "Ïú┘åÏ┤Ïª Ïº┘äÏ╣Ï▒┘êÏÂÏî ┘êÏúÏ»Ï▒ ┘àÏ¬Ï¼Ï▒┘âÏî ┘ê┘å┘ü┘æÏ░ ÏÀ┘äÏ¿ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬.",
+  "continueAsRole": "Ïº┘ä┘àÏ¬ÏºÏ¿Ï╣Ï® ┘â┘Ç {role}",
   "@continueAsRole": {
     "placeholders": {
       "role": {
@@ -2767,21 +2767,21 @@
       }
     }
   },
-  "welcomeBack": "مرحبًا بعودتك.",
-  "signInToKeepDealsGoing": "سجّل الدخول لمتابعة أفضل الصفقات.",
-  "customerAccount": "حساب زبون",
-  "change": "تغيير",
-  "checkYourDetails": "تحقق من بياناتك",
-  "signInDetailsError": "أدخل بريدًا إلكترونيًا صالحًا وكلمة المرور للمتابعة.",
-  "enterValidEmailExample": "أدخل بريدًا إلكترونيًا صالحًا، مثل name@example.com.",
-  "passwordRequired": "كلمة المرور مطلوبة.",
-  "enterYourPassword": "أدخل كلمة المرور",
-  "newToCoDealSignUp": "جديد في CoDeal؟ أنشئ حسابًا",
-  "yourAccountYourCommunity": "حسابك، مجتمعك.",
-  "signInCommunityBanner": "تسجيل دخولك يحافظ على مجموعاتك وصفقاتك المحفوظة وطلباتك في مكان واحد موثوق.",
-  "createYourAccount": "أنشئ حسابك",
-  "joinCoDealFindDeals": "انضم إلى CoDeal واعثر على صفقات أفضل معًا.",
-  "signUpAsRole": "التسجيل كـ {role}",
+  "welcomeBack": "┘àÏ▒Ï¡Ï¿┘ïÏº Ï¿Ï╣┘êÏ»Ï¬┘â.",
+  "signInToKeepDealsGoing": "Ï│Ï¼┘æ┘ä Ïº┘äÏ»Ï«┘ê┘ä ┘ä┘àÏ¬ÏºÏ¿Ï╣Ï® Ïú┘üÏÂ┘ä Ïº┘äÏÁ┘ü┘éÏºÏ¬.",
+  "customerAccount": "Ï¡Ï│ÏºÏ¿ Ï▓Ï¿┘ê┘å",
+  "change": "Ï¬Ï║┘è┘èÏ▒",
+  "checkYourDetails": "Ï¬Ï¡┘é┘é ┘à┘å Ï¿┘èÏº┘åÏºÏ¬┘â",
+  "signInDetailsError": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»┘ïÏº ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è┘ïÏº ÏÁÏº┘äÏ¡┘ïÏº ┘ê┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ ┘ä┘ä┘àÏ¬ÏºÏ¿Ï╣Ï®.",
+  "enterValidEmailExample": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»┘ïÏº ÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è┘ïÏº ÏÁÏº┘äÏ¡┘ïÏºÏî ┘àÏ½┘ä name@example.com.",
+  "passwordRequired": "┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ ┘àÏÀ┘ä┘êÏ¿Ï®.",
+  "enterYourPassword": "ÏúÏ»Ï«┘ä ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "newToCoDealSignUp": "Ï¼Ï»┘èÏ» ┘ü┘è CoDealÏƒ Ïú┘åÏ┤Ïª Ï¡Ï│ÏºÏ¿┘ïÏº",
+  "yourAccountYourCommunity": "Ï¡Ï│ÏºÏ¿┘âÏî ┘àÏ¼Ï¬┘àÏ╣┘â.",
+  "signInCommunityBanner": "Ï¬Ï│Ï¼┘è┘ä Ï»Ï«┘ê┘ä┘â ┘èÏ¡Ïº┘üÏ© Ï╣┘ä┘ë ┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘â ┘êÏÁ┘ü┘éÏºÏ¬┘â Ïº┘ä┘àÏ¡┘ü┘êÏ©Ï® ┘êÏÀ┘äÏ¿ÏºÏ¬┘â ┘ü┘è ┘à┘âÏº┘å ┘êÏºÏ¡Ï» ┘à┘êÏ½┘ê┘é.",
+  "createYourAccount": "Ïú┘åÏ┤Ïª Ï¡Ï│ÏºÏ¿┘â",
+  "joinCoDealFindDeals": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë CoDeal ┘êÏºÏ╣Ï½Ï▒ Ï╣┘ä┘ë ÏÁ┘ü┘éÏºÏ¬ Ïú┘üÏÂ┘ä ┘àÏ╣┘ïÏº.",
+  "signUpAsRole": "Ïº┘äÏ¬Ï│Ï¼┘è┘ä ┘â┘Ç {role}",
   "@signUpAsRole": {
     "placeholders": {
       "role": {
@@ -2789,63 +2789,63 @@
       }
     }
   },
-  "fullName": "الاسم الكامل",
-  "enterYourFullName": "أدخل اسمك الكامل",
+  "fullName": "Ïº┘äÏºÏ│┘à Ïº┘ä┘âÏº┘à┘ä",
+  "enterYourFullName": "ÏúÏ»Ï«┘ä ÏºÏ│┘à┘â Ïº┘ä┘âÏº┘à┘ä",
   "phoneHint": "555 123 456",
-  "passwordMinChars": "8 أحرف على الأقل",
-  "confirmPassword": "تأكيد كلمة المرور",
-  "reenterPassword": "أعد إدخال كلمة المرور",
-  "agreeTermsText": "أوافق على الشروط وسياسة الخصوصية",
-  "termsRequired": "يجب قبول الشروط للمتابعة.",
-  "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
-  "enterValidPhoneNumber": "أدخل رقم هاتف صالحًا.",
-  "forgotPasswordTitle": "نسيت كلمة المرور",
-  "forgotPasswordSubtitle": "أدخل بريدك الإلكتروني وسنرسل لك رابط إعادة التعيين.",
-  "emailAddress": "البريد الإلكتروني",
-  "sendResetLinkBtn": "إرسال رابط إعادة التعيين",
-  "resetLinkSent": "إذا كان هناك حساب لهذا البريد الإلكتروني، فقد تم إرسال رابط إعادة التعيين.",
-  "resetPasswordSubtitle": "أنشئ كلمة مرور جديدة لحسابك.",
-  "newPassword": "كلمة المرور الجديدة",
-  "resetPasswordBtn": "إعادة تعيين كلمة المرور",
-  "passwordResetSuccess": "تمت إعادة تعيين كلمة المرور بنجاح.",
-  "completeYourProfileTitle": "أكمل ملفك الشخصي",
-  "completeProfileSubtitle": "أضف بعض التفاصيل لإنهاء إعداد حسابك.",
-  "continueBtn": "متابعة",
-  "profileCompleted": "تم إكمال الملف الشخصي.",
-  "welcomeToCoDeal": "مرحبًا بك في CoDeal",
-  "iAlreadyHaveAccount": "لدي حساب بالفعل",
-  "somethingWentWrong": "حدث خطأ ما.",
-  "googleSignInCancelled": "تم إلغاء تسجيل الدخول عبر Google.",
-  "googleSignInFailed": "فشل تسجيل الدخول عبر Google. يرجى المحاولة مرة أخرى.",
-  "checkInputs": "يرجى التحقق من المدخلات.",
-  "createAccountError": "تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.",
-  "signInError": "تعذر تسجيل الدخول. يرجى المحاولة مرة أخرى.",
-  "forgotPasswordPageTitle": "نسيت كلمة المرور",
-  "forgotPasswordHeading": "لنُعيدك إلى حسابك.",
-  "forgotPasswordBody": "أدخل البريد الإلكتروني الذي تستخدمه في CoDeal. سنساعدك على إعادة تعيين كلمة المرور.",
-  "sendResetLinkAction": "إرسال رابط إعادة التعيين",
-  "rememberedPassword": "تذكرت كلمة المرور؟ سجّل الدخول",
-  "resetPasswordPageTitle": "إعادة تعيين كلمة المرور",
-  "resetPasswordHeading": "أنشئ كلمة مرور جديدة",
-  "resetPasswordBody": "اختر كلمة مرور قوية لحسابك.",
-  "confirmNewPassword": "تأكيد كلمة المرور الجديدة",
-  "resetPasswordAction": "إعادة تعيين كلمة المرور",
-  "completeProfilePageTitle": "أكمل ملفك الشخصي",
-  "completeProfileHeading": "أكمل إعداد حسابك",
-  "completeProfileBody": "أخبرنا قليلاً لنخصص تجربة CoDeal لك.",
-  "continueAction": "متابعة",
-  "completeProfileAction": "إكمال الملف الشخصي",
-  "signedInTitle": "تم تسجيل الدخول",
-  "signedInBody": "حسابك جاهز.",
-  "goToHome": "الذهاب إلى الرئيسية",
-  "welcomeBody": "انضم إلى صفقات جماعية من بائعين محليين واحصل على أسعار أفضل.",
-  "getStartedAction": "ابدأ الآن",
-  "alreadyHaveAccountAction": "لدي حساب بالفعل",
-  "enterNineDigitsPhone": "أدخل 9 أرقام تبدأ بـ 5 أو 6 أو 7.",
-  "finishSetup": "إنهاء الإعداد",
-  "createPassword": "إنشاء كلمة المرور",
-  "betterDealsYourPeople": "صفقات أفضل، مع أشخاصك.",
-  "myGroupsCount": "مجموعاتي ({count})",
+  "passwordMinChars": "8 ÏúÏ¡Ï▒┘ü Ï╣┘ä┘ë Ïº┘äÏú┘é┘ä",
+  "confirmPassword": "Ï¬Ïú┘â┘èÏ» ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "reenterPassword": "ÏúÏ╣Ï» ÏÑÏ»Ï«Ïº┘ä ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "agreeTermsText": "Ïú┘êÏº┘ü┘é Ï╣┘ä┘ë Ïº┘äÏ┤Ï▒┘êÏÀ ┘êÏ│┘èÏºÏ│Ï® Ïº┘äÏ«ÏÁ┘êÏÁ┘èÏ®",
+  "termsRequired": "┘èÏ¼Ï¿ ┘éÏ¿┘ê┘ä Ïº┘äÏ┤Ï▒┘êÏÀ ┘ä┘ä┘àÏ¬ÏºÏ¿Ï╣Ï®.",
+  "passwordsDoNotMatch": "┘â┘ä┘àÏ¬Ïº Ïº┘ä┘àÏ▒┘êÏ▒ Ï║┘èÏ▒ ┘àÏ¬ÏÀÏºÏ¿┘éÏ¬┘è┘å.",
+  "enterValidPhoneNumber": "ÏúÏ»Ï«┘ä Ï▒┘é┘à ┘çÏºÏ¬┘ü ÏÁÏº┘äÏ¡┘ïÏº.",
+  "forgotPasswordTitle": "┘åÏ│┘èÏ¬ ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "forgotPasswordSubtitle": "ÏúÏ»Ï«┘ä Ï¿Ï▒┘èÏ»┘â Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è ┘êÏ│┘åÏ▒Ï│┘ä ┘ä┘â Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ïº┘äÏ¬Ï╣┘è┘è┘å.",
+  "emailAddress": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "sendResetLinkBtn": "ÏÑÏ▒Ï│Ïº┘ä Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ïº┘äÏ¬Ï╣┘è┘è┘å",
+  "resetLinkSent": "ÏÑÏ░Ïº ┘âÏº┘å ┘ç┘åÏº┘â Ï¡Ï│ÏºÏ¿ ┘ä┘çÏ░Ïº Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘èÏî ┘ü┘éÏ» Ï¬┘à ÏÑÏ▒Ï│Ïº┘ä Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ïº┘äÏ¬Ï╣┘è┘è┘å.",
+  "resetPasswordSubtitle": "Ïú┘åÏ┤Ïª ┘â┘ä┘àÏ® ┘àÏ▒┘êÏ▒ Ï¼Ï»┘èÏ»Ï® ┘äÏ¡Ï│ÏºÏ¿┘â.",
+  "newPassword": "┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ïº┘äÏ¼Ï»┘èÏ»Ï®",
+  "resetPasswordBtn": "ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "passwordResetSuccess": "Ï¬┘àÏ¬ ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ï¿┘åÏ¼ÏºÏ¡.",
+  "completeYourProfileTitle": "Ïú┘â┘à┘ä ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "completeProfileSubtitle": "ÏúÏÂ┘ü Ï¿Ï╣ÏÂ Ïº┘äÏ¬┘üÏºÏÁ┘è┘ä ┘äÏÑ┘å┘çÏºÏí ÏÑÏ╣Ï»ÏºÏ» Ï¡Ï│ÏºÏ¿┘â.",
+  "continueBtn": "┘àÏ¬ÏºÏ¿Ï╣Ï®",
+  "profileCompleted": "Ï¬┘à ÏÑ┘â┘àÏº┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è.",
+  "welcomeToCoDeal": "┘àÏ▒Ï¡Ï¿┘ïÏº Ï¿┘â ┘ü┘è CoDeal",
+  "iAlreadyHaveAccount": "┘äÏ»┘è Ï¡Ï│ÏºÏ¿ Ï¿Ïº┘ä┘üÏ╣┘ä",
+  "somethingWentWrong": "Ï¡Ï»Ï½ Ï«ÏÀÏú ┘àÏº.",
+  "googleSignInCancelled": "Ï¬┘à ÏÑ┘äÏ║ÏºÏí Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä Ï╣Ï¿Ï▒ Google.",
+  "googleSignInFailed": "┘üÏ┤┘ä Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä Ï╣Ï¿Ï▒ Google. ┘èÏ▒Ï¼┘ë Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë.",
+  "checkInputs": "┘èÏ▒Ï¼┘ë Ïº┘äÏ¬Ï¡┘é┘é ┘à┘å Ïº┘ä┘àÏ»Ï«┘äÏºÏ¬.",
+  "createAccountError": "Ï¬Ï╣Ï░Ï▒ ÏÑ┘åÏ┤ÏºÏí Ïº┘äÏ¡Ï│ÏºÏ¿. ┘èÏ▒Ï¼┘ë Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë.",
+  "signInError": "Ï¬Ï╣Ï░Ï▒ Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä. ┘èÏ▒Ï¼┘ë Ïº┘ä┘àÏ¡Ïº┘ê┘äÏ® ┘àÏ▒Ï® ÏúÏ«Ï▒┘ë.",
+  "forgotPasswordPageTitle": "┘åÏ│┘èÏ¬ ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "forgotPasswordHeading": "┘ä┘å┘ÅÏ╣┘èÏ»┘â ÏÑ┘ä┘ë Ï¡Ï│ÏºÏ¿┘â.",
+  "forgotPasswordBody": "ÏúÏ»Ï«┘ä Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è Ïº┘äÏ░┘è Ï¬Ï│Ï¬Ï«Ï»┘à┘ç ┘ü┘è CoDeal. Ï│┘åÏ│ÏºÏ╣Ï»┘â Ï╣┘ä┘ë ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒.",
+  "sendResetLinkAction": "ÏÑÏ▒Ï│Ïº┘ä Ï▒ÏºÏ¿ÏÀ ÏÑÏ╣ÏºÏ»Ï® Ïº┘äÏ¬Ï╣┘è┘è┘å",
+  "rememberedPassword": "Ï¬Ï░┘âÏ▒Ï¬ ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒Ïƒ Ï│Ï¼┘æ┘ä Ïº┘äÏ»Ï«┘ê┘ä",
+  "resetPasswordPageTitle": "ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "resetPasswordHeading": "Ïú┘åÏ┤Ïª ┘â┘ä┘àÏ® ┘àÏ▒┘êÏ▒ Ï¼Ï»┘èÏ»Ï®",
+  "resetPasswordBody": "ÏºÏ«Ï¬Ï▒ ┘â┘ä┘àÏ® ┘àÏ▒┘êÏ▒ ┘é┘ê┘èÏ® ┘äÏ¡Ï│ÏºÏ¿┘â.",
+  "confirmNewPassword": "Ï¬Ïú┘â┘èÏ» ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒ Ïº┘äÏ¼Ï»┘èÏ»Ï®",
+  "resetPasswordAction": "ÏÑÏ╣ÏºÏ»Ï® Ï¬Ï╣┘è┘è┘å ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "completeProfilePageTitle": "Ïú┘â┘à┘ä ┘à┘ä┘ü┘â Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "completeProfileHeading": "Ïú┘â┘à┘ä ÏÑÏ╣Ï»ÏºÏ» Ï¡Ï│ÏºÏ¿┘â",
+  "completeProfileBody": "ÏúÏ«Ï¿Ï▒┘åÏº ┘é┘ä┘è┘äÏº┘ï ┘ä┘åÏ«ÏÁÏÁ Ï¬Ï¼Ï▒Ï¿Ï® CoDeal ┘ä┘â.",
+  "continueAction": "┘àÏ¬ÏºÏ¿Ï╣Ï®",
+  "completeProfileAction": "ÏÑ┘â┘àÏº┘ä Ïº┘ä┘à┘ä┘ü Ïº┘äÏ┤Ï«ÏÁ┘è",
+  "signedInTitle": "Ï¬┘à Ï¬Ï│Ï¼┘è┘ä Ïº┘äÏ»Ï«┘ê┘ä",
+  "signedInBody": "Ï¡Ï│ÏºÏ¿┘â Ï¼Ïº┘çÏ▓.",
+  "goToHome": "Ïº┘äÏ░┘çÏºÏ¿ ÏÑ┘ä┘ë Ïº┘äÏ▒Ïª┘èÏ│┘èÏ®",
+  "welcomeBody": "Ïº┘åÏÂ┘à ÏÑ┘ä┘ë ÏÁ┘ü┘éÏºÏ¬ Ï¼┘àÏºÏ╣┘èÏ® ┘à┘å Ï¿ÏºÏªÏ╣┘è┘å ┘àÏ¡┘ä┘è┘è┘å ┘êÏºÏ¡ÏÁ┘ä Ï╣┘ä┘ë ÏúÏ│Ï╣ÏºÏ▒ Ïú┘üÏÂ┘ä.",
+  "getStartedAction": "ÏºÏ¿Ï»Ïú Ïº┘äÏó┘å",
+  "alreadyHaveAccountAction": "┘äÏ»┘è Ï¡Ï│ÏºÏ¿ Ï¿Ïº┘ä┘üÏ╣┘ä",
+  "enterNineDigitsPhone": "ÏúÏ»Ï«┘ä 9 ÏúÏ▒┘éÏº┘à Ï¬Ï¿Ï»Ïú Ï¿┘Ç 5 Ïú┘ê 6 Ïú┘ê 7.",
+  "finishSetup": "ÏÑ┘å┘çÏºÏí Ïº┘äÏÑÏ╣Ï»ÏºÏ»",
+  "createPassword": "ÏÑ┘åÏ┤ÏºÏí ┘â┘ä┘àÏ® Ïº┘ä┘àÏ▒┘êÏ▒",
+  "betterDealsYourPeople": "ÏÁ┘ü┘éÏºÏ¬ Ïú┘üÏÂ┘äÏî ┘àÏ╣ ÏúÏ┤Ï«ÏºÏÁ┘â.",
+  "myGroupsCount": "┘àÏ¼┘à┘êÏ╣ÏºÏ¬┘è ({count})",
   "@myGroupsCount": {
     "placeholders": {
       "count": {
@@ -2853,7 +2853,7 @@
       }
     }
   },
-  "discoverCount": "اكتشف ({count})",
+  "discoverCount": "Ïº┘âÏ¬Ï┤┘ü ({count})",
   "@discoverCount": {
     "placeholders": {
       "count": {
@@ -2861,7 +2861,7 @@
       }
     }
   },
-  "groupsJoinedSummary": "{count} مجموعات انضممت إليها باسم {name} · {forming} صفقات مجتمعية قيد التكوين",
+  "groupsJoinedSummary": "{count} ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ïº┘åÏÂ┘à┘àÏ¬ ÏÑ┘ä┘è┘çÏº Ï¿ÏºÏ│┘à {name} ┬À {forming} ÏÁ┘ü┘éÏºÏ¬ ┘àÏ¼Ï¬┘àÏ╣┘èÏ® ┘é┘èÏ» Ïº┘äÏ¬┘â┘ê┘è┘å",
   "@groupsJoinedSummary": {
     "placeholders": {
       "count": {
@@ -2875,7 +2875,7 @@
       }
     }
   },
-  "promotionGroupsSummary": "{count} مجموعات لهذا العرض · {forming} قيد التكوين",
+  "promotionGroupsSummary": "{count} ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┘ä┘çÏ░Ïº Ïº┘äÏ╣Ï▒ÏÂ ┬À {forming} ┘é┘èÏ» Ïº┘äÏ¬┘â┘ê┘è┘å",
   "@promotionGroupsSummary": {
     "placeholders": {
       "count": {
@@ -2886,9 +2886,9 @@
       }
     }
   },
-  "searchNextGreatDeal": "ابحث عن صفقتك الرائعة القادمة",
-  "describeWhatYouWantHint": "صف ما الذي تبحث عنه...",
-  "unitsCount": "{count} وحدات",
+  "searchNextGreatDeal": "ÏºÏ¿Ï¡Ï½ Ï╣┘å ÏÁ┘ü┘éÏ¬┘â Ïº┘äÏ▒ÏºÏªÏ╣Ï® Ïº┘ä┘éÏºÏ»┘àÏ®",
+  "describeWhatYouWantHint": "ÏÁ┘ü ┘àÏº Ïº┘äÏ░┘è Ï¬Ï¿Ï¡Ï½ Ï╣┘å┘ç...",
+  "unitsCount": "{count} ┘êÏ¡Ï»ÏºÏ¬",
   "@unitsCount": {
     "placeholders": {
       "count": {
@@ -2896,8 +2896,8 @@
       }
     }
   },
-  "betterTogether": "معًا أفضل.",
-  "inviteGroupBody": "بقي {remaining} وحدات ملتزمة للوصول إلى شريحة {target} وحدات بسعر {price} دج للوحدة.",
+  "betterTogether": "┘àÏ╣┘ïÏº Ïú┘üÏÂ┘ä.",
+  "inviteGroupBody": "Ï¿┘é┘è {remaining} ┘êÏ¡Ï»ÏºÏ¬ ┘à┘äÏ¬Ï▓┘àÏ® ┘ä┘ä┘êÏÁ┘ê┘ä ÏÑ┘ä┘ë Ï┤Ï▒┘èÏ¡Ï® {target} ┘êÏ¡Ï»ÏºÏ¬ Ï¿Ï│Ï╣Ï▒ {price} Ï»Ï¼ ┘ä┘ä┘êÏ¡Ï»Ï®.",
   "@inviteGroupBody": {
     "placeholders": {
       "remaining": {
@@ -2911,17 +2911,17 @@
       }
     }
   },
-  "shareInviteLink": "مشاركة رابط الدعوة",
-  "copyLinkAction": "نسخ الرابط",
-  "messagesAction": "الرسائل",
-  "emailAction": "البريد الإلكتروني",
-  "shareAction": "مشاركة",
-  "forming": "قيد التكوين",
-  "completed": "مكتملة",
-  "cancelled": "ملغاة",
-  "groupsTitle": "المجموعات",
-  "sellerWorkspace": "مساحة البائع",
-  "groupsSummary": "{groups} مجموعات · {buyers} مشترون مشاركون · {promotions} عروض",
+  "shareInviteLink": "┘àÏ┤ÏºÏ▒┘âÏ® Ï▒ÏºÏ¿ÏÀ Ïº┘äÏ»Ï╣┘êÏ®",
+  "copyLinkAction": "┘åÏ│Ï« Ïº┘äÏ▒ÏºÏ¿ÏÀ",
+  "messagesAction": "Ïº┘äÏ▒Ï│ÏºÏª┘ä",
+  "emailAction": "Ïº┘äÏ¿Ï▒┘èÏ» Ïº┘äÏÑ┘ä┘âÏ¬Ï▒┘ê┘å┘è",
+  "shareAction": "┘àÏ┤ÏºÏ▒┘âÏ®",
+  "forming": "┘é┘èÏ» Ïº┘äÏ¬┘â┘ê┘è┘å",
+  "completed": "┘à┘âÏ¬┘à┘äÏ®",
+  "cancelled": "┘à┘äÏ║ÏºÏ®",
+  "groupsTitle": "Ïº┘ä┘àÏ¼┘à┘êÏ╣ÏºÏ¬",
+  "sellerWorkspace": "┘àÏ│ÏºÏ¡Ï® Ïº┘äÏ¿ÏºÏªÏ╣",
+  "groupsSummary": "{groups} ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ ┬À {buyers} ┘àÏ┤Ï¬Ï▒┘ê┘å ┘àÏ┤ÏºÏ▒┘â┘ê┘å ┬À {promotions} Ï╣Ï▒┘êÏÂ",
   "@groupsSummary": {
     "placeholders": {
       "groups": {
@@ -2935,9 +2935,9 @@
       }
     }
   },
-  "noGroupsMatchFilters": "لا توجد مجموعات تطابق عوامل التصفية.",
-  "membersUnitsSeparate": "يتم احتساب الأعضاء والوحدات الملتزمة بشكل منفصل. كل مجموعة تنتمي إلى أحد عروضك.",
-  "membersCount": "{count} أعضاء",
+  "noGroupsMatchFilters": "┘äÏº Ï¬┘êÏ¼Ï» ┘àÏ¼┘à┘êÏ╣ÏºÏ¬ Ï¬ÏÀÏºÏ¿┘é Ï╣┘êÏº┘à┘ä Ïº┘äÏ¬ÏÁ┘ü┘èÏ®.",
+  "membersUnitsSeparate": "┘èÏ¬┘à ÏºÏ¡Ï¬Ï│ÏºÏ¿ Ïº┘äÏúÏ╣ÏÂÏºÏí ┘êÏº┘ä┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘à┘äÏ¬Ï▓┘àÏ® Ï¿Ï┤┘â┘ä ┘à┘å┘üÏÁ┘ä. ┘â┘ä ┘àÏ¼┘à┘êÏ╣Ï® Ï¬┘åÏ¬┘à┘è ÏÑ┘ä┘ë ÏúÏ¡Ï» Ï╣Ï▒┘êÏÂ┘â.",
+  "membersCount": "{count} ÏúÏ╣ÏÂÏºÏí",
   "@membersCount": {
     "placeholders": {
       "count": {
@@ -2945,7 +2945,7 @@
       }
     }
   },
-  "unitsProgress": "{committed}/{target} وحدات",
+  "unitsProgress": "{committed}/{target} ┘êÏ¡Ï»ÏºÏ¬",
   "@unitsProgress": {
     "placeholders": {
       "committed": {
@@ -2956,7 +2956,7 @@
       }
     }
   },
-  "groupMembersUnits": "{members} أعضاء · {committed}/{target} وحدات",
+  "groupMembersUnits": "{members} ÏúÏ╣ÏÂÏºÏí ┬À {committed}/{target} ┘êÏ¡Ï»ÏºÏ¬",
   "@groupMembersUnits": {
     "placeholders": {
       "members": {
@@ -2970,16 +2970,53 @@
       }
     }
   },
-  "markAllAsRead": "تحديد الكل كمقروء",
-  "noNotificationsYet": "لا توجد إشعارات بعد",
-  "youAreAllCaughtUp": "أنت على اطلاع بكل جديد!",
-  "noNotificationsDescription": "ليس لديك أي إشعارات بعد. سنخبرك عندما يحدث شيء ما.",
-  "markAsRead": "تحديد كمقروء",
-  "newNotification": "إشعار جديد",
-  "buyerHomeHeroTitle": "أشياء جيدة.\nأفضل معًا.",
-  "tryDifferentSearchOrFilters": "جرّب تغيير البحث أو عوامل التصفية.",
-  "priceLabel": "السعر",
-  "categoryAll": "الكل",
-  "groupUnits": "وحدات المجموعة",
-  "unitsPlural": "وحدات"
+  "markAllAsRead": "Ï¬Ï¡Ï»┘èÏ» Ïº┘ä┘â┘ä ┘â┘à┘éÏ▒┘êÏí",
+  "noNotificationsYet": "┘äÏº Ï¬┘êÏ¼Ï» ÏÑÏ┤Ï╣ÏºÏ▒ÏºÏ¬ Ï¿Ï╣Ï»",
+  "youAreAllCaughtUp": "Ïú┘åÏ¬ Ï╣┘ä┘ë ÏºÏÀ┘äÏºÏ╣ Ï¿┘â┘ä Ï¼Ï»┘èÏ»!",
+  "noNotificationsDescription": "┘ä┘èÏ│ ┘äÏ»┘è┘â Ïú┘è ÏÑÏ┤Ï╣ÏºÏ▒ÏºÏ¬ Ï¿Ï╣Ï». Ï│┘åÏ«Ï¿Ï▒┘â Ï╣┘åÏ»┘àÏº ┘èÏ¡Ï»Ï½ Ï┤┘èÏí ┘àÏº.",
+  "markAsRead": "Ï¬Ï¡Ï»┘èÏ» ┘â┘à┘éÏ▒┘êÏí",
+  "newNotification": "ÏÑÏ┤Ï╣ÏºÏ▒ Ï¼Ï»┘èÏ»",
+  "buyerHomeHeroTitle": "ÏúÏ┤┘èÏºÏí Ï¼┘èÏ»Ï®.\nÏú┘üÏÂ┘ä ┘àÏ╣┘ïÏº.",
+  "tryDifferentSearchOrFilters": "Ï¼Ï▒┘æÏ¿ Ï¬Ï║┘è┘èÏ▒ Ïº┘äÏ¿Ï¡Ï½ Ïú┘ê Ï╣┘êÏº┘à┘ä Ïº┘äÏ¬ÏÁ┘ü┘èÏ®.",
+  "priceLabel": "Ïº┘äÏ│Ï╣Ï▒",
+  "categoryAll": "Ïº┘ä┘â┘ä",
+  "groupUnits": "┘êÏ¡Ï»ÏºÏ¬ Ïº┘ä┘àÏ¼┘à┘êÏ╣Ï®",
+  "unitsPlural": "┘êÏ¡Ï»ÏºÏ¬",
+  "notificationsMarkAllRead": "تحديد الكل كمقروء",
+  "notificationsLoadError": "تعذّر تحميل الإشعارات.",
+  "notificationView": "عرض",
+  "notifGroupCreatedTitle": "مجموعة شراء جديدة",
+  "notifGroupCreatedBody": "بدأ مشترٍ المجموعة \"{subject}\" على عرضك.",
+  "notifMemberJoinedTitle": "انضمام عضو جديد",
+  "notifMemberJoinedBody": "انضم مشترٍ إلى \"{subject}\".",
+  "notifTargetReachedTitle": "تم بلوغ هدف المجموعة",
+  "notifTargetReachedBody": "بلغت \"{subject}\" هدفها وهي بانتظار موافقة البائع.",
+  "notifSellerConfirmedTitle": "تم تأكيد المجموعة",
+  "notifSellerConfirmedBody": "أكّد البائع \"{subject}\".",
+  "notifSellerRejectedTitle": "تم رفض المجموعة",
+  "notifSellerRejectedBody": "رفض البائع \"{subject}\" وتم تحرير وحداتك.",
+  "notifOrderConfirmedTitle": "تم تأكيد الطلب",
+  "notifOrderConfirmedBody": "تم تأكيد طلب \"{subject}\".",
+  "notifPreparingTitle": "جارٍ تجهيز الطلب",
+  "notifPreparingBody": "يقوم البائع بتجهيز طلب \"{subject}\".",
+  "notifDeliveredTitle": "تم توصيل الطلب",
+  "notifDeliveredBody": "تم توصيل طلب \"{subject}\".",
+  "notifCompletedTitle": "اكتمل الطلب",
+  "notifCompletedBody": "اكتمل طلب \"{subject}\".",
+  "notifGroupCancelledTitle": "تم إلغاء المجموعة",
+  "notifGroupCancelledBody": "تم إلغاء \"{subject}\".",
+  "notifGroupExpiredTitle": "انتهت المجموعة",
+  "notifGroupExpiredBody": "انتهت \"{subject}\" قبل بلوغ هدفها.",
+  "notifPromotionHiddenTitle": "تم إخفاء العرض",
+  "notifPromotionHiddenBody": "قام أحد المشرفين بإخفاء عرضك \"{subject}\".",
+  "notifPromotionRestoredTitle": "تمت استعادة العرض",
+  "notifPromotionRestoredBody": "قام أحد المشرفين باستعادة عرضك \"{subject}\".",
+  "notifAccountSuspendedTitle": "تم تعليق الحساب",
+  "notifAccountSuspendedBody": "قام أحد المشرفين بتعليق حسابك.",
+  "notifAccountReactivatedTitle": "تمت إعادة تفعيل الحساب",
+  "notifAccountReactivatedBody": "حسابك نشط مجددًا.",
+  "notifVerificationSubmittedTitle": "طلب توثيق",
+  "notifVerificationSubmittedBody": "أرسل \"{subject}\" طلب توثيق النشاط التجاري للمراجعة.",
+  "notifUnknownTitle": "إشعار",
+  "notifUnknownBody": "لديك إشعار جديد."
 }

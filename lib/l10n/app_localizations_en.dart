@@ -19,7 +19,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get english => 'English';
 
   @override
-  String get arabic => 'العربية';
+  String get arabic => 'Ïº┘äÏ╣Ï▒Ï¿┘èÏ®';
 
   @override
   String get selectLanguage => 'Select Language';
@@ -257,22 +257,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String orderCreatedAfterAcceptance(String orderId) {
-    return '$orderId · Created automatically after seller acceptance. No checkout or payment step.';
+    return '$orderId ┬À Created automatically after seller acceptance. No checkout or payment step.';
   }
 
   @override
   String productQuantitySummary(String product, int quantity) {
-    return '$product · $quantity units';
+    return '$product ┬À $quantity units';
   }
 
   @override
   String protectedPriceOrderTotals(String unitPrice, String total) {
-    return 'Protected unit price $unitPrice · Order total $total · Free delivery';
+    return 'Protected unit price $unitPrice ┬À Order total $total ┬À Free delivery';
   }
 
   @override
   String sellerLocationSummary(String seller, String location) {
-    return 'Seller: $seller · $location';
+    return 'Seller: $seller ┬À $location';
   }
 
   @override
@@ -292,24 +292,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderTracking => 'Order tracking';
 
   @override
-  String get preparingPickupSelected => 'Preparing · Pickup selected';
+  String get preparingPickupSelected => 'Preparing ┬À Pickup selected';
 
   @override
-  String get preparingDeliverySelected => 'Preparing · Delivery selected';
+  String get preparingDeliverySelected => 'Preparing ┬À Delivery selected';
 
   @override
   String orderIdProductQuantity(String orderId, String product, int quantity) {
-    return '$orderId · $product · $quantity units';
+    return '$orderId ┬À $product ┬À $quantity units';
   }
 
   @override
   String protectedTotalAtLocation(String total, String location) {
-    return 'Protected total $total · $location';
+    return 'Protected total $total ┬À $location';
   }
 
   @override
   String pickupCodeLabel(String code) {
-    return 'Pickup code · $code';
+    return 'Pickup code ┬À $code';
   }
 
   @override
@@ -321,24 +321,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get targetReachedTimeline =>
-      '✓ Target Reached · Both targets satisfied';
+      'Ô£ô Target Reached ┬À Both targets satisfied';
 
   @override
-  String get sellerConfirmedTimeline => '✓ Seller Confirmed · Stock reserved';
+  String get sellerConfirmedTimeline =>
+      'Ô£ô Seller Confirmed ┬À Stock reserved';
 
   @override
   String get orderConfirmedTimeline =>
-      '✓ Order Confirmed · Created automatically';
+      'Ô£ô Order Confirmed ┬À Created automatically';
 
   @override
-  String get preparingTimeline => '● Preparing · Seller packing units';
+  String get preparingTimeline => 'ÔùÅ Preparing ┬À Seller packing units';
 
   @override
   String get outForDeliveryTimeline =>
-      '○ Out for delivery / Ready for collection';
+      'Ôùï Out for delivery / Ready for collection';
 
   @override
-  String get completedTimeline => '○ Completed · After receipt confirmation';
+  String get completedTimeline => 'Ôùï Completed ┬À After receipt confirmation';
 
   @override
   String get confirmCollectedComplete => 'Confirm collected and complete';
@@ -350,11 +351,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderCompleted => 'Order completed';
 
   @override
-  String get deliveredCollectedCompleted => 'Delivered / Collected → Completed';
+  String get deliveredCollectedCompleted =>
+      'Delivered / Collected ÔåÆ Completed';
 
   @override
   String orderReceiptConfirmed(String orderId) {
-    return '$orderId · Receipt confirmed. Your order is complete.';
+    return '$orderId ┬À Receipt confirmed. Your order is complete.';
   }
 
   @override
@@ -366,12 +368,12 @@ class AppLocalizationsEn extends AppLocalizations {
     int quantity,
     String unitPrice,
   ) {
-    return '$product · $quantity × $unitPrice';
+    return '$product ┬À $quantity ├ù $unitPrice';
   }
 
   @override
   String totalAndSavings(String total, String savings) {
-    return 'Total $total · Saved $savings';
+    return 'Total $total ┬À Saved $savings';
   }
 
   @override
@@ -383,7 +385,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderLifecycleCompleteSummary =>
-      '✓ Forming → Target Reached\n✓ Awaiting Seller → Seller Confirmed\n✓ Order Confirmed → Preparing\n✓ Delivered/Collected → Completed';
+      'Ô£ô Forming ÔåÆ Target Reached\nÔ£ô Awaiting Seller ÔåÆ Seller Confirmed\nÔ£ô Order Confirmed ÔåÆ Preparing\nÔ£ô Delivered/Collected ÔåÆ Completed';
 
   @override
   String get feedbackFormOpened => 'Feedback form opened.';
@@ -407,12 +409,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String unitPriceCalculation(int quantity, String unitPrice, String total) {
-    return '$quantity units × $unitPrice = $total';
+    return '$quantity units ├ù $unitPrice = $total';
   }
 
   @override
   String originalAndSavings(String original, String savings) {
-    return 'Original: $original · Savings: $savings';
+    return 'Original: $original ┬À Savings: $savings';
   }
 
   @override
@@ -432,7 +434,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerGroupNameSummary(String seller, String group) {
-    return '$seller · $group';
+    return '$seller ┬À $group';
   }
 
   @override
@@ -475,7 +477,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupTierPrice(int target, String price) {
-    return '$target+ group units · $price / unit';
+    return '$target+ group units ┬À $price / unit';
   }
 
   @override
@@ -485,7 +487,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int committed,
     int targetUnits,
   ) {
-    return '$people people · goal $targetPeople · $committed/$targetUnits units';
+    return '$people people ┬À goal $targetPeople ┬À $committed/$targetUnits units';
   }
 
   @override
@@ -533,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String targetPrice,
     String total,
   ) {
-    return 'Current tier: $currentPrice · Target tier: $targetPrice · Total: $total';
+    return 'Current tier: $currentPrice ┬À Target tier: $targetPrice ┬À Total: $total';
   }
 
   @override
@@ -550,7 +552,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String businessVerificationState(String state) {
-    return 'Business verification · $state';
+    return 'Business verification ┬À $state';
   }
 
   @override
@@ -564,7 +566,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerBusinessWorkspaceSummary(String storeName) {
-    return 'Business workspace · $storeName\nOnly your business\'s promotions appear here.';
+    return 'Business workspace ┬À $storeName\nOnly your business\'s promotions appear here.';
   }
 
   @override
@@ -631,7 +633,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerDocumentsVerified =>
-      'Business registration · verified\nRepresentative ID · verified\nAddress proof · verified';
+      'Business registration ┬À verified\nRepresentative ID ┬À verified\nAddress proof ┬À verified';
 
   @override
   String get sellerWhatHappensNext => 'What happens next?';
@@ -661,7 +663,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerDocumentsAcceptedWithAddressIssue =>
-      'Business registration · accepted\nRepresentative ID · accepted\nAddress proof · replace blurry image';
+      'Business registration ┬À accepted\nRepresentative ID ┬À accepted\nAddress proof ┬À replace blurry image';
 
   @override
   String get sellerReplaceAddressProof => 'Replace address proof';
@@ -678,7 +680,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerVerificationStepsDetails =>
-      '1 Business details → 2 Documents → 3 Review';
+      '1 Business details ÔåÆ 2 Documents ÔåÆ 3 Review';
 
   @override
   String get sellerBuildTrust => 'Build trust with every group.';
@@ -735,7 +737,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerVerificationStepsDocuments =>
-      '✓ Details → 2 Documents → 3 Review';
+      'Ô£ô Details ÔåÆ 2 Documents ÔåÆ 3 Review';
 
   @override
   String get sellerVerifyBusiness => 'Verify your business.';
@@ -749,12 +751,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerUploadedFileSummary(String format, String size) {
-    return '✓ Uploaded · $format · $size';
+    return 'Ô£ô Uploaded ┬À $format ┬À $size';
   }
 
   @override
   String get sellerCommercialRegisterHelp =>
-      'Commercial register · all pages visible';
+      'Commercial register ┬À all pages visible';
 
   @override
   String get sellerReplaceDocument => 'Replace document';
@@ -767,7 +769,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerRepresentativeIdentity => 'Representative identity *';
 
   @override
-  String get sellerGovernmentIdHelp => 'Government-issued ID · front and back';
+  String get sellerGovernmentIdHelp => 'Government-issued ID ┬À front and back';
 
   @override
   String get sellerRepresentativeFileSelected =>
@@ -778,10 +780,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerAddressProofHelp =>
-      'Utility bill or lease · issued within 3 months';
+      'Utility bill or lease ┬À issued within 3 months';
 
   @override
-  String get sellerAddressProofUploaded => '✓ Uploaded · PDF · 0.9 MB';
+  String get sellerAddressProofUploaded => 'Ô£ô Uploaded ┬À PDF ┬À 0.9 MB';
 
   @override
   String get sellerUploadRequired => 'Upload required';
@@ -794,7 +796,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerAcceptedFileTypes =>
-      'Accepted: PDF, JPG or PNG · up to 10 MB per document';
+      'Accepted: PDF, JPG or PNG ┬À up to 10 MB per document';
 
   @override
   String get sellerConfirmDetailsAccurate =>
@@ -819,7 +821,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerDocumentsReceived =>
-      'Business registration · received\nRepresentative ID · received\nAddress proof · received';
+      'Business registration ┬À received\nRepresentative ID ┬À received\nAddress proof ┬À received';
 
   @override
   String get sellerReviewCompletedNextSteps =>
@@ -1082,7 +1084,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingHeadphonesName => 'Soundcore Q45 Headphones';
 
   @override
-  String get onboardingExampleSeller => 'Verdant Market · Alger Centre, Alger';
+  String get onboardingExampleSeller => 'Verdant Market ┬À Alger Centre, Alger';
 
   @override
   String onboardingTierUnits(int count) {
@@ -1091,7 +1093,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String onboardingTierSummary(int total, String price, String saving) {
-    return 'Total group $total · Unit $price · Save $saving';
+    return 'Total group $total ┬À Unit $price ┬À Save $saving';
   }
 
   @override
@@ -1108,12 +1110,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String onboardingToteTier(String price) {
-    return '6+ group units · $price / unit';
+    return '6+ group units ┬À $price / unit';
   }
 
   @override
   String onboardingMembersUnits(int members, int units, int target) {
-    return '$members members · $units/$target units';
+    return '$members members ┬À $units/$target units';
   }
 
   @override
@@ -1233,15 +1235,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get buyerRequestParticipantGoalHint =>
-      'Participant goal · separate from units';
+      'Participant goal ┬À separate from units';
 
   @override
   String get buyerRequestCommittedQuantityHint =>
-      'Your committed quantity · units';
+      'Your committed quantity ┬À units';
 
   @override
   String get buyerRequestTargetQuantityHint =>
-      'Target total group quantity · units';
+      'Target total group quantity ┬À units';
 
   @override
   String quantityUnits(int quantity) {
@@ -1274,12 +1276,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String buyerRequestGoalSummary(int participants) {
-    return 'Goal: $participants participants · 1 person committed';
+    return 'Goal: $participants participants ┬À 1 person committed';
   }
 
   @override
   String buyerRequestCommitmentSummary(int quantity, int target) {
-    return 'Your commitment: $quantity units · Target: $target units';
+    return 'Your commitment: $quantity units ┬À Target: $target units';
   }
 
   @override
@@ -1293,14 +1295,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get buyerRequestWorkspaceLive => 'BUYER WORKSPACE · LIVE';
+  String get buyerRequestWorkspaceLive => 'BUYER WORKSPACE ┬À LIVE';
 
   @override
   String get buyerRequestPublishedHeadline => 'Your request is published!';
 
   @override
   String buyerRequestPublishedParticipants(int goal, int quantity, int target) {
-    return '1 participant · goal $goal · $quantity/$target units committed';
+    return '1 participant ┬À goal $goal ┬À $quantity/$target units committed';
   }
 
   @override
@@ -1377,7 +1379,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get participantCapacitySeparate =>
-      'Participant capacity · separate from units';
+      'Participant capacity ┬À separate from units';
 
   @override
   String get minimumParticipantsValidation =>
@@ -1399,7 +1401,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int remaining,
     String subtotal,
   ) {
-    return '1 member · $quantity/$target units · $remaining more units needed\nYour subtotal: $subtotal (Conditional on $target group units.)';
+    return '1 member ┬À $quantity/$target units ┬À $remaining more units needed\nYour subtotal: $subtotal (Conditional on $target group units.)';
   }
 
   @override
@@ -1409,7 +1411,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String subtotal,
     int target,
   ) {
-    return '$delivery · Your $quantity units cost $subtotal at $target committed units.';
+    return '$delivery ┬À Your $quantity units cost $subtotal at $target committed units.';
   }
 
   @override
@@ -1433,20 +1435,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get targetReachedBothGoalsMet => 'Target Reached · Both goals met';
+  String get targetReachedBothGoalsMet => 'Target Reached ┬À Both goals met';
 
   @override
-  String get expiredCommitmentsReleased => 'Expired · Commitments released';
+  String get expiredCommitmentsReleased => 'Expired ┬À Commitments released';
 
   @override
-  String get cancelledGroupClosed => 'Cancelled · Group closed';
+  String get cancelledGroupClosed => 'Cancelled ┬À Group closed';
 
   @override
-  String get formingCurrentStep => '1 Forming · current step';
+  String get formingCurrentStep => '1 Forming ┬À current step';
 
   @override
   String get groupLifecycleStages =>
-      'Target Reached → Awaiting Seller → Seller Confirmed → Order Confirmed → Preparing → Delivered/Collected → Completed';
+      'Target Reached ÔåÆ Awaiting Seller ÔåÆ Seller Confirmed ÔåÆ Order Confirmed ÔåÆ Preparing ÔåÆ Delivered/Collected ÔåÆ Completed';
 
   @override
   String get groupDeadlinePolicy =>
@@ -1454,17 +1456,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deliveryAtLocation(String location) {
-    return 'Delivery available · pickup at $location.';
+    return 'Delivery available ┬À pickup at $location.';
   }
 
   @override
   String pickupAtLocation(String location) {
-    return 'Pickup only · collect at $location.';
+    return 'Pickup only ┬À collect at $location.';
   }
 
   @override
   String createdByAtLocation(String creator, String location) {
-    return 'Created by $creator · $location';
+    return 'Created by $creator ┬À $location';
   }
 
   @override
@@ -1490,7 +1492,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String increaseMyQuantityAction(int quantity) {
-    return 'Increase my quantity · add $quantity units';
+    return 'Increase my quantity ┬À add $quantity units';
   }
 
   @override
@@ -1504,17 +1506,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupParticipantCapacity(int participants, int capacity) {
-    return '$participants participants · capacity $capacity';
+    return '$participants participants ┬À capacity $capacity';
   }
 
   @override
   String groupCreatorQuantity(int quantity) {
-    return 'Group creator · $quantity units';
+    return 'Group creator ┬À $quantity units';
   }
 
   @override
   String quantityPrice(int quantity, String price) {
-    return '$quantity units · $price';
+    return '$quantity units ┬À $price';
   }
 
   @override
@@ -1550,12 +1552,12 @@ class AppLocalizationsEn extends AppLocalizations {
     int participants,
     int units,
   ) {
-    return '$group · Both targets satisfied. $participants exact participants and $units committed units.';
+    return '$group ┬À Both targets satisfied. $participants exact participants and $units committed units.';
   }
 
   @override
   String get bothTargetsJoiningLocked =>
-      'Both targets reached · Joining locked';
+      'Both targets reached ┬À Joining locked';
 
   @override
   String unitPriceLocked(String price) {
@@ -1569,7 +1571,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String finalTierUnitsRemaining(int units) {
-    return 'Final pricing tier · $units units remaining';
+    return 'Final pricing tier ┬À $units units remaining';
   }
 
   @override
@@ -1619,7 +1621,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sellerResponseOutcomes =>
-      'Acceptance → Seller Confirmed → buyer orders created automatically. Rejection or no response closes the group and releases commitments.';
+      'Acceptance ÔåÆ Seller Confirmed ÔåÆ buyer orders created automatically. Rejection or no response closes the group and releases commitments.';
 
   @override
   String get checkingLatestSellerStatus => 'Checking latest seller status...';
@@ -1699,7 +1701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sellerRejectedHeader => 'Seller rejected';
 
   @override
-  String get closedNoJoining => 'Closed · No joining';
+  String get closedNoJoining => 'Closed ┬À No joining';
 
   @override
   String sellerRejectedReason(String reason) {
@@ -1726,7 +1728,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String expiredGroupSummary(String group) {
-    return '$group · Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.';
+    return '$group ┬À Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.';
   }
 
   @override
@@ -1744,12 +1746,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String participantCountChange(int before, int target, int after) {
-    return 'Participants $before/$target → $after/$target';
+    return 'Participants $before/$target ÔåÆ $after/$target';
   }
 
   @override
   String committedUnitsChange(int before, int target, int after) {
-    return 'Committed units $before/$target → $after/$target';
+    return 'Committed units $before/$target ÔåÆ $after/$target';
   }
 
   @override
@@ -1774,17 +1776,17 @@ class AppLocalizationsEn extends AppLocalizations {
     int units,
     int unitTarget,
   ) {
-    return '$group · Capacity full\nParticipants $participants/$participantTarget · Units $units/$unitTarget';
+    return '$group ┬À Capacity full\nParticipants $participants/$participantTarget ┬À Units $units/$unitTarget';
   }
 
   @override
   String quantityChangeSummary(int before, int after) {
-    return 'Your quantity: $before → $after units';
+    return 'Your quantity: $before ÔåÆ $after units';
   }
 
   @override
   String groupUnitsChangeSummary(int before, int after, int target) {
-    return 'Group units: $before → $after/$target';
+    return 'Group units: $before ÔåÆ $after/$target';
   }
 
   @override
@@ -1808,7 +1810,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String confirmQuantityBothTargets(int quantity) {
-    return 'Confirm $quantity units · both targets reached';
+    return 'Confirm $quantity units ┬À both targets reached';
   }
 
   @override
@@ -2145,7 +2147,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String backToGroupDetails(int count) {
-    return '$count participants · Back to group details';
+    return '$count participants ┬À Back to group details';
   }
 
   @override
@@ -2324,11 +2326,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyPolicy => 'Privacy Policy.';
 
   @override
-  String get forgotPasswordIntro => 'Let’s get you back in.';
+  String get forgotPasswordIntro => 'LetÔÇÖs get you back in.';
 
   @override
   String get forgotPasswordDescription =>
-      'Enter the email you use for CoDeal. We’ll help you reset your password.';
+      'Enter the email you use for CoDeal. WeÔÇÖll help you reset your password.';
 
   @override
   String get emailShortLabel => 'Email';
@@ -2348,14 +2350,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetPrivacyMessage =>
-      'If an account exists for this email, you’ll receive a reset link. This helps keep your account details private.';
+      'If an account exists for this email, youÔÇÖll receive a reset link. This helps keep your account details private.';
 
   @override
   String get resetLinkSentMessage =>
       'If an account exists for this email, you will receive a new reset link.';
 
   @override
-  String get checkSpamTitle => 'Haven’t received it?';
+  String get checkSpamTitle => 'HavenÔÇÖt received it?';
 
   @override
   String get checkSpamDescription =>
@@ -2491,7 +2493,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String targetQuantityPrice(int quantity, String price) {
-    return 'Target: $quantity units · $price DZD / unit';
+    return 'Target: $quantity units ┬À $price DZD / unit';
   }
 
   @override
@@ -2501,16 +2503,16 @@ class AppLocalizationsEn extends AppLocalizations {
     int committed,
     int target,
   ) {
-    return '$participants participants · capacity $capacity · $committed/$target units committed';
+    return '$participants participants ┬À capacity $capacity ┬À $committed/$target units committed';
   }
 
   @override
   String get deliveryAndPickupAvailable =>
-      'Delivery available · Pickup also available';
+      'Delivery available ┬À Pickup also available';
 
   @override
   String get deliveryUnavailablePickupOnly =>
-      'Delivery not available · Pickup only';
+      'Delivery not available ┬À Pickup only';
 
   @override
   String get chooseGroupLocation => 'Choose location for this group';
@@ -2526,7 +2528,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get groupCityLabel => 'City / commune for this group';
 
   @override
-  String get yourQuantityUnits => 'Your quantity · units';
+  String get yourQuantityUnits => 'Your quantity ┬À units';
 
   @override
   String unitCount(int count) {
@@ -2543,7 +2545,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int committed,
     int unitTarget,
   ) {
-    return '$quantity × $unitPrice DZD = $subtotal DZD. After joining: $participants/$participantTarget participants and $committed/$unitTarget units. Participant capacity is a limit; the unit target controls when the group is full.';
+    return '$quantity ├ù $unitPrice DZD = $subtotal DZD. After joining: $participants/$participantTarget participants and $committed/$unitTarget units. Participant capacity is a limit; the unit target controls when the group is full.';
   }
 
   @override
@@ -2557,7 +2559,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupCapacitySummary(String group, int capacity) {
-    return '$group · capacity: $capacity participants';
+    return '$group ┬À capacity: $capacity participants';
   }
 
   @override
@@ -2597,7 +2599,7 @@ class AppLocalizationsEn extends AppLocalizations {
     int committed,
     int target,
   ) {
-    return 'After joining: $participants participants · capacity $capacity · $committed/$target units';
+    return 'After joining: $participants participants ┬À capacity $capacity ┬À $committed/$target units';
   }
 
   @override
@@ -2655,7 +2657,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get optionalBundledImageHelp =>
-      'Optional · choose a bundled image. No upload or Storage setup needed.';
+      'Optional ┬À choose a bundled image. No upload or Storage setup needed.';
 
   @override
   String get assetAdjustableDumbbell => 'Adjustable dumbbell';
@@ -3019,14 +3021,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setGroupDeadline => 'Set a group deadline';
 
   @override
-  String get optionalOffNoDeadline => 'Optional · off means no deadline';
+  String get optionalOffNoDeadline => 'Optional ┬À off means no deadline';
 
   @override
   String get deadlineDateTime => 'Deadline date and time';
 
   @override
   String deadlineWithDate(String date) {
-    return 'Deadline · $date';
+    return 'Deadline ┬À $date';
   }
 
   @override
@@ -3037,12 +3039,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String participantsProgress(int current, int target) {
-    return 'Participants · $current/$target';
+    return 'Participants ┬À $current/$target';
   }
 
   @override
   String committedUnitsProgress(int current, int target) {
-    return 'Committed units · $current/$target';
+    return 'Committed units ┬À $current/$target';
   }
 
   @override
@@ -3097,7 +3099,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String availableStatusLabel(int count, String status) {
-    return '$count available · $status';
+    return '$count available ┬À $status';
   }
 
   @override
@@ -3113,7 +3115,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewRequestHeader => 'Review request';
 
   @override
-  String get step1ProductDetails => '1 of 3 · Product details';
+  String get step1ProductDetails => '1 of 3 ┬À Product details';
 
   @override
   String get bringBuyersTogether => 'Bring buyers together.';
@@ -3217,7 +3219,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerPromotionTag(String seller) {
-    return '$seller · SELLER';
+    return '$seller ┬À SELLER';
   }
 
   @override
@@ -3296,21 +3298,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupQuantityBounds(int minimum, int maximum) {
-    return '• $minimum–$maximum units per group';
+    return 'ÔÇó $minimumÔÇô$maximum units per group';
   }
 
   @override
-  String get freeDeliveryIncluded => '• Free delivery included';
+  String get freeDeliveryIncluded => 'ÔÇó Free delivery included';
 
   @override
   String get bothTargetsRequiredBullet =>
-      '• Both exact participant and quantity targets must be reached';
+      'ÔÇó Both exact participant and quantity targets must be reached';
 
   @override
-  String get buyersCanCreateUnitGroups => '• Buyers can create unit groups';
+  String get buyersCanCreateUnitGroups => 'ÔÇó Buyers can create unit groups';
 
   @override
-  String get sellerCreatesGroups => '• Seller creates groups';
+  String get sellerCreatesGroups => 'ÔÇó Seller creates groups';
 
   @override
   String createdByUser(String creator) {
@@ -3340,12 +3342,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerStatusGroupLabel(String status, String group) {
-    return '$status · $group';
+    return '$status ┬À $group';
   }
 
   @override
   String sellerStatusCountLabel(String status, int count) {
-    return '$status · $count';
+    return '$status ┬À $count';
   }
 
   @override
@@ -3388,7 +3390,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Group rejected and all commitments released.';
 
   @override
-  String get awaitingSellerReviewGroup => 'Awaiting Seller · Review group';
+  String get awaitingSellerReviewGroup => 'Awaiting Seller ┬À Review group';
 
   @override
   String exactParticipantsProgress(
@@ -3397,19 +3399,19 @@ class AppLocalizationsEn extends AppLocalizations {
     int quantity,
     int quantityTarget,
   ) {
-    return 'Exact participants $current/$target · Quantity $quantity/$quantityTarget';
+    return 'Exact participants $current/$target ┬À Quantity $quantity/$quantityTarget';
   }
 
   @override
   String get bothTargetsReachedJoiningLocked =>
-      'Both targets reached · Joining locked';
+      'Both targets reached ┬À Joining locked';
 
   @override
   String get stockAndProtectedPricing => 'Stock and protected pricing';
 
   @override
   String groupProductQuantityPrice(String product, int quantity, String price) {
-    return '$product · $quantity × $price';
+    return '$product ┬À $quantity ├ù $price';
   }
 
   @override
@@ -3431,7 +3433,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String buyerQuantityPrice(String buyer, int quantity, String amount) {
-    return '$buyer · $quantity units · $amount';
+    return '$buyer ┬À $quantity units ┬À $amount';
   }
 
   @override
@@ -3454,7 +3456,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acceptCreateBuyerOrders => 'Accept and create buyer orders';
 
   @override
-  String get rejectStockUnavailable => 'Reject · stock unavailable';
+  String get rejectStockUnavailable => 'Reject ┬À stock unavailable';
 
   @override
   String get reviewStockConflict => 'Review stock conflict';
@@ -3469,17 +3471,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerCompletedOrderRef(String order) {
-    return 'Completed · $order';
+    return 'Completed ┬À $order';
   }
 
   @override
   String sellerPreparingOrderRef(String order) {
-    return 'Preparing · $order';
+    return 'Preparing ┬À $order';
   }
 
   @override
   String protectedOrderQuantityPrice(String buyer, int quantity, String price) {
-    return '$buyer · $quantity × $price';
+    return '$buyer ┬À $quantity ├ù $price';
   }
 
   @override
@@ -3489,7 +3491,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String orderPhaseProgression(String completed) {
-    return 'Seller Confirmed → Order Confirmed → Preparing$completed';
+    return 'Seller Confirmed ÔåÆ Order Confirmed ÔåÆ Preparing$completed';
   }
 
   @override
@@ -3497,12 +3499,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String pickupAtSellerLocation(String seller, String location) {
-    return 'Pickup · $seller, $location';
+    return 'Pickup ┬À $seller, $location';
   }
 
   @override
   String openingHoursValue(String hours) {
-    return 'Opening hours · $hours';
+    return 'Opening hours ┬À $hours';
   }
 
   @override
@@ -3519,13 +3521,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Buyer notified: order is ready for pickup!';
 
   @override
-  String get pickupNotificationSent => 'Pickup notification sent ✓';
+  String get pickupNotificationSent => 'Pickup notification sent Ô£ô';
 
   @override
-  String get readyForPickupNotifyBuyer => 'Ready for pickup · notify buyer';
+  String get readyForPickupNotifyBuyer => 'Ready for pickup ┬À notify buyer';
 
   @override
-  String get handoverCompletedCheck => 'Handover completed ✓';
+  String get handoverCompletedCheck => 'Handover completed Ô£ô';
 
   @override
   String get confirmHandoverAndComplete => 'Confirm handover and complete';
@@ -3541,11 +3543,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Record a reason before fulfilment. Notify the buyer and release reserved units once. Settlement arrangements are outside CoDeal.';
 
   @override
-  String get cancelUnableToFulfil => 'Cancel · unable to fulfil';
+  String get cancelUnableToFulfil => 'Cancel ┬À unable to fulfil';
 
   @override
   String sellerOrdersSummary(int groups, int orders) {
-    return '$groups groups awaiting acceptance · $orders buyer orders\nFilter by fulfilment status below.';
+    return '$groups groups awaiting acceptance ┬À $orders buyer orders\nFilter by fulfilment status below.';
   }
 
   @override
@@ -3570,7 +3572,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get manageTierAction => 'Manage tier';
 
   @override
-  String get tierEditorFirstTitle => 'Edit Tier 1 · Buy alone';
+  String get tierEditorFirstTitle => 'Edit Tier 1 ┬À Buy alone';
 
   @override
   String tierEditorTitle(int tier) {
@@ -3631,14 +3633,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get groupTierInstructions =>
-      'Group-buy pricing tiers · Buyers choose their personal quantity separately. Configure the total group quantity required for each tier.';
+      'Group-buy pricing tiers ┬À Buyers choose their personal quantity separately. Configure the total group quantity required for each tier.';
 
   @override
-  String get tierOneBuyAlone => 'Tier 1 · Buy alone';
+  String get tierOneBuyAlone => 'Tier 1 ┬À Buy alone';
 
   @override
   String tierNumberGroupUnits(int tier, int quantity) {
-    return 'Tier $tier · $quantity+ total group units';
+    return 'Tier $tier ┬À $quantity+ total group units';
   }
 
   @override
@@ -3680,27 +3682,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get optionalPromotionEndDate =>
-      'Optional · off means no promotion end date';
+      'Optional ┬À off means no promotion end date';
 
   @override
   String get sellerLocationLabel => 'Seller location';
 
   @override
   String get optionalDeliveryPerPublication =>
-      'Delivery · optional per publication';
+      'Delivery ┬À optional per publication';
 
   @override
-  String get deliveryPickupAvailable => 'Available · Free delivery / pickup';
+  String get deliveryPickupAvailable => 'Available ┬À Free delivery / pickup';
 
   @override
-  String get deliveryNotAvailablePickupOnly => 'Not available · Pickup only';
+  String get deliveryNotAvailablePickupOnly => 'Not available ┬À Pickup only';
 
   @override
   String get createInitialGroup => 'Create an initial group';
 
   @override
   String get publishWithoutSellerGroup =>
-      'Optional · off: Publish without a seller-owned group.';
+      'Optional ┬À off: Publish without a seller-owned group.';
 
   @override
   String get initialGroupNameLabel => 'Initial group name';
@@ -3730,7 +3732,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String sellerPromotionStoreLabel(String store) {
-    return 'SELLER PROMOTION · $store';
+    return 'SELLER PROMOTION ┬À $store';
   }
 
   @override
@@ -3747,7 +3749,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String category,
     int stock,
   ) {
-    return '$condition · $category · $stock units in stock';
+    return '$condition ┬À $category ┬À $stock units in stock';
   }
 
   @override
@@ -3770,7 +3772,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deliveryOrPickupAvailable =>
-      'Delivery available · Free delivery / pickup';
+      'Delivery available ┬À Free delivery / pickup';
 
   @override
   String get buyerCreatedGroupsAllowed => 'Buyer-created groups allowed';
@@ -3786,7 +3788,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String initialGroupAndDeadline(String groupStatus, String deadline) {
-    return '$groupStatus · $deadline';
+    return '$groupStatus ┬À $deadline';
   }
 
   @override
@@ -3803,14 +3805,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get promotionPublishedTitle => 'Promotion published';
 
   @override
-  String get sellerPromotionLiveLabel => 'SELLER PROMOTION · LIVE';
+  String get sellerPromotionLiveLabel => 'SELLER PROMOTION ┬À LIVE';
 
   @override
   String get yourPromotionIsLive => 'Your promotion is live.';
 
   @override
   String promotionUnitsAndLowestPrice(int quantity, String price) {
-    return '$quantity+ total units · $price / unit';
+    return '$quantity+ total units ┬À $price / unit';
   }
 
   @override
@@ -3954,7 +3956,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingBuyTogetherSubtitle =>
-      'Choose a seller’s group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.';
+      'Choose a sellerÔÇÖs group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.';
 
   @override
   String get onboardingTrackOrdersTitle => 'Track group orders';
@@ -3977,7 +3979,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDemoSellerLocation =>
-      'Verdant Market · Alger Centre, Alger';
+      'Verdant Market ┬À Alger Centre, Alger';
 
   @override
   String get onboardingDemoTier1Unit => '1 unit';
@@ -3999,44 +4001,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingDemoDetails1 =>
-      'Total group 1 · Unit \$149.99 · Save \$0';
+      'Total group 1 ┬À Unit \$149.99 ┬À Save \$0';
 
   @override
   String get onboardingDemoDetails5 =>
-      'Total group 5 · Unit \$129.99 · Save \$20';
+      'Total group 5 ┬À Unit \$129.99 ┬À Save \$20';
 
   @override
   String get onboardingDemoDetails8 =>
-      'Total group 8 · Unit \$114.99 · Save \$35';
+      'Total group 8 ┬À Unit \$114.99 ┬À Save \$35';
 
   @override
   String get onboardingDemoDetails10 =>
-      'Total group 10 · Unit \$99.99 · Save \$50';
+      'Total group 10 ┬À Unit \$99.99 ┬À Save \$50';
 
   @override
   String get onboardingDemoDetailsBag1 =>
-      'Total group 1 · Unit \$40.00 · Save \$0';
+      'Total group 1 ┬À Unit \$40.00 ┬À Save \$0';
 
   @override
   String get onboardingDemoDetailsBag4 =>
-      'Total group 4 · Unit \$32.00 · Save \$8';
+      'Total group 4 ┬À Unit \$32.00 ┬À Save \$8';
 
   @override
   String get onboardingDemoDetailsBag6 =>
-      'Total group 6 · Unit \$28.00 · Save \$12';
+      'Total group 6 ┬À Unit \$28.00 ┬À Save \$12';
 
   @override
   String get onboardingDemoDetailsBag10 =>
-      'Total group 10 · Unit \$24.00 · Save \$16';
+      'Total group 10 ┬À Unit \$24.00 ┬À Save \$16';
 
   @override
   String get onboardingDemoToteName => 'Everyday Canvas Tote';
 
   @override
-  String get onboardingDemoToteOffer => '6+ group units · \$28 / unit';
+  String get onboardingDemoToteOffer => '6+ group units ┬À \$28 / unit';
 
   @override
-  String get onboardingDemoToteMembers => '4 members · 6/6 units';
+  String get onboardingDemoToteMembers => '4 members ┬À 6/6 units';
 
   @override
   String get onboardingDemoToteHint =>
@@ -4174,7 +4176,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotPasswordSubtitle =>
-      'Enter your email and we’ll send you a reset link.';
+      'Enter your email and weÔÇÖll send you a reset link.';
 
   @override
   String get emailAddress => 'Email address';
@@ -4327,12 +4329,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupsJoinedSummary(int count, String name, int forming) {
-    return '$count groups joined by $name · $forming community deals forming';
+    return '$count groups joined by $name ┬À $forming community deals forming';
   }
 
   @override
   String promotionGroupsSummary(int count, int forming) {
-    return '$count groups for this promotion · $forming forming';
+    return '$count groups for this promotion ┬À $forming forming';
   }
 
   @override
@@ -4386,7 +4388,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupsSummary(int groups, int buyers, int promotions) {
-    return '$groups groups · $buyers participating buyers · $promotions promotions';
+    return '$groups groups ┬À $buyers participating buyers ┬À $promotions promotions';
   }
 
   @override
@@ -4408,7 +4410,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String groupMembersUnits(int members, int committed, int target) {
-    return '$members members · $committed/$target units';
+    return '$members members ┬À $committed/$target units';
   }
 
   @override
@@ -4448,4 +4450,144 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitsPlural => 'units';
+
+  @override
+  String get notificationsMarkAllRead => 'Mark all as read';
+
+  @override
+  String get notificationsLoadError => 'Could not load notifications.';
+
+  @override
+  String get notificationView => 'View';
+
+  @override
+  String get notifGroupCreatedTitle => 'New buying group';
+
+  @override
+  String notifGroupCreatedBody(String subject) {
+    return 'A buyer started the group \"$subject\" on your promotion.';
+  }
+
+  @override
+  String get notifMemberJoinedTitle => 'New member joined';
+
+  @override
+  String notifMemberJoinedBody(String subject) {
+    return 'A buyer joined \"$subject\".';
+  }
+
+  @override
+  String get notifTargetReachedTitle => 'Group target reached';
+
+  @override
+  String notifTargetReachedBody(String subject) {
+    return '\"$subject\" reached its target and is waiting for the seller\'s approval.';
+  }
+
+  @override
+  String get notifSellerConfirmedTitle => 'Group confirmed';
+
+  @override
+  String notifSellerConfirmedBody(String subject) {
+    return 'The seller confirmed \"$subject\".';
+  }
+
+  @override
+  String get notifSellerRejectedTitle => 'Group rejected';
+
+  @override
+  String notifSellerRejectedBody(String subject) {
+    return 'The seller rejected \"$subject\". Your units were released.';
+  }
+
+  @override
+  String get notifOrderConfirmedTitle => 'Order confirmed';
+
+  @override
+  String notifOrderConfirmedBody(String subject) {
+    return 'The order for \"$subject\" is confirmed.';
+  }
+
+  @override
+  String get notifPreparingTitle => 'Order being prepared';
+
+  @override
+  String notifPreparingBody(String subject) {
+    return 'The seller is preparing the order for \"$subject\".';
+  }
+
+  @override
+  String get notifDeliveredTitle => 'Order delivered';
+
+  @override
+  String notifDeliveredBody(String subject) {
+    return 'The order for \"$subject\" was delivered.';
+  }
+
+  @override
+  String get notifCompletedTitle => 'Order completed';
+
+  @override
+  String notifCompletedBody(String subject) {
+    return 'The order for \"$subject\" is complete.';
+  }
+
+  @override
+  String get notifGroupCancelledTitle => 'Group cancelled';
+
+  @override
+  String notifGroupCancelledBody(String subject) {
+    return '\"$subject\" was cancelled.';
+  }
+
+  @override
+  String get notifGroupExpiredTitle => 'Group expired';
+
+  @override
+  String notifGroupExpiredBody(String subject) {
+    return '\"$subject\" ended before reaching its target.';
+  }
+
+  @override
+  String get notifPromotionHiddenTitle => 'Promotion hidden';
+
+  @override
+  String notifPromotionHiddenBody(String subject) {
+    return 'An administrator hid your promotion \"$subject\".';
+  }
+
+  @override
+  String get notifPromotionRestoredTitle => 'Promotion restored';
+
+  @override
+  String notifPromotionRestoredBody(String subject) {
+    return 'An administrator restored your promotion \"$subject\".';
+  }
+
+  @override
+  String get notifAccountSuspendedTitle => 'Account suspended';
+
+  @override
+  String get notifAccountSuspendedBody =>
+      'An administrator suspended your account.';
+
+  @override
+  String get notifAccountReactivatedTitle => 'Account reactivated';
+
+  @override
+  String get notifAccountReactivatedBody => 'Your account is active again.';
+
+  @override
+  String get notifVerificationSubmittedTitle => 'Verification request';
+
+  @override
+  String notifVerificationSubmittedBody(String subject) {
+    return '\"$subject\" submitted business verification for review.';
+  }
+
+  @override
+  String get notifUnknownTitle => 'Notification';
+
+  @override
+  String get notifUnknownBody => 'You have a new notification.';
 }

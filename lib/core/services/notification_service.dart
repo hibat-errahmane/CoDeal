@@ -1,27 +1,40 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+
+import 'package:codeal/features/auth/logic/auth_cubit.dart';
+import 'package:codeal/features/auth/logic/auth_state.dart';
+import 'package:codeal/features/notifications/data/models/app_notification.dart';
+import 'package:codeal/features/notifications/logic/notifications_cubit.dart';
+import 'package:codeal/features/notifications/presentation/screens/notifications_screen.dart';
+import 'package:codeal/l10n/l10n.dart';
 
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  try {
-    await Firebase.initializeApp();
-  } catch (_) {
-    // Already initialized in this isolate.
-  }
-  debugPrint('[FCM][bg] messageId=${message.messageId}');
-  debugPrint('[FCM][bg] from=${message.from}');
+  debugPrint('[FCM] background message ${message.messageId}');
   debugPrint(
-    '[FCM][bg] title=${message.notification?.title} '
-    'body=${message.notification?.body} data=${message.data}',
+    '[FCM] title=${message.notification?.title} '
+    'body=${message.notification?.body}',
   );
 }
 
+/// Device-side notification handling.
+///
+/// * FCM: asks for permission, saves this phone's token in
+///   `users/{uid}.fcmTokens`, follows token refresh, and removes the token
+///   on sign-out. (On the free Spark plan nothing sends automatic pushes;
+///   you can still send manual messages from Firebase Console.)
+/// * In-app notifications: when a new Firestore notification arrives while
+///   the app is running, shows a snackbar (app open) or a phone
+///   notification (app in background).
+/// * Taps: opens the related group, promotion or account page.
 class NotificationService {
   NotificationService._();
 
@@ -30,7 +43,24 @@ class NotificationService {
   final GlobalKey<ScaffoldMessengerState> messengerKey =
       GlobalKey<ScaffoldMessengerState>();
 
+  /// Lets a tapped notification open a screen from outside the widget tree.
+  final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
+
+  final FlutterLocalNotificationsPlugin _localNotifications =
+      FlutterLocalNotificationsPlugin();
+
+  static const AndroidNotificationDetails _androidDetails =
+      AndroidNotificationDetails(
+        'codeal_activity',
+        'CoDeal activity',
+        channelDescription: 'Group, promotion and account updates',
+        importance: Importance.high,
+        priority: Priority.high,
+      );
+
   bool _initialized = false;
+  bool _localNotificationsReady = false;
+  AppNotification? _pendingTap;
   StreamSubscription<String>? _tokenSubscription;
   StreamSubscription<User?>? _authSubscription;
 
@@ -47,59 +77,25 @@ class NotificationService {
 
     final messaging = FirebaseMessaging.instance;
 
-    final settings = await messaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-      provisional: false,
-    );
-    debugPrint('[FCM] permission=${settings.authorizationStatus}');
-
+    // On Android 13+ this also asks for the POST_NOTIFICATIONS permission.
+    await messaging.requestPermission(alert: true, badge: true, sound: true);
     await messaging.setForegroundNotificationPresentationOptions(
       alert: true,
       badge: true,
       sound: true,
     );
 
-    try {
-      final currentToken = await messaging.getToken();
-      debugPrint('[FCM] current token at init: $currentToken');
-    } catch (e) {
-      debugPrint('[FCM] failed to get token at init: $e');
-    }
+    await _initLocalNotifications();
 
-    FirebaseMessaging.onMessage.listen((message) {
-      debugPrint(
-        '[FCM][fg] messageId=${message.messageId} from=${message.from}',
-      );
-      debugPrint(
-        '[FCM][fg] title=${message.notification?.title} body=${message.notification?.body} data=${message.data}',
-      );
-      _showForegroundMessage(message);
-    });
-    FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      debugPrint(
-        '[FCM][open] messageId=${message.messageId} data=${message.data}',
-      );
-      unawaited(_persistIncomingMessage(message));
-      _showSnackBar('Notification opened: ${_titleOf(message)}');
-    });
+    FirebaseMessaging.onMessage.listen(_showForegroundMessage);
+    FirebaseMessaging.onMessageOpenedApp.listen(_handleOpenedMessage);
 
     final initialMessage = await messaging.getInitialMessage();
     if (initialMessage != null) {
-      debugPrint(
-        '[FCM][initial] messageId=${initialMessage.messageId} data=${initialMessage.data}',
-      );
-      unawaited(_persistIncomingMessage(initialMessage));
-      _showSnackBar('Opened from notification: ${_titleOf(initialMessage)}');
-    } else {
-      debugPrint('[FCM] no initial message');
+      _handleOpenedMessage(initialMessage);
     }
 
-    _tokenSubscription = messaging.onTokenRefresh.listen((token) {
-      debugPrint('[FCM] token refreshed: $token');
-      unawaited(_saveToken(token));
-    });
+    _tokenSubscription = messaging.onTokenRefresh.listen(_saveToken);
 
     _authSubscription = FirebaseAuth.instance.authStateChanges().listen((user) {
       if (user == null) return;
@@ -112,14 +108,66 @@ class NotificationService {
     }
   }
 
+  Future<void> _initLocalNotifications() async {
+    try {
+      await _localNotifications.initialize(
+        settings: const InitializationSettings(
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+          // Permission is already requested through FCM above.
+          iOS: DarwinInitializationSettings(
+            requestAlertPermission: false,
+            requestBadgePermission: false,
+            requestSoundPermission: false,
+          ),
+        ),
+        onDidReceiveNotificationResponse: (response) =>
+            _openFromPayload(response.payload),
+      );
+      _localNotificationsReady = true;
+
+      // The app was started by tapping one of our phone notifications.
+      final launch = await _localNotifications
+          .getNotificationAppLaunchDetails();
+      if (launch?.didNotificationLaunchApp == true) {
+        _openFromPayload(launch!.notificationResponse?.payload);
+      }
+    } catch (error) {
+      debugPrint('[Notifications] local notifications unavailable: $error');
+    }
+  }
+
   Future<void> registerForUser(String uid) async {
     try {
       final token = await FirebaseMessaging.instance.getToken();
-      debugPrint('[FCM] current token for $uid: $token');
       if (token == null) return;
       await _saveToken(token, uid: uid);
     } catch (error) {
       debugPrint('[FCM] could not register token: $error');
+    }
+  }
+
+  /// Removes this phone's token from the signed-in user's document.
+  /// Call it BEFORE signing out, while the user is still authenticated, so
+  /// the next person who signs in on this phone does not get their pushes.
+  Future<void> unregisterCurrentUser() async {
+    if (!_isSupported) return;
+    final uid = FirebaseAuth.instance.currentUser?.uid;
+    if (uid == null) return;
+    try {
+      final token = await FirebaseMessaging.instance.getToken().timeout(
+        const Duration(seconds: 5),
+      );
+      if (token == null) return;
+      await FirebaseFirestore.instance
+          .collection('users')
+          .doc(uid)
+          .update({
+            'fcmTokens': FieldValue.arrayRemove([token]),
+          })
+          .timeout(const Duration(seconds: 5));
+      debugPrint('[FCM] token removed for $uid');
+    } catch (error) {
+      debugPrint('[FCM] could not remove token: $error');
     }
   }
 
@@ -128,23 +176,103 @@ class NotificationService {
     if (userId == null) return;
 
     try {
-      await FirebaseFirestore.instance.collection('users').doc(userId).set({
-        'fcmToken': token, // latest token for easy test-message targeting
-        'fcmTokens': FieldValue.arrayUnion([token]), // legacy/history
-        'fcmTokenUpdatedAt': FieldValue.serverTimestamp(),
+      await FirebaseFirestore.instance.collection('users').doc(userId).update({
+        'fcmTokens': FieldValue.arrayUnion([token]),
         'updatedAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
+      });
       debugPrint('[FCM] token saved for $userId: $token');
     } catch (error) {
       debugPrint('[FCM] failed to save token: $error');
     }
   }
 
+  /// Called by [NotificationsCubit] when a new notification arrives while
+  /// the app is running.
+  void showArrival(AppNotification notification) {
+    final context = navigatorKey.currentContext;
+    final l10n = context != null
+        ? context.l10n
+        : lookupAppLocalizations(const Locale('en'));
+    final title = notification.title(l10n);
+    final body = notification.message(l10n);
+
+    final isForeground =
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed;
+
+    if (isForeground || !_localNotificationsReady) {
+      _showSnackBar(
+        '$title\n$body',
+        actionLabel: l10n.notificationView,
+        onAction: () => _open(notification),
+      );
+      return;
+    }
+
+    unawaited(
+      _localNotifications
+          .show(
+            id: notification.id.hashCode & 0x7fffffff,
+            title: title,
+            body: body,
+            notificationDetails: const NotificationDetails(
+              android: _androidDetails,
+              iOS: DarwinNotificationDetails(),
+            ),
+            payload: jsonEncode(notification.toPayload()),
+          )
+          .catchError((Object error) {
+            debugPrint('[Notifications] could not show: $error');
+          }),
+    );
+  }
+
+  /// Opens a notification that was tapped before the user's home screen was
+  /// ready (for example when the tap started the app).
+  void openPendingTap() {
+    final pending = _pendingTap;
+    if (pending == null) return;
+    _pendingTap = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _open(pending));
+  }
+
+  void _openFromPayload(String? payload) {
+    if (payload == null || payload.isEmpty) return;
+    try {
+      final data = jsonDecode(payload);
+      if (data is Map<String, dynamic>) {
+        _open(AppNotification.fromPayload(data));
+      }
+    } catch (error) {
+      debugPrint('[Notifications] bad payload: $error');
+    }
+  }
+
+  void _open(AppNotification notification) {
+    final context = navigatorKey.currentContext;
+    if (context == null || context.read<AuthCubit>().state is! AuthSuccess) {
+      _pendingTap = notification;
+      return;
+    }
+    if (notification.id.isNotEmpty) {
+      unawaited(context.read<NotificationsCubit>().markAsRead(notification));
+    }
+    unawaited(openNotificationTarget(context, notification));
+  }
+
+  void _handleOpenedMessage(RemoteMessage message) {
+    // Messages sent manually from Firebase Console may carry the same data
+    // keys as our notifications (type, groupId, promotionId).
+    if (message.data['type'] != null) {
+      _open(AppNotification.fromPayload(message.data));
+      return;
+    }
+    _showSnackBar('Notification opened: ${_titleOf(message)}');
+  }
+
   void _showForegroundMessage(RemoteMessage message) {
     final title = _titleOf(message);
     final body =
         message.notification?.body ?? message.data['body']?.toString() ?? '';
-    unawaited(_persistIncomingMessage(message));
     _showSnackBar(body.isEmpty ? title : '$title\n$body');
   }
 
@@ -154,7 +282,11 @@ class NotificationService {
         'New notification';
   }
 
-  void _showSnackBar(String message) {
+  void _showSnackBar(
+    String message, {
+    String? actionLabel,
+    VoidCallback? onAction,
+  }) {
     final messenger = messengerKey.currentState;
     if (messenger == null) {
       debugPrint('[FCM] $message');
@@ -163,36 +295,14 @@ class NotificationService {
 
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
-  }
-
-  Future<void> _persistIncomingMessage(RemoteMessage message) async {
-    final uid = FirebaseAuth.instance.currentUser?.uid;
-    if (uid == null) return;
-    try {
-      final title = _titleOf(message);
-      final body =
-          message.notification?.body ?? message.data['body']?.toString() ?? '';
-      final type = message.data['type']?.toString() ?? 'general';
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .collection('notifications')
-          .add({
-            'title': title,
-            'body': body,
-            'type': type,
-            'isRead': false,
-            'createdAt': FieldValue.serverTimestamp(),
-            'data': message.data,
-            'messageId': message.messageId,
-          });
-      debugPrint(
-        '[FCM] persisted notification for $uid (${message.messageId})',
+      ..showSnackBar(
+        SnackBar(
+          content: Text(message),
+          action: actionLabel != null && onAction != null
+              ? SnackBarAction(label: actionLabel, onPressed: onAction)
+              : null,
+        ),
       );
-    } catch (e) {
-      debugPrint('[FCM] failed to persist notification: $e');
-    }
   }
 
   void dispose() {

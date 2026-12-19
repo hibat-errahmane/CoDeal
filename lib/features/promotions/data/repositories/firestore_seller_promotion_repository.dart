@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
+import 'package:codeal/features/notifications/data/repositories/notification_repository.dart';
 import 'package:codeal/features/promotions/data/models/seller_promotion.dart';
 import 'package:codeal/features/buying_groups/data/repositories/buying_group_repository.dart';
 import 'package:codeal/features/promotions/data/repositories/seller_promotion_repository.dart';
@@ -11,8 +12,11 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
   FirestoreSellerPromotionRepository({
     required SellerBusinessProfile businessProfile,
     FirebaseFirestore? firestore,
+    NotificationRepository? notifications,
   }) : _businessProfile = businessProfile,
-       _db = firestore ?? FirebaseFirestore.instance {
+       _db = firestore ?? FirebaseFirestore.instance,
+       _notifications =
+           notifications ?? NotificationRepository(firestore: firestore) {
     _subscription = _promotionsRef.snapshots().listen(
       (snapshot) {
         final updatedPromotions = <SellerPromotion>[];
@@ -65,6 +69,7 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
   }
 
   final FirebaseFirestore _db;
+  final NotificationRepository _notifications;
   final List<SellerPromotion> _promotions = [];
   late final StreamSubscription<QuerySnapshot<Map<String, dynamic>>>
   _subscription;
@@ -298,8 +303,16 @@ class FirestoreSellerPromotionRepository extends SellerPromotionRepository {
       'registrationNumber': registrationNumber,
       'taxId': taxId,
       'verificationState': BusinessVerificationState.inReview.name,
+      'verificationSubmittedAt': FieldValue.serverTimestamp(),
       'updatedAt': FieldValue.serverTimestamp(),
     });
+    // Only reached when the update above succeeded. Not awaited, and it
+    // never throws, so it cannot block or undo the submission.
+    unawaited(
+      _notifications.notifyVerificationSubmitted(
+        sellerId: _businessProfile.sellerId,
+      ),
+    );
     _businessProfile = _businessProfile.copyWith(
       storeName: businessName,
       businessType: businessType,
