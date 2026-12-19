@@ -9,7 +9,12 @@ import 'package:codeal/features/auth/logic/auth_state.dart';
 class AuthCubit extends Cubit<AuthState> {
   final AbstractAuthRepo repo;
 
-  AuthCubit({AbstractAuthRepo? repository})
+  /// Runs just before signing out, while the user is still signed in.
+  /// main.dart uses it to remove this phone's FCM token from the user's
+  /// document, so the next person on this phone does not get their pushes.
+  final Future<void> Function()? beforeSignOut;
+
+  AuthCubit({AbstractAuthRepo? repository, this.beforeSignOut})
     : repo = repository ?? AuthRepository.getInstance(),
       super(const AuthInitial());
 
@@ -236,6 +241,12 @@ class AuthCubit extends Cubit<AuthState> {
     emit(const AuthLoading());
 
     try {
+      try {
+        await beforeSignOut?.call();
+      } catch (_) {
+        // Never block sign-out because of notification clean-up.
+      }
+
       await repo.signOut();
 
       if (!isClosed) {

@@ -46,3 +46,7 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firestore rules tests (development only)
+firestore_rules_test/node_modules/
+firestore_rules_test/*.log

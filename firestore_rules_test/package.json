@@ -1,0 +1,13 @@
+{
+  "name": "codeal-firestore-rules-test",
+  "private": true,
+  "description": "Development-only tests for firestore.rules. Runs on the local Firestore emulator (free, no Firebase project or billing needed).",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore --project demo-codeal --config ../firebase.json \"node --test rules.test.js\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.39.0"
+  }
+}

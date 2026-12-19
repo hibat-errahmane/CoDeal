@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:codeal/features/notifications/presentation/widgets/notification_bell.dart';
 import 'package:codeal/l10n/l10n.dart';
 import 'package:provider/provider.dart';
 
@@ -141,17 +142,7 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
           ),
         ),
         actions: [
-          IconButton(
-            icon: const Icon(
-              Icons.notifications_none,
-              color: BuyingGroupColors.ink,
-            ),
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text(context.l10n.noNewNotifications)),
-              );
-            },
-          ),
+          const NotificationBell(color: BuyingGroupColors.ink),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
@@ -189,15 +180,8 @@ class _BuyingGroupsScreenState extends State<BuyingGroupsScreen> {
               const SizedBox(height: 4),
               Text(
                 widget.promotionId == null
-                    ? context.l10n.groupsJoinedSummary(
-                        myGroups.length,
-                        repository.currentActor.name,
-                        communityDealsForming,
-                      )
-                    : context.l10n.promotionGroupsSummary(
-                        promotionGroups.length,
-                        communityDealsForming,
-                      ),
+                    ? context.l10n.groupsJoinedSummary(myGroups.length, repository.currentActor.name, communityDealsForming)
+                    : context.l10n.promotionGroupsSummary(promotionGroups.length, communityDealsForming),
                 style: const TextStyle(
                   fontSize: 12,
                   color: BuyingGroupColors.muted,

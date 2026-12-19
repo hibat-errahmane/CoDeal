@@ -3,7 +3,7 @@
   "appTitle": "CoDeal",
   "language": "Language",
   "english": "English",
-  "arabic": "العربية",
+  "arabic": "Ïº┘äÏ╣Ï▒Ï¿┘èÏ®",
   "selectLanguage": "Select Language",
   "back": "Back",
   "next": "Next",
@@ -86,7 +86,7 @@
   },
   "cancellationSourceNotRecorded": "not recorded",
   "orderConfirmedHeader": "Order confirmed",
-  "orderCreatedAfterAcceptance": "{orderId} · Created automatically after seller acceptance. No checkout or payment step.",
+  "orderCreatedAfterAcceptance": "{orderId} ┬À Created automatically after seller acceptance. No checkout or payment step.",
   "@orderCreatedAfterAcceptance": {
     "placeholders": {
       "orderId": {
@@ -94,7 +94,7 @@
       }
     }
   },
-  "productQuantitySummary": "{product} · {quantity} units",
+  "productQuantitySummary": "{product} ┬À {quantity} units",
   "@productQuantitySummary": {
     "placeholders": {
       "product": {
@@ -105,7 +105,7 @@
       }
     }
   },
-  "protectedPriceOrderTotals": "Protected unit price {unitPrice} · Order total {total} · Free delivery",
+  "protectedPriceOrderTotals": "Protected unit price {unitPrice} ┬À Order total {total} ┬À Free delivery",
   "@protectedPriceOrderTotals": {
     "placeholders": {
       "unitPrice": {
@@ -116,7 +116,7 @@
       }
     }
   },
-  "sellerLocationSummary": "Seller: {seller} · {location}",
+  "sellerLocationSummary": "Seller: {seller} ┬À {location}",
   "@sellerLocationSummary": {
     "placeholders": {
       "seller": {
@@ -132,9 +132,9 @@
   "trackDelivery": "Track delivery",
   "pickupTracking": "Pickup tracking",
   "orderTracking": "Order tracking",
-  "preparingPickupSelected": "Preparing · Pickup selected",
-  "preparingDeliverySelected": "Preparing · Delivery selected",
-  "orderIdProductQuantity": "{orderId} · {product} · {quantity} units",
+  "preparingPickupSelected": "Preparing ┬À Pickup selected",
+  "preparingDeliverySelected": "Preparing ┬À Delivery selected",
+  "orderIdProductQuantity": "{orderId} ┬À {product} ┬À {quantity} units",
   "@orderIdProductQuantity": {
     "placeholders": {
       "orderId": {
@@ -148,7 +148,7 @@
       }
     }
   },
-  "protectedTotalAtLocation": "Protected total {total} · {location}",
+  "protectedTotalAtLocation": "Protected total {total} ┬À {location}",
   "@protectedTotalAtLocation": {
     "placeholders": {
       "total": {
@@ -159,7 +159,7 @@
       }
     }
   },
-  "pickupCodeLabel": "Pickup code · {code}",
+  "pickupCodeLabel": "Pickup code ┬À {code}",
   "@pickupCodeLabel": {
     "placeholders": {
       "code": {
@@ -169,17 +169,17 @@
   },
   "pickupCodeInstructions": "Share this code only at handover. Collect within the agreed seller opening hours.",
   "orderTimeline": "Order timeline",
-  "targetReachedTimeline": "✓ Target Reached · Both targets satisfied",
-  "sellerConfirmedTimeline": "✓ Seller Confirmed · Stock reserved",
-  "orderConfirmedTimeline": "✓ Order Confirmed · Created automatically",
-  "preparingTimeline": "● Preparing · Seller packing units",
-  "outForDeliveryTimeline": "○ Out for delivery / Ready for collection",
-  "completedTimeline": "○ Completed · After receipt confirmation",
+  "targetReachedTimeline": "Ô£ô Target Reached ┬À Both targets satisfied",
+  "sellerConfirmedTimeline": "Ô£ô Seller Confirmed ┬À Stock reserved",
+  "orderConfirmedTimeline": "Ô£ô Order Confirmed ┬À Created automatically",
+  "preparingTimeline": "ÔùÅ Preparing ┬À Seller packing units",
+  "outForDeliveryTimeline": "Ôùï Out for delivery / Ready for collection",
+  "completedTimeline": "Ôùï Completed ┬À After receipt confirmation",
   "confirmCollectedComplete": "Confirm collected and complete",
   "confirmDeliveredComplete": "Confirm delivered and complete",
   "orderCompleted": "Order completed",
-  "deliveredCollectedCompleted": "Delivered / Collected → Completed",
-  "orderReceiptConfirmed": "{orderId} · Receipt confirmed. Your order is complete.",
+  "deliveredCollectedCompleted": "Delivered / Collected ÔåÆ Completed",
+  "orderReceiptConfirmed": "{orderId} ┬À Receipt confirmed. Your order is complete.",
   "@orderReceiptConfirmed": {
     "placeholders": {
       "orderId": {
@@ -188,7 +188,7 @@
     }
   },
   "yourOrderSummary": "Your order summary",
-  "productUnitPriceSummary": "{product} · {quantity} × {unitPrice}",
+  "productUnitPriceSummary": "{product} ┬À {quantity} ├ù {unitPrice}",
   "@productUnitPriceSummary": {
     "placeholders": {
       "product": {
@@ -202,7 +202,7 @@
       }
     }
   },
-  "totalAndSavings": "Total {total} · Saved {savings}",
+  "totalAndSavings": "Total {total} ┬À Saved {savings}",
   "@totalAndSavings": {
     "placeholders": {
       "total": {
@@ -215,7 +215,7 @@
   },
   "orderRecordNotReceipt": "This is an order record, not a payment receipt.",
   "everyStepComplete": "Every step complete",
-  "orderLifecycleCompleteSummary": "✓ Forming → Target Reached\n✓ Awaiting Seller → Seller Confirmed\n✓ Order Confirmed → Preparing\n✓ Delivered/Collected → Completed",
+  "orderLifecycleCompleteSummary": "Ô£ô Forming ÔåÆ Target Reached\nÔ£ô Awaiting Seller ÔåÆ Seller Confirmed\nÔ£ô Order Confirmed ÔåÆ Preparing\nÔ£ô Delivered/Collected ÔåÆ Completed",
   "feedbackFormOpened": "Feedback form opened.",
   "rateProductAndSeller": "Rate product and seller",
   "backToMyOrders": "Back to my orders",
@@ -229,7 +229,7 @@
     }
   },
   "protectedOrderPrice": "Your protected order price",
-  "unitPriceCalculation": "{quantity} units × {unitPrice} = {total}",
+  "unitPriceCalculation": "{quantity} units ├ù {unitPrice} = {total}",
   "@unitPriceCalculation": {
     "placeholders": {
       "quantity": {
@@ -243,7 +243,7 @@
       }
     }
   },
-  "originalAndSavings": "Original: {original} · Savings: {savings}",
+  "originalAndSavings": "Original: {original} ┬À Savings: {savings}",
   "@originalAndSavings": {
     "placeholders": {
       "original": {
@@ -265,7 +265,7 @@
   "orderCreatedAutomatically": "Order created automatically",
   "orderCreatedPolicy": "Seller acceptance creates one order per buyer. CoDeal never processes payments. Buyers pay sellers outside CoDeal.",
   "viewConfirmedOrder": "View confirmed order",
-  "sellerGroupNameSummary": "{seller} · {group}",
+  "sellerGroupNameSummary": "{seller} ┬À {group}",
   "@sellerGroupNameSummary": {
     "placeholders": {
       "seller": {
@@ -307,7 +307,7 @@
       }
     }
   },
-  "groupTierPrice": "{target}+ group units · {price} / unit",
+  "groupTierPrice": "{target}+ group units ┬À {price} / unit",
   "@groupTierPrice": {
     "placeholders": {
       "target": {
@@ -318,7 +318,7 @@
       }
     }
   },
-  "groupPeopleGoalUnits": "{people} people · goal {targetPeople} · {committed}/{targetUnits} units",
+  "groupPeopleGoalUnits": "{people} people ┬À goal {targetPeople} ┬À {committed}/{targetUnits} units",
   "@groupPeopleGoalUnits": {
     "placeholders": {
       "people": {
@@ -354,7 +354,7 @@
       }
     }
   },
-  "groupPriceSummary": "Current tier: {currentPrice} · Target tier: {targetPrice} · Total: {total}",
+  "groupPriceSummary": "Current tier: {currentPrice} ┬À Target tier: {targetPrice} ┬À Total: {total}",
   "@groupPriceSummary": {
     "placeholders": {
       "currentPrice": {
@@ -372,7 +372,7 @@
   "sellerActivePromotions": "Active\npromotions",
   "sellerGroups": "Groups",
   "sellerParticipatingBuyers": "Participating\nbuyers",
-  "businessVerificationState": "Business verification · {state}",
+  "businessVerificationState": "Business verification ┬À {state}",
   "@businessVerificationState": {
     "placeholders": {
       "state": {
@@ -383,7 +383,7 @@
   "sellerStartVerification": "Start",
   "sellerCategory": "Category",
   "sellerContactSupportEmail": "Contact support@codeal.example",
-  "sellerBusinessWorkspaceSummary": "Business workspace · {storeName}\nOnly your business's promotions appear here.",
+  "sellerBusinessWorkspaceSummary": "Business workspace ┬À {storeName}\nOnly your business's promotions appear here.",
   "@sellerBusinessWorkspaceSummary": {
     "placeholders": {
       "storeName": {
@@ -429,7 +429,7 @@
       }
     }
   },
-  "sellerDocumentsVerified": "Business registration · verified\nRepresentative ID · verified\nAddress proof · verified",
+  "sellerDocumentsVerified": "Business registration ┬À verified\nRepresentative ID ┬À verified\nAddress proof ┬À verified",
   "sellerWhatHappensNext": "What happens next?",
   "sellerVerifiedNextSteps": "You can publish promotions and accept group orders. Keep your details current; material changes may require another review.",
   "sellerGoToDashboard": "Go to seller dashboard",
@@ -438,12 +438,12 @@
   "sellerChangesRequired": "CHANGES REQUIRED",
   "sellerDocumentNeedsAttention": "One document needs attention",
   "sellerAddressDocumentUnreadable": "Your address document is not readable. Upload a clearer copy with the full business address and issue date visible.",
-  "sellerDocumentsAcceptedWithAddressIssue": "Business registration · accepted\nRepresentative ID · accepted\nAddress proof · replace blurry image",
+  "sellerDocumentsAcceptedWithAddressIssue": "Business registration ┬À accepted\nRepresentative ID ┬À accepted\nAddress proof ┬À replace blurry image",
   "sellerReplaceAddressProof": "Replace address proof",
   "sellerVerificationSupportContacted": "Verification support contacted.",
   "sellerContactVerificationSupport": "Contact verification support",
   "sellerBusinessVerification": "Business verification",
-  "sellerVerificationStepsDetails": "1 Business details → 2 Documents → 3 Review",
+  "sellerVerificationStepsDetails": "1 Business details ÔåÆ 2 Documents ÔåÆ 3 Review",
   "sellerBuildTrust": "Build trust with every group.",
   "sellerVerificationIntro": "Your legal business information is used to verify your store. Required fields are marked *.",
   "sellerLegalBusinessName": "Legal business name *",
@@ -461,11 +461,11 @@
   "sellerSubmitForVerification": "Submit for verification",
   "sellerUploadAddressProofToContinue": "Upload address proof to continue",
   "sellerBusinessDocuments": "Business documents",
-  "sellerVerificationStepsDocuments": "✓ Details → 2 Documents → 3 Review",
+  "sellerVerificationStepsDocuments": "Ô£ô Details ÔåÆ 2 Documents ÔåÆ 3 Review",
   "sellerVerifyBusiness": "Verify your business.",
   "sellerDocumentsIntro": "Use clear, complete documents that match your business name and registered address.",
   "sellerBusinessRegistrationDocument": "Business registration *",
-  "sellerUploadedFileSummary": "✓ Uploaded · {format} · {size}",
+  "sellerUploadedFileSummary": "Ô£ô Uploaded ┬À {format} ┬À {size}",
   "@sellerUploadedFileSummary": {
     "placeholders": {
       "format": {
@@ -476,26 +476,26 @@
       }
     }
   },
-  "sellerCommercialRegisterHelp": "Commercial register · all pages visible",
+  "sellerCommercialRegisterHelp": "Commercial register ┬À all pages visible",
   "sellerReplaceDocument": "Replace document",
   "sellerRegistrationFileSelected": "Business registration file selected.",
   "sellerRepresentativeIdentity": "Representative identity *",
-  "sellerGovernmentIdHelp": "Government-issued ID · front and back",
+  "sellerGovernmentIdHelp": "Government-issued ID ┬À front and back",
   "sellerRepresentativeFileSelected": "Representative ID file selected.",
   "sellerAddressProof": "Proof of business address *",
-  "sellerAddressProofHelp": "Utility bill or lease · issued within 3 months",
-  "sellerAddressProofUploaded": "✓ Uploaded · PDF · 0.9 MB",
+  "sellerAddressProofHelp": "Utility bill or lease ┬À issued within 3 months",
+  "sellerAddressProofUploaded": "Ô£ô Uploaded ┬À PDF ┬À 0.9 MB",
   "sellerUploadRequired": "Upload required",
   "sellerReplaceAddressDocument": "Replace address document",
   "sellerUploadAddressDocument": "Upload address document",
-  "sellerAcceptedFileTypes": "Accepted: PDF, JPG or PNG · up to 10 MB per document",
+  "sellerAcceptedFileTypes": "Accepted: PDF, JPG or PNG ┬À up to 10 MB per document",
   "sellerConfirmDetailsAccurate": "I confirm these details are accurate.",
   "sellerDocumentPrivacy": "Documents are shared only with the verification team and are not visible on your public store profile.",
   "sellerVerificationStatus": "Verification status",
   "sellerInReview": "IN REVIEW",
   "sellerApplicationInReview": "Your application is in review",
   "sellerSubmittedReviewPending": "Submitted just now. You do not need to resubmit while the review is pending.",
-  "sellerDocumentsReceived": "Business registration · received\nRepresentative ID · received\nAddress proof · received",
+  "sellerDocumentsReceived": "Business registration ┬À received\nRepresentative ID ┬À received\nAddress proof ┬À received",
   "sellerReviewCompletedNextSteps": "We will notify you when the review is complete. Your store remains unverified until approval. You can keep preparing promotions as drafts.",
   "sellerBackToBusinessProfile": "Back to business profile",
   "adminDashboardLabel": "ADMIN DASHBOARD",
@@ -636,7 +636,7 @@
   "adminPromotionsTab": "Promotions",
   "onboardingFindDeal": "Find your next great deal",
   "onboardingHeadphonesName": "Soundcore Q45 Headphones",
-  "onboardingExampleSeller": "Verdant Market · Alger Centre, Alger",
+  "onboardingExampleSeller": "Verdant Market ┬À Alger Centre, Alger",
   "onboardingTierUnits": "{count}+ units",
   "@onboardingTierUnits": {
     "placeholders": {
@@ -645,7 +645,7 @@
       }
     }
   },
-  "onboardingTierSummary": "Total group {total} · Unit {price} · Save {saving}",
+  "onboardingTierSummary": "Total group {total} ┬À Unit {price} ┬À Save {saving}",
   "@onboardingTierSummary": {
     "placeholders": {
       "total": {
@@ -663,7 +663,7 @@
   "onboardingBuyNow": "Buy now",
   "onboardingJoin": "Join",
   "onboardingEverydayTote": "Everyday Canvas Tote",
-  "onboardingToteTier": "6+ group units · {price} / unit",
+  "onboardingToteTier": "6+ group units ┬À {price} / unit",
   "@onboardingToteTier": {
     "placeholders": {
       "price": {
@@ -671,7 +671,7 @@
       }
     }
   },
-  "onboardingMembersUnits": "{members} members · {units}/{target} units",
+  "onboardingMembersUnits": "{members} members ┬À {units}/{target} units",
   "@onboardingMembersUnits": {
     "placeholders": {
       "members": {
@@ -740,9 +740,9 @@
   "buyerRequestParticipantsStep": "Participants and quantity",
   "buyerRequestSetExactGroupSize": "Set an exact group size.",
   "buyerRequestCapacityExplanation": "Exact participant capacity AND target units must both be reached. Count people and units separately.",
-  "buyerRequestParticipantGoalHint": "Participant goal · separate from units",
-  "buyerRequestCommittedQuantityHint": "Your committed quantity · units",
-  "buyerRequestTargetQuantityHint": "Target total group quantity · units",
+  "buyerRequestParticipantGoalHint": "Participant goal ┬À separate from units",
+  "buyerRequestCommittedQuantityHint": "Your committed quantity ┬À units",
+  "buyerRequestTargetQuantityHint": "Target total group quantity ┬À units",
   "quantityUnits": "{quantity} units",
   "@quantityUnits": {
     "placeholders": {
@@ -759,7 +759,7 @@
   "buyerRequestReviewAction": "Review request",
   "buyerRequestReviewStep": "Check before publishing",
   "buyerRequestReadyToCoordinate": "Ready to coordinate?",
-  "buyerRequestGoalSummary": "Goal: {participants} participants · 1 person committed",
+  "buyerRequestGoalSummary": "Goal: {participants} participants ┬À 1 person committed",
   "@buyerRequestGoalSummary": {
     "placeholders": {
       "participants": {
@@ -767,7 +767,7 @@
       }
     }
   },
-  "buyerRequestCommitmentSummary": "Your commitment: {quantity} units · Target: {target} units",
+  "buyerRequestCommitmentSummary": "Your commitment: {quantity} units ┬À Target: {target} units",
   "@buyerRequestCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -797,9 +797,9 @@
       }
     }
   },
-  "buyerRequestWorkspaceLive": "BUYER WORKSPACE · LIVE",
+  "buyerRequestWorkspaceLive": "BUYER WORKSPACE ┬À LIVE",
   "buyerRequestPublishedHeadline": "Your request is published!",
-  "buyerRequestPublishedParticipants": "1 participant · goal {goal} · {quantity}/{target} units committed",
+  "buyerRequestPublishedParticipants": "1 participant ┬À goal {goal} ┬À {quantity}/{target} units committed",
   "@buyerRequestPublishedParticipants": {
     "placeholders": {
       "goal": {
@@ -848,12 +848,12 @@
   "groupNameLabel": "Group name",
   "selectedGroupPrice": "Selected group price",
   "targetUnitsLabel": "Target units:",
-  "participantCapacitySeparate": "Participant capacity · separate from units",
+  "participantCapacitySeparate": "Participant capacity ┬À separate from units",
   "minimumParticipantsValidation": "Enter a goal of at least 2 participants.",
   "yourWilayaForGroup": "Your wilaya for this group",
   "yourCityForGroup": "Your city for this group",
   "yourPersonalQuantity": "Your personal quantity",
-  "groupInitialCommitmentSummary": "1 member · {quantity}/{target} units · {remaining} more units needed\nYour subtotal: {subtotal} (Conditional on {target} group units.)",
+  "groupInitialCommitmentSummary": "1 member ┬À {quantity}/{target} units ┬À {remaining} more units needed\nYour subtotal: {subtotal} (Conditional on {target} group units.)",
   "@groupInitialCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -870,7 +870,7 @@
       }
     }
   },
-  "groupDeliverySubtotalSummary": "{delivery} · Your {quantity} units cost {subtotal} at {target} committed units.",
+  "groupDeliverySubtotalSummary": "{delivery} ┬À Your {quantity} units cost {subtotal} at {target} committed units.",
   "@groupDeliverySubtotalSummary": {
     "placeholders": {
       "delivery": {
@@ -903,13 +903,13 @@
       }
     }
   },
-  "targetReachedBothGoalsMet": "Target Reached · Both goals met",
-  "expiredCommitmentsReleased": "Expired · Commitments released",
-  "cancelledGroupClosed": "Cancelled · Group closed",
-  "formingCurrentStep": "1 Forming · current step",
-  "groupLifecycleStages": "Target Reached → Awaiting Seller → Seller Confirmed → Order Confirmed → Preparing → Delivered/Collected → Completed",
+  "targetReachedBothGoalsMet": "Target Reached ┬À Both goals met",
+  "expiredCommitmentsReleased": "Expired ┬À Commitments released",
+  "cancelledGroupClosed": "Cancelled ┬À Group closed",
+  "formingCurrentStep": "1 Forming ┬À current step",
+  "groupLifecycleStages": "Target Reached ÔåÆ Awaiting Seller ÔåÆ Seller Confirmed ÔåÆ Order Confirmed ÔåÆ Preparing ÔåÆ Delivered/Collected ÔåÆ Completed",
   "groupDeadlinePolicy": "If either target is missing at the deadline, the group expires. Seller rejection releases commitments.",
-  "deliveryAtLocation": "Delivery available · pickup at {location}.",
+  "deliveryAtLocation": "Delivery available ┬À pickup at {location}.",
   "@deliveryAtLocation": {
     "placeholders": {
       "location": {
@@ -917,7 +917,7 @@
       }
     }
   },
-  "pickupAtLocation": "Pickup only · collect at {location}.",
+  "pickupAtLocation": "Pickup only ┬À collect at {location}.",
   "@pickupAtLocation": {
     "placeholders": {
       "location": {
@@ -925,7 +925,7 @@
       }
     }
   },
-  "createdByAtLocation": "Created by {creator} · {location}",
+  "createdByAtLocation": "Created by {creator} ┬À {location}",
   "@createdByAtLocation": {
     "placeholders": {
       "creator": {
@@ -975,7 +975,7 @@
       }
     }
   },
-  "increaseMyQuantityAction": "Increase my quantity · add {quantity} units",
+  "increaseMyQuantityAction": "Increase my quantity ┬À add {quantity} units",
   "@increaseMyQuantityAction": {
     "placeholders": {
       "quantity": {
@@ -986,7 +986,7 @@
   "leaveGroupAction": "Leave group...",
   "openChatAction": "Open Chat",
   "groupMembers": "Group members",
-  "groupParticipantCapacity": "{participants} participants · capacity {capacity}",
+  "groupParticipantCapacity": "{participants} participants ┬À capacity {capacity}",
   "@groupParticipantCapacity": {
     "placeholders": {
       "participants": {
@@ -997,7 +997,7 @@
       }
     }
   },
-  "groupCreatorQuantity": "Group creator · {quantity} units",
+  "groupCreatorQuantity": "Group creator ┬À {quantity} units",
   "@groupCreatorQuantity": {
     "placeholders": {
       "quantity": {
@@ -1005,7 +1005,7 @@
       }
     }
   },
-  "quantityPrice": "{quantity} units · {price}",
+  "quantityPrice": "{quantity} units ┬À {price}",
   "@quantityPrice": {
     "placeholders": {
       "quantity": {
@@ -1043,7 +1043,7 @@
     }
   },
   "groupTargetReachedHeader": "Target reached",
-  "bothTargetsSatisfiedSummary": "{group} · Both targets satisfied. {participants} exact participants and {units} committed units.",
+  "bothTargetsSatisfiedSummary": "{group} ┬À Both targets satisfied. {participants} exact participants and {units} committed units.",
   "@bothTargetsSatisfiedSummary": {
     "placeholders": {
       "group": {
@@ -1057,7 +1057,7 @@
       }
     }
   },
-  "bothTargetsJoiningLocked": "Both targets reached · Joining locked",
+  "bothTargetsJoiningLocked": "Both targets reached ┬À Joining locked",
   "unitPriceLocked": "{price} / unit locked",
   "@unitPriceLocked": {
     "placeholders": {
@@ -1074,7 +1074,7 @@
       }
     }
   },
-  "finalTierUnitsRemaining": "Final pricing tier · {units} units remaining",
+  "finalTierUnitsRemaining": "Final pricing tier ┬À {units} units remaining",
   "@finalTierUnitsRemaining": {
     "placeholders": {
       "units": {
@@ -1122,7 +1122,7 @@
     }
   },
   "whatHappensNext": "What happens next",
-  "sellerResponseOutcomes": "Acceptance → Seller Confirmed → buyer orders created automatically. Rejection or no response closes the group and releases commitments.",
+  "sellerResponseOutcomes": "Acceptance ÔåÆ Seller Confirmed ÔåÆ buyer orders created automatically. Rejection or no response closes the group and releases commitments.",
   "checkingLatestSellerStatus": "Checking latest seller status...",
   "refreshSellerResponse": "Refresh seller response",
   "viewCommitmentRules": "View commitment rules",
@@ -1155,7 +1155,7 @@
   "openMyConfirmedOrder": "Open my confirmed order",
   "viewOrderSummary": "View order summary",
   "sellerRejectedHeader": "Seller rejected",
-  "closedNoJoining": "Closed · No joining",
+  "closedNoJoining": "Closed ┬À No joining",
   "sellerRejectedReason": "The seller could not fulfil the requested stock. Reason: {reason}. Commitments released; no orders created. This group is closed.",
   "@sellerRejectedReason": {
     "placeholders": {
@@ -1176,7 +1176,7 @@
   "newGroupFromAvailableDeal": "Start a new group from an available deal; do not restart this closed group.",
   "findAnotherGroup": "Find another group",
   "expiredGroupHeader": "Expired",
-  "expiredGroupSummary": "{group} · Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.",
+  "expiredGroupSummary": "{group} ┬À Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.",
   "@expiredGroupSummary": {
     "placeholders": {
       "group": {
@@ -1201,7 +1201,7 @@
       }
     }
   },
-  "participantCountChange": "Participants {before}/{target} → {after}/{target}",
+  "participantCountChange": "Participants {before}/{target} ÔåÆ {after}/{target}",
   "@participantCountChange": {
     "placeholders": {
       "before": {
@@ -1215,7 +1215,7 @@
       }
     }
   },
-  "committedUnitsChange": "Committed units {before}/{target} → {after}/{target}",
+  "committedUnitsChange": "Committed units {before}/{target} ÔåÆ {after}/{target}",
   "@committedUnitsChange": {
     "placeholders": {
       "before": {
@@ -1240,7 +1240,7 @@
     }
   },
   "increaseQuantityQuestion": "Increase your quantity?",
-  "fullGroupSummary": "{group} · Capacity full\nParticipants {participants}/{participantTarget} · Units {units}/{unitTarget}",
+  "fullGroupSummary": "{group} ┬À Capacity full\nParticipants {participants}/{participantTarget} ┬À Units {units}/{unitTarget}",
   "@fullGroupSummary": {
     "placeholders": {
       "group": {
@@ -1260,7 +1260,7 @@
       }
     }
   },
-  "quantityChangeSummary": "Your quantity: {before} → {after} units",
+  "quantityChangeSummary": "Your quantity: {before} ÔåÆ {after} units",
   "@quantityChangeSummary": {
     "placeholders": {
       "before": {
@@ -1271,7 +1271,7 @@
       }
     }
   },
-  "groupUnitsChangeSummary": "Group units: {before} → {after}/{target}",
+  "groupUnitsChangeSummary": "Group units: {before} ÔåÆ {after}/{target}",
   "@groupUnitsChangeSummary": {
     "placeholders": {
       "before": {
@@ -1310,7 +1310,7 @@
     }
   },
   "wholeQuantitiesOnlyNotice": "Whole quantities only. Reserve the additional units only if stock is still available. If stock changes, keep the original commitment and retry.",
-  "confirmQuantityBothTargets": "Confirm {quantity} units · both targets reached",
+  "confirmQuantityBothTargets": "Confirm {quantity} units ┬À both targets reached",
   "@confirmQuantityBothTargets": {
     "placeholders": {
       "quantity": {
@@ -1509,7 +1509,7 @@
   "messageYourGroupHint": "Message your group...",
   "noMessagesYet": "No messages yet. Start the conversation.",
   "groupChatNotice": "Group members can participate in this chat.",
-  "backToGroupDetails": "{count} participants · Back to group details",
+  "backToGroupDetails": "{count} participants ┬À Back to group details",
   "@backToGroupDetails": {
     "placeholders": {
       "count": {
@@ -1599,16 +1599,16 @@
   "termsOfService": "Terms of Service",
   "andSeparator": " and ",
   "privacyPolicy": "Privacy Policy.",
-  "forgotPasswordIntro": "Let’s get you back in.",
-  "forgotPasswordDescription": "Enter the email you use for CoDeal. We’ll help you reset your password.",
+  "forgotPasswordIntro": "LetÔÇÖs get you back in.",
+  "forgotPasswordDescription": "Enter the email you use for CoDeal. WeÔÇÖll help you reset your password.",
   "emailShortLabel": "Email",
   "emailFormatError": "Error: Enter a valid email, such as name@example.com.",
   "sendResetLink": "Send reset link",
   "privacyAccountTitle": "Your account details stay private",
   "checkInboxTitle": "Check your inbox",
-  "resetPrivacyMessage": "If an account exists for this email, you’ll receive a reset link. This helps keep your account details private.",
+  "resetPrivacyMessage": "If an account exists for this email, youÔÇÖll receive a reset link. This helps keep your account details private.",
   "resetLinkSentMessage": "If an account exists for this email, you will receive a new reset link.",
-  "checkSpamTitle": "Haven’t received it?",
+  "checkSpamTitle": "HavenÔÇÖt received it?",
   "checkSpamDescription": "Check your spam folder or try resending. You can also go back and check the email you entered.",
   "resendResetLink": "Resend reset link",
   "backToSignIn": "Back to sign in",
@@ -1658,7 +1658,7 @@
       }
     }
   },
-  "targetQuantityPrice": "Target: {quantity} units · {price} DZD / unit",
+  "targetQuantityPrice": "Target: {quantity} units ┬À {price} DZD / unit",
   "@targetQuantityPrice": {
     "placeholders": {
       "quantity": {
@@ -1669,7 +1669,7 @@
       }
     }
   },
-  "groupParticipationSummary": "{participants} participants · capacity {capacity} · {committed}/{target} units committed",
+  "groupParticipationSummary": "{participants} participants ┬À capacity {capacity} ┬À {committed}/{target} units committed",
   "@groupParticipationSummary": {
     "placeholders": {
       "participants": {
@@ -1686,13 +1686,13 @@
       }
     }
   },
-  "deliveryAndPickupAvailable": "Delivery available · Pickup also available",
-  "deliveryUnavailablePickupOnly": "Delivery not available · Pickup only",
+  "deliveryAndPickupAvailable": "Delivery available ┬À Pickup also available",
+  "deliveryUnavailablePickupOnly": "Delivery not available ┬À Pickup only",
   "chooseGroupLocation": "Choose location for this group",
   "receiveOrderLocationHelp": "Choose where you will receive this order.",
   "groupWilayaLabel": "Wilaya for this group",
   "groupCityLabel": "City / commune for this group",
-  "yourQuantityUnits": "Your quantity · units",
+  "yourQuantityUnits": "Your quantity ┬À units",
   "unitCount": "{count} units",
   "@unitCount": {
     "placeholders": {
@@ -1701,7 +1701,7 @@
       }
     }
   },
-  "joinCommitmentSummary": "{quantity} × {unitPrice} DZD = {subtotal} DZD. After joining: {participants}/{participantTarget} participants and {committed}/{unitTarget} units. Participant capacity is a limit; the unit target controls when the group is full.",
+  "joinCommitmentSummary": "{quantity} ├ù {unitPrice} DZD = {subtotal} DZD. After joining: {participants}/{participantTarget} participants and {committed}/{unitTarget} units. Participant capacity is a limit; the unit target controls when the group is full.",
   "@joinCommitmentSummary": {
     "placeholders": {
       "quantity": {
@@ -1730,7 +1730,7 @@
   "noUnitsAvailableToJoin": "No units available to join",
   "reviewCommitmentAction": "Review commitment",
   "reviewYourCommitment": "Review your commitment",
-  "groupCapacitySummary": "{group} · capacity: {capacity} participants",
+  "groupCapacitySummary": "{group} ┬À capacity: {capacity} participants",
   "@groupCapacitySummary": {
     "placeholders": {
       "group": {
@@ -1795,7 +1795,7 @@
       }
     }
   },
-  "afterJoiningSummary": "After joining: {participants} participants · capacity {capacity} · {committed}/{target} units",
+  "afterJoiningSummary": "After joining: {participants} participants ┬À capacity {capacity} ┬À {committed}/{target} units",
   "@afterJoiningSummary": {
     "placeholders": {
       "participants": {
@@ -1842,7 +1842,7 @@
       }
     }
   },
-  "optionalBundledImageHelp": "Optional · choose a bundled image. No upload or Storage setup needed.",
+  "optionalBundledImageHelp": "Optional ┬À choose a bundled image. No upload or Storage setup needed.",
   "assetAdjustableDumbbell": "Adjustable dumbbell",
   "assetBag": "Bag",
   "assetBottle": "Bottle",
@@ -2019,9 +2019,9 @@
   "roleLabel": "Role",
   "accountPendingSetup": "Your account is signed in, but its role is not recognized yet.",
   "setGroupDeadline": "Set a group deadline",
-  "optionalOffNoDeadline": "Optional · off means no deadline",
+  "optionalOffNoDeadline": "Optional ┬À off means no deadline",
   "deadlineDateTime": "Deadline date and time",
-  "deadlineWithDate": "Deadline · {date}",
+  "deadlineWithDate": "Deadline ┬À {date}",
   "@deadlineWithDate": {
     "placeholders": {
       "date": {
@@ -2031,7 +2031,7 @@
   },
   "statusFormingLabel": "Forming",
   "statusTargetReachedLabel": "Target reached",
-  "participantsProgress": "Participants · {current}/{target}",
+  "participantsProgress": "Participants ┬À {current}/{target}",
   "@participantsProgress": {
     "placeholders": {
       "current": {
@@ -2042,7 +2042,7 @@
       }
     }
   },
-  "committedUnitsProgress": "Committed units · {current}/{target}",
+  "committedUnitsProgress": "Committed units ┬À {current}/{target}",
   "@committedUnitsProgress": {
     "placeholders": {
       "current": {
@@ -2080,7 +2080,7 @@
   "noSellerPromotions": "No promotions found for this seller account.",
   "noSellerPromotionsSubtitle": "Published promotions linked to this account will appear here.",
   "reviewBuyingGroupsPrompt": "Review your buying groups and participant activity",
-  "availableStatusLabel": "{count} available · {status}",
+  "availableStatusLabel": "{count} available ┬À {status}",
   "@availableStatusLabel": {
     "placeholders": {
       "count": {
@@ -2095,7 +2095,7 @@
   "publishRequestHeader": "Publish a request",
   "groupSetupHeader": "Group setup",
   "reviewRequestHeader": "Review request",
-  "step1ProductDetails": "1 of 3 · Product details",
+  "step1ProductDetails": "1 of 3 ┬À Product details",
   "bringBuyersTogether": "Bring buyers together.",
   "buyerRequestDesc": "Publish a buyer request, not a seller promotion. Coordinate demand; the seller defines quantity-based prices.",
   "enterProductNameHint": "Enter product name",
@@ -2134,7 +2134,7 @@
   "createdGroupForPromotion": "Created group for this promotion!",
   "promotionNotFound": "Promotion not found.",
   "managePromotionTitle": "Manage Promotion",
-  "sellerPromotionTag": "{seller} · SELLER",
+  "sellerPromotionTag": "{seller} ┬À SELLER",
   "@sellerPromotionTag": {
     "placeholders": {
       "seller": {
@@ -2198,7 +2198,7 @@
   "saveStock": "Save stock",
   "locationAndFulfilment": "Location & fulfilment",
   "conditionsAndGroupSettings": "Conditions & group settings",
-  "groupQuantityBounds": "• {minimum}–{maximum} units per group",
+  "groupQuantityBounds": "ÔÇó {minimum}ÔÇô{maximum} units per group",
   "@groupQuantityBounds": {
     "placeholders": {
       "minimum": {
@@ -2209,10 +2209,10 @@
       }
     }
   },
-  "freeDeliveryIncluded": "• Free delivery included",
-  "bothTargetsRequiredBullet": "• Both exact participant and quantity targets must be reached",
-  "buyersCanCreateUnitGroups": "• Buyers can create unit groups",
-  "sellerCreatesGroups": "• Seller creates groups",
+  "freeDeliveryIncluded": "ÔÇó Free delivery included",
+  "bothTargetsRequiredBullet": "ÔÇó Both exact participant and quantity targets must be reached",
+  "buyersCanCreateUnitGroups": "ÔÇó Buyers can create unit groups",
+  "sellerCreatesGroups": "ÔÇó Seller creates groups",
   "createdByUser": "Created by {creator}",
   "@createdByUser": {
     "placeholders": {
@@ -2228,7 +2228,7 @@
   "sellerStatusPreparing": "Preparing",
   "sellerStatusDeliveredCollected": "Delivered / Collected",
   "sellerStatusCompleted": "Completed",
-  "sellerStatusGroupLabel": "{status} · {group}",
+  "sellerStatusGroupLabel": "{status} ┬À {group}",
   "@sellerStatusGroupLabel": {
     "placeholders": {
       "status": {
@@ -2239,7 +2239,7 @@
       }
     }
   },
-  "sellerStatusCountLabel": "{status} · {count}",
+  "sellerStatusCountLabel": "{status} ┬À {count}",
   "@sellerStatusCountLabel": {
     "placeholders": {
       "status": {
@@ -2284,8 +2284,8 @@
     }
   },
   "groupRejectedCommitmentsReleased": "Group rejected and all commitments released.",
-  "awaitingSellerReviewGroup": "Awaiting Seller · Review group",
-  "exactParticipantsProgress": "Exact participants {current}/{target} · Quantity {quantity}/{quantityTarget}",
+  "awaitingSellerReviewGroup": "Awaiting Seller ┬À Review group",
+  "exactParticipantsProgress": "Exact participants {current}/{target} ┬À Quantity {quantity}/{quantityTarget}",
   "@exactParticipantsProgress": {
     "placeholders": {
       "current": {
@@ -2302,9 +2302,9 @@
       }
     }
   },
-  "bothTargetsReachedJoiningLocked": "Both targets reached · Joining locked",
+  "bothTargetsReachedJoiningLocked": "Both targets reached ┬À Joining locked",
   "stockAndProtectedPricing": "Stock and protected pricing",
-  "groupProductQuantityPrice": "{product} · {quantity} × {price}",
+  "groupProductQuantityPrice": "{product} ┬À {quantity} ├ù {price}",
   "@groupProductQuantityPrice": {
     "placeholders": {
       "product": {
@@ -2339,7 +2339,7 @@
   },
   "committedPricesCannotBeRaised": "Committed prices cannot be raised.",
   "buyerCommitmentsTitle": "Buyer commitments",
-  "buyerQuantityPrice": "{buyer} · {quantity} units · {amount}",
+  "buyerQuantityPrice": "{buyer} ┬À {quantity} units ┬À {amount}",
   "@buyerQuantityPrice": {
     "placeholders": {
       "buyer": {
@@ -2372,11 +2372,11 @@
     }
   },
   "acceptCreateBuyerOrders": "Accept and create buyer orders",
-  "rejectStockUnavailable": "Reject · stock unavailable",
+  "rejectStockUnavailable": "Reject ┬À stock unavailable",
   "reviewStockConflict": "Review stock conflict",
   "handoverConfirmedOrderCompleted": "Handover confirmed! Order marked Completed.",
   "orderCancelledReservedUnitsReleased": "Order cancelled and reserved units released.",
-  "sellerCompletedOrderRef": "Completed · {order}",
+  "sellerCompletedOrderRef": "Completed ┬À {order}",
   "@sellerCompletedOrderRef": {
     "placeholders": {
       "order": {
@@ -2384,7 +2384,7 @@
       }
     }
   },
-  "sellerPreparingOrderRef": "Preparing · {order}",
+  "sellerPreparingOrderRef": "Preparing ┬À {order}",
   "@sellerPreparingOrderRef": {
     "placeholders": {
       "order": {
@@ -2392,7 +2392,7 @@
       }
     }
   },
-  "protectedOrderQuantityPrice": "{buyer} · {quantity} × {price}",
+  "protectedOrderQuantityPrice": "{buyer} ┬À {quantity} ├ù {price}",
   "@protectedOrderQuantityPrice": {
     "placeholders": {
       "buyer": {
@@ -2414,7 +2414,7 @@
       }
     }
   },
-  "orderPhaseProgression": "Seller Confirmed → Order Confirmed → Preparing{completed}",
+  "orderPhaseProgression": "Seller Confirmed ÔåÆ Order Confirmed ÔåÆ Preparing{completed}",
   "@orderPhaseProgression": {
     "placeholders": {
       "completed": {
@@ -2423,7 +2423,7 @@
     }
   },
   "fulfilmentChoiceTitle": "Fulfilment choice",
-  "pickupAtSellerLocation": "Pickup · {seller}, {location}",
+  "pickupAtSellerLocation": "Pickup ┬À {seller}, {location}",
   "@pickupAtSellerLocation": {
     "placeholders": {
       "seller": {
@@ -2434,7 +2434,7 @@
       }
     }
   },
-  "openingHoursValue": "Opening hours · {hours}",
+  "openingHoursValue": "Opening hours ┬À {hours}",
   "@openingHoursValue": {
     "placeholders": {
       "hours": {
@@ -2452,15 +2452,15 @@
   },
   "deliveryOptionalAgreeWithBuyer": "Delivery is optional; agree it with the buyer.",
   "buyerPickupReadyNotification": "Buyer notified: order is ready for pickup!",
-  "pickupNotificationSent": "Pickup notification sent ✓",
-  "readyForPickupNotifyBuyer": "Ready for pickup · notify buyer",
-  "handoverCompletedCheck": "Handover completed ✓",
+  "pickupNotificationSent": "Pickup notification sent Ô£ô",
+  "readyForPickupNotifyBuyer": "Ready for pickup ┬À notify buyer",
+  "handoverCompletedCheck": "Handover completed Ô£ô",
   "confirmHandoverAndComplete": "Confirm handover and complete",
   "contactBuyerAction": "Contact buyer",
   "cancellationAndStockIssues": "Cancellation and stock issues",
   "cancellationBeforeFulfilmentDescription": "Record a reason before fulfilment. Notify the buyer and release reserved units once. Settlement arrangements are outside CoDeal.",
-  "cancelUnableToFulfil": "Cancel · unable to fulfil",
-  "sellerOrdersSummary": "{groups} groups awaiting acceptance · {orders} buyer orders\nFilter by fulfilment status below.",
+  "cancelUnableToFulfil": "Cancel ┬À unable to fulfil",
+  "sellerOrdersSummary": "{groups} groups awaiting acceptance ┬À {orders} buyer orders\nFilter by fulfilment status below.",
   "@sellerOrdersSummary": {
     "placeholders": {
       "groups": {
@@ -2497,7 +2497,7 @@
     }
   },
   "manageTierAction": "Manage tier",
-  "tierEditorFirstTitle": "Edit Tier 1 · Buy alone",
+  "tierEditorFirstTitle": "Edit Tier 1 ┬À Buy alone",
   "tierEditorTitle": "Edit Tier {tier}",
   "@tierEditorTitle": {
     "placeholders": {
@@ -2522,9 +2522,9 @@
   "stockIntegerInstructions": "Enter a non-negative integer. Group targets must fit available stock.",
   "productPhotoOptional": "Product photo (optional)",
   "makeItWorthSharing": "Make it worth sharing",
-  "groupTierInstructions": "Group-buy pricing tiers · Buyers choose their personal quantity separately. Configure the total group quantity required for each tier.",
-  "tierOneBuyAlone": "Tier 1 · Buy alone",
-  "tierNumberGroupUnits": "Tier {tier} · {quantity}+ total group units",
+  "groupTierInstructions": "Group-buy pricing tiers ┬À Buyers choose their personal quantity separately. Configure the total group quantity required for each tier.",
+  "tierOneBuyAlone": "Tier 1 ┬À Buy alone",
+  "tierNumberGroupUnits": "Tier {tier} ┬À {quantity}+ total group units",
   "@tierNumberGroupUnits": {
     "placeholders": {
       "tier": {
@@ -2553,13 +2553,13 @@
   "allowBuyerCreatedGroups": "Allow buyer-created groups",
   "eligibleBuyersChooseTarget": "Eligible buyers can choose a target within your limits.",
   "setPromotionDeadline": "Set a promotion deadline",
-  "optionalPromotionEndDate": "Optional · off means no promotion end date",
+  "optionalPromotionEndDate": "Optional ┬À off means no promotion end date",
   "sellerLocationLabel": "Seller location",
-  "optionalDeliveryPerPublication": "Delivery · optional per publication",
-  "deliveryPickupAvailable": "Available · Free delivery / pickup",
-  "deliveryNotAvailablePickupOnly": "Not available · Pickup only",
+  "optionalDeliveryPerPublication": "Delivery ┬À optional per publication",
+  "deliveryPickupAvailable": "Available ┬À Free delivery / pickup",
+  "deliveryNotAvailablePickupOnly": "Not available ┬À Pickup only",
   "createInitialGroup": "Create an initial group",
-  "publishWithoutSellerGroup": "Optional · off: Publish without a seller-owned group.",
+  "publishWithoutSellerGroup": "Optional ┬À off: Publish without a seller-owned group.",
   "initialGroupNameLabel": "Initial group name",
   "initialGroupNameHint": "e.g. Store Launch Crew",
   "initialUnitsLabel": "Initial units:",
@@ -2575,7 +2575,7 @@
   "reviewSellerPromotion": "Review seller promotion",
   "savePromotionAsDraft": "Save as draft",
   "reviewPromotionTitle": "Review promotion",
-  "sellerPromotionStoreLabel": "SELLER PROMOTION · {store}",
+  "sellerPromotionStoreLabel": "SELLER PROMOTION ┬À {store}",
   "@sellerPromotionStoreLabel": {
     "placeholders": {
       "store": {
@@ -2592,7 +2592,7 @@
       }
     }
   },
-  "conditionCategoryStockSummary": "{condition} · {category} · {stock} units in stock",
+  "conditionCategoryStockSummary": "{condition} ┬À {category} ┬À {stock} units in stock",
   "@conditionCategoryStockSummary": {
     "placeholders": {
       "condition": {
@@ -2637,12 +2637,12 @@
       }
     }
   },
-  "deliveryOrPickupAvailable": "Delivery available · Free delivery / pickup",
+  "deliveryOrPickupAvailable": "Delivery available ┬À Free delivery / pickup",
   "buyerCreatedGroupsAllowed": "Buyer-created groups allowed",
   "sellerManagedGroupsOnly": "Seller-managed groups only",
   "initialSellerGroupIncluded": "Initial seller group included",
   "noInitialSellerGroup": "No initial seller group",
-  "initialGroupAndDeadline": "{groupStatus} · {deadline}",
+  "initialGroupAndDeadline": "{groupStatus} ┬À {deadline}",
   "@initialGroupAndDeadline": {
     "placeholders": {
       "groupStatus": {
@@ -2657,9 +2657,9 @@
   "savePromotionChanges": "Save promotion changes",
   "publishSellerPromotion": "Publish seller promotion",
   "promotionPublishedTitle": "Promotion published",
-  "sellerPromotionLiveLabel": "SELLER PROMOTION · LIVE",
+  "sellerPromotionLiveLabel": "SELLER PROMOTION ┬À LIVE",
   "yourPromotionIsLive": "Your promotion is live.",
-  "promotionUnitsAndLowestPrice": "{quantity}+ total units · {price} / unit",
+  "promotionUnitsAndLowestPrice": "{quantity}+ total units ┬À {price} / unit",
   "@promotionUnitsAndLowestPrice": {
     "placeholders": {
       "quantity": {
@@ -2721,31 +2721,31 @@
   "onboardingDiscoverDealsTitle": "Discover deals",
   "onboardingDiscoverDealsSubtitle": "Find everyday favourites from local sellers. Explore by location, category and the things you love.",
   "onboardingBuyTogetherTitle": "Buy together to save more",
-  "onboardingBuyTogetherSubtitle": "Choose a seller’s group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.",
+  "onboardingBuyTogetherSubtitle": "Choose a sellerÔÇÖs group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.",
   "onboardingTrackOrdersTitle": "Track group orders",
   "onboardingTrackOrdersSubtitle": "Keep every group order in view, from seller confirmation to delivery or pickup. Know where things stand, all in one place.",
   "onboardingOneOfThree": "1 of 3",
   "onboardingTwoOfThree": "2 of 3",
   "onboardingThreeOfThree": "3 of 3",
   "onboardingDemoProductHeadphones": "Soundcore Q45 Headphones",
-  "onboardingDemoSellerLocation": "Verdant Market · Alger Centre, Alger",
+  "onboardingDemoSellerLocation": "Verdant Market ┬À Alger Centre, Alger",
   "onboardingDemoTier1Unit": "1 unit",
   "onboardingDemoTier5Units": "5+ units",
   "onboardingDemoTier8Units": "8+ units",
   "onboardingDemoTier10Units": "10+ units",
   "onboardingDemoTier4Units": "4 units",
   "onboardingDemoTier6Units": "6+ units",
-  "onboardingDemoDetails1": "Total group 1 · Unit $149.99 · Save $0",
-  "onboardingDemoDetails5": "Total group 5 · Unit $129.99 · Save $20",
-  "onboardingDemoDetails8": "Total group 8 · Unit $114.99 · Save $35",
-  "onboardingDemoDetails10": "Total group 10 · Unit $99.99 · Save $50",
-  "onboardingDemoDetailsBag1": "Total group 1 · Unit $40.00 · Save $0",
-  "onboardingDemoDetailsBag4": "Total group 4 · Unit $32.00 · Save $8",
-  "onboardingDemoDetailsBag6": "Total group 6 · Unit $28.00 · Save $12",
-  "onboardingDemoDetailsBag10": "Total group 10 · Unit $24.00 · Save $16",
+  "onboardingDemoDetails1": "Total group 1 ┬À Unit $149.99 ┬À Save $0",
+  "onboardingDemoDetails5": "Total group 5 ┬À Unit $129.99 ┬À Save $20",
+  "onboardingDemoDetails8": "Total group 8 ┬À Unit $114.99 ┬À Save $35",
+  "onboardingDemoDetails10": "Total group 10 ┬À Unit $99.99 ┬À Save $50",
+  "onboardingDemoDetailsBag1": "Total group 1 ┬À Unit $40.00 ┬À Save $0",
+  "onboardingDemoDetailsBag4": "Total group 4 ┬À Unit $32.00 ┬À Save $8",
+  "onboardingDemoDetailsBag6": "Total group 6 ┬À Unit $28.00 ┬À Save $12",
+  "onboardingDemoDetailsBag10": "Total group 10 ┬À Unit $24.00 ┬À Save $16",
   "onboardingDemoToteName": "Everyday Canvas Tote",
-  "onboardingDemoToteOffer": "6+ group units · $28 / unit",
-  "onboardingDemoToteMembers": "4 members · 6/6 units",
+  "onboardingDemoToteOffer": "6+ group units ┬À $28 / unit",
+  "onboardingDemoToteMembers": "4 members ┬À 6/6 units",
   "onboardingDemoToteHint": "You buy 1 unit. Together, 6 units unlock $28 per unit for everyone.",
   "onboardingMorePeopleLessPay": "More people. Less to pay.",
   "onboardingDemoWeekendToteCircle": "Weekend tote circle",
@@ -2800,7 +2800,7 @@
   "passwordsDoNotMatch": "Passwords do not match.",
   "enterValidPhoneNumber": "Enter a valid phone number.",
   "forgotPasswordTitle": "Forgot password",
-  "forgotPasswordSubtitle": "Enter your email and we’ll send you a reset link.",
+  "forgotPasswordSubtitle": "Enter your email and weÔÇÖll send you a reset link.",
   "emailAddress": "Email address",
   "sendResetLinkBtn": "Send reset link",
   "resetLinkSent": "If an account exists for this email, a reset link has been sent.",
@@ -2861,7 +2861,7 @@
       }
     }
   },
-  "groupsJoinedSummary": "{count} groups joined by {name} · {forming} community deals forming",
+  "groupsJoinedSummary": "{count} groups joined by {name} ┬À {forming} community deals forming",
   "@groupsJoinedSummary": {
     "placeholders": {
       "count": {
@@ -2875,7 +2875,7 @@
       }
     }
   },
-  "promotionGroupsSummary": "{count} groups for this promotion · {forming} forming",
+  "promotionGroupsSummary": "{count} groups for this promotion ┬À {forming} forming",
   "@promotionGroupsSummary": {
     "placeholders": {
       "count": {
@@ -2921,7 +2921,7 @@
   "cancelled": "Cancelled",
   "groupsTitle": "Groups",
   "sellerWorkspace": "SELLER WORKSPACE",
-  "groupsSummary": "{groups} groups · {buyers} participating buyers · {promotions} promotions",
+  "groupsSummary": "{groups} groups ┬À {buyers} participating buyers ┬À {promotions} promotions",
   "@groupsSummary": {
     "placeholders": {
       "groups": {
@@ -2956,7 +2956,7 @@
       }
     }
   },
-  "groupMembersUnits": "{members} members · {committed}/{target} units",
+  "groupMembersUnits": "{members} members ┬À {committed}/{target} units",
   "@groupMembersUnits": {
     "placeholders": {
       "members": {
@@ -2981,5 +2981,140 @@
   "priceLabel": "Price",
   "categoryAll": "All",
   "groupUnits": "group units",
-  "unitsPlural": "units"
+  "unitsPlural": "units",
+  "notificationsMarkAllRead": "Mark all as read",
+  "notificationsLoadError": "Could not load notifications.",
+  "notificationView": "View",
+  "notifGroupCreatedTitle": "New buying group",
+  "notifGroupCreatedBody": "A buyer started the group \"{subject}\" on your promotion.",
+  "@notifGroupCreatedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifMemberJoinedTitle": "New member joined",
+  "notifMemberJoinedBody": "A buyer joined \"{subject}\".",
+  "@notifMemberJoinedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTargetReachedTitle": "Group target reached",
+  "notifTargetReachedBody": "\"{subject}\" reached its target and is waiting for the seller's approval.",
+  "@notifTargetReachedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSellerConfirmedTitle": "Group confirmed",
+  "notifSellerConfirmedBody": "The seller confirmed \"{subject}\".",
+  "@notifSellerConfirmedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifSellerRejectedTitle": "Group rejected",
+  "notifSellerRejectedBody": "The seller rejected \"{subject}\". Your units were released.",
+  "@notifSellerRejectedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifOrderConfirmedTitle": "Order confirmed",
+  "notifOrderConfirmedBody": "The order for \"{subject}\" is confirmed.",
+  "@notifOrderConfirmedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPreparingTitle": "Order being prepared",
+  "notifPreparingBody": "The seller is preparing the order for \"{subject}\".",
+  "@notifPreparingBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifDeliveredTitle": "Order delivered",
+  "notifDeliveredBody": "The order for \"{subject}\" was delivered.",
+  "@notifDeliveredBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifCompletedTitle": "Order completed",
+  "notifCompletedBody": "The order for \"{subject}\" is complete.",
+  "@notifCompletedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGroupCancelledTitle": "Group cancelled",
+  "notifGroupCancelledBody": "\"{subject}\" was cancelled.",
+  "@notifGroupCancelledBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifGroupExpiredTitle": "Group expired",
+  "notifGroupExpiredBody": "\"{subject}\" ended before reaching its target.",
+  "@notifGroupExpiredBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPromotionHiddenTitle": "Promotion hidden",
+  "notifPromotionHiddenBody": "An administrator hid your promotion \"{subject}\".",
+  "@notifPromotionHiddenBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifPromotionRestoredTitle": "Promotion restored",
+  "notifPromotionRestoredBody": "An administrator restored your promotion \"{subject}\".",
+  "@notifPromotionRestoredBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAccountSuspendedTitle": "Account suspended",
+  "notifAccountSuspendedBody": "An administrator suspended your account.",
+  "notifAccountReactivatedTitle": "Account reactivated",
+  "notifAccountReactivatedBody": "Your account is active again.",
+  "notifVerificationSubmittedTitle": "Verification request",
+  "notifVerificationSubmittedBody": "\"{subject}\" submitted business verification for review.",
+  "@notifVerificationSubmittedBody": {
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUnknownTitle": "Notification",
+  "notifUnknownBody": "You have a new notification."
 }

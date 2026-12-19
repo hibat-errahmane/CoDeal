@@ -119,7 +119,7 @@ abstract class AppLocalizations {
   /// No description provided for @arabic.
   ///
   /// In en, this message translates to:
-  /// **'العربية'**
+  /// **'Ïº┘äÏ╣Ï▒Ï¿┘èÏ®'**
   String get arabic;
 
   /// No description provided for @selectLanguage.
@@ -575,25 +575,25 @@ abstract class AppLocalizations {
   /// No description provided for @orderCreatedAfterAcceptance.
   ///
   /// In en, this message translates to:
-  /// **'{orderId} · Created automatically after seller acceptance. No checkout or payment step.'**
+  /// **'{orderId} ┬À Created automatically after seller acceptance. No checkout or payment step.'**
   String orderCreatedAfterAcceptance(String orderId);
 
   /// No description provided for @productQuantitySummary.
   ///
   /// In en, this message translates to:
-  /// **'{product} · {quantity} units'**
+  /// **'{product} ┬À {quantity} units'**
   String productQuantitySummary(String product, int quantity);
 
   /// No description provided for @protectedPriceOrderTotals.
   ///
   /// In en, this message translates to:
-  /// **'Protected unit price {unitPrice} · Order total {total} · Free delivery'**
+  /// **'Protected unit price {unitPrice} ┬À Order total {total} ┬À Free delivery'**
   String protectedPriceOrderTotals(String unitPrice, String total);
 
   /// No description provided for @sellerLocationSummary.
   ///
   /// In en, this message translates to:
-  /// **'Seller: {seller} · {location}'**
+  /// **'Seller: {seller} ┬À {location}'**
   String sellerLocationSummary(String seller, String location);
 
   /// No description provided for @nextPreparing.
@@ -629,31 +629,31 @@ abstract class AppLocalizations {
   /// No description provided for @preparingPickupSelected.
   ///
   /// In en, this message translates to:
-  /// **'Preparing · Pickup selected'**
+  /// **'Preparing ┬À Pickup selected'**
   String get preparingPickupSelected;
 
   /// No description provided for @preparingDeliverySelected.
   ///
   /// In en, this message translates to:
-  /// **'Preparing · Delivery selected'**
+  /// **'Preparing ┬À Delivery selected'**
   String get preparingDeliverySelected;
 
   /// No description provided for @orderIdProductQuantity.
   ///
   /// In en, this message translates to:
-  /// **'{orderId} · {product} · {quantity} units'**
+  /// **'{orderId} ┬À {product} ┬À {quantity} units'**
   String orderIdProductQuantity(String orderId, String product, int quantity);
 
   /// No description provided for @protectedTotalAtLocation.
   ///
   /// In en, this message translates to:
-  /// **'Protected total {total} · {location}'**
+  /// **'Protected total {total} ┬À {location}'**
   String protectedTotalAtLocation(String total, String location);
 
   /// No description provided for @pickupCodeLabel.
   ///
   /// In en, this message translates to:
-  /// **'Pickup code · {code}'**
+  /// **'Pickup code ┬À {code}'**
   String pickupCodeLabel(String code);
 
   /// No description provided for @pickupCodeInstructions.
@@ -671,37 +671,37 @@ abstract class AppLocalizations {
   /// No description provided for @targetReachedTimeline.
   ///
   /// In en, this message translates to:
-  /// **'✓ Target Reached · Both targets satisfied'**
+  /// **'Ô£ô Target Reached ┬À Both targets satisfied'**
   String get targetReachedTimeline;
 
   /// No description provided for @sellerConfirmedTimeline.
   ///
   /// In en, this message translates to:
-  /// **'✓ Seller Confirmed · Stock reserved'**
+  /// **'Ô£ô Seller Confirmed ┬À Stock reserved'**
   String get sellerConfirmedTimeline;
 
   /// No description provided for @orderConfirmedTimeline.
   ///
   /// In en, this message translates to:
-  /// **'✓ Order Confirmed · Created automatically'**
+  /// **'Ô£ô Order Confirmed ┬À Created automatically'**
   String get orderConfirmedTimeline;
 
   /// No description provided for @preparingTimeline.
   ///
   /// In en, this message translates to:
-  /// **'● Preparing · Seller packing units'**
+  /// **'ÔùÅ Preparing ┬À Seller packing units'**
   String get preparingTimeline;
 
   /// No description provided for @outForDeliveryTimeline.
   ///
   /// In en, this message translates to:
-  /// **'○ Out for delivery / Ready for collection'**
+  /// **'Ôùï Out for delivery / Ready for collection'**
   String get outForDeliveryTimeline;
 
   /// No description provided for @completedTimeline.
   ///
   /// In en, this message translates to:
-  /// **'○ Completed · After receipt confirmation'**
+  /// **'Ôùï Completed ┬À After receipt confirmation'**
   String get completedTimeline;
 
   /// No description provided for @confirmCollectedComplete.
@@ -725,13 +725,13 @@ abstract class AppLocalizations {
   /// No description provided for @deliveredCollectedCompleted.
   ///
   /// In en, this message translates to:
-  /// **'Delivered / Collected → Completed'**
+  /// **'Delivered / Collected ÔåÆ Completed'**
   String get deliveredCollectedCompleted;
 
   /// No description provided for @orderReceiptConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'{orderId} · Receipt confirmed. Your order is complete.'**
+  /// **'{orderId} ┬À Receipt confirmed. Your order is complete.'**
   String orderReceiptConfirmed(String orderId);
 
   /// No description provided for @yourOrderSummary.
@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @productUnitPriceSummary.
   ///
   /// In en, this message translates to:
-  /// **'{product} · {quantity} × {unitPrice}'**
+  /// **'{product} ┬À {quantity} ├ù {unitPrice}'**
   String productUnitPriceSummary(
     String product,
     int quantity,
@@ -753,7 +753,7 @@ abstract class AppLocalizations {
   /// No description provided for @totalAndSavings.
   ///
   /// In en, this message translates to:
-  /// **'Total {total} · Saved {savings}'**
+  /// **'Total {total} ┬À Saved {savings}'**
   String totalAndSavings(String total, String savings);
 
   /// No description provided for @orderRecordNotReceipt.
@@ -771,7 +771,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderLifecycleCompleteSummary.
   ///
   /// In en, this message translates to:
-  /// **'✓ Forming → Target Reached\n✓ Awaiting Seller → Seller Confirmed\n✓ Order Confirmed → Preparing\n✓ Delivered/Collected → Completed'**
+  /// **'Ô£ô Forming ÔåÆ Target Reached\nÔ£ô Awaiting Seller ÔåÆ Seller Confirmed\nÔ£ô Order Confirmed ÔåÆ Preparing\nÔ£ô Delivered/Collected ÔåÆ Completed'**
   String get orderLifecycleCompleteSummary;
 
   /// No description provided for @feedbackFormOpened.
@@ -813,13 +813,13 @@ abstract class AppLocalizations {
   /// No description provided for @unitPriceCalculation.
   ///
   /// In en, this message translates to:
-  /// **'{quantity} units × {unitPrice} = {total}'**
+  /// **'{quantity} units ├ù {unitPrice} = {total}'**
   String unitPriceCalculation(int quantity, String unitPrice, String total);
 
   /// No description provided for @originalAndSavings.
   ///
   /// In en, this message translates to:
-  /// **'Original: {original} · Savings: {savings}'**
+  /// **'Original: {original} ┬À Savings: {savings}'**
   String originalAndSavings(String original, String savings);
 
   /// No description provided for @deliveryFreeOrPickup.
@@ -849,7 +849,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerGroupNameSummary.
   ///
   /// In en, this message translates to:
-  /// **'{seller} · {group}'**
+  /// **'{seller} ┬À {group}'**
   String sellerGroupNameSummary(String seller, String group);
 
   /// No description provided for @sellerGroupDetails.
@@ -921,13 +921,13 @@ abstract class AppLocalizations {
   /// No description provided for @groupTierPrice.
   ///
   /// In en, this message translates to:
-  /// **'{target}+ group units · {price} / unit'**
+  /// **'{target}+ group units ┬À {price} / unit'**
   String groupTierPrice(int target, String price);
 
   /// No description provided for @groupPeopleGoalUnits.
   ///
   /// In en, this message translates to:
-  /// **'{people} people · goal {targetPeople} · {committed}/{targetUnits} units'**
+  /// **'{people} people ┬À goal {targetPeople} ┬À {committed}/{targetUnits} units'**
   String groupPeopleGoalUnits(
     int people,
     int targetPeople,
@@ -1010,7 +1010,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupPriceSummary.
   ///
   /// In en, this message translates to:
-  /// **'Current tier: {currentPrice} · Target tier: {targetPrice} · Total: {total}'**
+  /// **'Current tier: {currentPrice} ┬À Target tier: {targetPrice} ┬À Total: {total}'**
   String groupPriceSummary(
     String currentPrice,
     String targetPrice,
@@ -1044,7 +1044,7 @@ abstract class AppLocalizations {
   /// No description provided for @businessVerificationState.
   ///
   /// In en, this message translates to:
-  /// **'Business verification · {state}'**
+  /// **'Business verification ┬À {state}'**
   String businessVerificationState(String state);
 
   /// No description provided for @sellerStartVerification.
@@ -1068,7 +1068,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerBusinessWorkspaceSummary.
   ///
   /// In en, this message translates to:
-  /// **'Business workspace · {storeName}\nOnly your business\'s promotions appear here.'**
+  /// **'Business workspace ┬À {storeName}\nOnly your business\'s promotions appear here.'**
   String sellerBusinessWorkspaceSummary(String storeName);
 
   /// No description provided for @sellerProfileStoreSaved.
@@ -1186,7 +1186,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerDocumentsVerified.
   ///
   /// In en, this message translates to:
-  /// **'Business registration · verified\nRepresentative ID · verified\nAddress proof · verified'**
+  /// **'Business registration ┬À verified\nRepresentative ID ┬À verified\nAddress proof ┬À verified'**
   String get sellerDocumentsVerified;
 
   /// No description provided for @sellerWhatHappensNext.
@@ -1240,7 +1240,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerDocumentsAcceptedWithAddressIssue.
   ///
   /// In en, this message translates to:
-  /// **'Business registration · accepted\nRepresentative ID · accepted\nAddress proof · replace blurry image'**
+  /// **'Business registration ┬À accepted\nRepresentative ID ┬À accepted\nAddress proof ┬À replace blurry image'**
   String get sellerDocumentsAcceptedWithAddressIssue;
 
   /// No description provided for @sellerReplaceAddressProof.
@@ -1270,7 +1270,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerVerificationStepsDetails.
   ///
   /// In en, this message translates to:
-  /// **'1 Business details → 2 Documents → 3 Review'**
+  /// **'1 Business details ÔåÆ 2 Documents ÔåÆ 3 Review'**
   String get sellerVerificationStepsDetails;
 
   /// No description provided for @sellerBuildTrust.
@@ -1378,7 +1378,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerVerificationStepsDocuments.
   ///
   /// In en, this message translates to:
-  /// **'✓ Details → 2 Documents → 3 Review'**
+  /// **'Ô£ô Details ÔåÆ 2 Documents ÔåÆ 3 Review'**
   String get sellerVerificationStepsDocuments;
 
   /// No description provided for @sellerVerifyBusiness.
@@ -1402,13 +1402,13 @@ abstract class AppLocalizations {
   /// No description provided for @sellerUploadedFileSummary.
   ///
   /// In en, this message translates to:
-  /// **'✓ Uploaded · {format} · {size}'**
+  /// **'Ô£ô Uploaded ┬À {format} ┬À {size}'**
   String sellerUploadedFileSummary(String format, String size);
 
   /// No description provided for @sellerCommercialRegisterHelp.
   ///
   /// In en, this message translates to:
-  /// **'Commercial register · all pages visible'**
+  /// **'Commercial register ┬À all pages visible'**
   String get sellerCommercialRegisterHelp;
 
   /// No description provided for @sellerReplaceDocument.
@@ -1432,7 +1432,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerGovernmentIdHelp.
   ///
   /// In en, this message translates to:
-  /// **'Government-issued ID · front and back'**
+  /// **'Government-issued ID ┬À front and back'**
   String get sellerGovernmentIdHelp;
 
   /// No description provided for @sellerRepresentativeFileSelected.
@@ -1450,13 +1450,13 @@ abstract class AppLocalizations {
   /// No description provided for @sellerAddressProofHelp.
   ///
   /// In en, this message translates to:
-  /// **'Utility bill or lease · issued within 3 months'**
+  /// **'Utility bill or lease ┬À issued within 3 months'**
   String get sellerAddressProofHelp;
 
   /// No description provided for @sellerAddressProofUploaded.
   ///
   /// In en, this message translates to:
-  /// **'✓ Uploaded · PDF · 0.9 MB'**
+  /// **'Ô£ô Uploaded ┬À PDF ┬À 0.9 MB'**
   String get sellerAddressProofUploaded;
 
   /// No description provided for @sellerUploadRequired.
@@ -1480,7 +1480,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerAcceptedFileTypes.
   ///
   /// In en, this message translates to:
-  /// **'Accepted: PDF, JPG or PNG · up to 10 MB per document'**
+  /// **'Accepted: PDF, JPG or PNG ┬À up to 10 MB per document'**
   String get sellerAcceptedFileTypes;
 
   /// No description provided for @sellerConfirmDetailsAccurate.
@@ -1522,7 +1522,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerDocumentsReceived.
   ///
   /// In en, this message translates to:
-  /// **'Business registration · received\nRepresentative ID · received\nAddress proof · received'**
+  /// **'Business registration ┬À received\nRepresentative ID ┬À received\nAddress proof ┬À received'**
   String get sellerDocumentsReceived;
 
   /// No description provided for @sellerReviewCompletedNextSteps.
@@ -1990,7 +1990,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingExampleSeller.
   ///
   /// In en, this message translates to:
-  /// **'Verdant Market · Alger Centre, Alger'**
+  /// **'Verdant Market ┬À Alger Centre, Alger'**
   String get onboardingExampleSeller;
 
   /// No description provided for @onboardingTierUnits.
@@ -2002,7 +2002,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingTierSummary.
   ///
   /// In en, this message translates to:
-  /// **'Total group {total} · Unit {price} · Save {saving}'**
+  /// **'Total group {total} ┬À Unit {price} ┬À Save {saving}'**
   String onboardingTierSummary(int total, String price, String saving);
 
   /// No description provided for @onboardingOneUnit.
@@ -2032,13 +2032,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingToteTier.
   ///
   /// In en, this message translates to:
-  /// **'6+ group units · {price} / unit'**
+  /// **'6+ group units ┬À {price} / unit'**
   String onboardingToteTier(String price);
 
   /// No description provided for @onboardingMembersUnits.
   ///
   /// In en, this message translates to:
-  /// **'{members} members · {units}/{target} units'**
+  /// **'{members} members ┬À {units}/{target} units'**
   String onboardingMembersUnits(int members, int units, int target);
 
   /// No description provided for @onboardingGroupPriceExplanation.
@@ -2254,19 +2254,19 @@ abstract class AppLocalizations {
   /// No description provided for @buyerRequestParticipantGoalHint.
   ///
   /// In en, this message translates to:
-  /// **'Participant goal · separate from units'**
+  /// **'Participant goal ┬À separate from units'**
   String get buyerRequestParticipantGoalHint;
 
   /// No description provided for @buyerRequestCommittedQuantityHint.
   ///
   /// In en, this message translates to:
-  /// **'Your committed quantity · units'**
+  /// **'Your committed quantity ┬À units'**
   String get buyerRequestCommittedQuantityHint;
 
   /// No description provided for @buyerRequestTargetQuantityHint.
   ///
   /// In en, this message translates to:
-  /// **'Target total group quantity · units'**
+  /// **'Target total group quantity ┬À units'**
   String get buyerRequestTargetQuantityHint;
 
   /// No description provided for @quantityUnits.
@@ -2326,13 +2326,13 @@ abstract class AppLocalizations {
   /// No description provided for @buyerRequestGoalSummary.
   ///
   /// In en, this message translates to:
-  /// **'Goal: {participants} participants · 1 person committed'**
+  /// **'Goal: {participants} participants ┬À 1 person committed'**
   String buyerRequestGoalSummary(int participants);
 
   /// No description provided for @buyerRequestCommitmentSummary.
   ///
   /// In en, this message translates to:
-  /// **'Your commitment: {quantity} units · Target: {target} units'**
+  /// **'Your commitment: {quantity} units ┬À Target: {target} units'**
   String buyerRequestCommitmentSummary(int quantity, int target);
 
   /// No description provided for @buyerRequestLocationSummary.
@@ -2350,7 +2350,7 @@ abstract class AppLocalizations {
   /// No description provided for @buyerRequestWorkspaceLive.
   ///
   /// In en, this message translates to:
-  /// **'BUYER WORKSPACE · LIVE'**
+  /// **'BUYER WORKSPACE ┬À LIVE'**
   String get buyerRequestWorkspaceLive;
 
   /// No description provided for @buyerRequestPublishedHeadline.
@@ -2362,7 +2362,7 @@ abstract class AppLocalizations {
   /// No description provided for @buyerRequestPublishedParticipants.
   ///
   /// In en, this message translates to:
-  /// **'1 participant · goal {goal} · {quantity}/{target} units committed'**
+  /// **'1 participant ┬À goal {goal} ┬À {quantity}/{target} units committed'**
   String buyerRequestPublishedParticipants(int goal, int quantity, int target);
 
   /// No description provided for @buyerRequestPublishedExplanation.
@@ -2494,7 +2494,7 @@ abstract class AppLocalizations {
   /// No description provided for @participantCapacitySeparate.
   ///
   /// In en, this message translates to:
-  /// **'Participant capacity · separate from units'**
+  /// **'Participant capacity ┬À separate from units'**
   String get participantCapacitySeparate;
 
   /// No description provided for @minimumParticipantsValidation.
@@ -2524,7 +2524,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupInitialCommitmentSummary.
   ///
   /// In en, this message translates to:
-  /// **'1 member · {quantity}/{target} units · {remaining} more units needed\nYour subtotal: {subtotal} (Conditional on {target} group units.)'**
+  /// **'1 member ┬À {quantity}/{target} units ┬À {remaining} more units needed\nYour subtotal: {subtotal} (Conditional on {target} group units.)'**
   String groupInitialCommitmentSummary(
     int quantity,
     int target,
@@ -2535,7 +2535,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupDeliverySubtotalSummary.
   ///
   /// In en, this message translates to:
-  /// **'{delivery} · Your {quantity} units cost {subtotal} at {target} committed units.'**
+  /// **'{delivery} ┬À Your {quantity} units cost {subtotal} at {target} committed units.'**
   String groupDeliverySubtotalSummary(
     String delivery,
     int quantity,
@@ -2582,31 +2582,31 @@ abstract class AppLocalizations {
   /// No description provided for @targetReachedBothGoalsMet.
   ///
   /// In en, this message translates to:
-  /// **'Target Reached · Both goals met'**
+  /// **'Target Reached ┬À Both goals met'**
   String get targetReachedBothGoalsMet;
 
   /// No description provided for @expiredCommitmentsReleased.
   ///
   /// In en, this message translates to:
-  /// **'Expired · Commitments released'**
+  /// **'Expired ┬À Commitments released'**
   String get expiredCommitmentsReleased;
 
   /// No description provided for @cancelledGroupClosed.
   ///
   /// In en, this message translates to:
-  /// **'Cancelled · Group closed'**
+  /// **'Cancelled ┬À Group closed'**
   String get cancelledGroupClosed;
 
   /// No description provided for @formingCurrentStep.
   ///
   /// In en, this message translates to:
-  /// **'1 Forming · current step'**
+  /// **'1 Forming ┬À current step'**
   String get formingCurrentStep;
 
   /// No description provided for @groupLifecycleStages.
   ///
   /// In en, this message translates to:
-  /// **'Target Reached → Awaiting Seller → Seller Confirmed → Order Confirmed → Preparing → Delivered/Collected → Completed'**
+  /// **'Target Reached ÔåÆ Awaiting Seller ÔåÆ Seller Confirmed ÔåÆ Order Confirmed ÔåÆ Preparing ÔåÆ Delivered/Collected ÔåÆ Completed'**
   String get groupLifecycleStages;
 
   /// No description provided for @groupDeadlinePolicy.
@@ -2618,19 +2618,19 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryAtLocation.
   ///
   /// In en, this message translates to:
-  /// **'Delivery available · pickup at {location}.'**
+  /// **'Delivery available ┬À pickup at {location}.'**
   String deliveryAtLocation(String location);
 
   /// No description provided for @pickupAtLocation.
   ///
   /// In en, this message translates to:
-  /// **'Pickup only · collect at {location}.'**
+  /// **'Pickup only ┬À collect at {location}.'**
   String pickupAtLocation(String location);
 
   /// No description provided for @createdByAtLocation.
   ///
   /// In en, this message translates to:
-  /// **'Created by {creator} · {location}'**
+  /// **'Created by {creator} ┬À {location}'**
   String createdByAtLocation(String creator, String location);
 
   /// No description provided for @committedUnitsOfTarget.
@@ -2660,7 +2660,7 @@ abstract class AppLocalizations {
   /// No description provided for @increaseMyQuantityAction.
   ///
   /// In en, this message translates to:
-  /// **'Increase my quantity · add {quantity} units'**
+  /// **'Increase my quantity ┬À add {quantity} units'**
   String increaseMyQuantityAction(int quantity);
 
   /// No description provided for @leaveGroupAction.
@@ -2684,19 +2684,19 @@ abstract class AppLocalizations {
   /// No description provided for @groupParticipantCapacity.
   ///
   /// In en, this message translates to:
-  /// **'{participants} participants · capacity {capacity}'**
+  /// **'{participants} participants ┬À capacity {capacity}'**
   String groupParticipantCapacity(int participants, int capacity);
 
   /// No description provided for @groupCreatorQuantity.
   ///
   /// In en, this message translates to:
-  /// **'Group creator · {quantity} units'**
+  /// **'Group creator ┬À {quantity} units'**
   String groupCreatorQuantity(int quantity);
 
   /// No description provided for @quantityPrice.
   ///
   /// In en, this message translates to:
-  /// **'{quantity} units · {price}'**
+  /// **'{quantity} units ┬À {price}'**
   String quantityPrice(int quantity, String price);
 
   /// No description provided for @reviewBuyerCommitmentsNote.
@@ -2744,13 +2744,13 @@ abstract class AppLocalizations {
   /// No description provided for @bothTargetsSatisfiedSummary.
   ///
   /// In en, this message translates to:
-  /// **'{group} · Both targets satisfied. {participants} exact participants and {units} committed units.'**
+  /// **'{group} ┬À Both targets satisfied. {participants} exact participants and {units} committed units.'**
   String bothTargetsSatisfiedSummary(String group, int participants, int units);
 
   /// No description provided for @bothTargetsJoiningLocked.
   ///
   /// In en, this message translates to:
-  /// **'Both targets reached · Joining locked'**
+  /// **'Both targets reached ┬À Joining locked'**
   String get bothTargetsJoiningLocked;
 
   /// No description provided for @unitPriceLocked.
@@ -2768,7 +2768,7 @@ abstract class AppLocalizations {
   /// No description provided for @finalTierUnitsRemaining.
   ///
   /// In en, this message translates to:
-  /// **'Final pricing tier · {units} units remaining'**
+  /// **'Final pricing tier ┬À {units} units remaining'**
   String finalTierUnitsRemaining(int units);
 
   /// No description provided for @yourGroupTotal.
@@ -2846,7 +2846,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerResponseOutcomes.
   ///
   /// In en, this message translates to:
-  /// **'Acceptance → Seller Confirmed → buyer orders created automatically. Rejection or no response closes the group and releases commitments.'**
+  /// **'Acceptance ÔåÆ Seller Confirmed ÔåÆ buyer orders created automatically. Rejection or no response closes the group and releases commitments.'**
   String get sellerResponseOutcomes;
 
   /// No description provided for @checkingLatestSellerStatus.
@@ -2984,7 +2984,7 @@ abstract class AppLocalizations {
   /// No description provided for @closedNoJoining.
   ///
   /// In en, this message translates to:
-  /// **'Closed · No joining'**
+  /// **'Closed ┬À No joining'**
   String get closedNoJoining;
 
   /// No description provided for @sellerRejectedReason.
@@ -3026,7 +3026,7 @@ abstract class AppLocalizations {
   /// No description provided for @expiredGroupSummary.
   ///
   /// In en, this message translates to:
-  /// **'{group} · Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.'**
+  /// **'{group} ┬À Deadline passed before both targets were reached. All commitments released. Closed groups cannot be joined.'**
   String expiredGroupSummary(String group);
 
   /// No description provided for @leaveGroupQuestion.
@@ -3050,13 +3050,13 @@ abstract class AppLocalizations {
   /// No description provided for @participantCountChange.
   ///
   /// In en, this message translates to:
-  /// **'Participants {before}/{target} → {after}/{target}'**
+  /// **'Participants {before}/{target} ÔåÆ {after}/{target}'**
   String participantCountChange(int before, int target, int after);
 
   /// No description provided for @committedUnitsChange.
   ///
   /// In en, this message translates to:
-  /// **'Committed units {before}/{target} → {after}/{target}'**
+  /// **'Committed units {before}/{target} ÔåÆ {after}/{target}'**
   String committedUnitsChange(int before, int target, int after);
 
   /// No description provided for @bothTargetsStillRequired.
@@ -3086,7 +3086,7 @@ abstract class AppLocalizations {
   /// No description provided for @fullGroupSummary.
   ///
   /// In en, this message translates to:
-  /// **'{group} · Capacity full\nParticipants {participants}/{participantTarget} · Units {units}/{unitTarget}'**
+  /// **'{group} ┬À Capacity full\nParticipants {participants}/{participantTarget} ┬À Units {units}/{unitTarget}'**
   String fullGroupSummary(
     String group,
     int participants,
@@ -3098,13 +3098,13 @@ abstract class AppLocalizations {
   /// No description provided for @quantityChangeSummary.
   ///
   /// In en, this message translates to:
-  /// **'Your quantity: {before} → {after} units'**
+  /// **'Your quantity: {before} ÔåÆ {after} units'**
   String quantityChangeSummary(int before, int after);
 
   /// No description provided for @groupUnitsChangeSummary.
   ///
   /// In en, this message translates to:
-  /// **'Group units: {before} → {after}/{target}'**
+  /// **'Group units: {before} ÔåÆ {after}/{target}'**
   String groupUnitsChangeSummary(int before, int after, int target);
 
   /// No description provided for @targetTierPriceSummary.
@@ -3134,7 +3134,7 @@ abstract class AppLocalizations {
   /// No description provided for @confirmQuantityBothTargets.
   ///
   /// In en, this message translates to:
-  /// **'Confirm {quantity} units · both targets reached'**
+  /// **'Confirm {quantity} units ┬À both targets reached'**
   String confirmQuantityBothTargets(int quantity);
 
   /// No description provided for @keepCurrentQuantity.
@@ -3740,7 +3740,7 @@ abstract class AppLocalizations {
   /// No description provided for @backToGroupDetails.
   ///
   /// In en, this message translates to:
-  /// **'{count} participants · Back to group details'**
+  /// **'{count} participants ┬À Back to group details'**
   String backToGroupDetails(int count);
 
   /// No description provided for @sellerDashboardHeader.
@@ -4070,13 +4070,13 @@ abstract class AppLocalizations {
   /// No description provided for @forgotPasswordIntro.
   ///
   /// In en, this message translates to:
-  /// **'Let’s get you back in.'**
+  /// **'LetÔÇÖs get you back in.'**
   String get forgotPasswordIntro;
 
   /// No description provided for @forgotPasswordDescription.
   ///
   /// In en, this message translates to:
-  /// **'Enter the email you use for CoDeal. We’ll help you reset your password.'**
+  /// **'Enter the email you use for CoDeal. WeÔÇÖll help you reset your password.'**
   String get forgotPasswordDescription;
 
   /// No description provided for @emailShortLabel.
@@ -4112,7 +4112,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetPrivacyMessage.
   ///
   /// In en, this message translates to:
-  /// **'If an account exists for this email, you’ll receive a reset link. This helps keep your account details private.'**
+  /// **'If an account exists for this email, youÔÇÖll receive a reset link. This helps keep your account details private.'**
   String get resetPrivacyMessage;
 
   /// No description provided for @resetLinkSentMessage.
@@ -4124,7 +4124,7 @@ abstract class AppLocalizations {
   /// No description provided for @checkSpamTitle.
   ///
   /// In en, this message translates to:
-  /// **'Haven’t received it?'**
+  /// **'HavenÔÇÖt received it?'**
   String get checkSpamTitle;
 
   /// No description provided for @checkSpamDescription.
@@ -4364,13 +4364,13 @@ abstract class AppLocalizations {
   /// No description provided for @targetQuantityPrice.
   ///
   /// In en, this message translates to:
-  /// **'Target: {quantity} units · {price} DZD / unit'**
+  /// **'Target: {quantity} units ┬À {price} DZD / unit'**
   String targetQuantityPrice(int quantity, String price);
 
   /// No description provided for @groupParticipationSummary.
   ///
   /// In en, this message translates to:
-  /// **'{participants} participants · capacity {capacity} · {committed}/{target} units committed'**
+  /// **'{participants} participants ┬À capacity {capacity} ┬À {committed}/{target} units committed'**
   String groupParticipationSummary(
     int participants,
     int capacity,
@@ -4381,13 +4381,13 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryAndPickupAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Delivery available · Pickup also available'**
+  /// **'Delivery available ┬À Pickup also available'**
   String get deliveryAndPickupAvailable;
 
   /// No description provided for @deliveryUnavailablePickupOnly.
   ///
   /// In en, this message translates to:
-  /// **'Delivery not available · Pickup only'**
+  /// **'Delivery not available ┬À Pickup only'**
   String get deliveryUnavailablePickupOnly;
 
   /// No description provided for @chooseGroupLocation.
@@ -4417,7 +4417,7 @@ abstract class AppLocalizations {
   /// No description provided for @yourQuantityUnits.
   ///
   /// In en, this message translates to:
-  /// **'Your quantity · units'**
+  /// **'Your quantity ┬À units'**
   String get yourQuantityUnits;
 
   /// No description provided for @unitCount.
@@ -4429,7 +4429,7 @@ abstract class AppLocalizations {
   /// No description provided for @joinCommitmentSummary.
   ///
   /// In en, this message translates to:
-  /// **'{quantity} × {unitPrice} DZD = {subtotal} DZD. After joining: {participants}/{participantTarget} participants and {committed}/{unitTarget} units. Participant capacity is a limit; the unit target controls when the group is full.'**
+  /// **'{quantity} ├ù {unitPrice} DZD = {subtotal} DZD. After joining: {participants}/{participantTarget} participants and {committed}/{unitTarget} units. Participant capacity is a limit; the unit target controls when the group is full.'**
   String joinCommitmentSummary(
     int quantity,
     String unitPrice,
@@ -4461,7 +4461,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupCapacitySummary.
   ///
   /// In en, this message translates to:
-  /// **'{group} · capacity: {capacity} participants'**
+  /// **'{group} ┬À capacity: {capacity} participants'**
   String groupCapacitySummary(String group, int capacity);
 
   /// No description provided for @yourLocationSummary.
@@ -4503,7 +4503,7 @@ abstract class AppLocalizations {
   /// No description provided for @afterJoiningSummary.
   ///
   /// In en, this message translates to:
-  /// **'After joining: {participants} participants · capacity {capacity} · {committed}/{target} units'**
+  /// **'After joining: {participants} participants ┬À capacity {capacity} ┬À {committed}/{target} units'**
   String afterJoiningSummary(
     int participants,
     int capacity,
@@ -4610,7 +4610,7 @@ abstract class AppLocalizations {
   /// No description provided for @optionalBundledImageHelp.
   ///
   /// In en, this message translates to:
-  /// **'Optional · choose a bundled image. No upload or Storage setup needed.'**
+  /// **'Optional ┬À choose a bundled image. No upload or Storage setup needed.'**
   String get optionalBundledImageHelp;
 
   /// No description provided for @assetAdjustableDumbbell.
@@ -5276,7 +5276,7 @@ abstract class AppLocalizations {
   /// No description provided for @optionalOffNoDeadline.
   ///
   /// In en, this message translates to:
-  /// **'Optional · off means no deadline'**
+  /// **'Optional ┬À off means no deadline'**
   String get optionalOffNoDeadline;
 
   /// No description provided for @deadlineDateTime.
@@ -5288,7 +5288,7 @@ abstract class AppLocalizations {
   /// No description provided for @deadlineWithDate.
   ///
   /// In en, this message translates to:
-  /// **'Deadline · {date}'**
+  /// **'Deadline ┬À {date}'**
   String deadlineWithDate(String date);
 
   /// No description provided for @statusFormingLabel.
@@ -5306,13 +5306,13 @@ abstract class AppLocalizations {
   /// No description provided for @participantsProgress.
   ///
   /// In en, this message translates to:
-  /// **'Participants · {current}/{target}'**
+  /// **'Participants ┬À {current}/{target}'**
   String participantsProgress(int current, int target);
 
   /// No description provided for @committedUnitsProgress.
   ///
   /// In en, this message translates to:
-  /// **'Committed units · {current}/{target}'**
+  /// **'Committed units ┬À {current}/{target}'**
   String committedUnitsProgress(int current, int target);
 
   /// No description provided for @stepOfThree.
@@ -5396,7 +5396,7 @@ abstract class AppLocalizations {
   /// No description provided for @availableStatusLabel.
   ///
   /// In en, this message translates to:
-  /// **'{count} available · {status}'**
+  /// **'{count} available ┬À {status}'**
   String availableStatusLabel(int count, String status);
 
   /// No description provided for @buyerWorkspaceHeader.
@@ -5426,7 +5426,7 @@ abstract class AppLocalizations {
   /// No description provided for @step1ProductDetails.
   ///
   /// In en, this message translates to:
-  /// **'1 of 3 · Product details'**
+  /// **'1 of 3 ┬À Product details'**
   String get step1ProductDetails;
 
   /// No description provided for @bringBuyersTogether.
@@ -5618,7 +5618,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerPromotionTag.
   ///
   /// In en, this message translates to:
-  /// **'{seller} · SELLER'**
+  /// **'{seller} ┬À SELLER'**
   String sellerPromotionTag(String seller);
 
   /// No description provided for @managingBusinessPromotion.
@@ -5750,31 +5750,31 @@ abstract class AppLocalizations {
   /// No description provided for @groupQuantityBounds.
   ///
   /// In en, this message translates to:
-  /// **'• {minimum}–{maximum} units per group'**
+  /// **'ÔÇó {minimum}ÔÇô{maximum} units per group'**
   String groupQuantityBounds(int minimum, int maximum);
 
   /// No description provided for @freeDeliveryIncluded.
   ///
   /// In en, this message translates to:
-  /// **'• Free delivery included'**
+  /// **'ÔÇó Free delivery included'**
   String get freeDeliveryIncluded;
 
   /// No description provided for @bothTargetsRequiredBullet.
   ///
   /// In en, this message translates to:
-  /// **'• Both exact participant and quantity targets must be reached'**
+  /// **'ÔÇó Both exact participant and quantity targets must be reached'**
   String get bothTargetsRequiredBullet;
 
   /// No description provided for @buyersCanCreateUnitGroups.
   ///
   /// In en, this message translates to:
-  /// **'• Buyers can create unit groups'**
+  /// **'ÔÇó Buyers can create unit groups'**
   String get buyersCanCreateUnitGroups;
 
   /// No description provided for @sellerCreatesGroups.
   ///
   /// In en, this message translates to:
-  /// **'• Seller creates groups'**
+  /// **'ÔÇó Seller creates groups'**
   String get sellerCreatesGroups;
 
   /// No description provided for @createdByUser.
@@ -5828,13 +5828,13 @@ abstract class AppLocalizations {
   /// No description provided for @sellerStatusGroupLabel.
   ///
   /// In en, this message translates to:
-  /// **'{status} · {group}'**
+  /// **'{status} ┬À {group}'**
   String sellerStatusGroupLabel(String status, String group);
 
   /// No description provided for @sellerStatusCountLabel.
   ///
   /// In en, this message translates to:
-  /// **'{status} · {count}'**
+  /// **'{status} ┬À {count}'**
   String sellerStatusCountLabel(String status, int count);
 
   /// No description provided for @cancelledRejectedGroupsCount.
@@ -5900,13 +5900,13 @@ abstract class AppLocalizations {
   /// No description provided for @awaitingSellerReviewGroup.
   ///
   /// In en, this message translates to:
-  /// **'Awaiting Seller · Review group'**
+  /// **'Awaiting Seller ┬À Review group'**
   String get awaitingSellerReviewGroup;
 
   /// No description provided for @exactParticipantsProgress.
   ///
   /// In en, this message translates to:
-  /// **'Exact participants {current}/{target} · Quantity {quantity}/{quantityTarget}'**
+  /// **'Exact participants {current}/{target} ┬À Quantity {quantity}/{quantityTarget}'**
   String exactParticipantsProgress(
     int current,
     int target,
@@ -5917,7 +5917,7 @@ abstract class AppLocalizations {
   /// No description provided for @bothTargetsReachedJoiningLocked.
   ///
   /// In en, this message translates to:
-  /// **'Both targets reached · Joining locked'**
+  /// **'Both targets reached ┬À Joining locked'**
   String get bothTargetsReachedJoiningLocked;
 
   /// No description provided for @stockAndProtectedPricing.
@@ -5929,7 +5929,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupProductQuantityPrice.
   ///
   /// In en, this message translates to:
-  /// **'{product} · {quantity} × {price}'**
+  /// **'{product} ┬À {quantity} ├ù {price}'**
   String groupProductQuantityPrice(String product, int quantity, String price);
 
   /// No description provided for @groupOrderValueAmount.
@@ -5959,7 +5959,7 @@ abstract class AppLocalizations {
   /// No description provided for @buyerQuantityPrice.
   ///
   /// In en, this message translates to:
-  /// **'{buyer} · {quantity} units · {amount}'**
+  /// **'{buyer} ┬À {quantity} units ┬À {amount}'**
   String buyerQuantityPrice(String buyer, int quantity, String amount);
 
   /// No description provided for @confirmFulfilmentTitle.
@@ -5995,7 +5995,7 @@ abstract class AppLocalizations {
   /// No description provided for @rejectStockUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Reject · stock unavailable'**
+  /// **'Reject ┬À stock unavailable'**
   String get rejectStockUnavailable;
 
   /// No description provided for @reviewStockConflict.
@@ -6019,19 +6019,19 @@ abstract class AppLocalizations {
   /// No description provided for @sellerCompletedOrderRef.
   ///
   /// In en, this message translates to:
-  /// **'Completed · {order}'**
+  /// **'Completed ┬À {order}'**
   String sellerCompletedOrderRef(String order);
 
   /// No description provided for @sellerPreparingOrderRef.
   ///
   /// In en, this message translates to:
-  /// **'Preparing · {order}'**
+  /// **'Preparing ┬À {order}'**
   String sellerPreparingOrderRef(String order);
 
   /// No description provided for @protectedOrderQuantityPrice.
   ///
   /// In en, this message translates to:
-  /// **'{buyer} · {quantity} × {price}'**
+  /// **'{buyer} ┬À {quantity} ├ù {price}'**
   String protectedOrderQuantityPrice(String buyer, int quantity, String price);
 
   /// No description provided for @protectedOrderTotal.
@@ -6043,7 +6043,7 @@ abstract class AppLocalizations {
   /// No description provided for @orderPhaseProgression.
   ///
   /// In en, this message translates to:
-  /// **'Seller Confirmed → Order Confirmed → Preparing{completed}'**
+  /// **'Seller Confirmed ÔåÆ Order Confirmed ÔåÆ Preparing{completed}'**
   String orderPhaseProgression(String completed);
 
   /// No description provided for @fulfilmentChoiceTitle.
@@ -6055,13 +6055,13 @@ abstract class AppLocalizations {
   /// No description provided for @pickupAtSellerLocation.
   ///
   /// In en, this message translates to:
-  /// **'Pickup · {seller}, {location}'**
+  /// **'Pickup ┬À {seller}, {location}'**
   String pickupAtSellerLocation(String seller, String location);
 
   /// No description provided for @openingHoursValue.
   ///
   /// In en, this message translates to:
-  /// **'Opening hours · {hours}'**
+  /// **'Opening hours ┬À {hours}'**
   String openingHoursValue(String hours);
 
   /// No description provided for @verifyHandoverCode.
@@ -6085,19 +6085,19 @@ abstract class AppLocalizations {
   /// No description provided for @pickupNotificationSent.
   ///
   /// In en, this message translates to:
-  /// **'Pickup notification sent ✓'**
+  /// **'Pickup notification sent Ô£ô'**
   String get pickupNotificationSent;
 
   /// No description provided for @readyForPickupNotifyBuyer.
   ///
   /// In en, this message translates to:
-  /// **'Ready for pickup · notify buyer'**
+  /// **'Ready for pickup ┬À notify buyer'**
   String get readyForPickupNotifyBuyer;
 
   /// No description provided for @handoverCompletedCheck.
   ///
   /// In en, this message translates to:
-  /// **'Handover completed ✓'**
+  /// **'Handover completed Ô£ô'**
   String get handoverCompletedCheck;
 
   /// No description provided for @confirmHandoverAndComplete.
@@ -6127,13 +6127,13 @@ abstract class AppLocalizations {
   /// No description provided for @cancelUnableToFulfil.
   ///
   /// In en, this message translates to:
-  /// **'Cancel · unable to fulfil'**
+  /// **'Cancel ┬À unable to fulfil'**
   String get cancelUnableToFulfil;
 
   /// No description provided for @sellerOrdersSummary.
   ///
   /// In en, this message translates to:
-  /// **'{groups} groups awaiting acceptance · {orders} buyer orders\nFilter by fulfilment status below.'**
+  /// **'{groups} groups awaiting acceptance ┬À {orders} buyer orders\nFilter by fulfilment status below.'**
   String sellerOrdersSummary(int groups, int orders);
 
   /// No description provided for @allPromotionsFilter.
@@ -6169,7 +6169,7 @@ abstract class AppLocalizations {
   /// No description provided for @tierEditorFirstTitle.
   ///
   /// In en, this message translates to:
-  /// **'Edit Tier 1 · Buy alone'**
+  /// **'Edit Tier 1 ┬À Buy alone'**
   String get tierEditorFirstTitle;
 
   /// No description provided for @tierEditorTitle.
@@ -6277,19 +6277,19 @@ abstract class AppLocalizations {
   /// No description provided for @groupTierInstructions.
   ///
   /// In en, this message translates to:
-  /// **'Group-buy pricing tiers · Buyers choose their personal quantity separately. Configure the total group quantity required for each tier.'**
+  /// **'Group-buy pricing tiers ┬À Buyers choose their personal quantity separately. Configure the total group quantity required for each tier.'**
   String get groupTierInstructions;
 
   /// No description provided for @tierOneBuyAlone.
   ///
   /// In en, this message translates to:
-  /// **'Tier 1 · Buy alone'**
+  /// **'Tier 1 ┬À Buy alone'**
   String get tierOneBuyAlone;
 
   /// No description provided for @tierNumberGroupUnits.
   ///
   /// In en, this message translates to:
-  /// **'Tier {tier} · {quantity}+ total group units'**
+  /// **'Tier {tier} ┬À {quantity}+ total group units'**
   String tierNumberGroupUnits(int tier, int quantity);
 
   /// No description provided for @noGroupRequired.
@@ -6361,7 +6361,7 @@ abstract class AppLocalizations {
   /// No description provided for @optionalPromotionEndDate.
   ///
   /// In en, this message translates to:
-  /// **'Optional · off means no promotion end date'**
+  /// **'Optional ┬À off means no promotion end date'**
   String get optionalPromotionEndDate;
 
   /// No description provided for @sellerLocationLabel.
@@ -6373,19 +6373,19 @@ abstract class AppLocalizations {
   /// No description provided for @optionalDeliveryPerPublication.
   ///
   /// In en, this message translates to:
-  /// **'Delivery · optional per publication'**
+  /// **'Delivery ┬À optional per publication'**
   String get optionalDeliveryPerPublication;
 
   /// No description provided for @deliveryPickupAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Available · Free delivery / pickup'**
+  /// **'Available ┬À Free delivery / pickup'**
   String get deliveryPickupAvailable;
 
   /// No description provided for @deliveryNotAvailablePickupOnly.
   ///
   /// In en, this message translates to:
-  /// **'Not available · Pickup only'**
+  /// **'Not available ┬À Pickup only'**
   String get deliveryNotAvailablePickupOnly;
 
   /// No description provided for @createInitialGroup.
@@ -6397,7 +6397,7 @@ abstract class AppLocalizations {
   /// No description provided for @publishWithoutSellerGroup.
   ///
   /// In en, this message translates to:
-  /// **'Optional · off: Publish without a seller-owned group.'**
+  /// **'Optional ┬À off: Publish without a seller-owned group.'**
   String get publishWithoutSellerGroup;
 
   /// No description provided for @initialGroupNameLabel.
@@ -6451,7 +6451,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerPromotionStoreLabel.
   ///
   /// In en, this message translates to:
-  /// **'SELLER PROMOTION · {store}'**
+  /// **'SELLER PROMOTION ┬À {store}'**
   String sellerPromotionStoreLabel(String store);
 
   /// No description provided for @reviewProductOffer.
@@ -6469,7 +6469,7 @@ abstract class AppLocalizations {
   /// No description provided for @conditionCategoryStockSummary.
   ///
   /// In en, this message translates to:
-  /// **'{condition} · {category} · {stock} units in stock'**
+  /// **'{condition} ┬À {category} ┬À {stock} units in stock'**
   String conditionCategoryStockSummary(
     String condition,
     String category,
@@ -6503,7 +6503,7 @@ abstract class AppLocalizations {
   /// No description provided for @deliveryOrPickupAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Delivery available · Free delivery / pickup'**
+  /// **'Delivery available ┬À Free delivery / pickup'**
   String get deliveryOrPickupAvailable;
 
   /// No description provided for @buyerCreatedGroupsAllowed.
@@ -6533,7 +6533,7 @@ abstract class AppLocalizations {
   /// No description provided for @initialGroupAndDeadline.
   ///
   /// In en, this message translates to:
-  /// **'{groupStatus} · {deadline}'**
+  /// **'{groupStatus} ┬À {deadline}'**
   String initialGroupAndDeadline(String groupStatus, String deadline);
 
   /// No description provided for @sellerPromotionPolicy.
@@ -6563,7 +6563,7 @@ abstract class AppLocalizations {
   /// No description provided for @sellerPromotionLiveLabel.
   ///
   /// In en, this message translates to:
-  /// **'SELLER PROMOTION · LIVE'**
+  /// **'SELLER PROMOTION ┬À LIVE'**
   String get sellerPromotionLiveLabel;
 
   /// No description provided for @yourPromotionIsLive.
@@ -6575,7 +6575,7 @@ abstract class AppLocalizations {
   /// No description provided for @promotionUnitsAndLowestPrice.
   ///
   /// In en, this message translates to:
-  /// **'{quantity}+ total units · {price} / unit'**
+  /// **'{quantity}+ total units ┬À {price} / unit'**
   String promotionUnitsAndLowestPrice(int quantity, String price);
 
   /// No description provided for @publishedPromotionDetails.
@@ -6845,7 +6845,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingBuyTogetherSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Choose a seller’s group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.'**
+  /// **'Choose a sellerÔÇÖs group target and your own quantity separately. The combined units committed by all members unlock the same unit price for everyone.'**
   String get onboardingBuyTogetherSubtitle;
 
   /// No description provided for @onboardingTrackOrdersTitle.
@@ -6887,7 +6887,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingDemoSellerLocation.
   ///
   /// In en, this message translates to:
-  /// **'Verdant Market · Alger Centre, Alger'**
+  /// **'Verdant Market ┬À Alger Centre, Alger'**
   String get onboardingDemoSellerLocation;
 
   /// No description provided for @onboardingDemoTier1Unit.
@@ -6929,49 +6929,49 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingDemoDetails1.
   ///
   /// In en, this message translates to:
-  /// **'Total group 1 · Unit \$149.99 · Save \$0'**
+  /// **'Total group 1 ┬À Unit \$149.99 ┬À Save \$0'**
   String get onboardingDemoDetails1;
 
   /// No description provided for @onboardingDemoDetails5.
   ///
   /// In en, this message translates to:
-  /// **'Total group 5 · Unit \$129.99 · Save \$20'**
+  /// **'Total group 5 ┬À Unit \$129.99 ┬À Save \$20'**
   String get onboardingDemoDetails5;
 
   /// No description provided for @onboardingDemoDetails8.
   ///
   /// In en, this message translates to:
-  /// **'Total group 8 · Unit \$114.99 · Save \$35'**
+  /// **'Total group 8 ┬À Unit \$114.99 ┬À Save \$35'**
   String get onboardingDemoDetails8;
 
   /// No description provided for @onboardingDemoDetails10.
   ///
   /// In en, this message translates to:
-  /// **'Total group 10 · Unit \$99.99 · Save \$50'**
+  /// **'Total group 10 ┬À Unit \$99.99 ┬À Save \$50'**
   String get onboardingDemoDetails10;
 
   /// No description provided for @onboardingDemoDetailsBag1.
   ///
   /// In en, this message translates to:
-  /// **'Total group 1 · Unit \$40.00 · Save \$0'**
+  /// **'Total group 1 ┬À Unit \$40.00 ┬À Save \$0'**
   String get onboardingDemoDetailsBag1;
 
   /// No description provided for @onboardingDemoDetailsBag4.
   ///
   /// In en, this message translates to:
-  /// **'Total group 4 · Unit \$32.00 · Save \$8'**
+  /// **'Total group 4 ┬À Unit \$32.00 ┬À Save \$8'**
   String get onboardingDemoDetailsBag4;
 
   /// No description provided for @onboardingDemoDetailsBag6.
   ///
   /// In en, this message translates to:
-  /// **'Total group 6 · Unit \$28.00 · Save \$12'**
+  /// **'Total group 6 ┬À Unit \$28.00 ┬À Save \$12'**
   String get onboardingDemoDetailsBag6;
 
   /// No description provided for @onboardingDemoDetailsBag10.
   ///
   /// In en, this message translates to:
-  /// **'Total group 10 · Unit \$24.00 · Save \$16'**
+  /// **'Total group 10 ┬À Unit \$24.00 ┬À Save \$16'**
   String get onboardingDemoDetailsBag10;
 
   /// No description provided for @onboardingDemoToteName.
@@ -6983,13 +6983,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingDemoToteOffer.
   ///
   /// In en, this message translates to:
-  /// **'6+ group units · \$28 / unit'**
+  /// **'6+ group units ┬À \$28 / unit'**
   String get onboardingDemoToteOffer;
 
   /// No description provided for @onboardingDemoToteMembers.
   ///
   /// In en, this message translates to:
-  /// **'4 members · 6/6 units'**
+  /// **'4 members ┬À 6/6 units'**
   String get onboardingDemoToteMembers;
 
   /// No description provided for @onboardingDemoToteHint.
@@ -7235,7 +7235,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotPasswordSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter your email and we’ll send you a reset link.'**
+  /// **'Enter your email and weÔÇÖll send you a reset link.'**
   String get forgotPasswordSubtitle;
 
   /// No description provided for @emailAddress.
@@ -7517,13 +7517,13 @@ abstract class AppLocalizations {
   /// No description provided for @groupsJoinedSummary.
   ///
   /// In en, this message translates to:
-  /// **'{count} groups joined by {name} · {forming} community deals forming'**
+  /// **'{count} groups joined by {name} ┬À {forming} community deals forming'**
   String groupsJoinedSummary(int count, String name, int forming);
 
   /// No description provided for @promotionGroupsSummary.
   ///
   /// In en, this message translates to:
-  /// **'{count} groups for this promotion · {forming} forming'**
+  /// **'{count} groups for this promotion ┬À {forming} forming'**
   String promotionGroupsSummary(int count, int forming);
 
   /// No description provided for @searchNextGreatDeal.
@@ -7619,7 +7619,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupsSummary.
   ///
   /// In en, this message translates to:
-  /// **'{groups} groups · {buyers} participating buyers · {promotions} promotions'**
+  /// **'{groups} groups ┬À {buyers} participating buyers ┬À {promotions} promotions'**
   String groupsSummary(int groups, int buyers, int promotions);
 
   /// No description provided for @noGroupsMatchFilters.
@@ -7649,7 +7649,7 @@ abstract class AppLocalizations {
   /// No description provided for @groupMembersUnits.
   ///
   /// In en, this message translates to:
-  /// **'{members} members · {committed}/{target} units'**
+  /// **'{members} members ┬À {committed}/{target} units'**
   String groupMembersUnits(int members, int committed, int target);
 
   /// No description provided for @markAllAsRead.
@@ -7723,6 +7723,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'units'**
   String get unitsPlural;
+
+  /// No description provided for @notificationsMarkAllRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notificationsMarkAllRead;
+
+  /// No description provided for @notificationsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load notifications.'**
+  String get notificationsLoadError;
+
+  /// No description provided for @notificationView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get notificationView;
+
+  /// No description provided for @notifGroupCreatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New buying group'**
+  String get notifGroupCreatedTitle;
+
+  /// No description provided for @notifGroupCreatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A buyer started the group \"{subject}\" on your promotion.'**
+  String notifGroupCreatedBody(String subject);
+
+  /// No description provided for @notifMemberJoinedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New member joined'**
+  String get notifMemberJoinedTitle;
+
+  /// No description provided for @notifMemberJoinedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A buyer joined \"{subject}\".'**
+  String notifMemberJoinedBody(String subject);
+
+  /// No description provided for @notifTargetReachedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group target reached'**
+  String get notifTargetReachedTitle;
+
+  /// No description provided for @notifTargetReachedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{subject}\" reached its target and is waiting for the seller\'s approval.'**
+  String notifTargetReachedBody(String subject);
+
+  /// No description provided for @notifSellerConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group confirmed'**
+  String get notifSellerConfirmedTitle;
+
+  /// No description provided for @notifSellerConfirmedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The seller confirmed \"{subject}\".'**
+  String notifSellerConfirmedBody(String subject);
+
+  /// No description provided for @notifSellerRejectedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group rejected'**
+  String get notifSellerRejectedTitle;
+
+  /// No description provided for @notifSellerRejectedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The seller rejected \"{subject}\". Your units were released.'**
+  String notifSellerRejectedBody(String subject);
+
+  /// No description provided for @notifOrderConfirmedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order confirmed'**
+  String get notifOrderConfirmedTitle;
+
+  /// No description provided for @notifOrderConfirmedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order for \"{subject}\" is confirmed.'**
+  String notifOrderConfirmedBody(String subject);
+
+  /// No description provided for @notifPreparingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order being prepared'**
+  String get notifPreparingTitle;
+
+  /// No description provided for @notifPreparingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The seller is preparing the order for \"{subject}\".'**
+  String notifPreparingBody(String subject);
+
+  /// No description provided for @notifDeliveredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order delivered'**
+  String get notifDeliveredTitle;
+
+  /// No description provided for @notifDeliveredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order for \"{subject}\" was delivered.'**
+  String notifDeliveredBody(String subject);
+
+  /// No description provided for @notifCompletedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Order completed'**
+  String get notifCompletedTitle;
+
+  /// No description provided for @notifCompletedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The order for \"{subject}\" is complete.'**
+  String notifCompletedBody(String subject);
+
+  /// No description provided for @notifGroupCancelledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group cancelled'**
+  String get notifGroupCancelledTitle;
+
+  /// No description provided for @notifGroupCancelledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{subject}\" was cancelled.'**
+  String notifGroupCancelledBody(String subject);
+
+  /// No description provided for @notifGroupExpiredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Group expired'**
+  String get notifGroupExpiredTitle;
+
+  /// No description provided for @notifGroupExpiredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{subject}\" ended before reaching its target.'**
+  String notifGroupExpiredBody(String subject);
+
+  /// No description provided for @notifPromotionHiddenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion hidden'**
+  String get notifPromotionHiddenTitle;
+
+  /// No description provided for @notifPromotionHiddenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An administrator hid your promotion \"{subject}\".'**
+  String notifPromotionHiddenBody(String subject);
+
+  /// No description provided for @notifPromotionRestoredTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Promotion restored'**
+  String get notifPromotionRestoredTitle;
+
+  /// No description provided for @notifPromotionRestoredBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An administrator restored your promotion \"{subject}\".'**
+  String notifPromotionRestoredBody(String subject);
+
+  /// No description provided for @notifAccountSuspendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended'**
+  String get notifAccountSuspendedTitle;
+
+  /// No description provided for @notifAccountSuspendedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An administrator suspended your account.'**
+  String get notifAccountSuspendedBody;
+
+  /// No description provided for @notifAccountReactivatedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account reactivated'**
+  String get notifAccountReactivatedTitle;
+
+  /// No description provided for @notifAccountReactivatedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is active again.'**
+  String get notifAccountReactivatedBody;
+
+  /// No description provided for @notifVerificationSubmittedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification request'**
+  String get notifVerificationSubmittedTitle;
+
+  /// No description provided for @notifVerificationSubmittedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{subject}\" submitted business verification for review.'**
+  String notifVerificationSubmittedBody(String subject);
+
+  /// No description provided for @notifUnknownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get notifUnknownTitle;
+
+  /// No description provided for @notifUnknownBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new notification.'**
+  String get notifUnknownBody;
 }
 
 class _AppLocalizationsDelegate

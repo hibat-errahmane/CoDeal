@@ -1,8 +1,12 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
 import 'package:codeal/core/theme/app_colors.dart';
 import 'package:codeal/features/admin/presentation/widgets/admin_widgets.dart';
+import 'package:codeal/features/notifications/data/repositories/notification_repository.dart';
 import 'package:codeal/l10n/l10n.dart';
 
 class AdminUsersScreen extends StatefulWidget {
@@ -201,6 +205,18 @@ class _UserCard extends StatelessWidget {
           'suspendedAt': FieldValue.delete(),
           'updatedAt': FieldValue.serverTimestamp(),
         });
+      }
+
+      // Only reached when the update above succeeded. Not awaited, and it
+      // never throws, so it cannot block or undo the status change.
+      final adminId = FirebaseAuth.instance.currentUser?.uid;
+      if (adminId != null) {
+        unawaited(
+          NotificationRepository().notifyAccountStatus(
+            userId: uid,
+            actorId: adminId,
+          ),
+        );
       }
 
       if (!context.mounted) return;
