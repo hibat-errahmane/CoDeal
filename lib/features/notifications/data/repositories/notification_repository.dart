@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 
+import 'package:codeal/core/services/push_outbox.dart';
 import 'package:codeal/features/notifications/data/models/app_notification.dart';
 
 /// One notification record that is about to be written.
@@ -41,10 +42,15 @@ class PlannedNotification {
 /// All `notify...` methods never throw: a failed notification is only
 /// logged and can never undo or block the action that caused it.
 class NotificationRepository {
-  NotificationRepository({FirebaseFirestore? firestore})
-    : _firestore = firestore;
+  NotificationRepository({FirebaseFirestore? firestore, PushOutbox? push})
+    : _firestore = firestore,
+      _push = push ?? PushOutbox.instance;
 
   final FirebaseFirestore? _firestore;
+
+  /// Sends the phone push for each record written below (FCM, through the
+  /// CoDeal push backend). Does nothing when no backend is configured.
+  final PushOutbox _push;
 
   FirebaseFirestore get _db => _firestore ?? FirebaseFirestore.instance;
 
@@ -243,6 +249,12 @@ class NotificationRepository {
   }
 
   Future<void> _writeAll(List<PlannedNotification> plans) async {
+    // Push requests are saved before the writes start, so they survive the
+    // app being closed while the writes are still syncing. A refused write
+    // removes its request again (see PushOutbox).
+    final pushTargets = {for (final plan in plans) plan: _pushTargetOf(plan)};
+    await _push.enqueue(pushTargets.values.nonNulls);
+
     // One write per record (not one batch), so a refused record, for
     // example a duplicate, does not stop the others.
     await Future.wait(
@@ -262,8 +274,23 @@ class NotificationRepository {
         } catch (error) {
           // permission-denied is expected for duplicates.
           debugPrint('[Notifications] skipped $plan: $error');
+          final target = pushTargets[plan];
+          if (target != null) await _push.discard(target);
         }
       }),
+    );
+
+    unawaited(_push.flush());
+  }
+
+  static PushTarget? _pushTargetOf(PlannedNotification plan) {
+    final actorId = plan.data['actorId'];
+    if (actorId is! String || actorId.isEmpty) return null;
+    return PushTarget(
+      actorId: actorId,
+      notificationId: plan.documentId,
+      recipientId: plan.recipientId,
+      admin: plan.isAdminNotification,
     );
   }
 

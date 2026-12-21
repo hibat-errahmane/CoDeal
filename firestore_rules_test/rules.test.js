@@ -10,6 +10,8 @@
 //   * real notification events are accepted,
 //   * fake, spoofed or duplicate notifications are refused,
 //   * the two rule fixes work (verificationState, buyer_requests),
+//   * notifications cannot be replayed by rewriting group timestamps,
+//   * the profile uid field cannot be changed to another user,
 //   * existing CoDeal actions are still allowed.
 
 const { test, before, beforeEach, after, describe } = require('node:test');
@@ -296,6 +298,66 @@ describe('group notifications', () => {
     await assertFails(setDoc(notificationRef(db('buyerB'), 'seller1', 'g1_groupCreated'), groupNotification('buyerB', 'groupCreated')));
     await assertFails(setDoc(notificationRef(db('buyerA'), 'buyerB', 'g1_groupCreated'), groupNotification('buyerA', 'groupCreated')));
   });
+
+  // Replay protection: notification ids are built from the group's
+  // updatedAt and the member's joinedAt, so those must not be rewritable.
+  test('a member cannot bump updatedAt without a real change to re-send targetReached', async () => {
+    const f = db('buyerB');
+    const bumped = T_UPDATED + 1000;
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g2'), { updatedAt: Timestamp.fromMillis(bumped) });
+    batch.update(doc(f, 'promotions/p1'), { lastGroupId: 'g2' });
+    await assertFails(batch.commit());
+    // Even with the server time, an update that changes no member is refused.
+    const empty = writeBatch(f);
+    empty.update(doc(f, 'groups/g2'), { updatedAt: serverTimestamp() });
+    empty.update(doc(f, 'promotions/p1'), { lastGroupId: 'g2' });
+    await assertFails(empty.commit());
+    // So the only valid targetReached id is still the original one.
+    await assertFails(setDoc(
+      notificationRef(f, 'seller1', `g2_targetReached_${bumped}`),
+      groupNotification('buyerB', 'targetReached', 'g2', { subject: 'Full group' }),
+    ));
+  });
+
+  test('a member who stays cannot re-stamp their own joinedAt to re-send memberJoined', async () => {
+    const f = db('buyerB');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g1'), {
+      'members.buyerB': { userName: 'Bob', qty: 2, joinedAt: Timestamp.fromMillis(T_JOIN_B + 5000) },
+      updatedAt: serverTimestamp(),
+    });
+    batch.update(doc(f, 'promotions/p1'), { lastGroupId: 'g1' });
+    await assertFails(batch.commit());
+  });
+
+  test('a non-member cannot touch a group, and a client-chosen updatedAt is refused', async () => {
+    const outsider = db('buyerC');
+    const batch = writeBatch(outsider);
+    batch.update(doc(outsider, 'groups/g1'), { updatedAt: serverTimestamp() });
+    batch.update(doc(outsider, 'promotions/p1'), { lastGroupId: 'g1' });
+    await assertFails(batch.commit());
+
+    const f = db('buyerB');
+    const clientTime = writeBatch(f);
+    clientTime.update(doc(f, 'groups/g1'), {
+      'members.buyerB': { userName: 'Bob', qty: 3, joinedAt: Timestamp.fromMillis(T_JOIN_B) },
+      totalUnits: 6,
+      updatedAt: Timestamp.now(),
+    });
+    clientTime.update(doc(f, 'promotions/p1'), { reservedUnits: 16, lastGroupId: 'g1' });
+    await assertFails(clientTime.commit());
+  });
+
+  test('anyone may announce an expiry, but only when the group really expired', async () => {
+    const data = groupNotification('buyerC', 'groupExpired', 'g1', { subject: 'Rice friends' });
+    await assertFails(setDoc(notificationRef(db('buyerC'), 'buyerA', 'g1_groupExpired'), data));
+    await patch('groups/g1', { status: 'expired' });
+    await assertSucceeds(setDoc(notificationRef(db('buyerC'), 'buyerA', 'g1_groupExpired'), data));
+    await assertSucceeds(setDoc(notificationRef(db('buyerC'), 'seller1', 'g1_groupExpired'), data));
+    // Still never to someone outside the group.
+    await assertFails(setDoc(notificationRef(db('buyerC'), 'buyerC', 'g1_groupExpired'), data));
+  });
 });
 
 // ---------------------------------------------------------------------------
@@ -432,10 +494,27 @@ describe('fix A: sellers cannot verify themselves', () => {
       updatedAt: serverTimestamp(),
     };
     await assertSucceeds(updateDoc(ref, submit));
-    await assertSucceeds(updateDoc(ref, submit));
+    // Submitting again while already in review would re-stamp the time and
+    // notify every admin again, so it is refused.
+    await assertFails(updateDoc(ref, submit));
+    await assertFails(updateDoc(ref, { verificationSubmittedAt: serverTimestamp() }));
     // Back to unverified, or a fake submission time, is refused.
     await assertFails(updateDoc(ref, { verificationState: 'unverified' }));
     await assertFails(updateDoc(ref, { verificationSubmittedAt: Timestamp.fromMillis(1) }));
+    // Normal edits while in review still work (the time is not touched).
+    await assertSucceeds(updateDoc(ref, { storeName: 'Sam Store 2', updatedAt: serverTimestamp() }));
+  });
+
+  test('resubmitting after an admin asked for changes still works', async () => {
+    await patch('users/seller1', {
+      verificationState: 'changesRequired',
+      verificationSubmittedAt: Timestamp.fromMillis(T_SUBMITTED),
+    });
+    await assertSucceeds(updateDoc(doc(db('seller1'), 'users/seller1'), {
+      verificationState: 'inReview',
+      verificationSubmittedAt: serverTimestamp(),
+      updatedAt: serverTimestamp(),
+    }));
   });
 
   test('normal profile edits and document uploads still work', async () => {
@@ -459,6 +538,31 @@ describe('fix A: sellers cannot verify themselves', () => {
     await assertSucceeds(setDoc(doc(db('seller1'), 'promotions/p2'), { ...promotion, isVerifiedSeller: false }));
     await assertFails(updateDoc(doc(db('seller1'), 'promotions/p2'), { isVerifiedSeller: true }));
     await assertSucceeds(updateDoc(doc(db('seller1'), 'promotions/p2'), { title: 'Olive oil', updatedAt: serverTimestamp() }));
+  });
+});
+
+// ---------------------------------------------------------------------------
+describe('user profiles and push data', () => {
+  test('the uid field can only ever be the owner\'s uid', async () => {
+    await assertFails(updateDoc(doc(db('buyerA'), 'users/buyerA'), { uid: 'buyerB' }));
+    await assertSucceeds(updateDoc(doc(db('buyerA'), 'users/buyerA'), { uid: 'buyerA' }));
+    await assertFails(setDoc(doc(db('newUser'), 'users/newUser'), { uid: 'buyerA', role: 'customer', fullName: 'N' }));
+    await assertSucceeds(setDoc(doc(db('newUser'), 'users/newUser'), { uid: 'newUser', role: 'customer', fullName: 'N' }));
+  });
+
+  test('a user keeps their own push tokens and language, nobody else can', async () => {
+    const own = doc(db('buyerA'), 'users/buyerA');
+    await assertSucceeds(updateDoc(own, { fcmTokens: arrayUnion('token-a'), pushLocale: 'ar', updatedAt: serverTimestamp() }));
+    await assertFails(updateDoc(doc(db('buyerB'), 'users/buyerA'), { fcmTokens: arrayUnion('token-b') }));
+  });
+
+  test('push receipts are backend-only', async () => {
+    await env.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), 'push_receipts/buyerA__n1'), { status: 'sent' });
+    });
+    await assertFails(getDoc(doc(db('buyerA'), 'push_receipts/buyerA__n1')));
+    await assertFails(setDoc(doc(db('buyerA'), 'push_receipts/buyerA__n2'), { status: 'sent' }));
+    await assertFails(getDoc(doc(db('admin1'), 'push_receipts/buyerA__n1')));
   });
 });
 
@@ -511,11 +615,115 @@ describe('existing CoDeal actions still work', () => {
     await assertSucceeds(batch.commit());
   });
 
+  test('a member adds quantity, keeping their joinedAt (same writes as joinGroup)', async () => {
+    const f = db('buyerB');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g1'), {
+      members: {
+        buyerA: { userName: 'Alice', qty: 3, joinedAt: Timestamp.fromMillis(T_JOIN_A) },
+        buyerB: { userName: 'Bob', qty: 4, joinedAt: Timestamp.fromMillis(T_JOIN_B) },
+      },
+      memberIds: ['buyerA', 'buyerB'],
+      targetUnits: 10,
+      participantGoal: 4,
+      totalUnits: 7,
+      status: 'forming',
+      updatedAt: serverTimestamp(),
+    });
+    batch.update(doc(f, 'promotions/p1'), { reservedUnits: 17, lastGroupId: 'g1' });
+    await assertSucceeds(batch.commit());
+  });
+
+  test('a member leaves partly (same writes as leaveGroup)', async () => {
+    const f = db('buyerB');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g1'), {
+      members: {
+        buyerA: { userName: 'Alice', qty: 3, joinedAt: Timestamp.fromMillis(T_JOIN_A) },
+        buyerB: { userName: 'Bob', qty: 1, joinedAt: Timestamp.fromMillis(T_JOIN_B) },
+      },
+      memberIds: ['buyerA', 'buyerB'],
+      targetUnits: 10,
+      participantGoal: 4,
+      totalUnits: 4,
+      creatorId: 'buyerA',
+      creatorName: 'Alice',
+      status: 'forming',
+      updatedAt: serverTimestamp(),
+    });
+    batch.update(doc(f, 'promotions/p1'), { reservedUnits: 14, lastGroupId: 'g1' });
+    await assertSucceeds(batch.commit());
+  });
+
+  test('the creator leaves completely and the group gets a new creator', async () => {
+    const f = db('buyerA');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g1'), {
+      members: { buyerB: { userName: 'Bob', qty: 2, joinedAt: Timestamp.fromMillis(T_JOIN_B) } },
+      memberIds: ['buyerB'],
+      targetUnits: 10,
+      participantGoal: 4,
+      totalUnits: 2,
+      creatorId: 'buyerB',
+      creatorName: 'Bob',
+      status: 'forming',
+      updatedAt: serverTimestamp(),
+    });
+    batch.update(doc(f, 'promotions/p1'), { reservedUnits: 12, lastGroupId: 'g1' });
+    await assertSucceeds(batch.commit());
+  });
+
+  test('a member leaves a full group and it goes back to forming', async () => {
+    await patch('groups/g2', { lifecyclePhase: 'awaitingSeller' });
+    const f = db('buyerB');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g2'), {
+      members: {
+        buyerA: { userName: 'Alice', qty: 5, joinedAt: Timestamp.fromMillis(T_JOIN_A) },
+        buyerB: { userName: 'Bob', qty: 3, joinedAt: Timestamp.fromMillis(T_JOIN_B) },
+      },
+      memberIds: ['buyerA', 'buyerB'],
+      targetUnits: 10,
+      participantGoal: 4,
+      totalUnits: 8,
+      creatorId: 'buyerA',
+      creatorName: 'Alice',
+      status: 'forming',
+      lifecyclePhase: 'forming',
+      updatedAt: serverTimestamp(),
+    });
+    batch.update(doc(f, 'promotions/p1'), { reservedUnits: 13, lastGroupId: 'g2' });
+    await assertSucceeds(batch.commit());
+  });
+
   test('the seller confirms a full group (same writes as approveGroup)', async () => {
     const f = db('seller1');
     const batch = writeBatch(f);
     batch.update(doc(f, 'groups/g2'), { lifecyclePhase: 'sellerConfirmed', updatedAt: serverTimestamp() });
     batch.update(doc(f, 'promotions/p1'), { lastGroupId: 'g2' });
+    await assertSucceeds(batch.commit());
+  });
+
+  test('the seller moves an order to the next phase (same writes as advanceOrderPhase)', async () => {
+    await patch('groups/g2', { lifecyclePhase: 'sellerConfirmed' });
+    const f = db('seller1');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g2'), { lifecyclePhase: 'orderConfirmed', updatedAt: serverTimestamp() });
+    batch.update(doc(f, 'promotions/p1'), { lastGroupId: 'g2' });
+    await assertSucceeds(batch.commit());
+    // A phone-chosen updatedAt is refused.
+    const bad = writeBatch(f);
+    bad.update(doc(f, 'groups/g2'), { lifecyclePhase: 'preparing', updatedAt: Timestamp.now() });
+    bad.update(doc(f, 'promotions/p1'), { lastGroupId: 'g2' });
+    await assertFails(bad.commit());
+  });
+
+  test('an overdue group is expired by anyone (same writes as _expireGroup)', async () => {
+    await patch('groups/g1', { deadline: Timestamp.fromMillis(Date.now() - 60_000) });
+    const f = db('buyerC');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g1'), { status: 'expired' });
+    batch.update(doc(f, 'promotions/p1'), { reservedUnits: 10, lastGroupId: 'g1' });
     await assertSucceeds(batch.commit());
   });
 
@@ -527,6 +735,16 @@ describe('existing CoDeal actions still work', () => {
     });
     batch.update(doc(f, 'promotions/p1'), { reservedUnits: increment(-5), lastGroupId: 'g1' });
     await assertSucceeds(batch.commit());
+  });
+
+  test('cancelling with a phone-chosen updatedAt is refused', async () => {
+    const f = db('buyerA');
+    const batch = writeBatch(f);
+    batch.update(doc(f, 'groups/g1'), {
+      status: 'cancelled', cancelledBy: 'creator', lifecyclePhase: 'cancelled', updatedAt: Timestamp.now(),
+    });
+    batch.update(doc(f, 'promotions/p1'), { reservedUnits: increment(-5), lastGroupId: 'g1' });
+    await assertFails(batch.commit());
   });
 
   test('an admin suspends and reactivates an account', async () => {

@@ -1589,6 +1589,11 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
   bool _confirmed = false;
   bool _addressUploaded = false;
 
+  /// True while the submission is being saved. Prevents a second tap from
+  /// sending a second submission, which firestore.rules refuses once the
+  /// profile is already in review.
+  bool _submitting = false;
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -1726,20 +1731,34 @@ class _BusinessDocumentsScreenState extends State<BusinessDocumentsScreen> {
             width: double.infinity,
             height: 48,
             child: ElevatedButton(
-              onPressed: canSubmit
+              onPressed: canSubmit && !_submitting
                   ? () async {
-                      await promoRepo.submitVerification(
-                        businessName: widget.businessName ?? profile.storeName,
-                        businessType:
-                            widget.businessType ?? profile.businessType,
-                        registrationNumber:
-                            widget.registrationNumber ??
-                            profile.registrationNumber,
-                        taxId: widget.taxId ?? profile.taxId,
-                        address: widget.address ?? profile.address,
-                        email: widget.email ?? profile.email,
-                        phone: widget.phone ?? profile.phone,
-                      );
+                      setState(() => _submitting = true);
+                      try {
+                        await promoRepo.submitVerification(
+                          businessName:
+                              widget.businessName ?? profile.storeName,
+                          businessType:
+                              widget.businessType ?? profile.businessType,
+                          registrationNumber:
+                              widget.registrationNumber ??
+                              profile.registrationNumber,
+                          taxId: widget.taxId ?? profile.taxId,
+                          address: widget.address ?? profile.address,
+                          email: widget.email ?? profile.email,
+                          phone: widget.phone ?? profile.phone,
+                        );
+                      } catch (error) {
+                        if (!context.mounted) return;
+                        setState(() => _submitting = false);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(error.toString()),
+                            backgroundColor: BuyingGroupColors.red,
+                          ),
+                        );
+                        return;
+                      }
                       if (!context.mounted) return;
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute<void>(

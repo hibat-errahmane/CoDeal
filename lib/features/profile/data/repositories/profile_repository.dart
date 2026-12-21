@@ -40,7 +40,7 @@ class ProfileRepository extends AbstractProfileRepo {
       throw Exception('User profile not found.');
     }
 
-    return UserModel.fromMap(data);
+    return UserModel.fromFirestore(document.id, data);
   }
 
   Future<UserModel> _requireSeller(String uid) async {
