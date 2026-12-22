@@ -1,0 +1,11 @@
+# Never commit credentials
+.env
+.env.*
+!.env.example
+*service-account*.json
+*serviceAccount*.json
+*-firebase-adminsdk-*.json
+
+node_modules/
+*.log
+.firebase/

@@ -79,6 +79,16 @@ class UserModel {
     };
   }
 
+  /// Builds the profile stored at `users/{documentId}`. The document id is
+  /// the Firebase Auth uid; a `uid` field inside the data is only a copy
+  /// that the user could edit, so it is ignored.
+  factory UserModel.fromFirestore(
+    String documentId,
+    Map<String, dynamic> data,
+  ) {
+    return UserModel.fromMap({...data, 'uid': documentId});
+  }
+
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
       uid: map['uid'] as String? ?? '',

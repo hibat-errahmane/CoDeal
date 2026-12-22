@@ -57,18 +57,27 @@ class MyApp extends StatelessWidget {
           create: (_) => SavedPromotionsCubit(SavedPromotionRepository()),
         ),
       ],
-      // Starts the notification listener for the signed-in user and stops
-      // it on sign-out.
-      child: BlocListener<AuthCubit, AuthState>(
-        listener: (context, state) {
-          final notifications = context.read<NotificationsCubit>();
-          if (state is AuthSuccess) {
-            notifications.start(state.user);
-            NotificationService.instance.openPendingTap();
-          } else if (state is AuthSignedOut) {
-            notifications.stop();
-          }
-        },
+      child: MultiBlocListener(
+        listeners: [
+          // Starts the notification listener for the signed-in user and
+          // stops it on sign-out.
+          BlocListener<AuthCubit, AuthState>(
+            listener: (context, state) {
+              final notifications = context.read<NotificationsCubit>();
+              if (state is AuthSuccess) {
+                notifications.start(state.user);
+                NotificationService.instance.openPendingTap();
+              } else if (state is AuthSignedOut) {
+                notifications.stop();
+              }
+            },
+          ),
+          // Push notifications are written in the app's language.
+          BlocListener<LocaleCubit, Locale>(
+            listener: (context, locale) =>
+                NotificationService.instance.setPushLocale(locale.languageCode),
+          ),
+        ],
         child: BlocBuilder<LocaleCubit, Locale>(
           builder: (context, locale) {
             return MaterialApp(

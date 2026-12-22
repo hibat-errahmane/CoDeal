@@ -1,0 +1,23 @@
+{
+  "name": "codeal-push-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sends CoDeal FCM push notifications for notification records that already exist in Firestore. Runs outside Firebase, so the project stays on the free Spark plan.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --env-file=.env src/server.js",
+    "test": "firebase emulators:exec --only firestore,auth --project demo-codeal \"node --test --test-concurrency=1 test/*.test.js\"",
+    "sync-messages": "node scripts/sync-messages.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "firebase-admin": "^14.7.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "^16.0.1"
+  }
+}

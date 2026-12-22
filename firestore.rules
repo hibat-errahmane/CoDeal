@@ -30,17 +30,18 @@ service cloud.firestore {
     function selfVerificationOk() {
       let before = resource.data.get('verificationState', 'unverified');
       let after = request.resource.data.get('verificationState', 'unverified');
-      return (
-          after == before
-          || (after == 'inReview'
-            && before in ['unverified', 'changesRequired'])
-        )
+      // A new verificationSubmittedAt is allowed only when moving INTO
+      // review; re-stamping it while already in review would create a new
+      // admin notification each time.
+      let submitting = after == 'inReview'
+        && before in ['unverified', 'changesRequired'];
+      return (after == before || submitting)
         && (
           !request.resource.data.diff(resource.data)
             .affectedKeys()
             .hasAny(['verificationSubmittedAt'])
           || (
-            after == 'inReview'
+            submitting
             && request.resource.data.verificationSubmittedAt == request.time
           )
         );
@@ -133,6 +134,8 @@ service cloud.firestore {
 
       allow create: if signedIn()
         && request.auth.uid == uid
+        // The profile's uid field, if present, must be the owner's uid.
+        && request.resource.data.get('uid', uid) == uid
         && request.resource.data.role in ['customer', 'seller']
         && request.resource.data.get('verificationState', 'unverified')
           == 'unverified'
@@ -142,6 +145,12 @@ service cloud.firestore {
           signedIn()
           && request.auth.uid == uid
           && request.resource.data.role == resource.data.role
+          && (
+            !request.resource.data.diff(resource.data)
+              .affectedKeys()
+              .hasAny(['uid'])
+            || request.resource.data.uid == uid
+          )
           && !request.resource.data.diff(resource.data)
             .affectedKeys()
             .hasAny([
@@ -442,6 +451,19 @@ service cloud.firestore {
           && after.members.diff(before.members)
             .affectedKeys()
             .hasOnly([me])
+          // Every member change must really change the caller's entry and
+          // stamp the server time. Notification ids are built from
+          // updatedAt and joinedAt, so a client-chosen value, an empty
+          // update or a re-stamped joinedAt would let a member replay
+          // "target reached" / "member joined" notifications.
+          && after.members.diff(before.members).affectedKeys().size() == 1
+          && after.updatedAt == request.time
+          && (
+            oldQty == 0
+            || newQty == 0
+            || after.members[me].get('joinedAt', null)
+              == before.members[me].get('joinedAt', null)
+          )
           && after.memberIds.toSet()
             == after.members.keys().toSet()
           && after.memberIds.size() == after.members.size()
@@ -521,7 +543,8 @@ service cloud.firestore {
               'cancelledBy',
               'lifecyclePhase',
               'updatedAt'
-            ]);
+            ])
+          && request.resource.data.updatedAt == request.time;
       }
 
       function sellerPhaseChange() {
@@ -536,6 +559,7 @@ service cloud.firestore {
           && request.resource.data.diff(resource.data)
             .affectedKeys()
             .hasOnly(['lifecyclePhase', 'updatedAt'])
+          && request.resource.data.updatedAt == request.time
           && (
             (
               resource.data.status == 'targetReached'

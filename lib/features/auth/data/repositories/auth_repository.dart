@@ -157,7 +157,7 @@ class AuthRepository extends AbstractAuthRepo {
       final data = document.data();
 
       if (document.exists && data != null) {
-        final existingUser = UserModel.fromMap(data);
+        final existingUser = UserModel.fromFirestore(document.id, data);
         await _refreshGoogleProfileIfNeeded(firebaseUser, existingUser);
         return await _getUserProfile(firebaseUser.uid);
       }
@@ -390,7 +390,7 @@ class AuthRepository extends AbstractAuthRepo {
     final data = document.data();
 
     if (document.exists && data != null) {
-      return UserModel.fromMap(data);
+      return UserModel.fromFirestore(document.id, data);
     }
 
     final isGoogleUser = firebaseUser.providerData.any(
@@ -444,6 +444,6 @@ class AuthRepository extends AbstractAuthRepo {
       throw Exception('User profile not found.');
     }
 
-    return UserModel.fromMap(data);
+    return UserModel.fromFirestore(document.id, data);
   }
 }
